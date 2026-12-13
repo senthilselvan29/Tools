@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measurement lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on measurement for upper primary students in classes 6 to 8 who are behind. Eight short steps: units of length, weight, capacity and time with a ruler; kilo, centi and milli and changing units; mixed units such as 2 m 35 cm; adding and subtracting mixed units with carrying and borrowing; time units, reading a clock and 12- and 24-hour time; working out how long something takes; perimeter and area of rectangles and squares; measurement word problems. Each step has practice with hints and feedback on common slips, and a 10-question final check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where a fraction is built in chalk, above ruled notebook pages
+   PICTURE a chalk strip and roti cut into equal parts, pieces shaded in marigold, then the fraction and its number line
+   COLOUR blackboard green, chalk white, marigold accent for shaded parts, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, fraction pictures, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+/* column sums */
+.cw{display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.3rem));justify-content:start;gap:3px 5px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.cw>*{display:flex;align-items:center;justify-content:center}
+.cw .lb{font-size:13px;font-weight:700;border-radius:6px;padding:2px 0;min-height:24px}
+.cw .cy{font:800 clamp(15px,3.4vw,20px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--acc);min-height:24px}
+.cw .d,.cw .sg{font:800 clamp(26px,6.6vw,42px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;min-height:1.25em}
+.cw .sg{color:var(--mar)}
+.cw .rl{border-top:3px solid currentColor;padding-top:2px}
+.cw .a{color:var(--ok)}
+.cw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.cw .a span,.cw .cy span{display:inline-block;animation:drop .35s ease-out both}
+.paper .cw .c1{background:var(--p1)}.paper .cw .c2{background:var(--p2)}.paper .cw .c3{background:var(--p3)}.paper .cw .c4{background:var(--p4)}
+.board .cw .lb{background:rgba(255,255,255,.08);color:var(--chalk)}
+.board .cw .lb.c2,.board .cw .lb.c4{background:rgba(242,162,12,.16)}
+.board .cw .d{color:#fff}.board .cw .sg{color:#ffb3a8}.board .cw .a{color:#9ff0c4}.board .cw .rl{border-color:var(--chalk)}
+.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.8rem))}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.cw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cw input.cb{min-height:34px;font-size:16px;color:var(--acc);border-style:dashed;width:78%}
+.cw input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cw input:disabled{opacity:1;color:var(--ink)}
+.cw .ibx{border-top:3px solid var(--ink);padding-top:5px}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+@media(max-width:600px){.cw{gap:3px}.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.2rem))}}
+@media(prefers-reduced-motion:reduce){.cw .a span,.cw .cy span{animation:none}}
+.pl{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pl .plate{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-width:4.5rem;text-align:center;font-size:20px;letter-spacing:2px;color:var(--acc);line-height:1.2}
+.pl .box{border-radius:10px}
+.pl .left{border-style:dashed;border-color:var(--mar);color:var(--mar)}
+.pl small{display:block;font-size:13px;color:var(--mut);letter-spacing:0;margin-top:4px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-variant-numeric:tabular-nums;font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-weight:800}
+.fr>span{padding:0 .14em;min-width:.9em;text-align:center}
+.fr>span:first-child{border-bottom:.09em solid currentColor}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800}
+.pq .fr,.idea .fr,p .fr,td .fr,.wp .fr,.say .fr,.hint .fr,.fb .fr{font-size:.92em}
+.eq .fr{font-size:.85em}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.opts .op.fo{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:24px;text-align:center}
+.opts .op svg{margin:0 auto;width:min(100%,220px)}
+.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.pic .op{display:flex;align-items:center;justify-content:center;padding:10px}
+.fbig{font:800 clamp(30px,7vw,44px)/1.2 "Baloo Thambi 2",system-ui,sans-serif}
+.fin{display:inline-flex;align-items:center;gap:10px}
+.fin input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:4.4rem;min-height:46px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.fin input.wh{width:3.6rem;min-height:56px;font-size:26px}
+.fin .stk{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px}
+.fin .stk i{display:block;height:3px;background:var(--ink);border-radius:2px}
+.fin input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.fin input:disabled{opacity:1;color:var(--ink)}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .bfr{display:flex;gap:14px;align-items:center}
+.bw .bfr .fr{font-size:clamp(44px,10vw,64px)}
+.bw .flab{display:grid;gap:10px;font-size:15px;line-height:1.3}
+.bw .flab b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .flab b{color:var(--mar)}
+.bw .xtra{font:800 clamp(24px,5vw,32px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.bw .xtra .fr{font-size:.95em}
+.bw>*{animation:drop .35s ease-out both}
+.tryfr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tryfr .stk{display:inline-flex;flex-direction:column;gap:5px}
+.tryfr .stk i{display:block;height:3px;background:var(--ink)}
+.tryfr input.num{width:5.5rem;text-align:center}
+.pl .plate.tk{background:color-mix(in srgb,var(--acc) 22%,var(--paper));border-color:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+@media(max-width:600px){.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.opts .op.fo{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bw>*{animation:none}}
+.fig .pt.th{stroke-width:.7}
+.gs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.pvw{flex:1 1 260px;min-width:0;max-width:520px}
+.pvw .chart{margin-top:8px}
+.dcw{display:inline-grid;grid-template-columns:repeat(var(--n),1.45rem);font:800 clamp(22px,5vw,30px)/1.35 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0}
+.dcw span{min-height:1.35em}
+.dcw .dp{color:var(--mar)}
+.dcw .z{color:var(--acc)}
+.dcw .rl{border-top:3px solid currentColor}
+.dcw .a{color:var(--ok)}
+.dcw.bad .dp{color:var(--bad)}
+.dcw.bad .a{color:var(--bad)}
+.dnum{font:800 clamp(26px,6vw,38px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dnum .in{font-size:.8em}
+.u{font:800 22px "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.ok-x{color:var(--ok);font-weight:800}
+.no-x{color:var(--bad);font-weight:800}
+/* measurement additions */
+.ex .tbl td.n{white-space:normal}
+.ansrow.tw input.num{width:5.2rem;text-align:center}
+.ansrow.tw b{font:800 26px "Baloo Thambi 2",system-ui,sans-serif}
+input.num.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+input.num:disabled{opacity:1;color:var(--ink)}
+.two-in select{font:inherit;font-size:17px;min-height:48px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.two-in input.num{width:5rem;text-align:center}
+.two-in b{font-size:18px}
+.mcw{display:grid;grid-template-columns:1.4rem auto auto;justify-content:start;column-gap:18px;width:max-content;max-width:100%;font:800 clamp(20px,4.6vw,26px)/1.35 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0}
+.mcw>span{text-align:right;min-height:1.2em}
+.mcw .lb{font-size:14px;font-weight:700;color:var(--mut);align-self:end}
+.mcw .lb .en{display:inline;font-size:inherit}
+.mcw .cy{color:var(--acc);font-size:.7em}
+.mcw .x{text-decoration:line-through;text-decoration-color:var(--bad);color:var(--mut)}
+.mcw .rl{border-top:3px solid currentColor;padding-top:2px}
+.mcw .a{color:var(--ok)}
+body:not(.only-ta):not(.only-en) .ta .mcw{display:none}
+.why .mcw{font-size:20px}
+.fig .tip{fill:var(--mar)}
+.fig .gd{stroke:var(--mar);stroke-width:1.4;stroke-dasharray:3 3}
+.fig .hh{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.fig .mh{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.fig .sh2{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fig text.hl{fill:var(--acc)}
+.bw .bars{flex:1 1 280px;max-width:340px}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.ladder .rg{border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--paper)}
+.ladder .rg b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.ladder .rg .en{display:inline;font-size:inherit}
+.ladder .ar{color:var(--acc);font-weight:800;font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.ladder .ar::after{content:" →"}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">அளவைகள்</span><small>Measurement · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னோர் அளவு|Another measure"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',DCL='decimals.html',MLL='multiplication.html',DVL='division.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+const P10=k=>Math.pow(10,k);
+const L10=f=>Math.round(Math.log10(f));
+/* decimals are kept as whole numbers of thousandths, so 2.35 is 2350 */
+const fmt=(n,dp)=>{const s=String(Math.abs(n)).padStart(dp+1,'0');return(n<0?'−':'')+(dp?s.slice(0,-dp)+'.'+s.slice(-dp):s)};
+const canon=s=>{s=String(s);let [a,b='']=s.split('.');a=a.replace(/^0+(?=\d)/,'');if(a==='')a='0';b=b.replace(/0+$/,'');return b?a+'.'+b:a};
+const fm=n=>canon(fmt(n,3));
+const same=(v,s)=>canon(v)===canon(s);
+const mil=s=>{const [a,b='']=canon(s).split('.');if(b.length>6)return null;return Number(a+b.padEnd(6,'0'))};
+function shiftS(v,a){const V=mil(v),A=mil(a);if(V==null||V===0||A==null)return null;
+  for(let k=-6;k<=6;k++){if(k>=0?V===A*P10(k):V*P10(-k)===A)return k}return null}
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const two=f=>[f(0),f(1)];
+const pad2=n=>String(n).padStart(2,'0');
+/* n small units written in the big unit, f = 10, 100 or 1000 small units in one big unit */
+const toDec=(n,f)=>fm(n*1000/f);
+const eq2=(v,A)=>v&&v.a===A[0]&&v.b===A[1];
+
+/* ---------- units ---------- */
+const U={mm:['மி.மீ','mm'],cm:['செ.மீ','cm'],m:['மீ','m'],km:['கி.மீ','km'],g:['கி','g'],kg:['கி.கி','kg'],mL:['மி.லி','mL'],L:['லி','L'],s:['விநாடி','s'],min:['நிமி','min'],h:['மணி','h'],day:['நாள்','days'],sqcm:['சதுர செ.மீ','sq cm'],sqm:['சதுர மீ','sq m'],squ:['சதுர அலகுகள்','square units'],un:['அலகுகள்','units']};
+const FU={mm:['மில்லிமீட்டர்','millimetre'],cm:['சென்டிமீட்டர்','centimetre'],m:['மீட்டர்','metre'],km:['கிலோமீட்டர்','kilometre'],g:['கிராம்','gram'],kg:['கிலோகிராம்','kilogram'],mL:['மில்லிலிட்டர்','millilitre'],L:['லிட்டர்','litre'],s:['விநாடி','second'],min:['நிமிடம்','minute'],h:['மணி','hour'],day:['நாள்','day']};
+const KIND={mm:'len',cm:'len',m:'len',km:'len',g:'mass',kg:'mass',mL:'cap',L:'cap',s:'time',min:'time',h:'time'};
+const KN={len:['நீளம்','length'],mass:['எடை','weight'],cap:['கொள்ளளவு','capacity'],time:['நேரம்','time']};
+const ORD={mm:1,cm:2,m:3,km:4,g:1,kg:2,mL:1,L:2,s:1,min:2,h:3};
+const BASE={mm:1,cm:10,m:1000,km:1e6,g:1,kg:1000,mL:1,L:1000,s:1,min:60,h:3600,day:86400};
+const PR={mcm:{B:'m',S:'cm',f:100},kgg:{B:'kg',S:'g',f:1000},lml:{B:'L',S:'mL',f:1000},kmm:{B:'km',S:'m',f:1000},cmmm:{B:'cm',S:'mm',f:10},hmin:{B:'h',S:'min',f:60},mins:{B:'min',S:'s',f:60},dayh:{B:'day',S:'h',f:24}};
+const un=(x,u,i)=>u==='day'&&i===1&&+x===1?'day':U[u][i];
+const q2=(x,u)=>two(i=>`${x} ${un(x,u,i)}`);
+const mq=(a,b,p)=>two(i=>`${a} ${un(a,p.B,i)} ${b} ${U[p.S][i]}`);
+const QI=(x,u)=>{const t=q2(x,u);return bi(t[0],t[1],1)};
+const MI=(a,b,p)=>{const t=mq(a,b,p);return bi(t[0],t[1],1)};
+const UI=u=>bi(U[u][0],U[u][1],1);
+/* time: t = minutes after midnight */
+const t24=t=>`${pad2(Math.floor(t/60)%24)}:${pad2(t%60)}`;
+const t12=t=>{const H=Math.floor(t/60)%24,m=t%60,h=H%12||12,pm=H>=12;return[`${h}:${pad2(m)} ${pm?'பி.ப':'மு.ப'}`,`${h}:${pad2(m)} ${pm?'p.m.':'a.m.'}`]};
+const tt=(t,b12)=>b12?t12(t):[t24(t),t24(t)];
+const dur=d=>{const h=Math.floor(d/60),m=d%60;return two(i=>[h?`${h} ${U.h[i]}`:'',m||!h?`${m} ${U.min[i]}`:''].filter(Boolean).join(' '))};
+const DI=d=>{const x=dur(d);return bi(x[0],x[1],1)};
+
+/* ---------- pictures ---------- */
+const svgw=(w,h,body,label)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" style="width:min(100%,${w}px)" role="img" aria-label="${esc(label||'')}">${body}</svg>`;
+/* a ruler in cm with a pencil from start to start+len (both in mm) */
+function ruler(len,start){const end=start+len,M=Math.max(6,Math.ceil(end/10)+1),px=3,x0=16,W=M*10*px+32,y=56;let s='';
+  const X=mm=>+(x0+mm*px).toFixed(1);
+  s+=`<rect x="${x0-10}" y="${y}" width="${M*10*px+20}" height="46" rx="4" class="pt"/>`;
+  for(let i=0;i<=M*10;i++){const L=i%10===0?17:i%5===0?12:7;s+=`<line x1="${X(i)}" y1="${y}" x2="${X(i)}" y2="${y+L}" class="ln" style="stroke-width:${i%10?1:1.8}"/>`;
+    if(i%10===0)s+=`<text x="${X(i)}" y="${y+36}" text-anchor="middle" class="sm">${i/10}</text>`}
+  s+=`<text x="${X(M*10)-2}" y="${y+36}" text-anchor="end" class="sm" dx="-12">cm</text>`;
+  const pa=X(start),pb=X(end),py=20;
+  s+=`<rect x="${pa}" y="${py}" width="${(pb-pa-12).toFixed(1)}" height="18" rx="3" class="sh"/><path d="M${(pb-12).toFixed(1)} ${py}L${pb} ${py+9}L${(pb-12).toFixed(1)} ${py+18}Z" class="tip"/>`;
+  s+=`<line x1="${pa}" y1="${py+18}" x2="${pa}" y2="${y}" class="gd"/><line x1="${pb}" y1="${py+9}" x2="${pb}" y2="${y}" class="gd"/>`;
+  return svgw(W,y+52,s,`ruler in centimetres; the pencil starts at ${start/10} cm and ends at ${end/10} cm`)}
+/* a clock face */
+function clock(h,m,o={}){const R=o.r||80,c=R+6,W=2*c,S=Math.sin,C=Math.cos,rad=d=>d*Math.PI/180;let s=`<circle cx="${c}" cy="${c}" r="${R}" class="pt" style="stroke-width:3"/>`;
+  for(let i=0;i<60;i++){const a=rad(i*6),r1=R-(i%5?5:10);s+=`<line x1="${(c+R*S(a)).toFixed(1)}" y1="${(c-R*C(a)).toFixed(1)}" x2="${(c+r1*S(a)).toFixed(1)}" y2="${(c-r1*C(a)).toFixed(1)}" class="ln" style="stroke-width:${i%5?1:2}"/>`}
+  for(let k=1;k<=12;k++){const a=rad(k*30),r=R-23;s+=`<text x="${(c+r*S(a)).toFixed(1)}" y="${(c-r*C(a)+6).toFixed(1)}" text-anchor="middle">${k}</text>`}
+  const ha=rad(((h%12)+m/60)*30),ma=rad(m*6);
+  s+=`<line x1="${c}" y1="${c}" x2="${(c+R*.47*S(ha)).toFixed(1)}" y2="${(c-R*.47*C(ha)).toFixed(1)}" class="hh"/><line x1="${c}" y1="${c}" x2="${(c+R*.8*S(ma)).toFixed(1)}" y2="${(c-R*.8*C(ma)).toFixed(1)}" class="mh"/><circle cx="${c}" cy="${c}" r="5" class="dot"/>`;
+  const nx=(h%12)+1;
+  return svgw(W,W,s,`clock: the short hand is ${m?`between ${h} and ${nx}`:`at ${h}`}, the long hand points to ${m?m/5:12}`)}
+/* a rectangle: on a grid of unit squares, or drawn to scale with side labels */
+function rectFig(l,b,o={}){let s='';
+  if(o.grid){const c=Math.min(30,Math.floor(270/l),Math.floor(190/b)),x0=6,y0=6,W=l*c+12,H=b*c+12;
+    s+=`<rect x="${x0}" y="${y0}" width="${l*c}" height="${b*c}" class="sh2"/>`;
+    for(let i=0;i<=l;i++)s+=`<line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+b*c}" class="ln" style="stroke-width:${i%l?1:3}"/>`;
+    for(let j=0;j<=b;j++)s+=`<line x1="${x0}" y1="${y0+j*c}" x2="${x0+l*c}" y2="${y0+j*c}" class="ln" style="stroke-width:${j%b?1:3}"/>`;
+    return svgw(W,H,s,`a rectangle on a grid of unit squares, ${l} squares long and ${b} squares wide`)}
+  const u=o.u||'cm',sc=Math.min(220/l,120/b,26),w=+(l*sc).toFixed(1),h=+(b*sc).toFixed(1),W=Math.ceil(w+92),H=Math.ceil(h+46);
+  s+=`<rect x="10" y="10" width="${w}" height="${h}" class="sh2"/><rect x="10" y="10" width="${w}" height="${h}" class="ln" style="stroke-width:3"/>`;
+  s+=`<text x="${(10+w/2).toFixed(1)}" y="${(h+36).toFixed(1)}" text-anchor="middle">${l} ${u}</text><text x="${(w+18).toFixed(1)}" y="${(10+h/2+6).toFixed(1)}">${o.sq?'':`${b} ${u}`}</text>`;
+  return svgw(W,H,s,o.sq?`a square with side ${l} ${u}`:`a rectangle ${l} ${u} long and ${b} ${u} wide`)}
+/* bars for the board: each bar is 1 big unit */
+function bars(a,b,p,st){const f=p.f,seg=p.S==='min'?12:10,W=300,bh=26;const n=a+(b?1:0);let s='',y=4;
+  for(let k=0;k<n;k++){const full=k<a,sh=full?(st>=1?1:0):(st>=2?b/f:0);
+    if(sh)s+=`<rect x="4" y="${y}" width="${((W-8)*sh).toFixed(1)}" height="${bh}" class="sh"/>`;
+    for(let i=1;i<seg;i++){const x=(4+i*(W-8)/seg).toFixed(1);s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+bh}" class="ln" style="stroke-width:1"/>`}
+    s+=`<rect x="4" y="${y}" width="${W-8}" height="${bh}" class="ln" style="stroke-width:2.4"/>`;
+    const t=full?(st>=1?`1 ${U[p.B][1]} = ${f} ${U[p.S][1]}`:''):(st>=2?`${b} ${U[p.S][1]}`:'');
+    if(t)s+=`<text x="6" y="${y+bh+16}" class="sm">${t}</text>`;y+=bh+26}
+  return svgw(W,y,s,`${n} bars, each one ${FU[p.B][1]}; ${st>=1?a:0} full${st>=2&&b?` and ${b} ${U[p.S][1]} of the next`:''}`)}
+/* time line: stops with labels and hops with labels (not to scale) */
+function tline(stops,hops){const n=stops.length-1,W=340,x0=30,x1=W-30,y=50,X=i=>+(x0+(x1-x0)*i/n).toFixed(1);let s=`<line x1="${x0-12}" y1="${y}" x2="${x1+12}" y2="${y}" class="ln"/>`;
+  for(let i=0;i<=n;i++){s+=`<line x1="${X(i)}" y1="${y-9}" x2="${X(i)}" y2="${y+9}" class="ln"/><text x="${X(i)}" y="${y+30}" text-anchor="middle" class="sm">${stops[i]}</text>`;
+    if(i<n){const p=X(i),q=X(i+1);s+=`<path d="M${p} ${y-6}Q${((p+q)/2).toFixed(1)} ${y-34} ${q} ${y-6}" class="hop"/><text x="${((p+q)/2).toFixed(1)}" y="${y-28}" text-anchor="middle" class="sm hl">${hops[i]}</text>`}}
+  return svgw(W,y+40,s,`time line: ${stops.join(', ')}; hops ${hops.join(', ')}`)}
+
+/* ---------- the board: a mixed measure changed into one unit ---------- */
+function worker(box,say,o){const p=PR[o.u],a=o.a,b=o.b,f=p.f,N=a*f+b,tm=p.S==='min',M=6;let st=0;
+  const Sq=q2(b,p.S),mix=mq(a,b,p),dec=tm?null:toDec(N,f),Bn=U[p.B],Sn=U[p.S];
+  const g15=b%15===0,k=b/15,fq=k===2?[1,2]:[k,4];
+  const SAY=[
+   [`${mix[0]} ஐ ஒரே அலகில் எழுதுவோம். ஒவ்வொரு பட்டையும் 1 ${Bn[0]} = ${f} ${Sn[0]}.`,`Let us write ${mix[1]} in one unit. Each bar is 1 ${un(1,p.B,1)} = ${f} ${Sn[1]}.`],
+   [`${a} முழுப் பட்டை${a>1?'கள்':''}: ${a} × ${f} = ${a*f} ${Sn[0]}.`,`${a} full bar${a>1?'s':''}: ${a} × ${f} = ${a*f} ${Sn[1]}.`],
+   [`இன்னும் ${Sq[0]}: ஒரு பட்டையின் ${fr(b,f)} பகுதி.`,`${Sq[1]} more: ${fr(b,f)} of a bar.`],
+   [`மொத்தம்: ${a*f} + ${b} = ${N} ${Sn[0]}.`,`Altogether: ${a*f} + ${b} = ${N} ${Sn[1]}.`],
+   tm?[`கவனம்: 1 மணி = 60 நிமிடம், 100 அல்ல. எனவே ${mix[0]} என்பது ${a}.${pad2(b)} மணி அல்ல.${g15?` ${b} நிமிடம் = ${fr(fq[0],fq[1])} மணி, எனவே இது ${mx(a,fq[0],fq[1])} மணி.`:''}`,`Careful: 1 hour is 60 minutes, not 100. So ${mix[1]} is not ${a}.${pad2(b)} hours.${g15?` ${b} minutes is ${fr(fq[0],fq[1])} of an hour, so it is ${mx(a,fq[0],fq[1])} hours.`:''}`]
+     :[`பெரிய அலகில்: ${N} ÷ ${f} = ${dec} ${Bn[0]}. ${Sq[0]} = ${toDec(b,f)} ${Bn[0]}.`,`In the bigger unit: ${N} ÷ ${f} = ${dec} ${Bn[1]}, because ${Sq[1]} = ${toDec(b,f)} ${Bn[1]}.`],
+   [`${mix[0]} = ${N} ${Sn[0]}${tm?'':` = ${dec} ${Bn[0]}`}.`,`${mix[1]} = ${N} ${Sn[1]}${tm?'':` = ${dec} ${Bn[1]}`}.`]];
+  function draw(){let x=`<div class="bw"><div class="bars">${bars(a,b,p,st)}</div>`;
+    if(st>=3)x+=`<div class="xtra">${MI(a,b,p)}<br>= ${QI(N,p.S)}${st>=4&&!tm?`<br>= ${QI(dec,p.B)}`:''}</div>`;
+    x+='</div>';box.innerHTML=x;say.innerHTML=B(SAY[st])}
+  draw();
+  return{next(){if(st<M-1){st++;draw()}return st>=M-1},reset(){st=0;draw()},all(){st=M-1;draw()}}}
+
+/* ---------- answers ---------- */
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const retry=f=>{let q=null;while(!q)q=f();return q};
+
+/* ---------- messages ---------- */
+const M_X=k=>[`உன் விடை சரியான விடையை விட ${P10(Math.abs(k))} மடங்கு ${k>0?'பெரியது':'சிறியது'}. எத்தனை பூஜ்ஜியங்களால் பெருக்கினாய் அல்லது வகுத்தாய் என்று பார்.`,`Your answer is ${P10(Math.abs(k))} times too ${k>0?'big':'small'}. Check how many zeros you multiplied or divided by.`];
+const M_REG=p=>[`சிறிய அலகுப் பகுதி ${p.f} அல்லது அதற்கு மேல் இருக்கக் கூடாது. ${p.f} ${U[p.S][0]} = 1 ${U[p.B][0]}, எனவே அதைப் பெரிய அலகாக மாற்று.`,`The small-unit part must be less than ${p.f}. ${p.f} ${U[p.S][1]} make 1 ${un(1,p.B,1)}, so change them into the bigger unit.`];
+const M_T100=['1 மணி = 60 நிமிடம், 100 அல்ல. நேரத்தைத் தசம எண் போலக் கூட்டவோ கழிக்கவோ கூடாது.','1 hour is 60 minutes, not 100. Do not add or subtract times like decimals.'];
+const M_BIGE=['இது மிக அதிகம். உண்மையான பொருளைக் கண் முன் கற்பனை செய்து பார்.','That is far too much. Picture the real thing.'];
+const M_SMALLE=['இது மிகக் குறைவு. உண்மையான பொருளைக் கண் முன் கற்பனை செய்து பார்.','That is far too little. Picture the real thing.'];
+const REF=['நினைவில் வை: 1 செ.மீ ≈ விரல் நகத்தின் அகலம்; 1 மீ ≈ ஒரு பெரிய எட்டு; 1 கி.கி ≈ ஒரு உப்புப் பொட்டலம்; 1 லி ≈ ஒரு பெரிய தண்ணீர் பாட்டில்; 5 மி.லி ≈ ஒரு தேக்கரண்டி.','Remember: 1 cm is about the width of a fingernail; 1 m is about one big step; 1 kg is a packet of salt; 1 L is a big water bottle; 5 mL is a teaspoon.'];
+const WHY={kmm:['கிலோ என்றால் 1000: 1 கி.மீ = 1000 மீ.','Kilo means 1000: 1 km = 1000 m.'],mcm:['சென்டி என்றால் நூறில் ஒன்று: 1 மீ = 100 செ.மீ.','Centi means one hundredth: 1 m = 100 cm.'],
+  cmmm:['அளவுகோலில் ஒவ்வொரு செ.மீ இலும் 10 சிறிய கோடுகள்: 1 செ.மீ = 10 மி.மீ.','Each cm on a ruler has 10 small marks: 1 cm = 10 mm.'],mmm:['மில்லி என்றால் ஆயிரத்தில் ஒன்று: 1 மீ = 1000 மி.மீ.','Milli means one thousandth: 1 m = 1000 mm.'],
+  kgg:['கிலோ என்றால் 1000: 1 கி.கி = 1000 கி. சென்டி மட்டுமே 100.','Kilo means 1000: 1 kg = 1000 g. Only centi means 100.'],LmL:['மில்லி என்றால் ஆயிரத்தில் ஒன்று: 1 லி = 1000 மி.லி.','Milli means one thousandth: 1 L = 1000 mL.']};
+const FACTS=[['km','m',1000],['m','cm',100],['cm','mm',10],['m','mm',1000],['kg','g',1000],['L','mL',1000]];
+const fact=(Bu,Su,f)=>[`1 ${U[Bu][0]} = ${f} ${U[Su][0]}`,`1 ${un(1,Bu,1)} = ${f} ${U[Su][1]}`];
+
+/* ---------- question makers ---------- */
+const UNITQ=[
+ [['ஒரு பென்சிலின் நீளம்','the length of a pencil'],'cm'],[['ஒரு வகுப்பறையின் நீளம்','the length of a classroom'],'m'],
+ [['இரண்டு ஊர்களுக்கு இடையே உள்ள தூரம்','the distance between two towns'],'km'],[['ஒரு நாணயத்தின் தடிமன்','the thickness of a coin'],'mm'],
+ [['ஒரு கதவின் உயரம்','the height of a door'],'m'],[['ஓர் எறும்பின் நீளம்','the length of an ant'],'mm'],
+ [['ஒரு நோட்டுப் புத்தகத்தின் அகலம்','the width of a notebook'],'cm'],[['ஒரு மூட்டை அரிசியின் எடை','the weight of a sack of rice'],'kg'],
+ [['ஓர் அழிப்பானின் எடை','the weight of an eraser'],'g'],[['ஒருவரின் உடல் எடை','the weight of a person'],'kg'],
+ [['ஒரு தேக்கரண்டி சர்க்கரையின் எடை','the weight of a spoon of sugar'],'g'],[['ஒரு வாளியில் உள்ள தண்ணீர்','the water in a bucket'],'L'],
+ [['ஒரு கரண்டி மருந்து','a spoon of medicine'],'mL'],[['ஒரு தண்ணீர்த் தொட்டியில் உள்ள நீர்','the water in a water tank'],'L'],
+ [['ஒரு மைப் புட்டியில் உள்ள மை','the ink in an ink bottle'],'mL'],[['பல் துலக்க ஆகும் நேரம்','the time to brush your teeth'],'min'],
+ [['ஒரு பள்ளி நாள்','a school day'],'h'],[['கண் இமைக்கும் நேரம்','the time for a blink'],'s']];
+const EST=[
+ {q:['ஒரு வகுப்பறைக் கதவின் உயரம் சுமார் எவ்வளவு?','About how tall is a classroom door?'],r:[2,'m'],x:[[2,'cm'],[20,'m'],[2,'km']],w:['ஒரு பெரியவரின் உயரத்தை விடச் சற்று அதிகம்: சுமார் 2 மீ.','A little taller than a grown-up: about 2 m.']},
+ {q:['ஒரு புதிய பென்சிலின் நீளம் சுமார் எவ்வளவு?','About how long is a new pencil?'],r:[15,'cm'],x:[[15,'m'],[15,'mm'],[15,'km']],w:['உன் கை அகலத்தை விடச் சற்று அதிகம்: சுமார் 15 செ.மீ.','A bit longer than your hand is wide: about 15 cm.']},
+ {q:['ஒரு வாளியில் சுமார் எவ்வளவு தண்ணீர் பிடிக்கும்?','About how much water does a bucket hold?'],r:[10,'L'],x:[[10,'mL'],[1,'mL'],[1000,'L']],w:['சுமார் 10 பெரிய பாட்டில்கள்: 10 லி.','About 10 big bottles: 10 L.']},
+ {q:['ஒரு மாம்பழத்தின் எடை சுமார் எவ்வளவு?','About how much does a mango weigh?'],r:[250,'g'],x:[[250,'kg'],[2,'g'],[25,'kg']],w:['நான்கு மாம்பழங்கள் சுமார் 1 கி.கி. ஒன்று சுமார் 250 கி.','Four mangoes are about 1 kg, so one is about 250 g.']},
+ {q:['ஒரு பள்ளிப் பையின் எடை சுமார் எவ்வளவு?','About how much does a school bag weigh?'],r:[3,'kg'],x:[[3,'g'],[300,'kg'],[30,'g']],w:['சுமார் மூன்று உப்புப் பொட்டலங்கள்: 3 கி.கி.','About three packets of salt: 3 kg.']},
+ {q:['ஒரு டம்ளரில் சுமார் எவ்வளவு தண்ணீர் பிடிக்கும்?','About how much water does a glass hold?'],r:[200,'mL'],x:[[200,'L'],[2,'mL'],[20,'L']],w:['ஐந்து டம்ளர்கள் சுமார் 1 லி. ஒன்று சுமார் 200 மி.லி.','Five glasses fill about 1 L, so one glass is about 200 mL.']},
+ {q:['ஒரு கிரிக்கெட் மட்டையின் நீளம் சுமார் எவ்வளவு?','About how long is a cricket bat?'],r:[85,'cm'],x:[[85,'m'],[85,'mm'],[85,'km']],w:['ஒரு மீட்டரை விடச் சற்றுக் குறைவு: சுமார் 85 செ.மீ.','A little less than a metre: about 85 cm.']},
+ {q:['ஒரு பேருந்தின் நீளம் சுமார் எவ்வளவு?','About how long is a bus?'],r:[12,'m'],x:[[12,'cm'],[12,'km'],[120,'m']],w:['சுமார் 12 பெரிய எட்டுகள்: 12 மீ.','About 12 big steps: 12 m.']}];
+
+const GEN=[
+/* 1 units, estimating, reading a ruler */
+()=>{const r=Math.random();
+  if(r<.32)return retry(()=>{const [it,u]=pick(UNITQ),k=KIND[u],ks=Object.keys(KIND);
+    const opts=[u,...shuf(ks.filter(x=>KIND[x]===k&&x!==u)).slice(0,2),...shuf(ks.filter(x=>KIND[x]!==k))].slice(0,4);
+    const msg=x=>KIND[x]!==k?[`${FU[x][0]} ${KN[KIND[x]][0]} அளக்கும் அலகு. இங்கே ${KN[k][0]} அளக்க வேண்டும்.`,`${/^(h|[aeiou])/.test(FU[x][1])?"An":"A"} ${FU[x][1]} measures ${KN[KIND[x]][1]}. Here we need to measure ${KN[k][1]}.`]
+      :ORD[x]<ORD[u]?[`${FU[x][0]} இங்கே மிகச் சிறிய அலகு: எண் மிகப் பெரியதாகிவிடும்.`,`${/^(h|[aeiou])/.test(FU[x][1])?"An":"A"} ${FU[x][1]} is too small a unit here: the number would be very big.`]
+      :[`${FU[x][0]} இங்கே மிகப் பெரிய அலகு: விடை 1 ஐ விட மிகக் குறைவாக வரும்.`,`${/^(h|[aeiou])/.test(FU[x][1])?"An":"A"} ${FU[x][1]} is too big a unit here: the answer would be a tiny part of 1.`];
+    return mcq({q:[`${it[0]}: இதை அளக்க மிகப் பொருத்தமான அலகு எது?`,`Which unit is best to measure ${it[1]}?`],
+      h:['முதலில் எதை அளக்கிறோம் என்று பார்: நீளமா, எடையா, கொள்ளளவா, நேரமா? சிறிய பொருளுக்குச் சிறிய அலகு, பெரியதற்குப் பெரிய அலகு.','First see what we measure: length, weight, capacity or time? Small things need a small unit, big things a big unit.'],
+      w:[`${it[0]}: ${FU[u][0]} (${U[u][0]}).`,`${it[1][0].toUpperCase()+it[1].slice(1)}: ${FU[u][1]}s (${U[u][1]}).`],chk:{t:'unit',u}},
+      opts.map(x=>({h:bi(`${FU[x][0]} (${U[x][0]})`,`${FU[x][1]} (${U[x][1]})`),v:x,m:x===u?null:msg(x)})),0)});
+  if(r<.52){const e=pick(EST),rv=e.r[0]*BASE[e.r[1]];
+    return mcq({q:e.q,h:REF,w:e.w,chk:{t:'est',v:e.r}},[{h:QI(e.r[0],e.r[1]),v:e.r.join('')},...e.x.map(([n,u])=>({h:QI(n,u),v:n+u,m:n*BASE[u]>rv?M_BIGE:M_SMALLE}))],0)}
+  const start=Math.random()<.65?0:ri(1,3)*10;let len=ri(25,95);if(Math.random()<.2)len=ri(3,9)*10;const end=start+len,askmm=Math.random()<.3;
+  const ans=askmm?String(len):toDec(len,10),cmS=toDec(len,10);
+  return{k:'dec',ans,suf:askmm?'mm':'cm',big:ruler(len,start),
+    q:start?[`பென்சிலின் நீளம் என்ன? ${askmm?'மில்லிமீட்டரில்':'சென்டிமீட்டரில்'} எழுது.`,`How long is the pencil? Write it in ${askmm?'millimetres':'centimetres'}.`]:[`பென்சிலின் நீளம் என்ன? ${askmm?'மில்லிமீட்டரில்':'சென்டிமீட்டரில்'} எழுது.`,`How long is the pencil? Write it in ${askmm?'millimetres':'centimetres'}.`],
+    h:start?['பென்சில் 0 இல் தொடங்கவில்லை. முடியும் குறியிலிருந்து தொடங்கும் குறியைக் கழி. ஒவ்வொரு சிறிய கோடும் 1 மி.மீ = 0.1 செ.மீ.','The pencil does not start at 0. Take the start mark away from the end mark. Each small mark is 1 mm = 0.1 cm.']:['பென்சில் 0 இல் தொடங்குகிறது. முழு செ.மீ களை எண்ணு, பிறகு சிறிய கோடுகளை (மி.மீ) எண்ணு. 10 மி.மீ = 1 செ.மீ.','The pencil starts at 0. Count the whole cm, then the small marks (mm). 10 mm = 1 cm.'],
+    w:start?[`முடிவு ${toDec(end,10)} செ.மீ − தொடக்கம் ${start/10} செ.மீ = ${cmS} செ.மீ = ${len} மி.மீ.`,`End ${toDec(end,10)} cm − start ${start/10} cm = ${cmS} cm = ${len} mm.`]:[`${Math.floor(len/10)} செ.மீ உம் ${len%10} மி.மீ உம்: ${cmS} செ.மீ = ${len} மி.மீ.`,`${Math.floor(len/10)} cm and ${len%10} mm: ${cmS} cm = ${len} mm.`],
+    diag:v=>{if(start&&same(v,askmm?String(end):toDec(end,10)))return[`அது பென்சில் முடியும் குறி. பென்சில் ${start/10} இல் தொடங்குகிறது, எனவே ${start/10} ஐக் கழி.`,`That is the mark where the pencil ends. It starts at ${start/10}, so take ${start/10} away.`];
+      if(!askmm&&same(v,String(len)))return[`${len} மி.மீ சரி, ஆனால் விடை செ.மீ இல் வேண்டும்: ${len} ÷ 10 = ${cmS}.`,`${len} mm is right, but the answer is wanted in cm: ${len} ÷ 10 = ${cmS}.`];
+      if(askmm&&same(v,cmS))return[`${cmS} செ.மீ சரி, ஆனால் விடை மி.மீ இல் வேண்டும்: ${cmS} × 10 = ${len}.`,`${cmS} cm is right, but the answer is wanted in mm: ${cmS} × 10 = ${len}.`];
+      if(!askmm&&len%10&&same(v,String(Math.floor(len/10))))return[`முழு செ.மீ களை மட்டும் எண்ணியுள்ளாய். சிறிய கோடுகளையும் சேர்: ${len%10} மி.மீ = 0.${len%10} செ.மீ.`,`You counted only the whole cm. Add the small marks too: ${len%10} mm = 0.${len%10} cm.`];
+      return null},chk:{t:'ruler',len,start,askmm}}},
+
+/* 2 kilo, centi, milli: changing units */
+()=>{if(Math.random()<.28)return retry(()=>{const [Bu,Su,f]=pick(FACTS),why=WHY[Bu+Su];
+    return mcq({q:['சரியான அளவைத் தேர்ந்தெடு.','Choose the right amount.'],big:`<div class="dnum">1 ${UI(Bu)} = ? ${UI(Su)}</div>`,h:why,w:fact(Bu,Su,f),chk:{t:'fact',Bu,Su}},
+      [f,...[10,100,1000,10000].filter(n=>n!==f).slice(0,3)].map(n=>({h:QI(inr(n),Su),v:n,m:why})),0)});
+  const [Bu,Su,f]=pick(FACTS),p=L10(f),down=Math.random()<.55,why=WHY[Bu+Su];let xs;
+  if(down)xs=Math.random()<.68||(Bu==='m'&&Su==='mm')?ri(2,Bu==='m'&&Su==='mm'?9:20)*f:ri(11,99)*(f/10);
+  else{const r2=Math.random();xs=r2<.4?ri(2,20)*f:r2<.75?ri(11,199)*(f/10):ri(f/10+1,(f===10?199:20*f))}
+  const from=down?Bu:Su,to=down?Su:Bu,xin=down?toDec(xs,f):String(xs),ans=down?String(xs):toDec(xs,f),op=down?'×':'÷';
+  const cv=[`${fact(Bu,Su,f)[0]}. ${down?'பெரிய அலகிலிருந்து சிறிய அலகுக்கு: பெருக்கு':'சிறிய அலகிலிருந்து பெரிய அலகுக்கு: வகு'}. ${xin} ${op} ${f} = ${ans}.`,`${fact(Bu,Su,f)[1]}. ${down?'From a bigger unit to a smaller unit, multiply':'From a smaller unit to a bigger unit, divide'}: ${xin} ${op} ${f} = ${ans}.`];
+  return{k:'dec',ans,suf:to,q:[`${FU[to][0]} அளவில் எழுது.`,`Write it in ${FU[to][1]}s.`],big:`<div class="dnum">${QI(xin,from)} = ? ${UI(to)}</div>`,
+    h:[`${fact(Bu,Su,f)[0]}. ${down?'சிறிய அலகில் எண் பெரிதாகும்: பெருக்கு.':'பெரிய அலகில் எண் சிறிதாகும்: வகு.'}`,`${fact(Bu,Su,f)[1]}. ${down?'In the smaller unit the number gets bigger: multiply.':'In the bigger unit the number gets smaller: divide.'}`],
+    w:cv,diag:v=>{const k=shiftS(v,ans);if(!k)return null;
+      if((down&&k===-2*p)||(!down&&k===2*p))return[`தவறான செயல். சிறிய அலகில் எண் பெரியதாக இருக்கும்; பெரிய அலகில் எண் சிறியதாக இருக்கும். ${cv[0]}`,`Wrong operation. In a smaller unit the number is bigger; in a bigger unit it is smaller. ${cv[1]}`];
+      if((down&&k===-p)||(!down&&k===p))return[`அலகு மாறும்போது எண்ணும் மாற வேண்டும். ${cv[0]}`,`When the unit changes, the number must change too. ${cv[1]}`];
+      const f2=down?f*P10(k):f/P10(k);
+      if([10,100,1000].includes(f2))return[`${fact(Bu,Su,f)[0]}, ${f2} அல்ல. ${why[0]}`,`${fact(Bu,Su,f)[1]}, not ${f2}. ${why[1]}`];
+      return M_X(k)},chk:{t:'conv',x:xin,from,to}}},
+
+/* 3 mixed units */
+()=>{const p=PR[pick(['mcm','mcm','kgg','lml','kmm','cmmm'])],f=p.f,a=ri(1,9),sm=Math.random()<.38;let b;
+  if(f===10)b=ri(1,9);else if(f===100)b=sm?ri(1,9):ri(10,99);else b=sm?(Math.random()<.5?ri(1,9)*10:ri(5,99)):(Math.random()<.6?ri(11,99)*10:ri(101,999));
+  const N=a*f+b,dec=toDec(N,f),Bn=U[p.B],Sn=U[p.S],r=Math.random(),pt=FU[p.B];
+  const parts=[`${a} ${Bn[0]} = ${a} × ${f} = ${a*f} ${Sn[0]}. ${a*f} + ${b} = ${N} ${Sn[0]}.`,`${a} ${Bn[1]} = ${a} × ${f} = ${a*f} ${Sn[1]}. ${a*f} + ${b} = ${N} ${Sn[1]}.`];
+  const decw=[`${b} ${Sn[0]} = ${b} ÷ ${f} = ${toDec(b,f)} ${Bn[0]}. எனவே ${a} + ${toDec(b,f)} = ${dec} ${Bn[0]}.`,`${b} ${Sn[1]} = ${b} ÷ ${f} = ${toDec(b,f)} ${Bn[1]}. So ${a} + ${toDec(b,f)} = ${dec} ${Bn[1]}.`];
+  const others=[10,100,1000].filter(x=>x!==f);
+  const two2={l:p.B,r:p.S,f};
+  if(r<.25)return{k:'dec',ans:String(N),suf:p.S,q:[`${FU[p.S][0]} அளவில் எழுது.`,`Write it in ${FU[p.S][1]}s.`],big:`<div class="dnum">${MI(a,b,p)} = ? ${UI(p.S)}</div>`,
+    h:[`${fact(p.B,p.S,f)[0]}. முதலில் ${a} ${Bn[0]} ஐ ${Sn[0]} ஆக்கு, பிறகு ${b} ஐக் கூட்டு.`,`${fact(p.B,p.S,f)[1]}. First change ${a} ${Bn[1]} into ${Sn[1]}, then add ${b}.`],w:parts,
+    diag:v=>{if(same(v,`${a}${b}`)||same(v,String(a+b)))return[`இலக்கங்களை அப்படியே சேர்த்து எழுதவோ நேரடியாகக் கூட்டவோ கூடாது: அலகுகள் வேறு. ${parts[0]}`,`You cannot just join or add the numbers: the units are different. ${parts[1]}`];
+      for(const f2 of others)if(same(v,String(a*f2+b)))return[`${fact(p.B,p.S,f)[0]}, ${f2} அல்ல. ${parts[0]}`,`${fact(p.B,p.S,f)[1]}, not ${f2}. ${parts[1]}`];return null},chk:{t:'mix',typ:1,a,b,f}};
+  if(r<.55)return{k:'dec',ans:dec,suf:p.B,q:[`${pt[0]} அளவில், தசம எண்ணாக எழுது.`,`Write it in ${pt[1]}s, as a decimal.`],big:`<div class="dnum">${MI(a,b,p)} = ? ${UI(p.B)}</div>`,
+    h:[`${fact(p.B,p.S,f)[0]}. ${b} ${Sn[0]} என்பது ${f} இல் ${b} பங்கு: ${fr(b,f)} ${Bn[0]}.`,`${fact(p.B,p.S,f)[1]}. ${b} ${Sn[1]} is ${b} out of ${f}: ${fr(b,f)} ${Bn[1]}.`],w:decw,
+    diag:v=>{if(!same(`${a}.${b}`,dec)&&same(v,`${a}.${b}`))return[`${b} ${Sn[0]} என்பது 0.${b} ${Bn[0]} அல்ல. ${decw[0]}`,`${b} ${Sn[1]} is not 0.${b} ${Bn[1]}. ${decw[1]}`];
+      if(same(v,String(N)))return[`${N} ${Sn[0]} சரி, ஆனால் விடை ${pt[0]} அளவில் வேண்டும்: ${N} ÷ ${f} = ${dec}.`,`${N} ${Sn[1]} is right, but the answer is wanted in ${pt[1]}s: ${N} ÷ ${f} = ${dec}.`];
+      for(const f2 of others)if((b*1000)%f2===0&&same(v,fm(a*1000+b*1000/f2)))return[`${fact(p.B,p.S,f)[0]}, ${f2} அல்ல. ${decw[0]}`,`${fact(p.B,p.S,f)[1]}, not ${f2}. ${decw[1]}`];return null},chk:{t:'mix',typ:2,a,b,f}};
+  if(r<.8){const fd=dec.split('.')[1]||'';
+    return{k:'two',A:[a,b],two:two2,q:['இரண்டு அலகுகளில் எழுது.','Write it in two units.'],big:`<div class="dnum">${QI(dec,p.B)} = ? ${UI(p.B)} ? ${UI(p.S)}</div>`,
+      h:[`புள்ளிக்கு முன் உள்ளது முழு ${Bn[0]}. புள்ளிக்குப் பின் உள்ள பகுதியை ${f} ஆல் பெருக்கு: ${fact(p.B,p.S,f)[0]}.`,`The part before the point is whole ${Bn[1]}. Multiply the part after the point by ${f}: ${fact(p.B,p.S,f)[1]}.`],
+      w:[`${dec} ${Bn[0]} = ${a} ${Bn[0]} + 0.${fd} ${Bn[0]}. 0.${fd} × ${f} = ${b} ${Sn[0]}. விடை: ${mq(a,b,p)[0]}.`,`${dec} ${Bn[1]} = ${a} ${Bn[1]} + 0.${fd} ${Bn[1]}. 0.${fd} × ${f} = ${b} ${Sn[1]}. Answer: ${mq(a,b,p)[1]}.`],
+      diag:v=>{if(+fd!==b&&eq2(v,[a,+fd]))return[`0.${fd} ${Bn[0]} = ${b} ${Sn[0]}, ${+fd} ${Sn[0]} அல்ல. 0.${fd} × ${f} = ${b}.`,`0.${fd} ${Bn[1]} is ${b} ${Sn[1]}, not ${+fd} ${Sn[1]}. 0.${fd} × ${f} = ${b}.`];
+        if(v.a===a&&v.b!==b&&(v.b===b*10||v.b*10===b||v.b===b*100||v.b*100===b))return[`${fact(p.B,p.S,f)[0]}. 0.${fd} × ${f} = ${b}.`,`${fact(p.B,p.S,f)[1]}. 0.${fd} × ${f} = ${b}.`];return null},chk:{t:'mix',typ:3,a,b,f}}}
+  return{k:'two',A:[a,b],two:two2,q:['இரண்டு அலகுகளில் எழுது.','Write it in two units.'],big:`<div class="dnum">${QI(N,p.S)} = ? ${UI(p.B)} ? ${UI(p.S)}</div>`,
+    h:[`${fact(p.B,p.S,f)[0]}. ${N} இல் எத்தனை ${f} கள் உள்ளன? மீதி ${Sn[0]} ஆக இருக்கும்.`,`${fact(p.B,p.S,f)[1]}. How many ${f}s are in ${N}? What is left stays in ${Sn[1]}.`],
+    w:[`${N} = ${a} × ${f} + ${b}. எனவே ${mq(a,b,p)[0]}.`,`${N} = ${a} × ${f} + ${b}, so it is ${mq(a,b,p)[1]}.`],
+    diag:v=>{for(const f2 of others){const A2=[Math.floor(N/f2),N%f2];if(eq2(v,A2))return[`${fact(p.B,p.S,f)[0]}, ${f2} அல்ல. ${N} = ${a} × ${f} + ${b}.`,`${fact(p.B,p.S,f)[1]}, not ${f2}. ${N} = ${a} × ${f} + ${b}.`]}return null},chk:{t:'mix',typ:4,a,b,f}}},
+
+/* 4 adding and subtracting measures */
+()=>{const p=PR[pick(['mcm','kgg','lml','kmm','mcm','kgg'])],f=p.f,Bn=U[p.B],Sn=U[p.S],st=f===100?1:pick([10,10,50,5]),rb=()=>ri(1,f/st-1)*st,r=Math.random();
+  if(r<.45){const cy=Math.random()<.7;let a1=ri(1,8),a2=ri(1,8),b1,b2;do{b1=rb();b2=rb()}while((b1+b2>=f)!==cy||b1+b2===f);
+    const s=b1+b2,A=[a1+a2+(cy?1:0),s%f];
+    const w=[`${Sn[0]}: ${b1} + ${b2} = ${s} ${Sn[0]}${cy?` = 1 ${Bn[0]} ${s-f} ${Sn[0]}`:''}. ${Bn[0]}: ${a1} + ${a2}${cy?' + 1':''} = ${A[0]}.${mcol([a1,b1],[a2,b2],'+',A,p,{cy:cy?1:0})}`,`${Sn[1]}: ${b1} + ${b2} = ${s} ${Sn[1]}${cy?` = 1 ${Bn[1]} ${s-f} ${Sn[1]}`:''}. ${Bn[1]}: ${a1} + ${a2}${cy?' + 1':''} = ${A[0]}.${mcol([a1,b1],[a2,b2],'+',A,p,{cy:cy?1:0})}`];
+    return{k:'two',A,two:{l:p.B,r:p.S,f},q:['கூட்டு. விடையை இரண்டு அலகுகளிலும் எழுது.','Add. Write the answer in both units.'],big:`<div class="dnum">${MI(a1,b1,p)} + ${MI(a2,b2,p)}</div>`,
+      h:[`முதலில் ${Sn[0]} களைக் கூட்டு. ${f} ${Sn[0]} அல்லது அதற்கு மேல் வந்தால், ${f} ${Sn[0]} ஐ 1 ${Bn[0]} ஆக மாற்று.`,`Add the ${Sn[1]} first. If you get ${f} ${Sn[1]} or more, change ${f} ${Sn[1]} into 1 ${Bn[1]}.`],w,
+      diag:v=>{if(cy&&eq2(v,[a1+a2,s]))return[`${s} ${Sn[0]} என்பது ${f} ${Sn[0]} ஐ விட அதிகம். ${f} ${Sn[0]} = 1 ${Bn[0]}, எனவே ${s} ${Sn[0]} = 1 ${Bn[0]} ${s-f} ${Sn[0]}.`,`${s} ${Sn[1]} is more than ${f} ${Sn[1]}. ${f} ${Sn[1]} make 1 ${Bn[1]}, so ${s} ${Sn[1]} = 1 ${Bn[1]} ${s-f} ${Sn[1]}.`];
+        if(cy&&eq2(v,[a1+a2,s-f]))return[`மாற்றிய 1 ${Bn[0]} ஐ ${Bn[0]} நெடுவரிசையில் கூட்ட மறந்துவிட்டாய்.`,`You forgot to add the 1 ${Bn[1]} you made into the ${Bn[1]} column.`];
+        if(f===1000&&s>=100&&s-100<f&&eq2(v,[a1+a2+1,s-100]))return[`${fact(p.B,p.S,f)[0]}, 100 அல்ல. ${s} ${Sn[0]} = 1 ${Bn[0]} ${s-f} ${Sn[0]}.`,`${fact(p.B,p.S,f)[1]}, not 100. ${s} ${Sn[1]} = 1 ${Bn[1]} ${s-f} ${Sn[1]}.`];return null},chk:{t:'madd',a1,b1,a2,b2,f}}}
+  if(r<.85){const bw=Math.random()<.7,a1=ri(3,9),a2=ri(1,a1-1);let b1,b2;do{b1=rb();b2=rb()}while((b1<b2)!==bw||b1===b2);
+    const res=(a1*f+b1)-(a2*f+b2),A=[Math.floor(res/f),res%f];
+    const w=bw?[`${b1} − ${b2} முடியாது: 1 ${Bn[0]} = ${f} ${Sn[0]} கடன் வாங்கு. ${a1} ${Bn[0]} ${b1} ${Sn[0]} = ${a1-1} ${Bn[0]} ${b1+f} ${Sn[0]}. ${b1+f} − ${b2} = ${A[1]}; ${a1-1} − ${a2} = ${A[0]}.${mcol([a1,b1],[a2,b2],'−',A,p,{bw:[a1-1,b1+f]})}`,`${b1} − ${b2} cannot be done, so borrow 1 ${Bn[1]} = ${f} ${Sn[1]}: ${a1} ${Bn[1]} ${b1} ${Sn[1]} = ${a1-1} ${Bn[1]} ${b1+f} ${Sn[1]}. ${b1+f} − ${b2} = ${A[1]} and ${a1-1} − ${a2} = ${A[0]}.${mcol([a1,b1],[a2,b2],'−',A,p,{bw:[a1-1,b1+f]})}`]
+      :[`${Sn[0]}: ${b1} − ${b2} = ${A[1]}. ${Bn[0]}: ${a1} − ${a2} = ${A[0]}.${mcol([a1,b1],[a2,b2],'−',A,p)}`,`${Sn[1]}: ${b1} − ${b2} = ${A[1]}. ${Bn[1]}: ${a1} − ${a2} = ${A[0]}.${mcol([a1,b1],[a2,b2],'−',A,p)}`];
+    return{k:'two',A,two:{l:p.B,r:p.S,f},q:['கழி. விடையை இரண்டு அலகுகளிலும் எழுது.','Subtract. Write the answer in both units.'],big:`<div class="dnum">${MI(a1,b1,p)} − ${MI(a2,b2,p)}</div>`,
+      h:[`முதலில் ${Sn[0]} களைக் கழி. மேலே உள்ளது சிறியதாக இருந்தால், 1 ${Bn[0]} = ${f} ${Sn[0]} கடன் வாங்கு.`,`Subtract the ${Sn[1]} first. If the top number is smaller, borrow 1 ${Bn[1]} = ${f} ${Sn[1]}.`],w,
+      diag:v=>{if(bw&&eq2(v,[a1-a2,b2-b1]))return[`${b2} − ${b1} என்று பெரியதிலிருந்து சிறியதைக் கழித்துள்ளாய். மேலே உள்ள ${b1} சிறியது, எனவே 1 ${Bn[0]} = ${f} ${Sn[0]} கடன் வாங்கு.`,`You worked out ${b2} − ${b1}, the bigger take away the smaller. The top number ${b1} is smaller, so borrow 1 ${Bn[1]} = ${f} ${Sn[1]}.`];
+        if(bw&&eq2(v,[a1-a2,b1+f-b2]))return[`கடன் வாங்கிய பின் ${a1} ${Bn[0]} இப்போது ${a1-1} ${Bn[0]} ஆகும்.`,`After borrowing, ${a1} ${Bn[1]} becomes ${a1-1} ${Bn[1]}.`];
+        if(bw&&f===1000&&b1+100>b2&&eq2(v,[a1-a2-1,b1+100-b2]))return[`${fact(p.B,p.S,f)[0]}, 100 அல்ல. கடன் வாங்கும்போது 1000 ${Sn[0]} சேர்.`,`${fact(p.B,p.S,f)[1]}, not 100. When you borrow, add 1000 ${Sn[1]}.`];return null},chk:{t:'msub',a1,b1,a2,b2,f}}}
+  const q=PR[pick(['kgg','lml','mcm','kmm'])],F=q.f,xs=ri(11,59)*(F/10),y=ri(1,F/(F===100?1:10)-1)*(F===100?1:10),ans=toDec(xs+y,F),Bq=U[q.B],Sq=U[q.S];
+  return{k:'dec',ans,suf:q.B,q:[`${FU[q.B][0]} அளவில் விடையை எழுது.`,`Write the answer in ${FU[q.B][1]}s.`],big:`<div class="dnum">${QI(toDec(xs,F),q.B)} + ${QI(y,q.S)}</div>`,
+    h:[`முதலில் இரண்டையும் ஒரே அலகுக்கு மாற்று: ${y} ${Sq[0]} = ${y} ÷ ${F} ${Bq[0]}.`,`First change both to the same unit: ${y} ${Sq[1]} = ${y} ÷ ${F} ${Bq[1]}.`],
+    w:[`${y} ${Sq[0]} = ${toDec(y,F)} ${Bq[0]}. ${toDec(xs,F)} + ${toDec(y,F)} = ${ans} ${Bq[0]}.`,`${y} ${Sq[1]} = ${toDec(y,F)} ${Bq[1]}. ${toDec(xs,F)} + ${toDec(y,F)} = ${ans} ${Bq[1]}.`],
+    diag:v=>{if(same(v,fm(xs*1000/F+y*1000)))return[`${y} ஐ நேரடியாகக் கூட்டக் கூடாது: அது ${Sq[0]}. முதலில் ${y} ${Sq[0]} = ${toDec(y,F)} ${Bq[0]} என்று மாற்று.`,`You cannot add ${y} as it is: it is in ${Sq[1]}. First change ${y} ${Sq[1]} into ${toDec(y,F)} ${Bq[1]}.`];
+      if(same(v,String(xs+y)))return[`${xs+y} ${Sq[0]} சரி, ஆனால் விடை ${FU[q.B][0]} அளவில் வேண்டும்: ${ans}.`,`${xs+y} ${Sq[1]} is right, but the answer is wanted in ${FU[q.B][1]}s: ${ans}.`];
+      if(F===1000&&same(v,fm(xs+y*10)))return[`${fact(q.B,q.S,F)[0]}, 100 அல்ல. ${y} ${Sq[0]} = ${toDec(y,F)} ${Bq[0]}.`,`${fact(q.B,q.S,F)[1]}, not 100. ${y} ${Sq[1]} = ${toDec(y,F)} ${Bq[1]}.`];return null},chk:{t:'mone',xs,y,f:F}}},
+
+/* 5 time: units, the clock, 12- and 24-hour time */
+()=>{const r=Math.random(),M_PM=H=>[`பிற்பகல் (பி.ப) நேரத்துக்கு 12 ஐக் கூட்டு: ${H-12} + 12 = ${H}.`,`For a p.m. time, add 12: ${H-12} + 12 = ${H}.`];
+  if(r<.36){const key=pick(['hmin','hmin','hmin','mins','dayh']),p=PR[key],f=p.f,a=ri(1,key==='dayh'?3:5),b=key==='dayh'?ri(1,23):(Math.random()<.6?ri(1,11)*5:ri(1,59)),N=a*f+b,Bn=FU[p.B],Sn=FU[p.S];
+    const w=[`${fact(p.B,p.S,f)[0]}. ${a} × ${f} + ${b} = ${N}.`,`${fact(p.B,p.S,f)[1]}. ${a} × ${f} + ${b} = ${N}.`];
+    if(Math.random()<.5)return{k:'dec',ans:String(N),suf:p.S,q:[`${Sn[0]} அளவில் எழுது.`,`Write it in ${Sn[1]}s.`],big:`<div class="dnum">${MI(a,b,p)} = ? ${UI(p.S)}</div>`,
+      h:[`${fact(p.B,p.S,f)[0]}, 100 அல்ல. ${a} ஐ ${f} ஆல் பெருக்கி, ${b} ஐக் கூட்டு.`,`${fact(p.B,p.S,f)[1]}, not 100. Multiply ${a} by ${f}, then add ${b}.`],w,
+      diag:v=>{const cw=`${a} × ${f} + ${b} = ${N}.`;if(same(v,String(a*100+b))||same(v,`${a}${b}`))return[`${fact(p.B,p.S,f)[0]}, 100 அல்ல. ${cw}`,`${fact(p.B,p.S,f)[1]}, not 100. ${cw}`];
+        if(f===24&&same(v,String(a*60+b)))return[`1 நாள் = 24 மணி, 60 அல்ல. ${cw}`,`1 day is 24 hours, not 60. ${cw}`];
+        if(same(v,String(a*f)))return[`${b} ஐக் கூட்ட மறந்துவிட்டாய். ${cw}`,`You forgot to add the ${b}. ${cw}`];
+        if(same(v,String(a+b)))return[`அலகுகள் வேறு; நேரடியாகக் கூட்டக் கூடாது. ${w[0]}`,`The units are different, so you cannot just add the numbers. ${w[1]}`];return null},chk:{t:'tconv',a,b,f}};
+    return{k:'two',A:[a,b],two:{l:p.B,r:p.S,f},q:['இரண்டு அலகுகளில் எழுது.','Write it in two units.'],big:`<div class="dnum">${QI(N,p.S)} = ? ${UI(p.B)} ? ${UI(p.S)}</div>`,
+      h:[`${fact(p.B,p.S,f)[0]}. ${N} இல் எத்தனை ${f} கள் உள்ளன?`,`${fact(p.B,p.S,f)[1]}. How many ${f}s are in ${N}?`],
+      w:[`${N} = ${a} × ${f} + ${b}. எனவே ${mq(a,b,p)[0]}.`,`${N} = ${a} × ${f} + ${b}, so it is ${mq(a,b,p)[1]}.`],
+      diag:v=>{if(f!==100&&N>=100&&!eq2(v,[a,b])&&eq2(v,[Math.floor(N/100),N%100]))return[`${fact(p.B,p.S,f)[0]}, 100 அல்ல. ${N} = ${a} × ${f} + ${b}.`,`${fact(p.B,p.S,f)[1]}, not 100. ${N} = ${a} × ${f} + ${b}.`];return null},chk:{t:'tconv',a,b,f}}}
+  if(r<.6){const h=ri(1,12),m=ri(0,11)*5,mp=m?m/5:12,nx=h%12+1;
+    return{k:'two',A:[h,m],two:{clock:1},q:['கடிகாரம் காட்டும் நேரம் என்ன?','What time does the clock show?'],big:clock(h,m),
+      h:['சிறிய முள் மணியைக் காட்டும். நீண்ட முள் நிமிடத்தைக் காட்டும்: அது காட்டும் எண்ணை 5 ஆல் பெருக்கு.','The short hand shows the hour. The long hand shows the minutes: multiply the number it points to by 5.'],
+      w:[`சிறிய முள்: ${m?`${h} ஐத் தாண்டி`:`${h} இல்`}, எனவே ${h} மணி. நீண்ட முள் ${mp} இல்: ${m?`${mp} × 5 = ${m}`:'0'} நிமிடம். நேரம் ${h}:${pad2(m)}.`,`The short hand is ${m?`just past ${h}`:`on ${h}`}, so the hour is ${h}. The long hand is on ${mp}: ${m?`${mp} × 5 = ${m}`:'0'} minutes. The time is ${h}:${pad2(m)}.`],
+      diag:v=>{if(m&&eq2(v,[mp,(h*5)%60])&&!(mp===h))return['முட்களை மாற்றிப் படித்துள்ளாய். சிறிய முள் மணி; நீண்ட முள் நிமிடம்.','You read the hands the wrong way round. The short hand is the hour; the long hand is the minutes.'];
+        if(m&&mp!==m&&eq2(v,[h,mp]))return[`நீண்ட முள் ${mp} ஐக் காட்டினால், 5 ஐந்துகளாக எண்ணு: ${mp} × 5 = ${m} நிமிடம்.`,`When the long hand points to ${mp}, count in fives: ${mp} × 5 = ${m} minutes.`];
+        if(m>=30&&eq2(v,[nx,m]))return[`சிறிய முள் இன்னும் ${nx} ஐ அடையவில்லை. அது ${h} க்கும் ${nx} க்கும் இடையே உள்ளது, எனவே மணி ${h}.`,`The short hand has not reached ${nx} yet. It is between ${h} and ${nx}, so the hour is ${h}.`];
+        if(!m&&eq2(v,[h,12]))return['நீண்ட முள் 12 இல் இருந்தால் 0 நிமிடம்: சரியாக மணி.','When the long hand is on 12, it is 0 minutes: exactly on the hour.'];return null},chk:{t:'clock',h,m}}}
+  const sp=Math.random()<.18,H=sp?pick([0,12]):ri(1,23),m=ri(0,11)*5,t=H*60+m,x=t12(t);
+  if(r<.82)return{k:'two',A:[H,m],two:{clock:1,h24:1},q:['24 மணி நேர முறையில் எழுது.','Write it in 24-hour time.'],big:`<div class="dnum">${bi(x[0],x[1],1)}</div>`,
+    h:['முற்பகல் (மு.ப) நேரம் அப்படியே இருக்கும் (இரவு 12 மணி = 00). பிற்பகல் (பி.ப) நேரத்துக்கு 12 ஐக் கூட்டு (மதியம் 12 மணி = 12).','a.m. times stay the same (12 midnight is 00). For p.m. times add 12 (12 noon stays 12).'],
+    w:[`${x[0]} = ${t24(t)}.`,`${x[1]} = ${t24(t)}.`],
+    diag:v=>{if(H>12&&eq2(v,[H-12,m]))return M_PM(H);
+      if(H>=1&&H<12&&eq2(v,[H+12,m]))return['முற்பகல் (மு.ப) என்றால் காலை நேரம்: மணி அப்படியே இருக்கும்.','a.m. means morning: the hour stays the same.'];
+      if(H===0&&(eq2(v,[12,m])||eq2(v,[24,m])))return['இரவு 12 மணி (மு.ப) 24 மணி நேர முறையில் 00 ஆகும்.','12 at midnight (a.m.) is written 00 in 24-hour time.'];
+      if(H===12&&eq2(v,[24,m]))return['மதியம் 12 மணி (பி.ப) 12 ஆகவே இருக்கும். 12 ஐக் கூட்டாதே.','12 noon (p.m.) stays 12. Do not add 12.'];
+      if(H===12&&eq2(v,[0,m]))return['00 என்பது நள்ளிரவு. மதியம் 12 மணி 12 ஆகவே இருக்கும்.','00 is midnight. 12 noon stays 12.'];return null},chk:{t:'to24',m:t}};
+  return retry(()=>{const H2=sp?H:ri(13,23),T2=H2*60+m,R=t12(T2),mm=pad2(m),pm=H2>=12,its=[{h:bi(R[0],R[1]),v:'r'}];
+    const fl=t12((T2+720)%1440);its.push({h:bi(fl[0],fl[1]),v:'f',m:pm?['12 அல்லது அதற்கு மேல் இருந்தால் பிற்பகல் (பி.ப).','12 or more means p.m.']:['00 முதல் 11 வரை முற்பகல் (மு.ப).','00 to 11 means a.m.']});
+    if(H2>=13){its.push({h:bi(`${H2-10}:${mm} பி.ப`,`${H2-10}:${mm} p.m.`),v:'t',m:[`12 ஐக் கழி, 10 ஐ அல்ல: ${H2} − 12 = ${H2-12}.`,`Take away 12, not 10: ${H2} − 12 = ${H2-12}.`]});
+      its.push({h:bi(`${H2}:${mm} பி.ப`,`${H2}:${mm} p.m.`),v:'n',m:['12 மணி நேரக் கடிகாரத்தில் 12 ஐ விடப் பெரிய மணி இல்லை. 12 ஐக் கழி.','A 12-hour clock has no hour bigger than 12. Take away 12.']})}
+    else if(H2===0){its.push({h:bi(`0:${mm} மு.ப`,`0:${mm} a.m.`),v:'z',m:['12 மணி நேரக் கடிகாரத்தில் 0 இல்லை. 00 என்பது இரவு 12.','A 12-hour clock has no 0. 00 is 12 at night.']})}
+    else{its.push({h:bi(`0:${mm} பி.ப`,`0:${mm} p.m.`),v:'z',m:['12 மணி நேரக் கடிகாரத்தில் 0 இல்லை. 24 மணி நேரத்தில் 12 என்பது மதியம் 12.','A 12-hour clock has no 0. 12 in 24-hour time is 12 noon.']})}
+    return mcq({q:['12 மணி நேர முறையில் எந்த நேரம்?','Which is the same time on a 12-hour clock?'],big:`<div class="dnum">${t24(T2)}</div>`,
+      h:['13 அல்லது அதற்கு மேல் இருந்தால், 12 ஐக் கழித்து பி.ப என்று எழுது. 00 என்பது இரவு 12 (மு.ப). 12 என்பது மதியம் 12 (பி.ப).','If the hour is 13 or more, take away 12 and write p.m. 00 is 12 at night (a.m.). 12 is 12 noon (p.m.).'],
+      w:[`${t24(T2)} = ${R[0]}.`,`${t24(T2)} = ${R[1]}.`],chk:{t:'to12',m:T2}},its,0)})},
+
+/* 6 how long: duration, end time, start time */
+()=>{const r=Math.random(),pickT=(lo,hi)=>ri(lo*12,hi*12)*5;
+  const T=(t,b)=>{const x=tt(t,b);return bi(x[0],x[1],1)};
+  if(r<.48){const b12=Math.random()<.6,brw=Math.random()<.6;let s,d,e;
+    do{s=pickT(6,17);d=ri(3,96)*5;e=s+d}while(e>22*60||((s%60)>(e%60))!==brw||e%60===s%60&&d<60);
+    const A=[Math.floor(d/60),d%60],sx=tt(s,b12),ex=tt(e,b12);
+    const C=pick([x=>[`ஒரு பேருந்து ${x[0][0]} க்குப் புறப்பட்டு ${x[1][0]} க்குச் சென்று சேர்ந்தது. பயண நேரம் எவ்வளவு?`,`A bus leaves at ${x[0][1]} and arrives at ${x[1][1]}. How long is the journey?`],
+      x=>[`ஒரு தேர்வு ${x[0][0]} க்குத் தொடங்கி ${x[1][0]} க்கு முடிந்தது. தேர்வு எவ்வளவு நேரம் நடந்தது?`,`An exam starts at ${x[0][1]} and ends at ${x[1][1]}. How long is the exam?`],
+      x=>[`ஒரு ரயில் ${x[0][0]} க்குப் புறப்பட்டு ${x[1][0]} க்குச் சேர்ந்தது. பயண நேரம் எவ்வளவு?`,`A train leaves at ${x[0][1]} and reaches at ${x[1][1]}. How long is the journey?`],
+      x=>[`ஒரு கபடிப் போட்டி ${x[0][0]} முதல் ${x[1][0]} வரை நடந்தது. எவ்வளவு நேரம் நடந்தது?`,`A kabaddi match goes on from ${x[0][1]} to ${x[1][1]}. How long does it last?`]])([sx,ex]);
+    const sh=Math.floor(s/60),sm=s%60,eh=Math.floor(e/60),em=e%60,h1=sh+(sm?1:0),k=eh-h1;
+    let steps;if(eh===sh)steps=[`${tt(s,b12)[0]} → ${tt(e,b12)[0]}: ${em-sm} நிமிடம்.`,`${tt(s,b12)[1]} → ${tt(e,b12)[1]}: ${em-sm} minutes.`];
+    else{const L=[];if(sm)L.push([`${tt(s,b12)[0]} → ${tt(h1*60,b12)[0]}: ${60-sm} நிமி`,`${tt(s,b12)[1]} → ${tt(h1*60,b12)[1]}: ${60-sm} min`]);
+      if(k)L.push([`→ ${tt(eh*60,b12)[0]}: ${k} மணி`,`→ ${tt(eh*60,b12)[1]}: ${k} h`]);if(em)L.push([`→ ${tt(e,b12)[0]}: ${em} நிமி`,`→ ${tt(e,b12)[1]}: ${em} min`]);
+      steps=[L.map(x=>x[0]).join('; ')+'.',L.map(x=>x[1]).join('; ')+'.']}
+    const dd=(eh*100+em)-(sh*100+sm),Dd=[Math.floor(dd/100),dd%100];
+    const n12=b12&&sh<12&&eh>=12&&eh!==12?Math.abs(((eh%12)*60+em)-(sh*60+sm)):null;
+    return{k:'two',A,two:{l:'h',r:'min',f:60},q:C,
+      h:['தொடக்க நேரத்திலிருந்து எண்ணிச் செல்: முதலில் அடுத்த முழு மணி வரை, பிறகு முழு மணிகள், பிறகு மீதி நிமிடங்கள்.','Count on from the start time: first to the next full hour, then the full hours, then the minutes left.'],
+      w:[`${steps[0]} மொத்தம் ${dur(d)[0]}.`,`${steps[1]} Altogether ${dur(d)[1]}.`],
+      diag:v=>{if(!eq2(Dd,A)&&eq2(v,Dd))return M_T100;
+        if(n12!=null&&n12!==d&&eq2(v,[Math.floor(n12/60),n12%60]))return['நேரம் மதியம் 12 மணியைக் கடக்கிறது. தொடக்கத்திலிருந்து 12:00 வரை எண்ணு, பிறகு 12:00 இலிருந்து முடிவு வரை.','The time goes past 12 noon. Count from the start to 12:00, then from 12:00 to the end.'];return null},chk:{t:'dur',s,e}}}
+  if(r<.8){let s,d;do{s=pickT(5,18);d=ri(4,60)*5}while(s+d>23*60||(Math.random()<.7&&(s%60)+(d%60)<60));const e=s+d,A=[Math.floor(e/60),e%60],sh=Math.floor(s/60),sm=s%60,dh=Math.floor(d/60),dm=d%60;
+    const w=[`${t24(s)} + ${dh} மணி = ${t24(s+dh*60)}. இன்னும் ${dm} நிமிடம்: ${sm} + ${dm} = ${sm+dm}${sm+dm>=60?` = 1 மணி ${sm+dm-60} நிமி`:''}. முடிவு ${t24(e)} (${t12(e)[0]}).`,`${t24(s)} + ${dh} h = ${t24(s+dh*60)}. Then ${dm} more minutes: ${sm} + ${dm} = ${sm+dm}${sm+dm>=60?` = 1 h ${sm+dm-60} min`:''}. It ends at ${t24(e)} (${t12(e)[1]}).`];
+    const C=pick([[`ஒரு திரைப்படம் ${t24(s)} க்குத் தொடங்குகிறது. அது ${dur(d)[0]} ஓடும். எப்போது முடியும்?`,`A film starts at ${t24(s)} and lasts ${dur(d)[1]}. When does it end?`],
+      [`ஒரு பேருந்து ${t24(s)} க்குப் புறப்படுகிறது. பயணம் ${dur(d)[0]} ஆகும். எப்போது சென்று சேரும்?`,`A bus leaves at ${t24(s)}. The journey takes ${dur(d)[1]}. When does it arrive?`],
+      [`சமையல் ${t24(s)} க்குத் தொடங்கியது. அது ${dur(d)[0]} ஆனது. எப்போது முடிந்தது?`,`Cooking started at ${t24(s)} and took ${dur(d)[1]}. When did it finish?`]]);
+    return{k:'two',A,two:{clock:1,h24:1},q:[C[0]+' 24 மணி நேர முறையில் எழுது.',C[1]+' Write it in 24-hour time.'],
+      h:['முதலில் மணிகளைக் கூட்டு, பிறகு நிமிடங்களை. நிமிடங்கள் 60 அல்லது அதற்கு மேல் வந்தால், 60 நிமிடத்தை 1 மணியாக மாற்று.','Add the hours first, then the minutes. If the minutes come to 60 or more, change 60 minutes into 1 hour.'],w,
+      diag:v=>{if(sm+dm>=60&&eq2(v,[sh+dh,sm+dm]))return[`${sm+dm} நிமிடம் என்பது 60 ஐ விட அதிகம்: 60 நிமிடம் = 1 மணி. எனவே ${sm+dm} நிமி = 1 மணி ${sm+dm-60} நிமி.`,`${sm+dm} minutes is more than 60, and 60 minutes make 1 hour. So ${sm+dm} min = 1 h ${sm+dm-60} min.`];
+        if(sm+dm>=60&&eq2(v,[sh+dh,sm+dm-60]))return['நிமிடங்களிலிருந்து வந்த 1 மணியைக் கூட்ட மறந்துவிட்டாய்.','You forgot to add the 1 hour that came from the minutes.'];
+        if(eq2(v,[sh,sm+dm])||eq2(v,[sh+dh,sm]))return['மணிகள், நிமிடங்கள் இரண்டையும் கூட்டு.','Add both the hours and the minutes.'];return null},chk:{t:'end',s,d}}}
+  let e,d;do{e=pickT(8,22);d=ri(4,60)*5}while(e-d<5*60||e>22*60||(Math.random()<.7&&(e%60)>=(d%60)));const s=e-d,A=[Math.floor(s/60),s%60],eh=Math.floor(e/60),em=e%60,dh=Math.floor(d/60),dm=d%60;
+  const X=(eh*100+em)-(dh*100+dm),Xd=[Math.floor(X/100),X%100];
+  return{k:'two',A,two:{clock:1,h24:1},q:[`ஒரு ரயில் ${dur(d)[0]} பயணம் செய்து ${t24(e)} க்குச் சென்று சேர்ந்தது. அது எப்போது புறப்பட்டது? 24 மணி நேர முறையில் எழுது.`,`A train reached at ${t24(e)} after a journey of ${dur(d)[1]}. When did it leave? Write it in 24-hour time.`],
+    h:['முடிவு நேரத்திலிருந்து பின்னோக்கி எண்ணு: முதலில் மணிகளைக் கழி, பிறகு நிமிடங்களை. தேவைப்பட்டால் 1 மணி = 60 நிமிடம் கடன் வாங்கு.','Count back from the end time: take away the hours first, then the minutes. Borrow 1 hour = 60 minutes if you need to.'],
+    w:[`${t24(e)} − ${dh} மணி = ${t24(e-dh*60)}. ${t24(e-dh*60)} − ${dm} நிமிடம் = ${t24(s)}.`,`${t24(e)} − ${dh} h = ${t24(e-dh*60)}. ${t24(e-dh*60)} − ${dm} min = ${t24(s)}.`],
+    diag:v=>{if(!eq2(Xd,A)&&X>0&&eq2(v,Xd))return M_T100;if(em<dm&&eq2(v,[eh-dh,dm-em]))return['பெரியதிலிருந்து சிறியதைக் கழித்துள்ளாய். நிமிடங்கள் போதவில்லை என்றால் 1 மணி = 60 நிமிடம் கடன் வாங்கு.','You took the smaller from the bigger. If there are not enough minutes, borrow 1 hour = 60 minutes.'];return null},chk:{t:'start',e,d}}},
+
+/* 7 perimeter and area */
+()=>{const r=Math.random(),aw=Math.random()<.5;
+  const M_PA=['அது சுற்றளவு (சுற்றியுள்ள நீளம்). பரப்பளவு உள்ளே உள்ள சதுரங்களின் எண்ணிக்கை: நீளம் × அகலம்.','That is the perimeter, the distance around. Area is the number of squares inside: length × breadth.'];
+  const M_AP=['அது பரப்பளவு (உள்ளே உள்ள இடம்). சுற்றளவு என்பது சுற்றியுள்ள நீளம்: எல்லாப் பக்கங்களையும் கூட்டு.','That is the area, the space inside. Perimeter is the distance around: add all the sides.'];
+  if(r<.7){const grid=r<.35;let l=ri(grid?2:3,grid?9:20),b=ri(2,grid?7:15);if(l===b)l++;const u=grid?null:pick(['cm','cm','m']),P=2*(l+b),Ar=l*b;
+    const ua=grid?'squ':u==='cm'?'sqcm':'sqm',up=grid?'un':u;
+    const M_H=[`இரண்டு பக்கங்களை மட்டும் கூட்டியுள்ளாய். நான்கு பக்கங்களையும் கூட்டு: ${l} + ${b} + ${l} + ${b} = ${P}.`,`You added only two sides. Add all four sides: ${l} + ${b} + ${l} + ${b} = ${P}.`];
+    return{k:'dec',ans:String(aw?Ar:P),suf:aw?ua:up,big:rectFig(l,b,grid?{grid:1}:{u}),
+      q:aw?[grid?'செவ்வகத்தின் பரப்பளவு என்ன? (ஒவ்வொரு சதுரமும் 1 சதுர அலகு)':'செவ்வகத்தின் பரப்பளவு என்ன?',grid?'What is the area of the rectangle? (Each square is 1 square unit.)':'What is the area of the rectangle?']
+        :[grid?'செவ்வகத்தின் சுற்றளவு என்ன? (ஒவ்வொரு சதுரத்தின் பக்கமும் 1 அலகு)':'செவ்வகத்தின் சுற்றளவு என்ன?',grid?'What is the perimeter of the rectangle? (Each side of a square is 1 unit.)':'What is the perimeter of the rectangle?'],
+      h:aw?['பரப்பளவு = உள்ளே உள்ள சதுரங்கள் = நீளம் × அகலம்.','Area = squares inside = length × breadth.']:['சுற்றளவு = சுற்றியுள்ள நீளம் = 2 × (நீளம் + அகலம்).','Perimeter = distance around = 2 × (length + breadth).'],
+      w:aw?[`${grid?`${b} வரிசைகள், ஒவ்வொன்றிலும் ${l} சதுரங்கள்: `:''}${l} × ${b} = ${Ar} ${U[ua][0]}.`,`${grid?`${b} rows of ${l} squares: `:''}${l} × ${b} = ${Ar} ${U[ua][1]}.`]:[`2 × (${l} + ${b}) = 2 × ${l+b} = ${P} ${U[up][0]}.`,`2 × (${l} + ${b}) = 2 × ${l+b} = ${P} ${U[up][1]}.`],
+      diag:v=>{if(aw&&same(v,String(P)))return M_PA;if(!aw&&same(v,String(Ar)))return M_AP;if(same(v,String(l+b)))return aw?M_PA.map((x,i)=>[`நீளத்தையும் அகலத்தையும் கூட்டக் கூடாது; பெருக்கு: ${l} × ${b}.`,`Do not add the length and breadth; multiply them: ${l} × ${b}.`][i]):M_H;
+        if(grid&&!aw&&same(v,String(P-4)))return['ஓரத்தில் உள்ள சதுரங்களை எண்ணியுள்ளாய். சுற்றளவுக்கு, ஓரத்தில் உள்ள சதுரப் பக்கங்களை எண்ணு: மூலைச் சதுரங்களுக்கு இரண்டு பக்கங்கள் உண்டு.','You counted the squares along the edge. For perimeter, count the sides of the squares along the edge: corner squares have two sides on the edge.'];return null},chk:{t:'rect',l,b,aw}}}
+  if(r<.88){const s=ri(2,15),u=pick(['cm','m']);
+    return{k:'dec',ans:String(aw?s*s:4*s),suf:aw?(u==='cm'?'sqcm':'sqm'):u,big:rectFig(s,s,{u,sq:1}),q:aw?['சதுரத்தின் பரப்பளவு என்ன?','What is the area of the square?']:['சதுரத்தின் சுற்றளவு என்ன?','What is the perimeter of the square?'],
+      h:aw?['சதுரத்தின் பரப்பளவு = பக்கம் × பக்கம்.','Area of a square = side × side.']:['சதுரத்துக்கு 4 சம பக்கங்கள். சுற்றளவு = 4 × பக்கம்.','A square has 4 equal sides. Perimeter = 4 × side.'],
+      w:aw?[`${s} × ${s} = ${s*s} ${U[u==='cm'?'sqcm':'sqm'][0]}.`,`${s} × ${s} = ${s*s} ${U[u==='cm'?'sqcm':'sqm'][1]}.`]:[`4 × ${s} = ${4*s} ${U[u][0]}.`,`4 × ${s} = ${4*s} ${U[u][1]}.`],
+      diag:v=>{if(aw&&s!==4&&same(v,String(4*s)))return M_PA;if(!aw&&s!==4&&same(v,String(s*s)))return M_AP;
+        if(same(v,String(2*s)))return aw?['பக்கத்தை 2 ஆல் அல்ல, பக்கத்தாலேயே பெருக்கு: பக்கம் × பக்கம்.','Multiply the side by itself, not by 2: side × side.']:['சதுரத்துக்கு 4 பக்கங்கள் உண்டு, 2 அல்ல.','A square has 4 sides, not 2.'];return null},chk:{t:'sq',s,aw}}}
+  if(Math.random()<.5){const s=ri(3,25),P=4*s;
+    return{k:'dec',ans:String(s),suf:'cm',q:[`ஒரு சதுரத்தின் சுற்றளவு ${P} செ.மீ. அதன் ஒரு பக்கத்தின் நீளம் என்ன?`,`The perimeter of a square is ${P} cm. How long is one side?`],
+      h:['சதுரத்தின் 4 பக்கங்களும் சமம். சுற்றளவை 4 ஆல் வகு.','All 4 sides of a square are equal. Divide the perimeter by 4.'],w:[`${P} ÷ 4 = ${s} செ.மீ.`,`${P} ÷ 4 = ${s} cm.`],
+      diag:v=>same(v,String(P/2))?['சதுரத்துக்கு 4 பக்கங்கள்: 2 ஆல் அல்ல, 4 ஆல் வகு.','A square has 4 sides: divide by 4, not 2.']:null,chk:{t:'sqside',P}}}
+  const l=ri(4,15),b=ri(2,12),Ar=l*b;
+  return{k:'dec',ans:String(b),suf:'m',q:[`ஒரு செவ்வக வடிவத் தோட்டத்தின் பரப்பளவு ${Ar} சதுர மீ. அதன் நீளம் ${l} மீ. அகலம் என்ன?`,`A rectangular garden has an area of ${Ar} sq m. Its length is ${l} m. What is its breadth?`],
+    h:['பரப்பளவு = நீளம் × அகலம். எனவே அகலம் = பரப்பளவு ÷ நீளம்.','Area = length × breadth, so breadth = area ÷ length.'],w:[`${Ar} ÷ ${l} = ${b} மீ.`,`${Ar} ÷ ${l} = ${b} m.`],
+    diag:v=>same(v,String(Ar-l))?['கழிக்கக் கூடாது. பரப்பளவு = நீளம் × அகலம், எனவே வகு.','Do not subtract. Area = length × breadth, so divide.']:same(v,String(Ar*l))?['பெருக்கக் கூடாது, வகு: அகலம் = பரப்பளவு ÷ நீளம்.','Do not multiply; divide: breadth = area ÷ length.']:null,chk:{t:'breadth',Ar,l}}},
+
+/* 8 word problems */
+()=>{const p=pick(WP)();
+  return Object.assign({q:p.k==='mc'?['கணக்கைப் படித்து விடையைத் தேர்ந்தெடு.','Read the problem and choose the answer.']:['கணக்கைப் படித்து விடையை எழுது.','Read the problem and type the answer.'],
+    h:['என்ன கேட்கப்படுகிறது, எந்த அலகில் என்று பார். எல்லா அளவுகளையும் ஒரே அலகுக்கு மாற்று. பிறகு கூட்டு, கழி, பெருக்கு அல்லது வகு.','See what is asked, and in which unit. Change every amount to the same unit. Then add, subtract, multiply or divide.'],
+    big:`<div class="wp">${bi(p.ta,p.en)}</div>`},p)}
+];
+
+/* word problems: each returns a question; chk lets the test check the answer */
+const WP=[
+()=>{const p=PR.kgg,a1=ri(1,4),b1=ri(1,19)*50,a2=ri(1,4),b2=ri(1,19)*50,s=a1*1000+b1+a2*1000+b2,A=[Math.floor(s/1000),s%1000],it=pick([['தக்காளி','tomatoes'],['வெங்காயம்','onions'],['உருளைக்கிழங்கு','potatoes']]);
+  return{k:'two',A,two:{l:'kg',r:'g',f:1000},ta:`அம்மா சந்தையில் ${mq(a1,b1,p)[0]} அரிசியும் ${mq(a2,b2,p)[0]} ${it[0]} உம் வாங்கினார். மொத்த எடை என்ன?`,en:`Amma bought ${mq(a1,b1,p)[1]} of rice and ${mq(a2,b2,p)[1]} of ${it[1]} at the market. What is the total weight?`,
+    w:[`கி: ${b1} + ${b2} = ${b1+b2}${b1+b2>=1000?` = 1 கி.கி ${b1+b2-1000} கி`:''}. கி.கி: ${a1} + ${a2}${b1+b2>=1000?' + 1':''} = ${A[0]}. விடை ${mq(A[0],A[1],p)[0]}.`,`g: ${b1} + ${b2} = ${b1+b2}${b1+b2>=1000?` = 1 kg ${b1+b2-1000} g`:''}. kg: ${a1} + ${a2}${b1+b2>=1000?' + 1':''} = ${A[0]}. Answer: ${mq(A[0],A[1],p)[1]}.`],
+    diag:v=>b1+b2>=1000&&b1+b2-100<1000&&eq2(v,[a1+a2+1,b1+b2-100])?['1 கி.கி = 1000 கி, 100 அல்ல.','1 kg is 1000 g, not 100.']:null,chk:{t:'madd',a1,b1,a2,b2,f:1000}}},
+()=>{const m1=pick([250,500,500,750]),m2=pick([250,500,750,1000]),s=m1+m2;
+  return{k:'dec',ans:toDec(s,1000),suf:'L',ta:`ஒரு குடும்பம் காலையில் ${m1} மி.லி பாலும் மாலையில் ${m2} மி.லி பாலும் வாங்குகிறது. ஒரு நாளில் மொத்தம் எத்தனை லிட்டர்?`,en:`A family buys ${m1} mL of milk in the morning and ${m2} mL in the evening. How many litres is that in a day?`,
+    w:[`${m1} + ${m2} = ${s} மி.லி. ${s} ÷ 1000 = ${toDec(s,1000)} லி.`,`${m1} + ${m2} = ${s} mL. ${s} ÷ 1000 = ${toDec(s,1000)} L.`],
+    diag:v=>same(v,String(s))?[`${s} மி.லி சரி, ஆனால் விடை லிட்டரில் வேண்டும்: 1000 ஆல் வகு.`,`${s} mL is right, but the answer is wanted in litres: divide by 1000.`]:same(v,toDec(s,100))?['1 லி = 1000 மி.லி, 100 அல்ல.','1 L is 1000 mL, not 100.']:null,chk:{t:'mone',xs:0,y:s,f:1000}}},
+()=>{const L=pick([1,2,2]),gl=pick([200,250]),k=ri(2,L*1000/gl-1),left=L*1000-k*gl;
+  return{k:'dec',ans:String(left),suf:'mL',ta:`ஒரு பாட்டிலில் ${L} லி தண்ணீர் இருந்தது. அதிலிருந்து ${gl} மி.லி டம்ளர்களில் ${k} டம்ளர்கள் ஊற்றப்பட்டன. பாட்டிலில் எத்தனை மி.லி மீதி உள்ளது?`,en:`A bottle had ${L} L of water. ${k} glasses of ${gl} mL each were poured out. How many mL are left in the bottle?`,
+    w:[`${L} லி = ${L*1000} மி.லி. ஊற்றியது ${k} × ${gl} = ${k*gl} மி.லி. மீதி ${L*1000} − ${k*gl} = ${left} மி.லி.`,`${L} L = ${L*1000} mL. Poured out: ${k} × ${gl} = ${k*gl} mL. Left: ${L*1000} − ${k*gl} = ${left} mL.`],
+    diag:v=>same(v,String(k*gl))?['அது ஊற்றிய அளவு. மீதி கேட்கப்படுகிறது: கழி.','That is how much was poured out. The question asks what is left: subtract.']:null,chk:{t:'left',L,gl,k}}},
+()=>{const town=pick([['புதுக்கோட்டை','Pudukkottai'],['காரைக்குடி','Karaikudi'],['திருச்சி','Tiruchi'],['மதுரை','Madurai']]);let s,d;
+  do{s=ri(6*12,10*12)*5;d=ri(5,40)*5}while(!((s%60)+(d%60)>=60));const e=s+d,A=[Math.floor(d/60),d%60],sh=Math.floor(s/60),sm=s%60,eh=Math.floor(e/60),em=e%60,dd=(eh*100+em)-(sh*100+sm),Dd=[Math.floor(dd/100),dd%100];
+  return{k:'two',A,two:{l:'h',r:'min',f:60},ta:`ஒரு பேருந்து திருமயத்திலிருந்து ${t12(s)[0]} க்குப் புறப்பட்டு ${town[0]} க்கு ${t12(e)[0]} க்குச் சென்று சேர்ந்தது. பயண நேரம் எவ்வளவு?`,en:`A bus leaves Thirumayam at ${t12(s)[1]} and reaches ${town[1]} at ${t12(e)[1]}. How long is the journey?`,
+    w:[`${t12(s)[0]} → ${t12((sh+1)*60)[0]}: ${60-sm} நிமி. ${t12((sh+1)*60)[0]} → ${t12(e)[0]}: ${e-(sh+1)*60} நிமி. மொத்தம் ${dur(d)[0]}.`,`${t12(s)[1]} → ${t12((sh+1)*60)[1]}: ${60-sm} min. ${t12((sh+1)*60)[1]} → ${t12(e)[1]}: ${e-(sh+1)*60} min. Altogether ${dur(d)[1]}.`],
+    diag:v=>!eq2(Dd,A)&&eq2(v,Dd)?M_T100:null,chk:{t:'dur',s,e}}},
+()=>{const p=PR.mcm,L=ri(3,6),a2=ri(1,L-2),b2=ri(5,95),res=L*100-(a2*100+b2),A=[Math.floor(res/100),res%100],nm=pick(NM);
+  return{k:'two',A,two:{l:'m',r:'cm',f:100},ta:`${nm[0]} இடம் ${L} மீ துணி இருந்தது. சட்டை தைக்க ${mq(a2,b2,p)[0]} பயன்படுத்தப்பட்டது. மீதி எவ்வளவு துணி?`,en:`${nm[1]} had ${L} m of cloth. ${mq(a2,b2,p)[1]} was used to stitch a shirt. How much cloth is left?`,
+    w:[`${L} மீ = ${L-1} மீ 100 செ.மீ. செ.மீ: 100 − ${b2} = ${A[1]}. மீ: ${L-1} − ${a2} = ${A[0]}. மீதி ${mq(A[0],A[1],p)[0]}.`,`${L} m = ${L-1} m 100 cm. cm: 100 − ${b2} = ${A[1]}. m: ${L-1} − ${a2} = ${A[0]}. ${mq(A[0],A[1],p)[1]} is left.`],
+    diag:v=>eq2(v,[L-a2,b2])?[`${L} மீ இல் 0 செ.மீ உள்ளது. 1 மீ = 100 செ.மீ கடன் வாங்கு: ${L} மீ = ${L-1} மீ 100 செ.மீ.`,`${L} m has 0 cm. Borrow 1 m = 100 cm: ${L} m = ${L-1} m 100 cm.`]:eq2(v,[L-a2,100-b2])?[`கடன் வாங்கிய பின் ${L} மீ இப்போது ${L-1} மீ.`,`After borrowing, ${L} m becomes ${L-1} m.`]:null,chk:{t:'msub',a1:L,b1:0,a2,b2,f:100}}},
+()=>{const l=ri(4,12)*5,b=ri(2,l/5-1)*5,k=ri(2,5),P=2*(l+b);
+  return{k:'dec',ans:String(P*k),suf:'m',ta:`ஒரு பள்ளி விளையாட்டு மைதானம் ${l} மீ நீளமும் ${b} மீ அகலமும் கொண்ட செவ்வகம். ஒரு மாணவன் அதைச் சுற்றி ${k} முறை ஓடினான். அவன் ஓடிய தூரம் எத்தனை மீட்டர்?`,en:`A school playground is a rectangle ${l} m long and ${b} m wide. A student runs around it ${k} times. How many metres does the student run?`,
+    w:[`ஒரு சுற்று = சுற்றளவு = 2 × (${l} + ${b}) = ${P} மீ. ${k} சுற்றுகள் = ${P} × ${k} = ${P*k} மீ.`,`One round = perimeter = 2 × (${l} + ${b}) = ${P} m. ${k} rounds = ${P} × ${k} = ${P*k} m.`],
+    diag:v=>same(v,String(l*b*k))||same(v,String(l*b))?['சுற்றி ஓடும் தூரம் சுற்றளவு, பரப்பளவு அல்ல.','Running around is the perimeter, not the area.']:same(v,String((l+b)*k))?['ஒரு சுற்றில் நான்கு பக்கங்களும் உண்டு: 2 × (நீளம் + அகலம்).','One round has all four sides: 2 × (length + breadth).']:same(v,String(P))?[`அது ஒரு சுற்று மட்டும். ${k} சுற்றுகளுக்கு ${k} ஆல் பெருக்கு.`,`That is only one round. For ${k} rounds, multiply by ${k}.`]:null,chk:{t:'run',l,b,k}}},
+()=>{const pr=ri(20,35)*2,a=ri(1,4),cost=pr*a+pr/2;
+  return{k:'dec',ans:String(cost),pre:1,ta:`அரிசி ஒரு கி.கி ₹${pr}. ${a} கி.கி 500 கி அரிசியின் விலை என்ன?`,en:`Rice costs ₹${pr} for 1 kg. What do ${a} kg 500 g of rice cost?`,
+    w:[`${a} கி.கி: ₹${pr} × ${a} = ₹${pr*a}. 500 கி = அரை கி.கி: ₹${pr} ÷ 2 = ₹${pr/2}. மொத்தம் ₹${cost}.`,`${a} kg: ₹${pr} × ${a} = ₹${pr*a}. 500 g is half a kg: ₹${pr} ÷ 2 = ₹${pr/2}. Total ₹${cost}.`],
+    diag:v=>same(v,String(pr*a))?['500 கி க்கான விலையையும் சேர்: 500 கி = அரை கி.கி.','Add the cost of the 500 g too: 500 g is half a kg.']:same(v,String(pr*(a+1)))?['500 கி என்பது 1 கி.கி அல்ல, அரை கி.கி மட்டுமே.','500 g is not 1 kg; it is only half a kg.']:null,chk:{t:'rice',pr,a}}},
+()=>{const l=ri(6,20),b=ri(4,l-1),c=pick([10,15,20,25]),P=2*(l+b);
+  return{k:'dec',ans:String(P*c),pre:1,ta:`${l} மீ நீளமும் ${b} மீ அகலமும் உள்ள ஒரு தோட்டத்தைச் சுற்றி வேலி போட வேண்டும். ஒரு மீட்டருக்கு ₹${c} செலவு. மொத்தச் செலவு என்ன?`,en:`A garden is ${l} m long and ${b} m wide. A fence goes all the way around it, at ₹${c} for each metre. What is the total cost?`,
+    w:[`சுற்றளவு = 2 × (${l} + ${b}) = ${P} மீ. செலவு = ${P} × ₹${c} = ₹${P*c}.`,`Perimeter = 2 × (${l} + ${b}) = ${P} m. Cost = ${P} × ₹${c} = ₹${P*c}.`],
+    diag:v=>same(v,String(l*b*c))?['வேலி சுற்றி வருவது: சுற்றளவைப் பயன்படுத்து, பரப்பளவை அல்ல.','A fence goes around the edge: use the perimeter, not the area.']:same(v,String((l+b)*c))?['நான்கு பக்கங்களுக்கும் வேலி வேண்டும்: 2 × (நீளம் + அகலம்).','The fence is needed on all four sides: 2 × (length + breadth).']:same(v,String(P))?['அது வேலியின் நீளம் மட்டும். ஒரு மீட்டருக்கான விலையால் பெருக்கு.','That is only the length of the fence. Multiply by the cost for each metre.']:null,chk:{t:'fence',l,b,c}}},
+()=>{const l=ri(3,9),b=ri(2,8);
+  return{k:'dec',ans:String(l*b),ta:`ஒரு அறையின் தரை ${l} மீ நீளமும் ${b} மீ அகலமும் கொண்டது. 1 மீ பக்கமுள்ள சதுர ஓடுகளால் தரையை மூட எத்தனை ஓடுகள் தேவை?`,en:`A room's floor is ${l} m long and ${b} m wide. How many square tiles of side 1 m are needed to cover the floor?`,
+    w:[`தரையின் பரப்பளவு = ${l} × ${b} = ${l*b} சதுர மீ. ஒவ்வொரு ஓடும் 1 சதுர மீ, எனவே ${l*b} ஓடுகள்.`,`Floor area = ${l} × ${b} = ${l*b} sq m. Each tile covers 1 sq m, so ${l*b} tiles.`],
+    diag:v=>same(v,String(2*(l+b)))?['தரையை மூடுவது பரப்பளவு, சுற்றளவு அல்ல: நீளம் × அகலம்.','Covering the floor is about area, not perimeter: length × breadth.']:same(v,String(l+b))?['பெருக்கு, கூட்டாதே: நீளம் × அகலம்.','Multiply, do not add: length × breadth.']:null,chk:{t:'tiles',l,b}}},
+()=>{let s,e;do{s=ri(8*12,10*12-6)*5;e=ri(15*12,17*12)*5}while((s%60)<=(e%60));const d=e-s,A=[Math.floor(d/60),d%60],sh=Math.floor(s/60),sm=s%60,eh=Math.floor(e/60),em=e%60,dd=(eh*100+em)-(sh*100+sm),Dd=[Math.floor(dd/100),dd%100],n12=Math.abs(((eh-12)*60+em)-(sh*60+sm));
+  return{k:'two',A,two:{l:'h',r:'min',f:60},ta:`பள்ளி ${t12(s)[0]} க்குத் தொடங்கி ${t12(e)[0]} க்கு முடிகிறது. பள்ளி நாள் எவ்வளவு நேரம்?`,en:`School starts at ${t12(s)[1]} and ends at ${t12(e)[1]}. How long is the school day?`,
+    w:[`${t12(s)[0]} → ${t12((sh+1)*60)[0]}: ${60-sm} நிமி; → ${t12(eh*60)[0]}: ${eh-sh-1} மணி; → ${t12(e)[0]}: ${em} நிமி. மொத்தம் ${dur(d)[0]}.`,`${t12(s)[1]} → ${t12((sh+1)*60)[1]}: ${60-sm} min; → ${t12(eh*60)[1]}: ${eh-sh-1} h; → ${t12(e)[1]}: ${em} min. Altogether ${dur(d)[1]}.`],
+    diag:v=>!eq2(Dd,A)&&eq2(v,Dd)?M_T100:eq2(v,[Math.floor(n12/60),n12%60])?['நேரம் மதியம் 12 மணியைக் கடக்கிறது. தொடக்கத்திலிருந்து 12:00 வரை, பிறகு 12:00 இலிருந்து முடிவு வரை எண்ணு.','The time goes past 12 noon. Count from the start to 12:00, then from 12:00 to the end.']:null,chk:{t:'dur',s,e}}},
+()=>{const d=pick([5,5,10]),t=pick([2,3]),n=ri(3,7),tot=d*t*n;
+  return{k:'dec',ans:String(tot),suf:'mL',ta:`மருத்துவர் ${d} மி.லி மருந்தை ஒரு நாளைக்கு ${t} முறை, ${n} நாட்களுக்குக் குடிக்கச் சொன்னார். மொத்தம் எத்தனை மி.லி மருந்து தேவை?`,en:`The doctor says to take ${d} mL of medicine ${t} times a day for ${n} days. How many mL of medicine are needed in all?`,
+    w:[`ஒரு நாளில் ${d} × ${t} = ${d*t} மி.லி. ${n} நாட்களில் ${d*t} × ${n} = ${tot} மி.லி.`,`In one day: ${d} × ${t} = ${d*t} mL. In ${n} days: ${d*t} × ${n} = ${tot} mL.`],
+    diag:v=>same(v,String(d*t))?[`அது ஒரு நாளுக்கு மட்டும். ${n} நாட்களுக்கு ${n} ஆல் பெருக்கு.`,`That is for one day only. For ${n} days, multiply by ${n}.`]:same(v,String(d*n))?[`ஒரு நாளில் ${t} முறை: ${t} ஆலும் பெருக்கு.`,`It is ${t} times a day, so multiply by ${t} too.`]:null,chk:{t:'med',d,tm:t,n}}},
+()=>{const a=ri(1,2),b=ri(1,19)*50,one=a*1000+b,nm=pick(NM);
+  return{k:'dec',ans:String(2*one),suf:'m',ta:`${nm[0]} வீட்டிலிருந்து பள்ளி ${mq(a,b,PR.kmm)[0]} தூரம். பள்ளிக்குச் சென்று வீடு திரும்ப ஒரு நாளில் எத்தனை மீட்டர் நடக்கிறார்?`,en:`${nm[1]}'s school is ${mq(a,b,PR.kmm)[1]} from home. How many metres does ${nm[1]} walk each day, going to school and coming back?`,
+    w:[`${mq(a,b,PR.kmm)[0]} = ${one} மீ. போய் வர: ${one} × 2 = ${2*one} மீ.`,`${mq(a,b,PR.kmm)[1]} = ${one} m. There and back: ${one} × 2 = ${2*one} m.`],
+    diag:v=>same(v,String(one))?['அது ஒரு வழி மட்டும். போய் வர 2 ஆல் பெருக்கு.','That is one way only. There and back means multiply by 2.']:same(v,toDec(2*one,1000))?[`${toDec(2*one,1000)} கி.மீ சரி, ஆனால் விடை மீட்டரில் வேண்டும்: 1000 ஆல் பெருக்கு.`,`${toDec(2*one,1000)} km is right, but the answer is wanted in metres: multiply by 1000.`]:null,chk:{t:'walk',a,b}}}
+];
+
+/* a column sum for mixed units: op | big unit | small unit */
+function mcol(t,b,op,A,p,o={}){const c=(x,k)=>`<span class="${k||''}">${x}</span>`;let s=c('')+c(UI(p.B),'lb')+c(UI(p.S),'lb');
+  if(o.cy)s+=c('')+c('1','cy')+c('');
+  if(o.bw)s+=c('')+c(o.bw[0],'cy')+c(o.bw[1],'cy');
+  s+=c('')+c(t[0],o.bw?'x':'')+c(t[1],o.bw?'x':'');
+  s+=c(op)+c(b[0])+c(b[1]);
+  s+=c('','rl')+c(A[0],'rl a')+c(A[1],'rl a');
+  return`<span class="mcw" role="img" aria-label="${esc(`${t[0]} ${p.B} ${t[1]} ${p.S} ${op==='+'?'plus':'minus'} ${b[0]} ${p.B} ${b[1]} ${p.S} equals ${A[0]} ${p.B} ${A[1]} ${p.S}`)}">${s}</span>`}
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const cap=(pic,txt)=>`<div class="cap">${pic}<div>${txt}</div></div>`;
+const OK='<span class="ok-x">✓</span>',NO='<span class="no-x">✗</span>';
+const rung=(u,x)=>`<span class="rg"><b>${UI(u)}</b></span>${x?`<span class="ar">${x}</span>`:''}`;
+const STEPS=[
+{t:['அளவை அலகுகள்','Units of measure'],chip:['அலகுகள்','Units'],
+ idea:['நாம் நீளம், எடை, கொள்ளளவு, நேரம் ஆகியவற்றை அளக்கிறோம். ஒவ்வொன்றுக்கும் சிறிய அலகும் பெரிய அலகும் உண்டு. சிறிய பொருளுக்குச் சிறிய அலகு, பெரிய அளவுக்குப் பெரிய அலகு பயன்படுத்து.','We measure length, weight, capacity and time. Each has small units and big units. Use a small unit for a small thing and a big unit for a big amount.'],
+ ex:()=>`<h3>${bi('எதற்கு எந்த அலகு?','Which unit for what?')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${B(KN.len)}</td><td class="n">${UI('mm')}, ${UI('cm')}, ${UI('m')}, ${UI('km')}</td></tr>
+ <tr><td>${B(KN.mass)}</td><td class="n">${UI('g')}, ${UI('kg')}</td></tr>
+ <tr><td>${B(KN.cap)}</td><td class="n">${UI('mL')}, ${UI('L')}</td></tr>
+ <tr><td>${B(KN.time)}</td><td class="n">${bi('விநாடி','s',1)}, ${UI('min')}, ${UI('h')}</td></tr></tbody></table>
+ <p>${B(REF)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 1: அளவுகோலால் அளத்தல்','Example 1: measuring with a ruler')}</h3>
+ <div class="figrow">${ruler(45,0)}<p>${bi('பென்சில் 0 இல் தொடங்கி, 4 க்குப் பிறகு 5 சிறிய கோடுகள் வரை செல்கிறது: 4 செ.மீ 5 மி.மீ = 4.5 செ.மீ = 45 மி.மீ.','The pencil starts at 0 and ends 5 small marks after 4: 4 cm 5 mm = 4.5 cm = 45 mm.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: 0 இல் தொடங்காத போது','Example 2: when it does not start at 0')}</h3>
+ <div class="figrow">${ruler(32,20)}<p>${bi('பென்சில் 2 இல் தொடங்கி 5.2 இல் முடிகிறது. நீளம் = 5.2 − 2 = 3.2 செ.மீ. முடிவு எண்ணை மட்டும் படிக்காதே.','The pencil starts at 2 and ends at 5.2. Length = 5.2 − 2 = 3.2 cm. Do not just read the end number.')}</p></div>`},
+{t:['கிலோ, சென்டி, மில்லி: அலகு மாற்றம்','Kilo, centi, milli: changing units'],chip:['அலகு மாற்றம்','Changing units'],
+ idea:['கிலோ என்றால் 1000. சென்டி என்றால் நூறில் ஒன்று. மில்லி என்றால் ஆயிரத்தில் ஒன்று. பெரிய அலகிலிருந்து சிறிய அலகுக்கு மாற்றும்போது பெருக்கு (எண் பெரிதாகும்). சிறிய அலகிலிருந்து பெரிய அலகுக்கு மாற்றும்போது வகு (எண் சிறிதாகும்).','Kilo means 1000. Centi means one hundredth. Milli means one thousandth. Going from a bigger unit to a smaller unit, multiply: the number gets bigger. Going from a smaller unit to a bigger unit, divide: the number gets smaller.'],
+ ex:()=>`<h3>${bi('நினைவில் வை','Remember')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('நீளம்','Length')}</td><td class="n">1 ${UI('km')} = 1000 ${UI('m')}<br>1 ${UI('m')} = 100 ${UI('cm')}<br>1 ${UI('cm')} = 10 ${UI('mm')}</td></tr>
+ <tr><td>${bi('எடை','Weight')}</td><td class="n">1 ${UI('kg')} = 1000 ${UI('g')}</td></tr>
+ <tr><td>${bi('கொள்ளளவு','Capacity')}</td><td class="n">1 ${UI('L')} = 1000 ${UI('mL')}</td></tr></tbody></table>
+ <div class="ladder">${rung('km','× 1000')}${rung('m','× 100')}${rung('cm','× 10')}${rung('mm')}</div>
+ <p class="note">${bi('வலப்புறம் செல்லப் பெருக்கு. இடப்புறம் செல்ல வகு.','Going right, multiply. Going left, divide.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 1 மீ = 100 செ.மீ, ஆனால் 1 கி.மீ = 1000 மீ, 1 கி.கி = 1000 கி, 1 லி = 1000 மி.லி.','<span class="mk">Careful:</span> 1 m = 100 cm, but 1 km = 1000 m, 1 kg = 1000 g and 1 L = 1000 mL.')}</p>
+ <h3>${bi('எடுத்துக்காட்டுகள்','Examples')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('பெரியது → சிறியது: பெருக்கு','Big → small: multiply')}</td><td class="n">7 ${UI('km')} = 7 × 1000 = 7000 ${UI('m')}</td></tr>
+ <tr><td>${bi('சிறியது → பெரியது: வகு','Small → big: divide')}</td><td class="n">450 ${UI('cm')} = 450 ÷ 100 = 4.5 ${UI('m')}</td></tr>
+ <tr><td>${bi('சிறியது → பெரியது: வகு','Small → big: divide')}</td><td class="n">3500 ${UI('g')} = 3500 ÷ 1000 = 3.5 ${UI('kg')}</td></tr>
+ <tr><td>${bi('பெரியது → சிறியது: பெருக்கு','Big → small: multiply')}</td><td class="n">2.5 ${UI('L')} = 2.5 × 1000 = 2500 ${UI('mL')}</td></tr></tbody></table>
+ <p>${bi(`தசம எண்ணை 10, 100, 1000 ஆல் பெருக்க அல்லது வகுக்கத் தசமப் புள்ளியை நகர்த்து: ${link(DCL,'தசம எண்கள் பாடம்','decimals lesson')}.`,`To multiply or divide by 10, 100 or 1000, move the decimal point: see the ${link(DCL,'தசம எண்கள் பாடம்','decimals lesson')}.`)}</p>`},
+{t:['கலப்பு அலகுகள்','Mixed units'],chip:['கலப்பு அலகுகள்','Mixed units'],
+ idea:['2 மீ 35 செ.மீ என்பது இரண்டு அலகுகளில் எழுதப்பட்ட ஒரே நீளம். அதை ஒரே சிறிய அலகிலோ (235 செ.மீ) பெரிய அலகில் தசமமாகவோ (2.35 மீ) எழுதலாம்.','2 m 35 cm is one length written in two units. You can write it in the small unit alone (235 cm) or in the big unit as a decimal (2.35 m).'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <p class="eq">${MI(2,35,PR.mcm)} = 200 + 35 = ${QI(235,'cm')} = ${QI('2.35','m')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: இடையில் பூஜ்ஜியம்','Example 2: a zero in between')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">${MI(1,5,PR.mcm)} = ${QI('1.05','m')}</td><td>${bi(`${NO} 1.5 மீ அல்ல: 5 செ.மீ = 0.05 மீ.`,`${NO} not 1.5 m: 5 cm = 0.05 m.`)}</td></tr>
+ <tr><td class="n">${MI(2,50,PR.kgg)} = ${QI('2.05','kg')}</td><td>${bi(`${NO} 2.5 கி.கி அல்ல: 50 கி = 0.050 கி.கி.`,`${NO} not 2.5 kg: 50 g = 0.050 kg.`)}</td></tr>
+ <tr><td class="n">${MI(4,75,PR.kmm)} = ${QI('4.075','km')}</td><td>${bi('1000 க்கு மூன்று இடங்கள்: 75 மீ = 0.075 கி.மீ.','1000 needs three places: 75 m = 0.075 km.')}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 3: திருப்பி எழுதுதல்','Example 3: writing it back')}</h3>
+ <p class="eq">${QI('3.6','m')} = ${QI(360,'cm')} = ${MI(3,60,PR.mcm)}</p>
+ <h3>${bi('நீயே முயன்று பார்','Try your own')}</h3>
+ <div class="two-in"><select id="ou" aria-label="Units">${['mcm','kgg','lml','kmm','hmin'].map(k=>`<option value="${k}">${U[PR[k].B][1]} + ${U[PR[k].S][1]}</option>`).join('')}</select>
+ <input class="num" id="oa" inputmode="numeric" autocomplete="off" maxlength="1" value="2" aria-label="Big unit"><b id="oal"></b>
+ <input class="num" id="ob" inputmode="numeric" autocomplete="off" maxlength="3" value="35" aria-label="Small unit"><b id="obl"></b></div>
+ ${exw('e1',true)}`},
+{t:['கலப்பு அலகுகளைக் கூட்டுதல், கழித்தல்','Adding and subtracting mixed units'],chip:['கூட்டல், கழித்தல்','Add, subtract'],
+ idea:['பெரிய அலகுகளை ஒரு நெடுவரிசையிலும் சிறிய அலகுகளை இன்னொரு நெடுவரிசையிலும் வை. சிறிய அலகிலிருந்து தொடங்கு. கூட்டும்போது 100 செ.மீ அல்லது 1000 கி வந்தால் 1 பெரிய அலகாக மாற்று. கழிக்கும்போது போதவில்லை என்றால் 1 பெரிய அலகைக் கடன் வாங்கு.','Put the big units in one column and the small units in another. Start with the small units. When adding, if you reach 100 cm or 1000 g, change it into 1 big unit. When subtracting, if there are not enough, borrow 1 big unit.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கூட்டல்','Example 1: adding')}</h3>
+ <div class="figrow">${mcol([3,75],[2,50],'+',[6,25],PR.mcm,{cy:1})}<p>${bi('செ.மீ: 75 + 50 = 125 செ.மீ = 1 மீ 25 செ.மீ. 25 ஐ எழுதி 1 மீ ஐ மீ நெடுவரிசைக்குக் கொண்டு செல். மீ: 3 + 2 + 1 = 6. விடை 6 மீ 25 செ.மீ.','cm: 75 + 50 = 125 cm = 1 m 25 cm. Write 25 and carry 1 m to the m column. m: 3 + 2 + 1 = 6. Answer: 6 m 25 cm.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: கழித்தல், கடன் வாங்கி','Example 2: subtracting with borrowing')}</h3>
+ <div class="figrow">${mcol([5,200],[2,650],'−',[2,550],PR.kgg,{bw:[4,1200]})}<p>${bi('200 − 650 முடியாது. 1 கி.கி = 1000 கி கடன் வாங்கு: 5 கி.கி 200 கி = 4 கி.கி 1200 கி. கி: 1200 − 650 = 550. கி.கி: 4 − 2 = 2. விடை 2 கி.கி 550 கி.','200 − 650 cannot be done. Borrow 1 kg = 1000 g: 5 kg 200 g = 4 kg 1200 g. g: 1200 − 650 = 550. kg: 4 − 2 = 2. Answer: 2 kg 550 g.')}</p></div>
+ <p>${bi('<span class="mk">கவனம்:</span> கி.கி கடன் வாங்கும்போது 1000 கி சேர், 100 அல்ல. மீ கடன் வாங்கும்போது மட்டும் 100 செ.மீ.','<span class="mk">Careful:</span> when you borrow a kg, add 1000 g, not 100. Only a metre gives 100 cm.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: வெவ்வேறு அலகுகள்','Example 3: different units')}</h3>
+ <p class="eq">${QI('2.5','kg')} + ${QI(750,'g')} = ${QI('2.5','kg')} + ${QI('0.75','kg')} = ${QI('3.25','kg')}</p>
+ <p>${bi('முதலில் ஒரே அலகுக்கு மாற்று. 2.5 + 750 என்று நேரடியாகக் கூட்டாதே.','Change to the same unit first. Do not add 2.5 + 750 as they are.')}</p>`},
+{t:['நேரம்: அலகுகள், கடிகாரம்','Time: units and the clock'],chip:['நேரம்','Time'],
+ idea:['1 நிமிடம் = 60 விநாடி, 1 மணி = 60 நிமிடம், 1 நாள் = 24 மணி. நேரம் 100 களில் அல்ல, 60 களில் செல்கிறது. அதனால் நேரத்தைத் தசம எண் போல எழுதக் கூடாது.','1 minute = 60 seconds, 1 hour = 60 minutes, 1 day = 24 hours. Time goes in 60s, not 100s, so do not write time like a decimal.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: நிமிடங்களாக','Example 1: into minutes')}</h3>
+ <p class="eq">${MI(2,15,PR.hmin)} = 2 × 60 + 15 = ${QI(135,'min')}</p>
+ <p>${bi(`${NO} 215 நிமிடம் அல்ல. 1 மணி = 60 நிமிடம்.`,`${NO} not 215 minutes. 1 hour is 60 minutes.`)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: மணி, நிமிடமாக','Example 2: into hours and minutes')}</h3>
+ <p class="eq">${QI(150,'min')} = 120 + 30 = ${MI(2,30,PR.hmin)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: கடிகாரத்தைப் படித்தல்','Example 3: reading a clock')}</h3>
+ <div class="figrow">${clock(4,20,{r:70})}<p>${bi('சிறிய முள் 4 ஐத் தாண்டியுள்ளது: 4 மணி. நீண்ட முள் 4 இல்: 4 × 5 = 20 நிமிடம். நேரம் 4:20.','The short hand is just past 4: the hour is 4. The long hand is on 4: 4 × 5 = 20 minutes. The time is 4:20.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 4: 12 மணி, 24 மணி நேரம்','Example 4: 12-hour and 24-hour time')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('இரவு 12 மணி','12 midnight',1)}</td><td class="n">00:00</td></tr>
+ <tr><td>${bi('7:30 மு.ப','7:30 a.m.',1)}</td><td class="n">07:30</td></tr>
+ <tr><td>${bi('மதியம் 12 மணி','12 noon',1)}</td><td class="n">12:00</td></tr>
+ <tr><td>${bi('3:45 பி.ப','3:45 p.m.',1)}</td><td class="n">3 + 12 = 15:45</td></tr>
+ <tr><td>${bi('11:15 பி.ப','11:15 p.m.',1)}</td><td class="n">11 + 12 = 23:15</td></tr></tbody></table>
+ <p>${bi('மு.ப = முற்பகல் (நள்ளிரவு முதல் மதியம் வரை). பி.ப = பிற்பகல் (மதியம் முதல் நள்ளிரவு வரை). ரயில், பேருந்து அட்டவணைகள் 24 மணி நேர முறையைப் பயன்படுத்துகின்றன.','a.m. runs from midnight to noon; p.m. runs from noon to midnight. Train and bus timetables use 24-hour time.')}</p>`},
+{t:['எவ்வளவு நேரம்?','How long does it take?'],chip:['கால அளவு','Duration'],
+ idea:['தொடக்க நேரத்திலிருந்து முடிவு நேரத்துக்கு எண்ணிச் செல்: முதலில் அடுத்த முழு மணி வரை, பிறகு முழு மணிகள், பிறகு மீதி நிமிடங்கள். நேரங்களைத் தசம எண்கள் போலக் கழிக்காதே.','Count on from the start time to the end time: first to the next full hour, then the full hours, then the minutes left. Do not subtract times like decimals.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 9:45 மு.ப முதல் 1:20 பி.ப வரை','Example 1: from 9:45 a.m. to 1:20 p.m.')}</h3>
+ ${tline(['9:45','10:00','1:00','1:20'],['15 min','3 h','20 min'])}
+ <p>${bi('15 நிமி + 3 மணி + 20 நிமி = 3 மணி 35 நிமிடம்.','15 min + 3 h + 20 min = 3 h 35 min.')}</p>
+ <p>${bi(`${NO} 13.20 − 9.45 = 3.75 என்று கழிக்காதே: 1 மணி = 60 நிமிடம், 100 அல்ல.`,`${NO} Do not work out 13.20 − 9.45 = 3.75: 1 hour is 60 minutes, not 100.`)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: முடிவு நேரம்','Example 2: the end time')}</h3>
+ <p>${bi('ஒரு திரைப்படம் 14:50 க்குத் தொடங்கி 2 மணி 25 நிமிடம் ஓடுகிறது. 14:50 + 2 மணி = 16:50. 50 + 25 = 75 நிமி = 1 மணி 15 நிமி. முடிவு 17:15 (5:15 பி.ப).','A film starts at 14:50 and lasts 2 h 25 min. 14:50 + 2 h = 16:50. 50 + 25 = 75 min = 1 h 15 min. It ends at 17:15 (5:15 p.m.).')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: தொடக்க நேரம்','Example 3: the start time')}</h3>
+ <p>${bi('ஒரு ரயில் 3 மணி 40 நிமிடம் பயணம் செய்து 11:10 க்குச் சேர்ந்தது. 11:10 − 3 மணி = 8:10. 10 − 40 முடியாது: 8:10 = 7 மணி 70 நிமி. 70 − 40 = 30. புறப்பட்டது 7:30.','A train arrives at 11:10 after 3 h 40 min. 11:10 − 3 h = 8:10. 10 − 40 cannot be done: 8:10 = 7 h 70 min. 70 − 40 = 30. It left at 7:30.')}</p>`},
+{t:['சுற்றளவு, பரப்பளவு','Perimeter and area'],chip:['சுற்றளவு, பரப்பளவு','Perimeter, area'],
+ idea:['சுற்றளவு என்பது ஒரு வடிவத்தைச் சுற்றியுள்ள நீளம்: எல்லாப் பக்கங்களின் கூடுதல். பரப்பளவு என்பது உள்ளே உள்ள இடம்: எத்தனை சதுர அலகுகள். சுற்றளவு செ.மீ அல்லது மீ இல்; பரப்பளவு சதுர செ.மீ அல்லது சதுர மீ இல்.','Perimeter is the distance around a shape: add all the sides. Area is the space inside: how many square units. Perimeter is in cm or m; area is in square cm or square m.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கட்டத்தில்','Example 1: on a grid')}</h3>
+ <div class="figrow">${rectFig(5,3,{grid:1})}<p>${bi('சுற்றளவு: 5 + 3 + 5 + 3 = 16 அலகுகள். பரப்பளவு: 3 வரிசைகள், ஒவ்வொன்றிலும் 5 சதுரங்கள் = 15 சதுர அலகுகள்.','Perimeter: 5 + 3 + 5 + 3 = 16 units. Area: 3 rows of 5 squares = 15 square units.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: செவ்வகம்','Example 2: a rectangle')}</h3>
+ <div class="figrow">${rectFig(8,5,{u:'cm'})}<p>${bi('சுற்றளவு = 2 × (நீளம் + அகலம்) = 2 × (8 + 5) = 26 செ.மீ.<br>பரப்பளவு = நீளம் × அகலம் = 8 × 5 = 40 சதுர செ.மீ.','Perimeter = 2 × (length + breadth) = 2 × (8 + 5) = 26 cm.<br>Area = length × breadth = 8 × 5 = 40 sq cm.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 3: சதுரம்','Example 3: a square')}</h3>
+ <div class="figrow">${rectFig(6,6,{u:'m',sq:1})}<p>${bi('சுற்றளவு = 4 × பக்கம் = 4 × 6 = 24 மீ.<br>பரப்பளவு = பக்கம் × பக்கம் = 6 × 6 = 36 சதுர மீ.','Perimeter = 4 × side = 4 × 6 = 24 m.<br>Area = side × side = 6 × 6 = 36 sq m.')}</p></div>
+ <p>${bi('<span class="mk">கவனம்:</span> வேலி, ஓட்டம், எல்லைக் கோடு என்றால் சுற்றளவு. ஓடுகள், வண்ணம், தரை விரிப்பு என்றால் பரப்பளவு.','<span class="mk">Careful:</span> a fence, a run around or a border means perimeter. Tiles, paint or a floor mat means area.')}</p>`},
+{t:['அளவைக் கணக்குகள்','Measurement word problems'],chip:['சொற்கணக்குகள்','Word problems'],
+ idea:['கணக்கைப் படி. என்ன கேட்கப்படுகிறது, எந்த அலகில் என்று பார். எல்லா அளவுகளையும் ஒரே அலகுக்கு மாற்று. பிறகு கணக்கிடு. விடையுடன் அலகையும் எழுது.','Read the problem. See what is asked, and in which unit. Change every amount to the same unit. Then work it out. Write the unit with your answer.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: சந்தையில்','Example 1: at the market')}</h3>
+ <div class="wp">${bi('அம்மா 2 கி.கி 750 கி அரிசியும் 1 கி.கி 500 கி பருப்பும் வாங்கினார். மொத்த எடை என்ன?','Amma buys 2 kg 750 g of rice and 1 kg 500 g of dal. What is the total weight?')}</div>
+ <div class="figrow">${mcol([2,750],[1,500],'+',[4,250],PR.kgg,{cy:1})}<p>${bi('கி: 750 + 500 = 1250 கி = 1 கி.கி 250 கி. கி.கி: 2 + 1 + 1 = 4. விடை 4 கி.கி 250 கி.','g: 750 + 500 = 1250 g = 1 kg 250 g. kg: 2 + 1 + 1 = 4. Answer: 4 kg 250 g.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: மைதானத்தைச் சுற்றி','Example 2: around the playground')}</h3>
+ <div class="wp">${bi('ஒரு மைதானம் 60 மீ நீளமும் 40 மீ அகலமும் கொண்டது. கவின் அதைச் சுற்றி 3 முறை ஓடினான். எத்தனை மீட்டர் ஓடினான்?','A playground is 60 m long and 40 m wide. Kavin runs around it 3 times. How many metres does Kavin run?')}</div>
+ <ol class="stp"><li>${bi('ஒரு சுற்று = சுற்றளவு = 2 × (60 + 40) = 200 மீ.','One round = perimeter = 2 × (60 + 40) = 200 m.')}</li><li>${bi('3 சுற்றுகள் = 200 × 3 = 600 மீ.','3 rounds = 200 × 3 = 600 m.')}</li></ol>
+ <p>${bi(`பெருக்கல், வகுத்தல் உதவி தேவையா? ${link(MLL,'பெருக்கல் பாடம்','multiplication lesson')} · ${link(DVL,'வகுத்தல் பாடம்','division lesson')}`,`Need help with multiplying or dividing? ${link(MLL,'பெருக்கல் பாடம்','multiplication lesson')} · ${link(DVL,'வகுத்தல் பாடம்','division lesson')}`)}</p>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-meas-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-meas-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. அலகு மாற்றம் தசம எண்கள், பெருக்கல், வகுத்தல் ஆகியவற்றைப் பயன்படுத்துகிறது:','One step at a time. Get 5 practice questions right to finish a step. No login needed. Changing units uses decimals, multiplication and division:')+' '+link(DCL,'தசம எண்கள் பாடம்','decimals lesson')+' · '+link(MLL,'பெருக்கல் பாடம்','multiplication lesson')+' · '+link(DVL,'வகுத்தல் பாடம்','division lesson');
+
+/* ---------- checking an answer ---------- */
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(q.k!=='mc'&&right(q,v))return null;
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  if(q.k==='dec'){const k=shiftS(v,q.ans);if(k)return{m:M_X(k)}}
+  if(q.k==='two'){const t=q.two;
+    if(t.clock){if(t.h24&&v.a>23)return{m:['24 மணி நேர முறையில் மணி 00 முதல் 23 வரை மட்டுமே.','In 24-hour time the hour goes from 00 to 23 only.']};
+      if(!t.h24&&(v.a>12||v.a<1))return{m:['கடிகாரத்தில் மணி 1 முதல் 12 வரை மட்டுமே.','On a clock the hour goes from 1 to 12 only.']};
+      if(v.b>59)return{m:['நிமிடங்கள் 0 முதல் 59 வரை மட்டுமே: 60 நிமிடம் = 1 மணி.','Minutes go from 0 to 59 only: 60 minutes make 1 hour.']}}
+    else if(v.b>=t.f)return{m:M_REG({B:t.l,S:t.r,f:t.f})}}
+  return null}
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.sg?' sg':q.one?' one':q.pic?' pic':''}">${q.o.map((o,j)=>`<button class="op${q.fo?' fo':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='dec')h+=`<form class="ansrow">${q.pre?'<span class="u">₹</span>':''}<input class="num" inputmode="decimal" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}">${q.suf?`<span class="u">${UI(q.suf)}</span>`:''}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form><p class="note">${bi('தசமப் புள்ளிக்கு . (புள்ளி) பயன்படுத்து.','Use . (a dot) for the decimal point.')}</p>`;
+  if(q.k==='two'){const t=q.two;h+=`<form class="ansrow tw">${t.clock?`<input class="num t1" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Hours"><b>:</b><input class="num t2" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Minutes">`
+      :`<input class="num t1" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="${esc(FU[t.l][1])}s"><span class="u">${UI(t.l)}</span><input class="num t2" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="${esc(FU[t.r][1])}s"><span class="u">${UI(t.r)}</span>`}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>
+    <p class="note">${t.clock?bi('மணியை இடப்புறப் பெட்டியிலும் நிமிடத்தை வலப்புறப் பெட்டியிலும் எழுது.','Hours in the left box, minutes in the right box.'):bi('ஓர் அலகு இல்லையென்றால் அதன் பெட்டியைக் காலியாக விடு அல்லது 0 எழுது.','If a unit is not needed, leave its box empty or type 0.')}</p>`}
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='dec'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/[\s,₹]/g,'');
+      if(!v){say(['உன் விடையை எழுது.','Write your answer.']);inp.focus();return}
+      if(!/^(\d{1,9}(\.\d{0,6})?|\.\d{1,6})$/.test(v)){say(['இலக்கங்களையும் ஒரு தசமப் புள்ளியையும் மட்டும் எழுது.','Type digits and one decimal point only.']);return}onAns(canon(v),inp)}}
+  if(q.k==='two'){const f=box.querySelector('form'),I=[...f.querySelectorAll('input')];
+    I.forEach(b=>b.addEventListener('input',()=>b.classList.remove('no')));
+    f.onsubmit=e=>{e.preventDefault();const a=I[0].value.replace(/\s/g,''),b=I[1].value.replace(/\s/g,'');
+      if([a,b].some(x=>x&&!/^\d{1,4}$/.test(x))){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}
+      if(!a&&!b){say(['உன் விடையை எழுது.','Write your answer.']);I[0].focus();return}
+      if(q.two.clock&&(!a||!b)){say(['மணி, நிமிடம் இரண்டையும் எழுது.','Fill in both the hours and the minutes.']);(a?I[1]:I[0]).focus();return}
+      onAns({a:a?Number(a):0,b:b?Number(b):0},null,()=>I.forEach(x=>x.classList.add('no')))}}
+  return fb}
+const right=(q,v)=>q.k==='dec'?same(v,q.ans):q.k==='two'?eq2(v,q.A):v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${q.k==='dec'?`${q.pre?'₹':''}${q.ans}${q.suf?' '+UI(q.suf):''}`:q.two.clock?`${q.two.h24?pad2(q.A[0]):q.A[0]}:${pad2(q.A[1])}`:`${QI(q.A[0],q.two.l)} ${QI(q.A[1],q.two.r)}`}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el,mark)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');if(mark)mark();const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,6,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! அளவைகள் உனக்கு நன்றாகத் தெரிகின்றன.','Excellent! You know measurement well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el,mark)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no');if(mark)mark()}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board and own example ---------- */
+const SAMPLE=[{a:2,b:35,u:'mcm'},{a:3,b:250,u:'kgg'},{a:1,b:5,u:'mcm'},{a:1,b:500,u:'lml'},{a:2,b:30,u:'hmin'},{a:4,b:75,u:'kmm'},{a:2,b:50,u:'kgg'},{a:1,b:45,u:'hmin'}];
+let bw=null,bi0=0;
+function board(v){bw=worker(g('bwork'),g('bsay'),v);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{let v;if(Math.random()<.5){bi0=(bi0+1)%SAMPLE.length;v=SAMPLE[bi0]}else{const u=pick(['mcm','kgg','lml','kmm','hmin']),f=PR[u].f;v={u,a:ri(1,3),b:f===60?ri(1,11)*5:f===100?ri(1,99):pick([ri(1,19)*50,ri(1,99)*10,ri(1,99)])}}board(v)};
+let ow=null;
+function own(){const u=g('ou').value,p=PR[u],a=g('oa').value.replace(/\s/g,''),b=g('ob').value.replace(/\s/g,'');
+  g('oal').innerHTML=UI(p.B);g('obl').innerHTML=UI(p.S);
+  if(/^[1-3]$/.test(a)&&/^\d{1,3}$/.test(b)&&+b>=1&&+b<p.f){ow=worker(g('e1'),g('e1s'),{u,a:+a,b:+b});g('e1n').disabled=false}
+  else{g('e1').innerHTML='';g('e1s').innerHTML=bi(`இடப்புறப் பெட்டியில் 1 முதல் 3 வரை ஓர் எண்ணையும், வலப்புறப் பெட்டியில் 1 முதல் ${p.f-1} வரை ஓர் எண்ணையும் எழுது.`,`Type a number from 1 to 3 in the left box and a number from 1 to ${p.f-1} in the right box.`);ow=null;g('e1n').disabled=true}}
+['ou','oa','ob'].forEach(id=>g(id).addEventListener('input',own));g('ou').addEventListener('change',own);
+g('e1n').onclick=()=>{if(ow&&ow.next())g('e1n').disabled=true};g('e1r').onclick=()=>{if(ow){ow.reset();g('e1n').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(SAMPLE[0]);own();go(fromHash(),false);
+window.__meas={GEN,WP,diag,right,worker,STEPS,P,same,canon,fm,eq2,ansLine,PR,t12,t24};
+}
+</script>
+</body>
+</html>

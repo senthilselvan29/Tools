@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplication tables lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on multiplication tables (வாய்ப்பாடு) for upper primary students in classes 6 to 8 who are behind. A student moves through eight short steps: multiplication as equal groups, repeated addition and skip counting, arrays and the turn-around rule with times 0 and times 1, the easy tables of 2, 5 and 10, building the tables of 3, 4, 6 and 8 by doubling and adding one more group, the tables of 7 and 9 with the 9s finger trick, tables 11 to 20 by splitting into 10 and the rest, quick recall with an optional count-up timer, and missing factors and word problems. Each step has worked examples, practice with hints and instant feedback that catches adding instead of multiplying and being one group off, then a ten-question check. It looks like a classroom blackboard where any table from 2 to 20 is built line by line with rows of chalk dots, above ruled notebook pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where a table is chanted line by line, above ruled notebook pages
+   PICTURE a table from 2 to 20 built one line at a time, each line drawn as rows of chalk dots, the part past 10 in marigold
+   COLOUR blackboard green, chalk white, marigold accent, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, table picker, lines + dots, spoken line); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:18px;font-weight:600}
+.wp .en{font-weight:400}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+/* table picker and board */
+.pick{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;scroll-snap-type:x proximity}
+.pick button{flex:none;font:800 19px/1 "Baloo Thambi 2",system-ui,sans-serif;min-width:46px;min-height:46px;border-radius:10px;border:1.5px solid #5f7d71;background:transparent;color:var(--chalk);cursor:pointer;scroll-snap-align:start;font-variant-numeric:tabular-nums}
+.pick button[aria-pressed=true]{background:var(--acc);color:#2a1a00;border-color:var(--acc)}
+.pick .pl{flex:none;align-self:center;color:var(--chalk2);font-size:15px;padding-right:4px}
+.bshow{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:10px 22px;margin-top:10px;align-items:start}
+.tlines{list-style:none;margin:0;padding:0;display:grid;gap:1px;font:800 clamp(18px,4.4vw,24px)/1.3 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tlines li{padding:1px 8px;border-radius:6px;color:rgba(243,241,231,.32);white-space:nowrap}
+.tlines li.on{color:#fff}.tlines li.on .p{color:#9ff0c4}
+.tlines li.cur{background:rgba(242,162,12,.22)}
+.bdots{min-height:60px}
+.bcap{font-size:15px;color:var(--chalk2);margin:0 0 8px}
+@media(max-width:600px){.bshow{grid-template-columns:minmax(0,1fr)}.tlines{grid-template-columns:repeat(2,minmax(0,1fr));font-size:18px}.tlines li{padding:1px 4px}}
+/* dots: arrays and groups */
+.arr{display:grid;grid-template-columns:repeat(var(--c),var(--d,12px));gap:var(--g,4px);margin:6px 0}
+.arr i,.grp i{display:block;width:var(--d,12px);height:var(--d,12px);border-radius:50%;background:var(--ink)}
+.arr i.s{background:var(--acc)}
+.board .arr{--d:10px;--g:3px}
+.board .arr i{background:var(--chalk)}.board .arr i.s{background:#ffd27a}
+.board .arr i.nw{animation:drop .35s ease-out both}
+.grps{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.grp{display:grid;grid-template-columns:repeat(var(--c),12px);gap:5px;padding:10px;border:2px solid var(--mar);border-radius:18px}
+.dcap{font-size:15px;color:var(--mut);margin:2px 0 6px}
+.side{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.side>div{display:grid;gap:2px}
+@media(prefers-reduced-motion:reduce){.board .arr i.nw{animation:none}}
+/* times chart */
+.mt{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:32rem;margin:10px 0;font-variant-numeric:tabular-nums}
+.mt b{display:flex;align-items:center;justify-content:center;font:800 15px "Baloo Thambi 2",system-ui,sans-serif;background:var(--p1);border-radius:4px;min-height:32px}
+.mt button{font:700 14px/1 "Baloo Thambi 2",system-ui,sans-serif;min-height:32px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer}
+.mt button.hi{background:var(--acc);border-color:var(--acc);color:#2a1a00}
+.mt button.pr{background:color-mix(in srgb,var(--acc) 40%,var(--paper))}
+.mt.half button.lo{opacity:.2}
+.mtsay{min-height:1.6em;font-weight:700}
+@media(max-width:420px){.mt button{font-size:12px}.mt b{font-size:13px}}
+/* fingers */
+.fing{display:flex;gap:5px;align-items:flex-end;margin:10px 0 4px}
+.fing div{display:grid;justify-items:center;gap:3px}
+.fing span{display:block;width:20px;height:64px;border-radius:10px 10px 4px 4px;background:var(--p3);border:2px solid var(--ink)}
+.fing span.f{height:26px;background:var(--acc)}
+.fing small{font-size:13px;font-weight:700}
+.fing div:nth-child(6){margin-left:14px}
+.fpick{display:flex;gap:5px;flex-wrap:wrap}
+.fpick button{font:800 17px "Baloo Thambi 2",system-ui,sans-serif;min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.fpick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* quick round */
+.qr{border:2px solid var(--acc);border-radius:12px;padding:14px;margin:14px 0;background:var(--paper)}
+.qr h3{color:var(--ink)!important}
+.qrr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qbig{font:800 clamp(34px,8vw,48px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0}
+.tmr{font:700 18px "Baloo Thambi 2",system-ui,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.hard{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 19px "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">வாய்ப்பாடு</span><small>Multiplication tables · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div class="pick" id="bpick" role="group" aria-label="Choose a table"></div>
+    <div class="bshow"><ol class="tlines" id="blines"></ol><div><p class="bcap" id="bcap"></p><div class="bdots" id="bdots"></div></div></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த வரி|Next line"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="ball" data-t="முழு வாய்ப்பாடு|Whole table"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer data-t="ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். மேலே உள்ள கரும்பலகையில் 2 முதல் 20 வரை எந்த வாய்ப்பாட்டையும் வரி வரியாகப் பார்க்கலாம். உள்நுழைவு தேவையில்லை.|One step at a time. Get 5 practice questions right to finish a step. Use the blackboard at the top to see any table from 2 to 20, one line at a time. No login needed."></footer>
+</main>
+
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const rep=(n,t)=>Array(t).fill(n).join(' + ');
+const O1=['','one','two','three','four','five','six','seven','eight','nine','ten'];
+const word=n=>O1[n]||String(n);
+/* "add 3 more 7s", said both ways */
+const more=(n,a)=>[`அதனுடன் ${a} ஐ இன்னும் ${n} முறை கூட்டு.`,n===1?`Then add one more ${a}.`:`Then add ${word(n)} more ${a}s.`];
+
+/* ---------- pictures ---------- */
+const arrH=(r,c,split,nw)=>{let h=`<div class="arr" style="--c:${c}" aria-hidden="true">`;
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++)h+=`<i class="${split&&j>=split?'s':''}${nw&&i===r-1?' nw':''}"></i>`;return h+'</div>'};
+const grpH=(gn,n)=>{let h='<div class="grps" aria-hidden="true">';for(let k=0;k<gn;k++){h+=`<div class="grp" style="--c:${Math.min(n,3)}">`+'<i></i>'.repeat(n)+'</div>'}return h+'</div>'};
+
+/* ---------- how to get each line of a table: [ta,en] ---------- */
+function pat(n,k){const p=n*k;
+  if(k===1)return[`எந்த எண்ணை 1 ஆல் பெருக்கினாலும் அதே எண்தான்: ${p}.`,`Any number times 1 is the same number: ${p}.`];
+  if(k===10)return[`10 ஆல் பெருக்க, ${n} இன் பின்னால் 0 எழுது: ${p}.`,`To multiply by 10, write 0 after ${n}: ${p}.`];
+  switch(n){
+  case 2:return[`${k} இன் இருமடங்கு: ${k} + ${k} = ${p}.`,`Double ${k}: ${k} + ${k} = ${p}.`];
+  case 3:return[`2 × ${k} = ${2*k}. இன்னும் ஒரு ${k}: ${2*k} + ${k} = ${p}.`,`2 × ${k} = ${2*k}. One more ${k}: ${2*k} + ${k} = ${p}.`];
+  case 4:return[`2 × ${k} = ${2*k}. அதன் இருமடங்கு: ${2*k} + ${2*k} = ${p}.`,`2 × ${k} = ${2*k}. Double it: ${2*k} + ${2*k} = ${p}.`];
+  case 5:return[`10 × ${k} = ${10*k}. அதன் பாதி ${p}. 5 வாய்ப்பாடு 0 அல்லது 5 இல் முடியும்.`,`10 × ${k} = ${10*k}. Half of it is ${p}. The 5 table ends in 0 or 5.`];
+  case 6:return[`3 × ${k} = ${3*k}. அதன் இருமடங்கு: ${3*k} + ${3*k} = ${p}.`,`3 × ${k} = ${3*k}. Double it: ${3*k} + ${3*k} = ${p}.`];
+  case 7:return[`5 × ${k} = ${5*k}, 2 × ${k} = ${2*k}. ${5*k} + ${2*k} = ${p}.`,`5 × ${k} = ${5*k} and 2 × ${k} = ${2*k}. ${5*k} + ${2*k} = ${p}.`];
+  case 8:return[`4 × ${k} = ${4*k}. அதன் இருமடங்கு: ${4*k} + ${4*k} = ${p}.`,`4 × ${k} = ${4*k}. Double it: ${4*k} + ${4*k} = ${p}.`];
+  case 9:return[`10 × ${k} = ${10*k}. அதிலிருந்து ${k} ஐக் கழி: ${10*k} − ${k} = ${p}. இலக்கங்களின் கூடுதல் 9.`,`10 × ${k} = ${10*k}. Take away ${k}: ${10*k} − ${k} = ${p}. Its digits add up to 9.`];
+  case 10:return[`${k} இன் பின்னால் 0 எழுது: ${p}.`,`Write 0 after ${k}: ${p}.`];
+  case 11:return[`${k} ஐ இருமுறை எழுது: ${p}.`,`Write ${k} twice: ${p}.`];
+  case 20:return[`10 × ${k} = ${10*k}. அதன் இருமடங்கு ${p}.`,`10 × ${k} = ${10*k}. Double it: ${p}.`];
+  case 19:return[`20 × ${k} = ${20*k}. அதிலிருந்து ${k} ஐக் கழி: ${p}. அல்லது 10 × ${k} = ${10*k}, 9 × ${k} = ${9*k}, ${10*k} + ${9*k} = ${p}.`,`20 × ${k} = ${20*k}. Take away ${k}: ${p}. Or 10 × ${k} = ${10*k} and 9 × ${k} = ${9*k}, so ${10*k} + ${9*k} = ${p}.`];
+  default:return[`${n} = 10 + ${n-10}. 10 × ${k} = ${10*k}, ${n-10} × ${k} = ${(n-10)*k}. ${10*k} + ${(n-10)*k} = ${p}.`,`${n} = 10 + ${n-10}. 10 × ${k} = ${10*k} and ${n-10} × ${k} = ${(n-10)*k}. ${10*k} + ${(n-10)*k} = ${p}.`]}}
+
+/* ---------- what went wrong in a × b, said kindly, or null ---------- */
+function prodDiag(a,b,v){const P=a*b;if(v===P)return null;
+  if(v===a+b)return[`நீ ${a} உடன் ${b} ஐக் கூட்டிவிட்டாய். × என்றால் பெருக்கல்: ஒரே எண்ணைப் பல முறை கூட்டுதல்.`,`You added ${a} and ${b}. × means multiply: adding the same number many times.`];
+  if(b>1&&v===a*(b-1))return[`${v} என்பது ${a} × ${b-1}. இன்னும் ஒரு ${a} ஐக் கூட்டு.`,`${v} is ${a} × ${b-1}. Add one more ${a}.`];
+  if(v===a*(b+1))return[`${v} என்பது ${a} × ${b+1}. ஒரு ${a} அதிகமாகிவிட்டது. ஒரு ${a} ஐக் கழி.`,`${v} is ${a} × ${b+1}. That is one ${a} too many, so take one ${a} away.`];
+  if(a>1&&v===(a-1)*b)return[`${v} என்பது ${a-1} × ${b}. இன்னும் ஒரு ${b} ஐக் கூட்டு.`,`${v} is ${a-1} × ${b}. Add one more ${b}.`];
+  if(v===(a+1)*b)return[`${v} என்பது ${a+1} × ${b}. ஒரு ${b} அதிகமாகிவிட்டது. ஒரு ${b} ஐக் கழி.`,`${v} is ${a+1} × ${b}. That is one ${b} too many, so take one ${b} away.`];
+  const rv=Number(String(P).split('').reverse().join(''));
+  if(P>=10&&v===rv&&String(v).length===String(P).length)return[`இலக்கங்கள் சரி, ஆனால் இடம் மாறிவிட்டன. முதலில் பத்துகள் இலக்கம், பிறகு ஒன்றுகள் இலக்கம்.`,`You have the right digits in the wrong order. Write the tens digit first, then the ones digit.`];
+  if(b>=6&&b<=10){const m=more(b-5,a);return[`தெரிந்த ஒன்றிலிருந்து தொடங்கு: ${a} × 5 = ${a*5}. ${m[0]}`,`Start from one you know: ${a} × 5 = ${a*5}. ${m[1]}`]}
+  if(b>=3&&b<=5){const m=more(b-2,a);return[`தெரிந்த ஒன்றிலிருந்து தொடங்கு: ${a} × 2 = ${a*2}. ${m[0]}`,`Start from one you know: ${a} × 2 = ${a*2}. ${m[1]}`]}
+  return null}
+/* what went wrong in n × ? = P */
+function misDiag(n,P,v){const k=P/n;if(v===k)return null;
+  if(v===P)return[`${P} என்பது பெருக்கற்பலன். ${n} ஐ எந்த எண்ணால் பெருக்கினால் ${P} கிடைக்கும் என்று கண்டுபிடி.`,`${P} is the answer of the multiplication. Find the number that ${n} is multiplied by to make ${P}.`];
+  if(v===P-n)return[`நீ ${P} இலிருந்து ${n} ஐக் கழித்துவிட்டாய். ${n} வாய்ப்பாட்டில் ${P} எங்கே வருகிறது என்று பார்.`,`You took ${n} away from ${P}. Find where ${P} comes in the ${n} table.`];
+  if(v===P+n)return[`நீ ${P} உடன் ${n} ஐக் கூட்டிவிட்டாய். ${n} வாய்ப்பாட்டில் ${P} எங்கே வருகிறது என்று பார்.`,`You added ${n} to ${P}. Find where ${P} comes in the ${n} table.`];
+  if(v===P*n)return[`நீ பெருக்கிவிட்டாய். ${n} × எந்த எண் = ${P} என்று கண்டுபிடி.`,`You multiplied. Find the number that makes ${n} × that number = ${P}.`];
+  if(v>0&&v<=1000){const c=n*v,big=c>P;return[`சரிபார்: ${n} × ${v} = ${c}. இது ${P} ஐ விட ${big?'அதிகம். சிறிய':'குறைவு. பெரிய'} எண்ணை முயல்.`,`Check: ${n} × ${v} = ${c}. That is ${big?'more':'less'} than ${P}, so try a ${big?'smaller':'bigger'} number.`]}
+  return null}
+
+/* ---------- question makers: each returns {k,q,ans,h,w,chk,diag,...} ---------- */
+function factQ(a,b,o){const P=a*b,t=o&&o.tbl||a;
+  return Object.assign({k:'num',ans:P,chk:{t:'mul',a,b},q:['பெருக்கு.','Multiply.'],big:`${a} × ${b} = ?`,h:pat(t,t===a?b:a),
+    w:[`${a} × ${b} = ${P}. ${pat(t,t===a?b:a)[0]}`,`${a} × ${b} = ${P}. ${pat(t,t===a?b:a)[1]}`],diag:v=>prodDiag(a,b,v)},o||{})}
+/* a multiple-choice question: opts are html strings, the first is right */
+function mcQ(q,big,opts,h,w,chk,extra){const o=opts.map((x,j)=>({x,j}));shuf(o);
+  return Object.assign({k:'mc',q,big,o:o.map(z=>z.x),ans:o.findIndex(z=>z.j===0),h,w,chk:Object.assign({t:'mc',right:opts[0]},chk||{})},extra||{})}
+/* the two factors in random order */
+const fq=(n,k,o)=>Math.random()<.5?factQ(n,k,o):factQ(k,n,Object.assign({tbl:n},o||{}));
+
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+const U=(ta,en)=>[v=>inr(v)+' '+ta,v=>inr(v)+' '+en];
+const RS=[v=>'₹'+inr(v),v=>'₹'+inr(v)];
+/* word problems: t 'mul' = find the total (a × b), t 'mis' = find the missing factor (P ÷ n) */
+const WP=[
+()=>{const n=ri(6,12),k=ri(3,9);return{t:'mul',a:k,b:n,u:U('பென்சில்கள்','pencils'),ta:`ஒரு பெட்டியில் ${n} பென்சில்கள் உள்ளன. ${k} பெட்டிகளில் மொத்தம் எத்தனை பென்சில்கள்?`,en:`A box has ${n} pencils. How many pencils are there in ${k} boxes?`}},
+()=>{const r=ri(4,9),c=ri(6,12);return{t:'mul',a:r,b:c,u:U('நாற்காலிகள்','chairs'),ta:`ஒரு அரங்கில் ${r} வரிசைகள் உள்ளன. ஒவ்வொரு வரிசையிலும் ${c} நாற்காலிகள். மொத்தம் எத்தனை நாற்காலிகள்?`,en:`A hall has ${r} rows of chairs with ${c} chairs in each row. How many chairs are there in all?`}},
+()=>{const n=pick(NM),c=ri(11,20),k=ri(2,9);return{t:'mul',a:k,b:c,u:RS,ta:`ஒரு நோட்டுப் புத்தகத்தின் விலை ₹${c}. ${n[0]} ${k} நோட்டுப் புத்தகங்கள் வாங்கினார். மொத்த விலை எவ்வளவு?`,en:`One notebook costs ₹${c}. ${n[1]} buys ${k} notebooks. How much do they cost in all?`}},
+()=>{const k=ri(2,10);return{t:'mul',a:k,b:7,u:U('நாட்கள்','days'),ta:`ஒரு வாரத்தில் 7 நாட்கள். ${k} வாரங்களில் எத்தனை நாட்கள்?`,en:`A week has 7 days. How many days are there in ${k} weeks?`}},
+()=>{const k=ri(2,9);return{t:'mul',a:k,b:12,u:U('வாழைப்பழங்கள்','bananas'),ta:`ஒரு டஜன் என்பது 12. அம்மா ${k} டஜன் வாழைப்பழங்கள் வாங்கினார். மொத்தம் எத்தனை வாழைப்பழங்கள்?`,en:`A dozen is 12. Amma bought ${k} dozen bananas. How many bananas is that?`}},
+()=>{const k=ri(2,9);return{t:'mul',a:k,b:8,u:U('கால்கள்','legs'),ta:`ஒரு சிலந்திக்கு 8 கால்கள். ${k} சிலந்திகளுக்கு மொத்தம் எத்தனை கால்கள்?`,en:`A spider has 8 legs. How many legs do ${k} spiders have?`}},
+()=>{const n=ri(3,9),k=ri(3,10);return{t:'mis',n,P:n*k,u:U('இனிப்புகள்','sweets'),ta:`${n*k} இனிப்புகள் ${n} குழந்தைகளுக்குச் சமமாகப் பிரித்துக் கொடுக்கப்பட்டன. ஒவ்வொருவருக்கும் எத்தனை இனிப்புகள்?`,en:`${n*k} sweets are shared equally among ${n} children. How many sweets does each child get?`}},
+()=>{const n=ri(5,10),k=ri(3,9);return{t:'mis',n,P:n*k,u:U('வரிசைகள்','rows'),ta:`இறைவணக்கக் கூட்டத்தில் ${n*k} மாணவர்கள் ஒவ்வொரு வரிசையிலும் ${n} பேர் என நிற்கின்றனர். எத்தனை வரிசைகள்?`,en:`At the school assembly, ${n*k} students stand in rows of ${n}. How many rows are there?`}},
+()=>{const n=ri(4,9),k=ri(3,10);return{t:'mis',n,P:n*k,u:U('பைகள்','bags'),ta:`${n*k} மாம்பழங்கள் ஒவ்வொரு பையிலும் ${n} என வைக்கப்பட்டன. எத்தனை பைகள் தேவை?`,en:`${n*k} mangoes are packed ${n} to a bag. How many bags are needed?`}},
+()=>{const n=pick(NM),c=ri(5,15),k=ri(2,9);return{t:'mis',n:c,P:c*k,u:U('பயணச்சீட்டுகள்','tickets'),ta:`ஒரு பேருந்துப் பயணச்சீட்டின் விலை ₹${c}. ${n[0]} பயணச்சீட்டுகளுக்கு மொத்தம் ₹${c*k} கொடுத்தார். எத்தனை பயணச்சீட்டுகள் வாங்கினார்?`,en:`A bus ticket costs ₹${c}. ${n[1]} paid ₹${c*k} for tickets. How many tickets did ${n[1]} buy?`}}];
+
+const HARD=[[6,7],[6,8],[7,8],[7,7],[8,8],[6,9],[7,9],[8,9],[6,6],[4,7],[4,8],[3,7],[3,8],[3,9],[4,9],[4,6]];
+
+const GEN=[
+/* 1 equal groups, repeated addition, skip counting */
+()=>{const r=Math.random();
+  if(r<.35){const gn=ri(2,6),n=ri(2,6),P=gn*n;
+    return{k:'num',ans:P,chk:{t:'mul',a:gn,b:n},q:['மொத்தம் எத்தனை புள்ளிகள்?','How many dots are there in all?'],big:grpH(gn,n)+`<p class="dcap">${bi(`${gn} குழுக்கள், ஒவ்வொன்றிலும் ${n}`,`${gn} groups with ${n} in each`)}</p>`,
+     h:[`ஒவ்வொரு குழுவிலும் ${n}. ${n} ஐ ${gn} முறை கூட்டு, அல்லது ${n}, ${n}+${n}… என்று தாவி எண்ணு.`,`Each group has ${n}. Add ${n}, ${gn} times, or skip count in ${n}s.`],
+     w:[`${rep(n,gn)} = ${P}. ${gn} × ${n} = ${P}`,`${rep(n,gn)} = ${P}. ${gn} × ${n} = ${P}`],
+     diag:v=>v===gn+n?[`நீ குழுக்களின் எண்ணிக்கையையும் ஒரு குழுவில் உள்ளதையும் கூட்டிவிட்டாய். ஒவ்வொரு குழுவிலும் உள்ள ${n} ஐ ${gn} முறை கூட்டு.`,`You added the number of groups and the number in one group. Add the ${n} in each group, ${gn} times.`]:prodDiag(n,gn,v)}}
+  if(r<.6){const n=ri(2,9),t=ri(3,7),P=n*t;
+    return{k:'num',ans:t,chk:{t:'mis',n,P},q:[`${n} எத்தனை முறை கூட்டப்பட்டுள்ளது?`,`How many times is ${n} added?`],big:`${rep(n,t)} = ? × ${n}`,
+     h:[`ஒவ்வொரு ${n} ஐயும் விரலால் தொட்டு எண்ணு.`,`Touch each ${n} with your finger and count.`],
+     w:[`${n} ஐ ${t} முறை கூட்டினோம்: ${t} × ${n} = ${P}`,`${n} is added ${t} times: ${t} × ${n} = ${P}`],
+     diag:v=>v===n?[`${n} என்பது கூட்டப்படும் எண். அது எத்தனை முறை வருகிறது என்று எண்ணு.`,`${n} is the number being added. Count how many times it appears.`]:v===P?[`${P} என்பது மொத்தம். கேள்வி: எத்தனை ${n} கள்?`,`${P} is the total. The question asks how many ${n}s.`]:[`${n} களை மீண்டும் ஒவ்வொன்றாக எண்ணு.`,`Count the ${n}s again, one by one.`]}}
+  if(r<.85){const n=ri(2,10),m=ri(1,5),s=[n*m,n*(m+1),n*(m+2)],P=n*(m+3);
+    return{k:'num',ans:P,chk:{t:'mul',a:n,b:m+3},q:[`${n} களாகத் தாவி எண்ணு. அடுத்த எண் எது?`,`Skip count in ${n}s. What comes next?`],big:`${s.join(', ')}, ?`,
+     h:[`ஒவ்வொரு எண்ணுக்கும் ${n} கூட்டினால் அடுத்த எண் வரும்.`,`Add ${n} to each number to get the next one.`],
+     w:[`${s[2]} + ${n} = ${P}. இது ${n} × ${m+3}.`,`${s[2]} + ${n} = ${P}. That is ${n} × ${m+3}.`],
+     diag:v=>v===s[2]+1?[`நீ 1 ஐக் கூட்டிவிட்டாய். ஒவ்வொரு முறையும் ${n} ஐக் கூட்ட வேண்டும்.`,`You added 1. Each time you add ${n}.`]:[`${s[2]} உடன் ${n} ஐக் கூட்டு.`,`Add ${n} to ${s[2]}.`]}}
+  const gn=ri(3,5);let n;do{n=ri(2,9)}while(n===gn);
+  return mcQ([`"${gn} குழுக்கள், ஒவ்வொன்றிலும் ${n}" என்பதற்குச் சமமானது எது?`,`Which is the same as "${gn} groups of ${n}"?`],grpH(gn,n),
+   [rep(n,gn),rep(n,gn-1),rep(n,gn+1),`${gn} + ${n}`],[`ஒவ்வொரு குழுவும் ஒரு ${n}. குழுக்களை எண்ணு.`,`Each group is one ${n}. Count the groups.`],
+   [`${gn} குழுக்கள் = ${gn} முறை ${n}: ${rep(n,gn)} = ${gn*n}`,`${gn} groups = ${n} added ${gn} times: ${rep(n,gn)} = ${gn*n}`],{val:gn*n},{one:true,num:true})},
+/* 2 arrays, turn-around, 0 and 1 */
+()=>{const r=Math.random();
+  if(r<.3){const ro=ri(2,6),c=ri(2,9),P=ro*c;
+    return{k:'num',ans:P,chk:{t:'mul',a:ro,b:c},q:['மொத்தம் எத்தனை புள்ளிகள்? வரிசைகள் × நிரல்கள்.','How many dots in all? Rows × columns.'],big:arrH(ro,c)+`<p class="dcap">${bi(`${ro} வரிசைகள், ஒவ்வொரு வரிசையிலும் ${c}`,`${ro} rows with ${c} in each row`)}</p>`,
+     h:[`ஒரு வரிசையில் ${c} புள்ளிகள். ${ro} வரிசைகள்: ${ro} × ${c}.`,`One row has ${c} dots. There are ${ro} rows: ${ro} × ${c}.`],
+     w:[`${ro} × ${c} = ${rep(c,ro)} = ${P}`,`${ro} × ${c} = ${rep(c,ro)} = ${P}`],
+     diag:v=>v===ro+c?[`நீ வரிசைகளையும் நிரல்களையும் கூட்டிவிட்டாய். ஒவ்வொரு வரிசையிலும் உள்ள ${c} ஐ ${ro} முறை கூட்டு.`,`You added the rows and the columns. Add the ${c} in each row, ${ro} times.`]:prodDiag(c,ro,v)}}
+  if(r<.55){let a,b;do{a=ri(3,9);b=ri(3,12)}while(a===b);const P=a*b;
+    return{k:'num',ans:P,chk:{t:'mul',a:b,b:a},q:['முதல் வரியைப் பயன்படுத்து. மீண்டும் பெருக்கத் தேவையில்லை.','Use the first line. You do not need to multiply again.'],big:`${a} × ${b} = ${P}<br>${b} × ${a} = ?`,
+     h:['இரண்டு எண்களை இடம் மாற்றிப் பெருக்கினாலும் விடை மாறாது. வரிசை அமைப்பைத் திருப்பிப் பார்ப்பது போல.','Swapping the two numbers does not change the answer. It is like turning an array round.'],
+     w:[`${b} × ${a} = ${a} × ${b} = ${P}`,`${b} × ${a} = ${a} × ${b} = ${P}`],
+     diag:v=>[`எண்களை இடம் மாற்றினால் விடை மாறாது. முதல் வரியின் விடையைப் பார்.`,`Swapping the numbers does not change the answer. Look at the answer in the first line.`]}}
+  if(r<.72){let a,b;do{a=ri(2,9);b=ri(2,12)}while(a===b);
+    return{k:'num',ans:a,chk:{t:'mis',n:b,P:a*b},q:['விடுபட்ட எண்ணை எழுது.','Write the missing number.'],big:`${a} × ${b} = ${b} × ?`,
+     h:['இரண்டு பக்கமும் ஒரே எண்கள், இடம் மட்டும் மாறியுள்ளது.','Both sides use the same two numbers. Only their places have changed.'],
+     w:[`${a} × ${b} = ${b} × ${a} = ${a*b}`,`${a} × ${b} = ${b} × ${a} = ${a*b}`],
+     diag:v=>v===b?[`${b} ஏற்கெனவே வலப்பக்கம் உள்ளது. மற்ற எண் எது?`,`${b} is already on the right side. What is the other number?`]:v===a*b?[`பெருக்கத் தேவையில்லை. எண்கள் இடம் மாறுகின்றன, அவ்வளவுதான்.`,`No need to multiply. The numbers just swap places.`]:[`இடப்பக்கம் உள்ள இரண்டு எண்களைப் பார். வலப்பக்கம் ஒன்று விடுபட்டுள்ளது.`,`Look at the two numbers on the left. One of them is missing on the right.`]}}
+  const n=ri(2,250),f=pick(['n1','1n','n0','0n']),zero=f.includes('0'),ans=zero?0:n,[x,y]=f==='n1'?[n,1]:f==='1n'?[1,n]:f==='n0'?[n,0]:[0,n];
+  return{k:'num',ans,chk:{t:'mul',a:x,b:y},q:['பெருக்கு.','Multiply.'],big:`${x} × ${y} = ?`,
+   h:zero?['0 குழுக்களில் எதுவும் இல்லை; 0 ஐ எத்தனை முறை கூட்டினாலும் 0. எந்த எண் × 0 = 0.','Zero groups hold nothing, and adding 0 again and again is still 0. Any number × 0 = 0.']:['1 குழுவில் அந்த எண் மட்டுமே உள்ளது. எந்த எண் × 1 = அதே எண்.','One group holds just that number. Any number × 1 = the same number.'],
+   w:[`${x} × ${y} = ${ans}`,`${x} × ${y} = ${ans}`],
+   diag:v=>zero?[`0 ஆல் பெருக்கினால் விடை எப்போதும் 0.`,`Multiplying by 0 always gives 0.`]:[`1 ஆல் பெருக்கினால் எண் மாறாது.`,`Multiplying by 1 leaves the number the same.`]}},
+/* 3 tables of 2, 5 and 10 */
+()=>{const n=pick([2,5,10]);
+  if(Math.random()<.22){const k=ri(2,10),R=n*k;const c=[R-1,R+1,R+3,R-3,R+2,R-2,R+4,R+7].filter(x=>x>0&&x%n!==0&&x!==R);const o=[R,...shuf([...new Set(c)]).slice(0,3)];
+    return mcQ([`${n} வாய்ப்பாட்டில் வரும் எண் எது?`,`Which number is in the ${n} table?`],'',o.map(String),
+      n===2?['2 வாய்ப்பாட்டு எண்கள் இரட்டை எண்கள்: 0, 2, 4, 6 அல்லது 8 இல் முடியும்.','Numbers in the 2 table are even: they end in 0, 2, 4, 6 or 8.']:n===5?['5 வாய்ப்பாட்டு எண்கள் 0 அல்லது 5 இல் முடியும்.','Numbers in the 5 table end in 0 or 5.']:['10 வாய்ப்பாட்டு எண்கள் 0 இல் முடியும்.','Numbers in the 10 table end in 0.'],
+      [`${n} × ${k} = ${R}`,`${n} × ${k} = ${R}`],{n,val:R},{two:true,num:true})}
+  return fq(n,ri(1,10))},
+/* 4 tables of 3, 4, 6 and 8 from one you know */
+()=>{const n=pick([3,4,6,8]),k=ri(2,10),P=n*k;
+  if(Math.random()<.4){const base=n===3?2:n/2,kn=base*k,dbl=n!==3;
+    return{k:'num',ans:P,chk:{t:'mul',a:n,b:k},q:dbl?['இருமடங்காக்கு.','Double it.']:['இன்னும் ஒரு குழுவைக் கூட்டு.','Add one more group.'],big:`${base} × ${k} = ${kn}<br>${n} × ${k} = ?`,
+     h:dbl?[`${n} என்பது ${base} இன் இருமடங்கு. எனவே ${n} × ${k} என்பது ${kn} இன் இருமடங்கு: ${kn} + ${kn}.`,`${n} is double ${base}. So ${n} × ${k} is double ${kn}: ${kn} + ${kn}.`]:[`3 என்பது 2 + 1. எனவே 3 × ${k} = 2 × ${k} + ஒரு ${k} = ${kn} + ${k}.`,`3 is 2 + 1. So 3 × ${k} = 2 × ${k} + one more ${k} = ${kn} + ${k}.`],
+     w:dbl?[`${kn} + ${kn} = ${P}. எனவே ${n} × ${k} = ${P}`,`${kn} + ${kn} = ${P}. So ${n} × ${k} = ${P}`]:[`${kn} + ${k} = ${P}. எனவே 3 × ${k} = ${P}`,`${kn} + ${k} = ${P}. So 3 × ${k} = ${P}`],
+     diag:v=>v===kn?(dbl?[`இது ${base} × ${k}. இப்போது அதை இருமடங்காக்கு: ${kn} + ${kn}.`,`That is ${base} × ${k}. Now double it: ${kn} + ${kn}.`]:[`இது 2 × ${k}. இப்போது இன்னும் ஒரு ${k} ஐக் கூட்டு.`,`That is 2 × ${k}. Now add one more ${k}.`])
+       :(!dbl&&v===kn*2)?[`நீ இருமடங்காக்கிவிட்டாய். 3 × ${k} க்கு ஒரு ${k} மட்டும் கூட்டினால் போதும்.`,`You doubled it. For 3 × ${k} you only add one more ${k}.`]
+       :(dbl&&v===kn+2)?[`நீ 2 ஐக் கூட்டிவிட்டாய். இருமடங்கு என்றால் அதே எண்ணை மீண்டும் கூட்டு: ${kn} + ${kn}.`,`You added 2. Double means add the same number again: ${kn} + ${kn}.`]:prodDiag(n,k,v)}}
+  return fq(n,k)},
+/* 5 tables of 7 and 9, finger trick */
+()=>{const r=Math.random(),k=ri(1,10);
+  if(r<.2){const P=9*k,L=k-1,R=10-k;
+    return{k:'num',ans:P,chk:{t:'mul',a:9,b:k},q:['விரல் உத்தி.','The finger trick.'],big:`<span style="font-size:.7em">${bi(`${k} ஆவது விரலை மடக்கு. இடப்புறம் ${L} விரல்கள், வலப்புறம் ${R} விரல்கள்.`,`Fold finger ${k}. ${L} fingers on the left, ${R} on the right.`)}</span>9 × ${k} = ?`,
+     h:['இடப்புற விரல்கள் = பத்துகள் இலக்கம், வலப்புற விரல்கள் = ஒன்றுகள் இலக்கம்.','The fingers on the left give the tens digit and the fingers on the right give the ones digit.'],
+     w:[`${L} பத்துகள், ${R} ஒன்றுகள்: 9 × ${k} = ${P}`,`${L} tens and ${R} ones: 9 × ${k} = ${P}`],
+     diag:v=>(L>0&&R>0&&v===R*10+L)?['இடம் மாறிவிட்டது. இடப்புற விரல்கள் பத்துகள், வலப்புற விரல்கள் ஒன்றுகள்.','They are the wrong way round. Left fingers are the tens, right fingers are the ones.']:prodDiag(9,k,v)}}
+  if(r<.35){const kk=ri(2,10),P=9*kk;
+    return{k:'num',ans:P,chk:{t:'mul',a:9,b:kk},q:['10 வாய்ப்பாட்டைப் பயன்படுத்து.','Use the 10 table.'],big:`9 × ${kk} = ${10*kk} − ${kk} = ?`,
+     h:[`9 என்பது 10 ஐ விட 1 குறைவு. எனவே 10 × ${kk} இலிருந்து ஒரு ${kk} ஐக் கழி.`,`9 is 1 less than 10. So take one ${kk} away from 10 × ${kk}.`],
+     w:[`${10*kk} − ${kk} = ${P}`,`${10*kk} − ${kk} = ${P}`],diag:v=>prodDiag(9,kk,v)}}
+  return fq(r<.7?9:7,k)},
+/* 6 tables 11 to 20 */
+()=>{const r=Math.random();
+  if(r<.2)return fq(11,ri(1,9));
+  const n=ri(12,20),k=ri(2,10),P=n*k,o=n-10;
+  if(r<.5&&n<20)return{k:'num',ans:o*k,chk:{t:'mul',a:o,b:k},q:['விடுபட்ட பகுதியைக் கண்டுபிடி.','Find the missing part.'],big:`${n} × ${k} = 10 × ${k} + ${o} × ${k}<br>= ${10*k} + ?`,
+    h:[`விடுபட்ட பகுதி ${o} × ${k}.`,`The missing part is ${o} × ${k}.`],
+    w:[`${o} × ${k} = ${o*k}. எனவே ${n} × ${k} = ${10*k} + ${o*k} = ${P}`,`${o} × ${k} = ${o*k}. So ${n} × ${k} = ${10*k} + ${o*k} = ${P}`],
+    diag:v=>v===o?[`${o} ஐயும் ${k} ஆல் பெருக்க வேண்டும்: ${o} × ${k}.`,`${o} must be multiplied by ${k} too: ${o} × ${k}.`]:v===P?[`அது முழு விடை. இங்கே கேட்பது ${o} × ${k} என்ற பகுதி மட்டுமே.`,`That is the whole answer. Here you only need the part ${o} × ${k}.`]:prodDiag(o,k,v)};
+  return fq(n,k,{diag:v=>v===10*k+o?[`நீ ${o} ஐ ${k} ஆல் பெருக்க மறந்துவிட்டாய். ${n} = 10 + ${o}; இரண்டையும் ${k} ஆல் பெருக்கு.`,`You forgot to multiply ${o} by ${k}. ${n} = 10 + ${o}, and both parts are multiplied by ${k}.`]
+    :(v===10+o*k&&k!==1)?[`10 ஐயும் ${k} ஆல் பெருக்க வேண்டும்: 10 × ${k} = ${10*k}.`,`The 10 must be multiplied by ${k} too: 10 × ${k} = ${10*k}.`]
+    :(v===10*k&&o>0)?[`${o} × ${k} பகுதியைச் சேர்க்க மறந்துவிட்டாய்.`,`You left out the part ${o} × ${k}.`]:prodDiag(n,k,v)})},
+/* 7 quick recall, the hard facts more often */
+()=>{let a,b;if(Math.random()<.55)[a,b]=pick(HARD);else{a=ri(2,10);b=ri(2,10)}
+  if(Math.random()<.5)[a,b]=[b,a];
+  return factQ(a,b,{q:['விரைவாகச் சொல். தெரியவில்லை என்றால் தெரிந்த ஒன்றிலிருந்து தொடங்கு.','Say it quickly. If you do not know it, start from one you know.'],tbl:Math.max(a,b)})},
+/* 8 missing factors and word problems */
+()=>{const r=Math.random();
+  if(r<.6){const n=ri(2,10),k=ri(2,10),P=n*k,f=r<.25?'a':r<.45?'b':'d';
+    const big=f==='a'?`${n} × ? = ${P}`:f==='b'?`? × ${n} = ${P}`:`${P} ÷ ${n} = ?`;
+    return{k:'num',ans:k,chk:{t:'mis',n,P},q:f==='d'?['வகு. பெருக்கலைப் பயன்படுத்து.','Divide. Use multiplication.']:['விடுபட்ட எண்ணைக் கண்டுபிடி.','Find the missing number.'],big,
+     h:[`${n} வாய்ப்பாட்டை ${P} வரும் வரை சொல்: ${n}, ${2*n}, ${3*n}, … எத்தனையாவது வரியில் ${P} வருகிறது?`,`Say the ${n} table until you reach ${P}: ${n}, ${2*n}, ${3*n}, … Which line gives ${P}?`],
+     w:[`${n} × ${k} = ${P}, எனவே விடை ${k}.${f==='d'?` ${P} ÷ ${n} = ${k}.`:''}`,`${n} × ${k} = ${P}, so the answer is ${k}.${f==='d'?` ${P} ÷ ${n} = ${k}.`:''}`],diag:v=>misDiag(n,P,v)}}
+  const p=pick(WP)();
+  if(p.t==='mul'){const P=p.a*p.b;
+    return{k:'num',ans:P,chk:{t:'mul',a:p.a,b:p.b},wp:true,q:['கணக்கைப் படித்து விடையை எண்களாக எழுது.','Read the problem and type the answer in digits.'],big:`<div class="wp">${bi(p.ta,p.en)}</div>`,
+     h:['"ஒவ்வொன்றிலும்", "ஒரு…க்கு", "மொத்தம் எத்தனை" என்ற சொற்கள் பெருக்கலைக் குறிக்கும். ஒன்றில் உள்ளதை எண்ணிக்கையால் பெருக்கு.','Words like "each", "in every" and "how many in all" tell you to multiply. Multiply the amount in one by how many there are.'],
+     w:[`${p.a} × ${p.b} = ${P}. விடை: ${p.u[0](P)}`,`${p.a} × ${p.b} = ${P}. Answer: ${p.u[1](P)}`],
+     diag:v=>v===p.a+p.b?['நீ கூட்டிவிட்டாய். ஒரே அளவுள்ள பல குழுக்கள் உள்ளன, எனவே பெருக்கு.','You added. There are many equal groups, so multiply.']:prodDiag(p.b,p.a,v)}}
+  const k=p.P/p.n;
+  return{k:'num',ans:k,chk:{t:'mis',n:p.n,P:p.P},wp:true,q:['கணக்கைப் படித்து விடையை எண்களாக எழுது.','Read the problem and type the answer in digits.'],big:`<div class="wp">${bi(p.ta,p.en)}</div>`,
+   h:[`மொத்தம் ${p.P}, ஒவ்வொன்றிலும் ${p.n} என்று தெரியும். ${p.n} × ? = ${p.P} என்று எழுது. ${p.n} வாய்ப்பாட்டில் ${p.P} ஐத் தேடு.`,`You know the total ${p.P} and ${p.n} in each. Write ${p.n} × ? = ${p.P} and look for ${p.P} in the ${p.n} table.`],
+   w:[`${p.n} × ${k} = ${p.P}, அதாவது ${p.P} ÷ ${p.n} = ${k}. விடை: ${p.u[0](k)}`,`${p.n} × ${k} = ${p.P}, so ${p.P} ÷ ${p.n} = ${k}. Answer: ${p.u[1](k)}`],diag:v=>misDiag(p.n,p.P,v)}}
+];
+
+/* ---------- steps content ---------- */
+const lineList=(n,from,to)=>{const a=[];for(let k=from;k<=to;k++)a.push(n*k);return a.join(', ')};
+const STEPS=[
+{t:['சம குழுக்களும் மீண்டும் மீண்டும் கூட்டலும்','Equal groups and repeated addition'],chip:['சம குழுக்கள்','Equal groups'],
+ idea:['பெருக்கல் என்பது ஒரே எண்ணை மீண்டும் மீண்டும் கூட்டுவதற்கான சுருக்க வழி. 4 குழுக்கள், ஒவ்வொன்றிலும் 3 என்றால் 3 + 3 + 3 + 3 = 12. இதை 4 × 3 = 12 என்று எழுதுகிறோம்.','Multiplication is a short way to add the same number again and again. 4 groups with 3 in each is 3 + 3 + 3 + 3 = 12. We write it as 4 × 3 = 12.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>${grpH(4,3)}<p class="dcap">${bi('4 குழுக்கள், ஒவ்வொன்றிலும் 3','4 groups with 3 in each')}</p>
+ <p class="eq">3 + 3 + 3 + 3 = 12 &nbsp;→&nbsp; 4 × 3 = 12</p>
+ <p>${bi('3 களாகத் தாவி எண்ணு: 3, 6, 9, 12. கடைசியாகச் சொல்லும் எண்தான் விடை. × என்ற குறியை "பெருக்கல்" அல்லது "முறை" என்று படி.','Skip count in 3s: 3, 6, 9, 12. The last number you say is the answer. Read the sign × as "times".')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3>
+ <p class="eq">5 + 5 + 5 + 5 + 5 + 5 = 6 × 5 = 30</p>
+ <p>${bi('5 ஆறு முறை கூட்டப்பட்டுள்ளது. 5 களாக எண்ணு: 5, 10, 15, 20, 25, 30.','5 is added six times. Count in 5s: 5, 10, 15, 20, 25, 30.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 6 × 5 என்பது 6 + 5 = 11 அல்ல. ஆறு ஐந்துகள் = 30.','<span class="mk">Careful:</span> 6 × 5 is not 6 + 5 = 11. Six fives make 30.')}</p>`},
+{t:['வரிசை அமைப்பும் இடம் மாற்றுதலும்','Arrays and the turn-around rule'],chip:['இடம் மாற்று','Turn-around'],
+ idea:['பொருள்களை வரிசைகளாகவும் நிரல்களாகவும் அடுக்கினால், மொத்தம் = வரிசைகள் × நிரல்கள். படத்தைத் திருப்பினால் எண்ணிக்கை மாறாது: 3 × 7 = 7 × 3 (பரிமாற்றுப் பண்பு). எனவே ஒரு வாய்ப்பாட்டைத் தெரிந்தால், அதன் இடம் மாற்றிய கணக்கும் தெரியும்.','When things are set out in rows and columns, total = rows × columns. Turning the picture round does not change the count: 3 × 7 = 7 × 3. So when you know one fact, you also know its turn-around.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <div class="side"><div>${arrH(3,7)}<p class="dcap">${bi('3 வரிசைகள், ஒவ்வொன்றிலும் 7: 3 × 7 = 21','3 rows of 7: 3 × 7 = 21')}</p></div><div>${arrH(7,3)}<p class="dcap">${bi('7 வரிசைகள், ஒவ்வொன்றிலும் 3: 7 × 3 = 21','7 rows of 3: 7 × 3 = 21')}</p></div></div>
+ <p>${bi('இரண்டும் ஒரே 21 புள்ளிகள், ஒரு படம் திருப்பப்பட்டுள்ளது.','Both are the same 21 dots. One picture is just turned round.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: பெருக்கல் அட்டவணை','Example 2: the times chart')}</h3>
+ <p>${bi('ஒரு கட்டத்தைத் தொடு. அதன் இடம் மாற்றிய இணையும் ஒளிரும்.','Tap a box. Its turn-around partner lights up too.')}</p>
+ <div class="mt" id="mt"></div><p class="mtsay" id="mts" aria-live="polite"></p>
+ <div class="pb"><button class="btn" id="mth" aria-pressed="false">${bi('இடம் மாற்றியவற்றை மறை','Hide the turn-arounds',1)}</button></div>
+ <p>${bi('அட்டவணையில் 100 கணக்குகள் உள்ளன. இடம் மாற்றியவற்றை நீக்கினால் 55 மட்டுமே. அவற்றிலும் 1, 2, 5, 10 வாய்ப்பாடுகள் எளிதானவை.','The chart has 100 facts. Take away the turn-arounds and only 55 are left. Many of those are in the easy tables of 1, 2, 5 and 10.')}</p>
+ <div class="trick"><b>${bi('0 உம் 1 உம்','Times 0 and times 1',1)}</b>
+ <p class="eq">8 × 1 = 8 &nbsp; 1 × 235 = 235</p><p class="eq">8 × 0 = 0 &nbsp; 0 × 235 = 0</p>
+ <p>${bi('ஒரு குழுவில் அந்த எண் மட்டுமே உள்ளது. பூஜ்ஜியக் குழுக்களில் எதுவும் இல்லை.','One group holds just that number. Zero groups hold nothing.')}</p></div>`},
+{t:['2, 5, 10 வாய்ப்பாடுகள்','Tables of 2, 5 and 10'],chip:['2, 5, 10','2, 5, 10'],
+ idea:['இவை எளிய வாய்ப்பாடுகள். 2 ஆல் பெருக்க, இருமடங்காக்கு. 10 ஆல் பெருக்க, பின்னால் 0 எழுது. 5 ஆல் பெருக்க, 10 வாய்ப்பாட்டு விடையின் பாதி.','These are the easy tables. To multiply by 2, double. To multiply by 10, write 0 at the end. To multiply by 5, take half of the 10 table answer.'],
+ ex:()=>`<table class="tbl"><thead><tr><th></th><th>× 2</th><th>× 5</th><th>× 10</th></tr></thead><tbody>
+ ${Array.from({length:10},(_,i)=>`<tr><td class="n">${i+1}</td><td class="n">${2*(i+1)}</td><td class="n">${5*(i+1)}</td><td class="n">${10*(i+1)}</td></tr>`).join('')}</tbody></table>
+ <div class="trick"><b>${bi('2: இருமடங்கு','2: double',1)}</b><p class="eq">2 × 8 = 8 + 8 = 16</p><p>${bi('2 வாய்ப்பாட்டு எண்கள் இரட்டை எண்கள்: 0, 2, 4, 6, 8 இல் முடியும்.','The 2 table gives even numbers: they end in 0, 2, 4, 6 or 8.')}</p></div>
+ <div class="trick"><b>${bi('10: பின்னால் 0','10: put a 0 at the end',1)}</b><p class="eq">10 × 7 = 70</p></div>
+ <div class="trick"><b>${bi('5: 10 இன் பாதி','5: half of 10',1)}</b><p class="eq">5 × 8 → 10 × 8 = 80 → ${bi('பாதி','half',1)} = 40</p><p>${bi('5 வாய்ப்பாடு எப்போதும் 0 அல்லது 5 இல் முடியும். கடிகார முள் 5, 10, 15 நிமிடங்களாக நகர்வதைப் போல.','The 5 table always ends in 0 or 5, like the minutes on a clock: 5, 10, 15, 20.')}</p></div>`},
+{t:['தெரிந்த வாய்ப்பாட்டிலிருந்து புதிய வாய்ப்பாடு','Build a table from one you know'],chip:['3, 4, 6, 8','3, 4, 6, 8'],
+ idea:['புதிய வாய்ப்பாட்டைத் தெரிந்த ஒன்றிலிருந்து உருவாக்கலாம். 4 = 2 இன் இருமடங்கு, 8 = 4 இன் இருமடங்கு, 6 = 3 இன் இருமடங்கு. 3 = 2 வாய்ப்பாடு + இன்னும் ஒரு குழு.','You can build a new table from one you know. 4 is double 2, 8 is double 4, and 6 is double 3. 3 is the 2 table plus one more group.'],
+ ex:()=>`<table class="tbl"><thead><tr><th>${bi('கணக்கு','Fact')}</th><th>${bi('தெரிந்தது','Start from')}</th><th>${bi('பிறகு','Then')}</th><th>${bi('விடை','Answer')}</th></tr></thead><tbody>
+ <tr><td><b>4 × 7</b></td><td>2 × 7 = 14</td><td>${bi('இருமடங்கு','double',1)}: 14 + 14</td><td class="n">28</td></tr>
+ <tr><td><b>8 × 7</b></td><td>4 × 7 = 28</td><td>${bi('இருமடங்கு','double',1)}: 28 + 28</td><td class="n">56</td></tr>
+ <tr><td><b>3 × 7</b></td><td>2 × 7 = 14</td><td>${bi('ஒரு 7 கூட்டு','add one 7',1)}: 14 + 7</td><td class="n">21</td></tr>
+ <tr><td><b>6 × 7</b></td><td>3 × 7 = 21</td><td>${bi('இருமடங்கு','double',1)}: 21 + 21</td><td class="n">42</td></tr></tbody></table>
+ <div class="trick"><b>${bi('5 இலிருந்து எண்ணு','Count on from 5',1)}</b><p class="eq">6 × 8 = 5 × 8 + 8 = 40 + 8 = 48</p><p>${bi('மறந்துவிட்டால், அருகில் உள்ள தெரிந்த கணக்கிலிருந்து ஒரு குழுவைக் கூட்டு அல்லது கழி.','If you forget a fact, start from a nearby fact you know and add or take away one group.')}</p></div>
+ <p>${bi('மேலே உள்ள கரும்பலகையில் 3, 4, 6, 8 ஐத் தேர்ந்தெடுத்து ஒவ்வொரு வரியும் எப்படி வருகிறது என்று பார்.','Pick 3, 4, 6 or 8 on the blackboard at the top and see how each line is built.')}</p>`},
+{t:['7, 9 வாய்ப்பாடுகளும் விரல் உத்தியும்','Tables of 7 and 9, and the finger trick'],chip:['7, 9','7 and 9'],
+ idea:['9 என்பது 10 ஐ விட 1 குறைவு: 9 × 6 = 60 − 6 = 54. 9 வாய்ப்பாட்டில் இலக்கங்களின் கூடுதல் எப்போதும் 9. 7 = 5 + 2: 7 × 6 = 30 + 12 = 42.','9 is 1 less than 10: 9 × 6 = 60 − 6 = 54. In the 9 table the digits always add up to 9. 7 is 5 + 2: 7 × 6 = 30 + 12 = 42.'],
+ ex:()=>`<h3>${bi('9 வாய்ப்பாட்டின் அமைப்பு','The pattern in the 9 table')}</h3><p class="eq">${lineList(9,1,10)}</p>
+ <p>${bi('பத்துகள் இலக்கம் 0, 1, 2… என்று ஏறுகிறது; ஒன்றுகள் இலக்கம் 9, 8, 7… என்று இறங்குகிறது. 5 + 4 = 9, 7 + 2 = 9.','The tens digit goes up 0, 1, 2…, the ones digit comes down 9, 8, 7…, and they always add up to 9: 5 + 4 = 9, 7 + 2 = 9.')}</p>
+ <h3>${bi('விரல் உத்தி: 9 × 1 முதல் 9 × 10 வரை','The finger trick: 9 × 1 to 9 × 10')}</h3>
+ <p>${bi('10 விரல்களையும் நீட்டு. 9 × 4 க்கு 4 ஆவது விரலை மடக்கு. இடப்புறம் 3 விரல்கள் = 3 பத்துகள், வலப்புறம் 6 விரல்கள் = 6 ஒன்றுகள். விடை 36. ஒரு எண்ணைத் தொட்டுப் பார்.','Hold up all 10 fingers. For 9 × 4, fold finger 4. The 3 fingers on the left are 3 tens and the 6 on the right are 6 ones. The answer is 36. Tap a number to try.')}</p>
+ <div class="fpick" id="fpk" role="group" aria-label="Times 9"></div><div class="fing" id="fg" aria-hidden="true"></div><p class="eq" id="fgs" aria-live="polite"></p>
+ <h3>${bi('7 வாய்ப்பாடு: 5 + 2','The 7 table: 5 + 2')}</h3><p class="eq">${lineList(7,1,10)}</p>
+ <p class="eq">7 × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56</p>
+ <p>${bi('நினைவில் வைக்க: 5, 6, 7, 8 → 56 = 7 × 8.','To remember: 5, 6, 7, 8 → 56 = 7 × 8.')}</p>`},
+{t:['11 முதல் 20 வரை வாய்ப்பாடுகள்','Tables 11 to 20'],chip:['11–20','11–20'],
+ idea:['பெரிய எண்ணை 10 ஆகவும் மீதியாகவும் பிரி. 14 × 6 = 10 × 6 + 4 × 6 = 60 + 24 = 84. உனக்குத் தெரிந்த 10 வாய்ப்பாடும் சிறிய வாய்ப்பாடும் போதும்.','Split the big number into 10 and the rest. 14 × 6 = 10 × 6 + 4 × 6 = 60 + 24 = 84. The 10 table and a small table you know are all you need.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 14 × 6','Example 1: 14 × 6')}</h3>${arrH(6,14,10)}<p class="dcap">${bi('6 வரிசைகள், ஒவ்வொன்றிலும் 14 = 10 + 4 (மஞ்சள் புள்ளிகள்)','6 rows of 14 = 10 + 4 (the yellow dots)')}</p>
+ <p class="eq">10 × 6 = 60, 4 × 6 = 24 → 60 + 24 = 84</p>
+ <div class="trick"><b>${bi('11: இலக்கத்தை இருமுறை எழுது','11: write the digit twice',1)}</b><p class="eq">11 × 7 = 77 &nbsp; 11 × 4 = 44 &nbsp; 11 × 10 = 110</p></div>
+ <div class="trick"><b>${bi('12: 10 உம் 2 உம்','12: 10 and 2',1)}</b><p class="eq">12 × 7 = 70 + 14 = 84</p><p class="eq">${lineList(12,1,10)}</p></div>
+ <div class="trick"><b>${bi('15: 10 உம் அதன் பாதியும்','15: 10 and half of it',1)}</b><p class="eq">15 × 6 = 60 + 30 = 90</p></div>
+ <div class="trick"><b>${bi('19: 20 இலிருந்து கழி','19: take away from 20',1)}</b><p class="eq">19 × 4 = 80 − 4 = 76</p><p>${bi('9 வாய்ப்பாட்டைப் போலவே: 20 ஐ விட 1 குறைவு.','Just like the 9 table: 19 is 1 less than 20.')}</p></div>
+ <div class="trick"><b>${bi('20: 10 இன் இருமடங்கு','20: double the 10 table',1)}</b><p class="eq">20 × 8 = 80 + 80 = 160</p></div>
+ <p>${bi('கரும்பலகையில் 11 முதல் 20 வரை எந்த வாய்ப்பாட்டையும் பார்க்கலாம். 10 ஐத் தாண்டிய புள்ளிகள் மஞ்சள் நிறத்தில்.','You can see any table from 11 to 20 on the blackboard. The dots past 10 are yellow.')}</p>`},
+{t:['விரைவு நினைவுப் பயிற்சி','Quick recall'],chip:['விரைவுப் பயிற்சி','Quick recall'],
+ idea:['ஒவ்வொரு கணக்கையும் சத்தமாகச் சொல்லி, எண்ணாமலே விடை சொல்லப் பழகு. தினமும் சில நிமிடங்கள் போதும். இவைதான் கடினமானவை, இவற்றை அதிகம் பழகு:','Say each fact aloud and practise until you can answer without counting. A few minutes a day is enough. These are the hard ones, so practise them most:'],
+ ex:()=>`<div class="hard">${HARD.slice(0,10).map(([a,b])=>`<span>${a} × ${b} = ${a*b}</span>`).join('')}</div>
+ <p>${bi('நினைவில் வைக்க: 7 × 8 = 56 (5, 6, 7, 8). 6 × 8 = 48, 8 × 8 = 64. 7 × 7 = 49.','Memory hooks: 7 × 8 = 56 (5, 6, 7, 8). 6 × 8 = 48 and 8 × 8 = 64. 7 × 7 = 49.')}</p>
+ <div class="qr" id="qr"><h3>${bi('விரைவுச் சுற்று: 10 கணக்குகள்','Quick round: 10 facts')}</h3>
+ <p class="note">${bi('எந்த வாய்ப்பாடுகள்?','Which tables?')}</p>
+ <div class="pb qrr" id="qrr" role="group" aria-label="Tables"></div>
+ <div class="pb"><button class="btn" id="qrt" aria-pressed="false"></button><button class="btn pri" id="qrs">${bi('தொடங்கு','Start',1)}</button></div>
+ <p class="note">${bi('நேரம் காட்டி நீ எடுத்த நேரத்தை மட்டும் காட்டும். நேர வரம்பு இல்லை.','The timer only shows how long you took. There is no time limit.')}</p>
+ <div id="qrb"></div></div>`},
+{t:['விடுபட்ட காரணியும் சொற்கணக்குகளும்','Missing factors and word problems'],chip:['விடுபட்டது','Missing factor'],
+ idea:['6 × ? = 42 என்பதற்கு, 42 வரும் வரை 6 வாய்ப்பாட்டைச் சொல்: 6, 12, 18, 24, 30, 36, 42. 7 ஆவது வரி, எனவே ? = 7. இது 42 ÷ 6 = 7 க்குச் சமம். வாய்ப்பாடு தெரிந்தால் வகுத்தலும் எளிது.','For 6 × ? = 42, say the 6 table until you reach 42: 6, 12, 18, 24, 30, 36, 42. That is the 7th line, so ? = 7. This is the same as 42 ÷ 6 = 7. When you know your tables, division is easy too.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">? × 8 = 72</p>
+ <p>${bi('8 வாய்ப்பாடு: 8, 16, 24, 32, 40, 48, 56, 64, 72. 72 ஒன்பதாவது வரி. எனவே 9 × 8 = 72, ? = 9.','The 8 table: 8, 16, 24, 32, 40, 48, 56, 64, 72. 72 is the 9th line. So 9 × 8 = 72 and ? = 9.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: பெருக்கலா, விடுபட்ட எண்ணா?','Example 2: multiply, or find the missing number?')}</h3>
+ <div class="wp">${bi('ஒரு பெட்டியில் 12 பென்சில்கள் உள்ளன. 6 பெட்டிகளில் மொத்தம் எத்தனை?','A box has 12 pencils. How many are there in 6 boxes?')}</div>
+ <p>${bi('மொத்தம் கேட்கப்படுகிறது, எனவே பெருக்கு: 6 × 12 = 72 பென்சில்கள்.','It asks for the total, so multiply: 6 × 12 = 72 pencils.')}</p>
+ <div class="wp">${bi('48 இனிப்புகள் 8 குழந்தைகளுக்குச் சமமாகப் பிரிக்கப்பட்டன. ஒவ்வொருவருக்கும் எத்தனை?','48 sweets are shared equally among 8 children. How many does each child get?')}</div>
+ <p>${bi('மொத்தம் தெரியும், ஒவ்வொருவருக்கும் எவ்வளவு என்று கேட்கப்படுகிறது: 8 × ? = 48. 8 × 6 = 48, எனவே ஒவ்வொருவருக்கும் 6 இனிப்புகள்.','The total is known and it asks how many each: 8 × ? = 48. 8 × 6 = 48, so each child gets 6 sweets.')}</p>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-tb-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-tb-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+
+/* ---------- answer area shared by practice and final check ---------- */
+function area(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.two?' two':q.one?' one':''}">${q.o.map((o,j)=>`<button class="op${q.num?' num':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/[\s,]/g,'');
+      if(!/^\d{1,7}$/.test(v)){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}onAns(Number(v),inp)}}
+  return fb}
+const right=(q,v)=>v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${inr(q.ans)}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+const diag=(q,v)=>q.diag&&q.k==='num'?q.diag(v):null;
+
+/* ---------- practice ---------- */
+function dots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=area(p.q,box,(v,el)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;dots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');if(el&&el.tagName==='BUTTON')el.disabled=true;const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i);if(el&&el.tagName==='INPUT'){el.select()}}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  dots(i);if(focus){const inp=box.querySelector('input.num');if(inp)inp.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,6,7,6,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! உனக்கு வாய்ப்பாடு நன்றாகத் தெரிகிறது.','Excellent! You know your tables well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய். தினமும் விரைவுச் சுற்றைச் செய்.','That is all right. Read and practise the steps below again, and do a quick round every day.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=area(it.q,qa,(v,el)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no')}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);
+    fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- blackboard: any table 2 to 20, one line at a time ---------- */
+let tn=7,tk=0;
+g('bpick').innerHTML=`<span class="pl">${bi('வாய்ப்பாடு','Table',1)}</span>`+Array.from({length:19},(_,i)=>`<button data-n="${i+2}" aria-pressed="false">${i+2}</button>`).join('');
+function bdraw(){
+  g('blines').innerHTML=Array.from({length:10},(_,i)=>{const k=i+1,on=k<=tk;return`<li class="${on?'on':''}${k===tk?' cur':''}">${tn} × ${k} = <span class="p">${on?tn*k:'?'}</span></li>`}).join('');
+  for(const b of g('bpick').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.n===tn));
+  if(tk===0){g('bdots').innerHTML='';g('bcap').innerHTML='';
+    g('bsay').innerHTML=bi(`${tn} வாய்ப்பாடு. ஒவ்வொரு வரியிலும் ${tn} ஐ இன்னும் ஒரு முறை கூட்டுகிறோம். "அடுத்த வரி" பொத்தானை அழுத்து.`,`The ${tn} table. Each line adds one more ${tn}. Press "Next line".`);return}
+  const P=tn*tk;
+  g('bcap').innerHTML=bi(`${tk} வரிசைகள், ஒவ்வொன்றிலும் ${tn} புள்ளிகள்`,`${tk} ${tk===1?'row':'rows'} of ${tn} dots`);
+  g('bdots').innerHTML=arrH(tk,tn,tn>10?10:0,true);
+  const sk=lineList(tn,1,tk),pt=pat(tn,tk);
+  g('bsay').innerHTML=bi(`${tn} × ${tk} = ${P}. ${tn} களாக எண்ணு: ${sk}. ${pt[0]}`,`${tn} × ${tk} = ${P}. Count in ${tn}s: ${sk}. ${pt[1]}`)}
+g('bpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tn=+b.dataset.n;tk=0;bdraw();g('bnext').disabled=false});
+g('bnext').onclick=()=>{if(tk<10)tk++;bdraw();if(tk>=10)g('bnext').disabled=true};
+g('bagain').onclick=()=>{tk=0;bdraw();g('bnext').disabled=false};
+g('ball').onclick=()=>{tk=10;bdraw();g('bnext').disabled=true};
+
+/* ---------- times chart (step 2) ---------- */
+function chart(){const mt=g('mt');let h='<b>×</b>';for(let c=1;c<=10;c++)h+=`<b>${c}</b>`;
+  for(let r=1;r<=10;r++){h+=`<b>${r}</b>`;for(let c=1;c<=10;c++)h+=`<button data-r="${r}" data-c="${c}" class="${c<r?'lo':''}" aria-label="${r} × ${c}">${r*c}</button>`}
+  mt.innerHTML=h;
+  mt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;
+    mt.querySelectorAll('button').forEach(x=>x.classList.remove('hi','pr'));b.classList.add('hi');
+    const o=mt.querySelector(`button[data-r="${c}"][data-c="${r}"]`);if(o&&o!==b)o.classList.add('pr');
+    g('mts').innerHTML=r===c?bi(`${r} × ${c} = ${r*c}. இதற்கு இடம் மாற்றிய இணை இல்லை, இது தானே தன் இணை.`,`${r} × ${c} = ${r*c}. This one is its own turn-around.`):bi(`${r} × ${c} = ${r*c}, ${c} × ${r} = ${r*c}. இரண்டும் ஒன்றே.`,`${r} × ${c} = ${r*c} and ${c} × ${r} = ${r*c}. They are the same.`)});
+  g('mth').onclick=()=>{const on=!mt.classList.contains('half');mt.classList.toggle('half',on);g('mth').setAttribute('aria-pressed',String(on))}}
+
+/* ---------- finger trick (step 5) ---------- */
+function fingers(){g('fpk').innerHTML=Array.from({length:10},(_,i)=>`<button data-k="${i+1}" aria-pressed="false">9 × ${i+1}</button>`).join('');
+  const show=k=>{g('fg').innerHTML=Array.from({length:10},(_,i)=>`<div><span class="${i+1===k?'f':''}"></span><small>${i+1}</small></div>`).join('');
+    for(const b of g('fpk').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.k===k));
+    g('fgs').innerHTML=bi(`இடப்புறம் ${k-1}, வலப்புறம் ${10-k} → 9 × ${k} = ${9*k}`,`${k-1} on the left, ${10-k} on the right → 9 × ${k} = ${9*k}`)};
+  g('fpk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});show(4)}
+
+/* ---------- quick round (step 7) ---------- */
+const QRR=[{id:'a',lo:2,hi:5,ta:'2 – 5',en:'2 to 5'},{id:'b',lo:6,hi:10,ta:'6 – 10',en:'6 to 10'},{id:'c',lo:2,hi:10,ta:'2 – 10',en:'2 to 10'},{id:'d',lo:11,hi:20,ta:'11 – 20',en:'11 to 20'}];
+let Q={r:QRR[2],timer:false,list:[],k:0,score:0,miss:[],t0:0,iv:null};
+let best={};try{best=JSON.parse(localStorage.getItem('bm-tb-best')||'{}')}catch(e){}
+const secs=()=>Math.round((Date.now()-Q.t0)/1000);
+function qrSetup(){g('qrr').innerHTML=QRR.map(r=>`<button class="btn" data-r="${r.id}" aria-pressed="${r===Q.r}">${bi(r.ta,r.en,1)}</button>`).join('');
+  g('qrr').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.r=QRR.find(r=>r.id===b.dataset.r);for(const x of g('qrr').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b))};
+  const tl=()=>{g('qrt').innerHTML=Q.timer?bi('நேரம் காட்டி: உண்டு','Timer: on',1):bi('நேரம் காட்டி: இல்லை','Timer: off',1);g('qrt').setAttribute('aria-pressed',String(Q.timer))};
+  g('qrt').onclick=()=>{Q.timer=!Q.timer;tl()};tl();g('qrs').onclick=qrStart;qrIdle()}
+function qrIdle(){g('qrb').innerHTML=''}
+function qrStart(){clearInterval(Q.iv);const seen=new Set(),list=[];
+  while(list.length<10){const a=ri(Q.r.lo,Q.r.hi),b=ri(2,10),key=a>10?a+'x'+b:Math.min(a,b)+'x'+Math.max(a,b);if(seen.has(key))continue;seen.add(key);list.push(Math.random()<.5||a>10?[a,b]:[b,a])}
+  Q.list=list;Q.k=0;Q.score=0;Q.miss=[];Q.t0=Date.now();
+  if(Q.timer)Q.iv=setInterval(()=>{const t=g('qrtm');if(t)t.textContent=secs()+' s'},1000);qrShow()}
+function qrShow(){const box=g('qrb');
+  if(Q.k>=Q.list.length){clearInterval(Q.iv);const t=secs(),id=Q.r.id,b=best[id];
+    const better=!b||Q.score>b.s||(Q.score===b.s&&Q.timer&&b.t&&t<b.t)||(Q.score===b.s&&Q.timer&&!b.t);
+    if(better){best[id]={s:Q.score,t:Q.timer?t:0};try{localStorage.setItem('bm-tb-best',JSON.stringify(best))}catch(e){}}
+    const bb=best[id];
+    box.innerHTML=`<div class="score">${Q.score} / 10</div>${Q.timer?`<p class="tmr">${bi(`எடுத்த நேரம்: ${t} வினாடிகள்`,`Time taken: ${t} seconds`)}</p>`:''}
+     <p>${bi(`இந்த வாய்ப்பாடுகளில் உன் சிறந்த மதிப்பெண்: ${bb.s} / 10${bb.t?`, ${bb.t} வினாடிகளில்`:''}.`,`Your best for these tables: ${bb.s} / 10${bb.t?` in ${bb.t} seconds`:''}.`)}${better&&b?` <b class="chk">${bi('புதிய சிறப்பு!','New best!',1)}</b>`:''}</p>
+     ${Q.miss.length?`<p>${bi('இவற்றை மீண்டும் பழகு:','Practise these again:')}</p><div class="hard">${Q.miss.map(([a,b])=>`<span>${a} × ${b} = ${a*b}</span>`).join('')}</div>`:`<p class="chk">${bi('எல்லாம் சரி!','All correct!')}</p>`}
+     <div class="pb"><button class="btn pri" id="qragain">${bi('இன்னொரு சுற்று','Another round',1)}</button></div>`;
+    g('qragain').onclick=qrStart;g('qragain').focus();return}
+  const [a,b]=Q.list[Q.k];
+  box.innerHTML=`<div class="ph"><b>${bi(`${Q.k+1} / 10`,`${Q.k+1} of 10`,1)}</b>${Q.timer?`<span class="tmr" id="qrtm">${secs()} s</span>`:''}</div>
+   <div class="qbig">${a} × ${b} = ?</div><form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரி','OK',1)}</button></form><p class="fb" aria-live="polite"></p>`;
+  const f=box.querySelector('form'),inp=f.querySelector('input'),fb=box.querySelector('.fb');inp.focus();let used=false;
+  f.onsubmit=e=>{e.preventDefault();if(used)return;const v=inp.value.replace(/\s/g,'');if(!/^\d{1,4}$/.test(v)){fb.className='fb no';fb.innerHTML=bi('எண்களை மட்டும் எழுது.','Type digits only.');return}
+    used=true;inp.disabled=true;
+    if(+v===a*b){Q.score++;fb.className='fb ok';fb.innerHTML=bi('சரி!','Correct!',1);setTimeout(()=>{Q.k++;qrShow()},450)}
+    else{Q.miss.push([a,b]);fb.className='fb no';fb.innerHTML=`${a} × ${b} = ${a*b}. ${bi('நினைவில் வை.','Remember it.',1)} <button class="btn" id="qrn" style="margin-left:8px">${bi('அடுத்து','Next',1)}</button>`;
+      const n=g('qrn');n.focus();n.onclick=()=>{Q.k++;qrShow()}}}}
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);bdraw();chart();fingers();qrSetup();go(fromHash(),false);
+window.__tb={GEN,prodDiag,misDiag,pat,STEPS,P,F,Q,inr};
+}
+</script>
+</body>
+</html>

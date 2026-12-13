@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplication lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on multiplication for upper primary students in classes 6 to 8 who are behind. A student moves through eight short steps: multiplying by 10, 100 and 1000, 2-digit and 3-digit numbers times a 1-digit number with carrying, the grid or area method, long multiplication by a 2-digit number with the placeholder zero, checking by estimating, splitting numbers and mental tricks, and word problems with rupees, packets and rows of seats. Each step has a worked example and practice questions with column boxes, instant feedback that spots a missed carry, a forgotten placeholder zero or adding instead of multiplying, then a ten-question check. It looks like a classroom blackboard where a chalk long multiplication is worked one digit at a time, above ruled notebook pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard with a chalk long multiplication, above ruled notebook pages
+   PICTURE a chalk multiplication worked one digit at a time, carries in marigold, placeholder zero in marigold, rows in blue
+   COLOUR blackboard green, chalk white, marigold accent for carries, red notebook margin; periods tinted
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, column working, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+/* column sums */
+.cw{display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.3rem));justify-content:start;gap:3px 5px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.cw>*{display:flex;align-items:center;justify-content:center}
+.cw .lb{font-size:13px;font-weight:700;border-radius:6px;padding:2px 0;min-height:24px}
+.cw .cy{font:800 clamp(15px,3.4vw,20px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--acc);min-height:24px}
+.cw .d,.cw .sg{font:800 clamp(26px,6.6vw,42px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;min-height:1.25em}
+.cw .sg{color:var(--mar)}
+.cw .rl{border-top:3px solid currentColor;padding-top:2px}
+.cw .a{color:var(--ok)}
+.cw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.cw .a span,.cw .cy span{display:inline-block;animation:drop .35s ease-out both}
+.paper .cw .c1{background:var(--p1)}.paper .cw .c2{background:var(--p2)}.paper .cw .c3{background:var(--p3)}.paper .cw .c4{background:var(--p4)}
+.board .cw .lb{background:rgba(255,255,255,.08);color:var(--chalk)}
+.board .cw .lb.c2,.board .cw .lb.c4{background:rgba(242,162,12,.16)}
+.board .cw .d{color:#fff}.board .cw .sg{color:#ffb3a8}.board .cw .a{color:#9ff0c4}.board .cw .rl{border-color:var(--chalk)}
+.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.8rem))}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.cw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cw input.cb{min-height:34px;font-size:16px;color:var(--acc);border-style:dashed;width:78%}
+.cw input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cw input:disabled{opacity:1;color:var(--ink)}
+.cw .ibx{border-top:3px solid var(--ink);padding-top:5px}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+@media(max-width:600px){.cw{gap:3px}.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.2rem))}}
+@media(prefers-reduced-motion:reduce){.cw .a span,.cw .cy span{animation:none}}
+/* multiplication extras */
+.cw .pr{color:light-dark(#2f5fb0,#8fb4ff)}
+.cw .z{color:var(--acc)}
+.board .cw .pr{color:#bcd6ff}.board .cw .z{color:#ffd27a}
+.cw .d.cur span{display:inline-block;animation:drop .35s ease-out both}
+.cw .ib2{padding-top:5px}
+.cw input.box.z0{border-color:var(--acc)}
+.ag{display:grid;grid-template-columns:repeat(var(--c),minmax(0,6.5rem));gap:4px;margin:10px 0;text-align:center;font-variant-numeric:tabular-nums}
+.ag>*{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;padding:4px}
+.ag .ah{font:800 20px/1.2 "Baloo Thambi 2",system-ui,sans-serif;background:var(--p2)}
+.ag .ah.hr{background:var(--p1)}
+.ag .ax{background:transparent;color:var(--mar);font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.ag .ac{background:var(--p3);font:700 17px/1.25 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;flex-direction:column}
+.ag .ac small{font-size:13px;color:var(--mut);font-weight:600}
+.ag input{font:800 20px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:46px;text-align:center;padding:0 2px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.ag input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.ag input:disabled{opacity:1;color:var(--ink)}
+.totrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.totrow b{font-size:17px}
+@media(max-width:600px){.ag{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.ag .ah{font-size:17px}.ag input{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.cw .d.cur span{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">பெருக்கல்</span><small>Multiplication · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னொரு கணக்கு|Another sum"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',TBL='tables.html';
+const tblLink=(ta,en)=>`<a href="${TBL}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const rnum=len=>{const d=[ri(1,9)];for(let i=1;i<len;i++)d.push(ri(0,9));return Number(d.join(''))};
+const rnz=len=>{const d=[];for(let i=0;i<len;i++)d.push(ri(1,9));return Number(d.join(''))};
+const dig=(n,i)=>Math.floor(n/10**i)%10;
+const len=n=>String(n).length;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const rnd=(n,u)=>Math.round(n/u)*u;
+const PL=[
+{ab:'O',ta:'ஒன்றுகள்',en:'ones'},{ab:'T',ta:'பத்துகள்',en:'tens'},{ab:'H',ta:'நூறுகள்',en:'hundreds'},
+{ab:'Th',ta:'ஆயிரங்கள்',en:'thousands'},{ab:'TTh',ta:'பத்தாயிரங்கள்',en:'ten thousands'},{ab:'L',ta:'இலட்சங்கள்',en:'lakhs'},
+{ab:'TL',ta:'பத்து இலட்சங்கள்',en:'ten lakhs'},{ab:'C',ta:'கோடிகள்',en:'crores'},{ab:'TC',ta:'பத்து கோடிகள்',en:'ten crores'}];
+const cl=i=>i>=7?'c4':i>=5?'c3':i>=3?'c2':'c1';
+const ZT=k=>['பூச்சியம் இல்லை','ஒரு பூச்சியம்','இரண்டு பூச்சியங்கள்','மூன்று பூச்சியங்கள்','நான்கு பூச்சியங்கள்','ஐந்து பூச்சியங்கள்','ஆறு பூச்சியங்கள்'][k];
+const ZE=k=>['no zeros','one zero','two zeros','three zeros','four zeros','five zeros','six zeros'][k];
+const nz=n=>{let z=0;while(n>0&&n%10===0){n/=10;z++}return[n,z]};
+
+/* ---------- column multiplication, worked one digit at a time ---------- */
+function mulSay(di,dj,c,p,last,i){
+  const pr=di*dj,nt=`${cap(PL[i].ta)} இலக்கம் ${di}: ${dj} × ${di} = ${pr}${c?`, ${pr} + ${c} (கொண்டு வந்தது) = ${p}`:''}. `,ne=`${cap(PL[i].en)} digit ${di}: ${dj} × ${di} = ${pr}${c?`, ${pr} + ${c} (carried) = ${p}`:''}. `;
+  if(last&&p>=10)return[nt+`இது கடைசி இலக்கம், எனவே ${p} ஐ முழுமையாக எழுது.`,ne+`This is the last digit, so write all of ${p}.`];
+  if(p>=10)return[nt+`${p%10} ஐ எழுது, ${Math.floor(p/10)} ஐ அடுத்த இலக்கத்துக்குக் கொண்டு செல்.`,ne+`Write ${p%10} and carry ${Math.floor(p/10)} to the next digit.`];
+  return[nt+`${p} ஐ எழுது.`,ne+`Write ${p}.`]}
+function plan(a,b){
+  const L=len(a),nb=len(b),rows=[],out=[];let carry={},hi={};
+  const snap=(say,tot)=>out.push({rows:rows.map(r=>Object.assign({},r)),carry:Object.assign({},carry),hi:Object.assign({},hi),tot:tot==null?null:tot,say});
+  snap(nb>1?[`முதலில் ${inr(a)} ஐக் கீழ் எண்ணின் ஒன்றுகள் இலக்கம் ${dig(b,0)} ஆல் பெருக்கு. வலப்புறம் உள்ள இலக்கத்திலிருந்து தொடங்கு.`,`First multiply ${inr(a)} by the ones digit of the bottom number, ${dig(b,0)}. Start from the digit on the right.`]
+           :[`${inr(a)} இன் ஒவ்வொரு இலக்கத்தையும் ${b} ஆல் பெருக்கு. வலப்புறம் உள்ள ஒன்றுகள் இலக்கத்திலிருந்து தொடங்கு.`,`Multiply each digit of ${inr(a)} by ${b}. Start from the ones digit on the right.`]);
+  for(let j=0;j<nb;j++){const dj=dig(b,j),r={};rows.push(r);carry={};
+    if(j>0){for(let z=0;z<j;z++)r[z]=0;hi={j,z:j};
+      snap([`இப்போது ${PL[j].ta} இலக்கம் ${dj} ஆல் பெருக்குகிறோம். அது உண்மையில் ${inr(dj*10**j)}. எனவே இந்த வரிசையில் முதலில் வலப்புறம் ${ZT(j)} எழுது. ${j>1?'இவை இடம் நிரப்பும் பூச்சியங்கள்.':'இது இடம் நிரப்பும் பூச்சியம்.'}`,
+            `Now we multiply by the ${PL[j].en} digit ${dj}, which is really ${inr(dj*10**j)}. So first write ${ZE(j)} on the right of this row. ${j>1?'These are placeholder zeros.':'This is the placeholder zero.'}`])}
+    if(dj===0){for(let i=0;i<L;i++)r[i+j]=0;hi={j,zr:1};
+      snap([`${cap(PL[j].ta)} இலக்கம் 0. எந்த எண்ணையும் 0 ஆல் பெருக்கினால் 0 கிடைக்கும். எனவே இந்த வரிசையில் எல்லாம் 0.`,`The ${PL[j].en} digit is 0. Any number times 0 is 0, so this row is all zeros.`]);continue}
+    let c=0;
+    for(let i=0;i<L;i++){const di=dig(a,i),p=di*dj+c,last=i===L-1;hi={j,i,w:i+j,full:last&&p>=10};
+      if(last){const s=String(p);for(let t=0;t<s.length;t++)r[i+j+t]=+s[s.length-1-t]}
+      else{r[i+j]=p%10;if(p>=10)carry[i+1]=Math.floor(p/10)}
+      snap(mulSay(di,dj,c,p,last,i));c=last?0:Math.floor(p/10)}}
+  if(nb>1){const vals=rows.map((_,j)=>a*dig(b,j)*10**j);carry={};hi={tot:1};
+    snap([`இப்போது வரிசைகளைக் கூட்டு: ${vals.map(inr).join(' + ')} = ${inr(a*b)}.`,`Now add the rows: ${vals.map(inr).join(' + ')} = ${inr(a*b)}.`],a*b)}
+  return out}
+const rowVal=(r,j)=>{let s='';const ks=Object.keys(r).map(Number);if(!ks.length)return null;for(let i=Math.max(...ks);i>=0;i--)s+=r[i]==null?'':r[i];return Number(s)};
+function whyM(a,b){const S=plan(a,b),eq=`${inr(a)} × ${inr(b)} = ${inr(a*b)}`;
+  return[S.slice(1).map(s=>s.say[0]).join('<br>')+`<br>விடை: ${eq}`,S.slice(1).map(s=>s.say[1]).join('<br>')+`<br>Answer: ${eq}`]}
+
+/* draw one snapshot of the working */
+function mgrid(a,b,s){
+  const L=len(a),nb=len(b),W=Math.max(len(a*b),L,nb),R=s.rows,one=nb===1,h0=s.hi,work=h0.tot==null&&h0.j!=null;
+  let h=`<div class="cw" style="--n:${W+1}" role="img" aria-label="${inr(a)} times ${inr(b)}${s.tot!=null||(one&&R[0]&&rowVal(R[0])===a*b)?' equals '+inr(a*b):''}">`;
+  h+='<span></span>';for(let i=W-1;i>=0;i--)h+=`<span class="lb ${cl(i)}">${PL[i].ab}</span>`;
+  h+='<span></span>';for(let i=W-1;i>=0;i--){const c=s.carry[i];h+=`<span class="cy">${c?`<span>${c}</span>`:''}</span>`}
+  h+='<span class="sg"></span>';for(let i=W-1;i>=0;i--)h+=`<span class="d${work&&h0.i===i?' cur':''}">${i<L?dig(a,i):''}</span>`;
+  h+='<span class="sg">×</span>';for(let i=W-1;i>=0;i--)h+=`<span class="d${work&&h0.j===i?' cur':''}">${i<nb?dig(b,i):''}</span>`;
+  for(let j=0;j<nb;j++){const r=R[j]||{};h+=`<span class="sg${j===0?' rl':''}">${!one&&j===nb-1?'+':''}</span>`;
+    for(let i=W-1;i>=0;i--){const v=r[i],cur=work&&h0.j===j&&(h0.w!=null?(i===h0.w||(h0.full&&i===h0.w+1)):h0.z?i<h0.z:h0.zr?i>=j&&i<j+L:false);
+      const k=one?'a':i<j?'z':'pr';h+=`<span class="d ${k}${j===0?' rl':''}${cur?' cur':''}">${v!=null?(cur?`<span>${v}</span>`:v):''}</span>`}}
+  if(!one){h+='<span class="sg rl"></span>';const ts=s.tot!=null?String(s.tot):'';
+    for(let i=W-1;i>=0;i--)h+=`<span class="d a rl${h0.tot&&i<ts.length?' cur':''}">${i<ts.length?`<span>${ts[ts.length-1-i]}</span>`:''}</span>`}
+  return h+'</div>'}
+function worker(box,say,a,b){const S=plan(a,b);let k=0,plain=false;
+  const w={a,b,S,draw(){const s=plain?Object.assign({},S[k],{hi:{}}):S[k];box.innerHTML=mgrid(a,b,s);
+    say.innerHTML=plain?`<b>${bi(`விடை: ${inr(a)} × ${inr(b)} = ${inr(a*b)}`,`Answer: ${inr(a)} × ${inr(b)} = ${inr(a*b)}`,1)}</b>`:B(S[k].say)+(k===S.length-1?`<br><b>${bi(`விடை: ${inr(a)} × ${inr(b)} = ${inr(a*b)}`,`Answer: ${inr(a)} × ${inr(b)} = ${inr(a*b)}`,1)}</b>`:'')},
+    next(){if(k<S.length-1)k++;w.draw();return k>=S.length-1},all(){k=S.length-1;plain=true;w.draw()},reset(){k=0;plain=false;w.draw()}};
+  w.draw();return w}
+
+/* the answer box layout for practice */
+function mform(a,b){const L=len(a),nb=len(b),W=L+nb,one=nb===1;
+  let h=`<div class="cw" style="--n:${W+1}">`;
+  h+='<span></span>';for(let i=W-1;i>=0;i--)h+=`<span class="lb ${cl(i)}">${PL[i].ab}</span>`;
+  h+='<span></span>';for(let i=W-1;i>=0;i--)h+=i>0&&i<L?`<span><input class="cb" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Carry above the ${PL[i].en} digit"></span>`:'<span></span>';
+  h+='<span class="sg"></span>';for(let i=W-1;i>=0;i--)h+=`<span class="d">${i<L?dig(a,i):''}</span>`;
+  h+='<span class="sg">×</span>';for(let i=W-1;i>=0;i--)h+=`<span class="d">${i<nb?dig(b,i):''}</span>`;
+  const row=(r,sg,lab,rule)=>{let s=`<span class="sg ${rule?'ibx':'ib2'}">${sg}</span>`;
+    for(let i=W-1;i>=0;i--)s+=`<span class="${rule?'ibx':'ib2'}"><input class="box" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${lab}, ${PL[i].en} digit" data-r="${r}" data-i="${i}"></span>`;return s};
+  if(one)h+=row('t','','Answer',true);
+  else{for(let j=0;j<nb;j++)h+=row(j,j===nb-1?'+':'','Row '+(j+1),j===0);h+=row('t','','Answer',true)}
+  return h+'</div>'}
+
+/* ---------- the grid (area) method ---------- */
+const parts=n=>{const s=[];for(let i=len(n)-1;i>=0;i--){const d=dig(n,i);if(d)s.push(d*10**i)}return s};
+function agrid(R,C,mode){/* mode: 'in' inputs, 'full' answers shown */
+  let h=`<div class="ag" style="--c:${C.length+1}"><span class="ax">×</span>${C.map(c=>`<span class="ah">${inr(c)}</span>`).join('')}`;
+  R.forEach((r,x)=>{h+=`<span class="ah hr">${inr(r)}</span>`;C.forEach((c,y)=>{h+=mode==='in'?`<span><input class="cell" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="${r} times ${c}" data-x="${x}" data-y="${y}"></span>`:`<span class="ac">${inr(r*c)}<small>${r} × ${c}</small></span>`})});
+  return h+'</div>'}
+function cellHelp(x,y){const [xs,zx]=nz(x),[ys,zy]=nz(y),z=zx+zy;
+  return z?[`${inr(x)} × ${inr(y)}: முதலில் ${xs} × ${ys} = ?, பிறகு அதன் பின்னால் ${ZT(z)} சேர்.`,`${inr(x)} × ${inr(y)}: first ${xs} × ${ys} = ?, then put ${ZE(z)} on the end.`]
+          :[`${x} × ${y} = ? வாய்ப்பாட்டைச் சரிபார்.`,`${x} × ${y} = ? Check the table.`]}
+function whyArea(a,b){const R=parts(a),C=parts(b),cells=[],ls=[];R.forEach(r=>C.forEach(c=>{cells.push(r*c);ls.push(`${inr(r)} × ${inr(c)} = ${inr(r*c)}`)}));
+  const e=`${ls.join('; ')}<br>${cells.map(inr).join(' + ')} = ${inr(a*b)}`;return[e,e]}
+function areaQ(a,b){return{k:'area',ab:[a,b],R:parts(a),C:parts(b),ans:a*b,
+  q:[`கட்ட முறையில் பெருக்கு: ஒவ்வொரு கட்டத்தையும் நிரப்பி, பிறகு எல்லாவற்றையும் கூட்டு.`,`Use the grid: fill every box, then add them all.`],big:`${inr(a)} × ${inr(b)} = ?`,
+  h:[`ஒவ்வொரு கட்டமும் அதன் வரிசை எண் × நெடுவரிசை எண். பூச்சியம் இல்லாத இலக்கங்களை முதலில் பெருக்கி, பிறகு பூச்சியங்களைச் சேர். எ.கா. 30 × 6: 3 × 6 = 18, பிறகு 0 சேர்: 180.`,`Each box is its row number × its column number. Multiply the non-zero digits first, then put the zeros back. For example 30 × 6: 3 × 6 = 18, then add a 0: 180.`],w:whyArea(a,b)}}
+
+/* ---------- mistakes children make ---------- */
+const M_ADD=['நீ கூட்டிவிட்டாய். × என்ற குறி பெருக்கச் சொல்கிறது.','You added. The sign × means multiply.'];
+const M_FORGOT=['நீ கொண்டு செல்ல மறந்துவிட்டாய். ஒரு பெருக்கல் 10 அல்லது அதற்கு மேல் வந்தால், ஒன்றுகள் இலக்கத்தை எழுதி, பத்துகள் இலக்கத்தை அடுத்த பெருக்கலுடன் கூட்டு.','You forgot to carry. When a product is 10 or more, write its ones digit and add its tens digit to the next product.'];
+const M_WHOLE=['ஒவ்வொரு பெருக்கலையும் முழுமையாக எழுதிவிட்டாய். கடைசி இலக்கம் தவிர மற்றவற்றுக்கு ஒன்றுகள் இலக்கத்தை மட்டும் எழுதி, பத்துகள் இலக்கத்தைக் கொண்டு செல்.','You wrote each product in full. Except for the last digit, write only the ones digit and carry the tens digit.'];
+const M_CFIRST=['கொண்டு வந்த இலக்கத்தைப் பெருக்குவதற்கு முன்பே கூட்டிவிட்டாய். முதலில் பெருக்கு, பிறகு கொண்டு வந்ததைக் கூட்டு.','You added the carried digit before multiplying. Multiply first, then add the carried digit.'];
+const M_PH=['இடம் நிரப்பும் பூச்சியத்தை மறந்துவிட்டாய். பத்துகள் இலக்கத்தால் பெருக்கும்போது, இரண்டாம் வரிசையின் ஒன்றுகள் இடத்தில் முதலில் 0 எழுது. அப்போது அந்த வரிசை ஓர் இடம் இடப்புறம் நகரும்.','You forgot the placeholder zero. When you multiply by the tens digit, first write 0 in the ones place of the second row. Then that row moves one place to the left.'];
+const M_ONES=['நீ ஒன்றுகள் இலக்கத்தால் மட்டுமே பெருக்கினாய். பத்துகள் இலக்கத்தாலும் பெருக்கி, இரண்டு வரிசைகளையும் கூட்டு.','You multiplied only by the ones digit. Multiply by the tens digit too, then add the two rows.'];
+const M_TENS=['நீ பத்துகள் இலக்கத்தால் மட்டுமே பெருக்கினாய். ஒன்றுகள் இலக்கத்தாலும் பெருக்கி, இரண்டு வரிசைகளையும் கூட்டு.','You multiplied only by the tens digit. Multiply by the ones digit too, then add the two rows.'];
+const M_DIGIT=['பத்துகளைப் பத்துகளுடனும் ஒன்றுகளை ஒன்றுகளுடனும் மட்டும் பெருக்கினாய். மேல் எண் முழுவதையும் கீழ் எண்ணின் ஒவ்வொரு இலக்கத்தாலும் பெருக்க வேண்டும்.','You multiplied only tens by tens and ones by ones. The whole top number must be multiplied by each digit of the bottom number.'];
+function nc1(a,d){const L=len(a);let s='';for(let i=L-1;i>=0;i--){const p=dig(a,i)*d;s+=i===L-1?String(p):String(p%10)}return Number(s)}
+function whole1(a,d){let s='';for(let i=len(a)-1;i>=0;i--)s+=String(dig(a,i)*d);return Number(s)}
+function cfirst(a,d){const L=len(a),s=[];let c=0;for(let i=0;i<L;i++){const p=(dig(a,i)+c)*d;if(i===L-1)s.unshift(String(p));else{s.unshift(String(p%10));c=Math.floor(p/10)}}return Number(s.join(''))}
+const noShift=(a,b)=>{let t=0;for(let j=0;j<len(b);j++)t+=a*dig(b,j);return t};
+function errs(a,b){const E=[[a+b,M_ADD]],nb=len(b);
+  if(nb===1)E.push([nc1(a,b),M_FORGOT],[whole1(a,b),M_WHOLE],[cfirst(a,b),M_CFIRST]);
+  else{E.push([noShift(a,b),M_PH],[a*dig(b,0),M_ONES]);if(nb===2)E.push([a*dig(b,1)*10,M_TENS],[a*dig(b,1),M_TENS]);
+    if(nb===2&&len(a)===2)E.push([Number(String(dig(a,1)*dig(b,1))+String(dig(a,0)*dig(b,0))),M_DIGIT]);
+    let t=0;for(let j=0;j<nb;j++)t+=nc1(a,dig(b,j))*10**j;E.push([t,M_FORGOT])}
+  return E}
+/* too many or too few zeros */
+function zeroMsg(v,ans){if(v<=0||v===ans)return null;
+  for(let k=1;k<=4;k++){if(v*10**k===ans)return[`நீ ${ZT(k)} குறைவாக எழுதியுள்ளாய். இரண்டு எண்களிலும் உள்ள பூச்சியங்களை எண்ணிப் பார்.`,`You wrote ${ZE(k)} too few. Count the zeros in both numbers.`];
+    if(ans*10**k===v)return[`நீ ${ZT(k)} அதிகமாக எழுதியுள்ளாய். இரண்டு எண்களிலும் உள்ள பூச்சியங்களை எண்ணிப் பார்.`,`You wrote ${ZE(k)} too many. Count the zeros in both numbers.`]}
+  return null}
+
+/* what went wrong, said kindly, or null */
+function diag(q,v){
+  if(q.diag){const d=q.diag(v);if(d)return{m:d}}
+  if(q.k==='area'){const bad=q._bad||[];
+    if(bad.length){const [x,y]=bad[0];return{m:[`இந்தக் கட்டத்தை மீண்டும் பார்: ${cellHelp(q.R[x],q.C[y])[0]}`,`Look at this box again: ${cellHelp(q.R[x],q.C[y])[1]}`]}}
+    if(v===q.ab[0]+q.ab[1])return{m:M_ADD};
+    const cs=[];q.R.forEach(r=>q.C.forEach(c=>cs.push(r*c)));
+    return{m:[`கட்டங்கள் சரி. இப்போது எல்லாக் கட்டங்களையும் கவனமாகக் கூட்டு: ${cs.map(inr).join(' + ')} = ?`,`The boxes are right. Now add all the boxes carefully: ${cs.map(inr).join(' + ')} = ?`]}}
+  if(!q.ab)return null;
+  const [a,b]=q.ab,nb=len(b);
+  if(q.k==='col'&&nb>1&&q._rows){
+    for(let j=0;j<nb;j++){const r=q._rows[j],e=a*dig(b,j)*10**j;if(r==null||r===e)continue;
+      if(j>0&&r===a*dig(b,j))return{r:j,i:'all',m:M_PH};
+      return{r:j,i:'all',m:[`வரிசை ${j+1} சரியில்லை. ${inr(a)} × ${dig(b,j)} = ?${j?` பிறகு வலப்புறம் ${ZT(j)} வேண்டும்.`:''}`,`Row ${j+1} is not right. ${inr(a)} × ${dig(b,j)} = ?${j?` Then it needs ${ZE(j)} on the right.`:''}`]}}}
+  for(const [x,y] of q.both?[[a,b],[b,a]]:[[a,b]])for(const [e,m] of errs(x,y))if(v===e&&e!==q.ans)return{m};
+  const z=(a%10===0||b%10===0)?zeroMsg(v,q.ans):null;if(z)return{m:z};
+  if(q.k!=='col')return null;
+  if(nb>1){if(q._rows&&q._rows.every(r=>r!=null)){const rs=q._rows;
+      return{r:'t',i:'all',m:[`வரிசைகள் சரி. இப்போது அவற்றை மீண்டும் கவனமாகக் கூட்டு: ${rs.map(inr).join(' + ')} = ?`,`Your rows are right. Now add them again carefully: ${rs.map(inr).join(' + ')} = ?`]}}
+    return null}
+  const an=String(q.ans),s=String(v),M=Math.max(an.length,s.length);let i=0;
+  while(i<M&&an[an.length-1-i]===s[s.length-1-i])i++;if(i>=M)return null;
+  const L=len(a),ii=Math.min(i,L-1);let c=0;for(let k=0;k<ii;k++)c=Math.floor((dig(a,k)*b+c)/10);
+  const di=dig(a,ii),last=ii===L-1;
+  return{r:'t',i,m:[`${cap(PL[ii].ta)} இலக்கத்தை மீண்டும் பெருக்கு: ${b} × ${di}${c?` + ${c} (கொண்டு வந்தது)`:''} = ?${last?' இது கடைசி இலக்கம், எனவே முழு விடையையும் எழுது.':''}`,`Multiply the ${PL[ii].en} digit again: ${b} × ${di}${c?` + ${c} (carried)`:''} = ?${last?' It is the last digit, so write the whole result.':''}`]}}
+
+/* ---------- question makers ---------- */
+const H_ONE=['ஒன்றுகள் இலக்கத்திலிருந்து தொடங்கி, மேல் எண்ணின் ஒவ்வொரு இலக்கத்தையும் கீழ் எண்ணால் பெருக்கு. பெருக்கல் 10 அல்லது அதற்கு மேல் வந்தால், ஒன்றுகள் இலக்கத்தை எழுதி, பத்துகள் இலக்கத்தை மேலே உள்ள சிறிய பெட்டியில் எழுது. அடுத்த இலக்கத்தைப் பெருக்கிய பிறகு அதைக் கூட்டு.','Start at the ones. Multiply each digit of the top number by the bottom number. If a product is 10 or more, write the ones digit and put the tens digit in the small box on top. Add it after you multiply the next digit.'];
+const H_TWO=['1. மேல் எண்ணை ஒன்றுகள் இலக்கத்தால் பெருக்கி முதல் வரிசையில் எழுது. 2. இரண்டாம் வரிசையின் ஒன்றுகள் இடத்தில் 0 எழுது, பிறகு மேல் எண்ணைப் பத்துகள் இலக்கத்தால் பெருக்கு. 3. இரண்டு வரிசைகளையும் கூட்டு.','1. Multiply the top number by the ones digit and write it in row 1. 2. Write 0 in the ones place of row 2, then multiply the top number by the tens digit. 3. Add the two rows.'];
+function colQ(a,b,h){return{k:'col',ab:[a,b],ans:a*b,q:len(b)>1?['பெருக்கு. வரிசைகள் உன் வேலைக்கு; கடைசி வரிசையில் விடையை எழுது.','Multiply. The rows are for your working; write the answer in the last row.']:['பெருக்கு. விடையை ஒன்றுகள் பெட்டியிலிருந்து தொடங்கி எழுது.','Multiply. Fill the answer boxes starting from the ones.'],h:h||(len(b)>1?H_TWO:H_ONE),w:whyM(a,b)}}
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+const money=[v=>'₹'+inr(v),v=>'₹'+inr(v)];
+const unit=(ta,en)=>[v=>inr(v)+' '+ta,v=>inr(v)+' '+en];
+const WP=[
+()=>{const n=pick(NM),p=ri(18,65),c=ri(6,24);return{a:p,b:c,u:money,ta:`ஒரு நோட்டுப் புத்தகத்தின் விலை ₹${p}. ${n[0]} ${c} நோட்டுப் புத்தகங்கள் வாங்கினார். மொத்தம் எவ்வளவு பணம் கொடுக்க வேண்டும்?`,en:`One notebook costs ₹${p}. ${n[1]} bought ${c} notebooks. How much money must ${n[1]} pay in all?`}},
+()=>{const p=ri(12,36),c=ri(15,48);return{a:p,b:c,u:unit('பிஸ்கட்டுகள்','biscuits'),ta:`ஒரு பாக்கெட்டில் ${p} பிஸ்கட்டுகள் உள்ளன. ஒரு கடையில் ${c} பாக்கெட்டுகள் உள்ளன. மொத்தம் எத்தனை பிஸ்கட்டுகள்?`,en:`A packet has ${p} biscuits. A shop has ${c} packets. How many biscuits are there in all?`}},
+()=>{const r=ri(12,35),s=ri(18,48);return{a:s,b:r,u:unit('இருக்கைகள்','seats'),ta:`பள்ளிக் கூட்ட அரங்கில் ${r} வரிசைகள் உள்ளன. ஒவ்வொரு வரிசையிலும் ${s} இருக்கைகள் உள்ளன. மொத்தம் எத்தனை இருக்கைகள்?`,en:`The school hall has ${r} rows. Each row has ${s} seats. How many seats are there in all?`}},
+()=>{const n=ri(4,9),s=ri(42,56);return{a:s,b:n,u:unit('மாணவர்கள்','students'),ta:`கல்விச் சுற்றுலாவுக்கு ${n} பேருந்துகள் சென்றன. ஒவ்வொரு பேருந்திலும் ${s} மாணவர்கள் இருந்தனர். மொத்தம் எத்தனை மாணவர்கள் சென்றனர்?`,en:`${n} buses went on a school trip. Each bus had ${s} students. How many students went in all?`}},
+()=>{const w=ri(35,65)*10,d=ri(6,26);return{a:w,b:d,u:money,ta:`ஒரு கொத்தனார் ஒரு நாளைக்கு ₹${w} சம்பாதிக்கிறார். ${d} நாட்களில் எவ்வளவு சம்பாதிப்பார்?`,en:`A mason earns ₹${w} a day. How much will the mason earn in ${d} days?`}},
+()=>{const l=ri(125,480),d=ri(7,15);return{a:l,b:d,u:unit('லிட்டர்','litres'),ta:`ஒரு பால் கூட்டுறவுச் சங்கம் ஒவ்வொரு நாளும் ${l} லிட்டர் பால் சேகரிக்கிறது. ${d} நாட்களில் எத்தனை லிட்டர் பால் சேகரிக்கும்?`,en:`A milk society collects ${l} litres of milk every day. How many litres will it collect in ${d} days?`}},
+()=>{const p=ri(24,60),c=ri(12,30);return{a:p,b:c,u:unit('சாக்பீஸ்கள்','pieces of chalk'),ta:`ஒரு பெட்டியில் ${p} சாக்பீஸ்கள் உள்ளன. பள்ளி ${c} பெட்டிகள் வாங்கியது. மொத்தம் எத்தனை சாக்பீஸ்கள்?`,en:`A box has ${p} pieces of chalk. The school bought ${c} boxes. How many pieces of chalk is that in all?`}},
+()=>{const r=ri(12,28),t=ri(15,45);return{a:t,b:r,u:unit('தென்னை மரங்கள்','coconut trees'),ta:`ஒரு தோப்பில் ${r} வரிசைகளில் தென்னை மரங்கள் உள்ளன. ஒவ்வொரு வரிசையிலும் ${t} மரங்கள். மொத்தம் எத்தனை தென்னை மரங்கள்?`,en:`A grove has ${r} rows of coconut trees, with ${t} trees in each row. How many coconut trees are there?`}},
+()=>{const n=pick(NM),p=ri(12,35),d=ri(14,30);return{a:p,b:d,u:unit('பக்கங்கள்','pages'),ta:`${n[0]} ஒவ்வொரு நாளும் ${p} பக்கங்கள் படிக்கிறார். ${d} நாட்களில் எத்தனை பக்கங்கள் படிப்பார்?`,en:`${n[1]} reads ${p} pages every day. How many pages will ${n[1]} read in ${d} days?`}},
+()=>{const m=ri(24,60),c=ri(11,36);return{a:m,b:c,u:unit('மாம்பழங்கள்','mangoes'),ta:`ஒரு கூடையில் ${m} மாம்பழங்கள் உள்ளன. ஒரு வண்டியில் ${c} கூடைகள் உள்ளன. மொத்தம் எத்தனை மாம்பழங்கள்?`,en:`A crate holds ${m} mangoes. A cart carries ${c} crates. How many mangoes are there in all?`}},
+()=>{const k=pick([10,25,50]),c=ri(12,96);return{a:c,b:k,u:unit('கி.கி','kg'),ta:`ஒரு நியாய விலைக் கடைக்கு ${c} அரிசி மூட்டைகள் வந்தன. ஒவ்வொரு மூட்டையும் ${k} கி.கி. மொத்தம் எத்தனை கி.கி அரிசி?`,en:`A ration shop got ${c} bags of rice. Each bag is ${k} kg. How many kg of rice is that in all?`}},
+()=>{const p=ri(15,45),c=ri(28,64);return{a:p,b:c,u:money,ta:`ஒரு பேருந்துப் பயணச்சீட்டின் விலை ₹${p}. ஒரு பேருந்தில் ${c} பயணிகள் பயணச்சீட்டு வாங்கினர். நடத்துநர் மொத்தம் எவ்வளவு பணம் பெற்றார்?`,en:`A bus ticket costs ₹${p}. ${c} passengers on a bus bought tickets. How much money did the conductor collect?`}},
+()=>{const p=ri(285,650),c=ri(12,48);return{a:p,b:c,u:money,ta:`ஒரு செட் பள்ளிச் சீருடையின் விலை ₹${p}. ${c} மாணவர்களுக்குச் சீருடை வாங்க மொத்தம் எவ்வளவு செலவாகும்?`,en:`One set of school uniform costs ₹${p}. How much will it cost to buy uniforms for ${c} students?`}}];
+const two9=()=>{let n;do{n=ri(11,94)}while(n%10===0);return n};
+const near=()=>{let n;do{n=ri(31,89)}while(![1,2,3,7,8,9].includes(n%10));return n};
+const PAIRS=[[4,25,100],[25,4,100],[2,50,100],[5,20,100],[2,5,10],[5,2,10]];
+
+const GEN=[
+/* 1 multiply by 10, 100, 1000 and their multiples */
+()=>{const r=ri(0,2),k=ri(1,3),t=10**k;
+  if(r===0){const n=Math.random()<.25?ri(2,9)*10:k===3?ri(2,99):rnum(ri(2,3));
+    return{k:'num',ans:n*t,q:['பெருக்கு.','Multiply.'],big:`${inr(n)} × ${inr(t)} = ?`,
+     h:[`${inr(t)} ஆல் பெருக்கினால் ஒவ்வொரு இலக்கமும் ${k} இடம் இடப்புறம் நகரும். எண்ணின் பின்னால் ${ZT(k)} எழுது.`,`Multiplying by ${inr(t)} moves every digit ${k} place${k>1?'s':''} to the left. Write ${ZE(k)} at the end of the number.`],
+     w:[`${inr(n)} × ${inr(t)} = ${inr(n*t)}`,`${inr(n)} × ${inr(t)} = ${inr(n*t)}`],diag:v=>v===n+t?M_ADD:zeroMsg(v,n*t)}}
+  if(r===1){const kk=ri(1,2),d=ri(2,9),m=d*10**kk,n=Math.random()<.3?ri(2,9)*10:ri(11,49),ns=nz(n),core=ns[0]*d,z=ns[1]+kk;
+    return{k:'num',ans:n*m,q:['பெருக்கு.','Multiply.'],big:`${inr(n)} × ${inr(m)} = ?`,
+     h:['பூச்சியம் இல்லாத பகுதிகளை முதலில் பெருக்கு. பிறகு இரண்டு எண்களிலும் உள்ள எல்லாப் பூச்சியங்களையும் பின்னால் சேர்.','Multiply the parts without zeros first. Then put back all the zeros from both numbers at the end.'],
+     w:[`${ns[0]} × ${d} = ${inr(core)}; ${ZT(z)} சேர்: ${inr(n*m)}`,`${ns[0]} × ${d} = ${inr(core)}; add ${ZE(z)}: ${inr(n*m)}`],diag:v=>v===n+m?M_ADD:zeroMsg(v,n*m)}}
+  const n=rnum(ri(2,3));
+  return{k:'num',ans:n,q:['விடுபட்ட எண் என்ன?','What is the missing number?'],big:`? × ${inr(t)} = ${inr(n*t)}`,
+   h:[`${inr(t)} ஆல் பெருக்கினால் பின்னால் ${ZT(k)} வரும். எனவே அவற்றை நீக்கினால் விடை கிடைக்கும்.`,`Multiplying by ${inr(t)} puts ${ZE(k)} at the end. So take those zeros away to find the number.`],
+   w:[`${inr(n)} × ${inr(t)} = ${inr(n*t)}`,`${inr(n)} × ${inr(t)} = ${inr(n*t)}`],diag:v=>v===n*t*t?['நீ மீண்டும் பெருக்கிவிட்டாய். ? × '+t+' = '+n*t+' என்றால், பின்னால் உள்ள பூச்சியங்களை நீக்க வேண்டும்.','You multiplied again. If ? × '+t+' = '+n*t+', you take the zeros away at the end.']:zeroMsg(v,n)}},
+/* 2 two-digit by one-digit, with carrying */
+()=>{let a,b;do{a=ri(12,99);b=ri(3,9)}while(dig(a,0)*b<10||a%10===0);return colQ(a,b)},
+/* 3 three- and four-digit by one-digit */
+()=>{let a,b;const r=Math.random();do{a=r<.25?rnum(3):r<.4?rnum(4):rnz(3);if(r<.25&&Math.random()<.7)a=Math.floor(a/100)*100+dig(a,0);b=ri(3,9)}while(dig(a,0)*b<10||a%10===0);return colQ(a,b)},
+/* 4 grid method */
+()=>{const r=ri(0,2);let a,b;
+  if(r===0){a=rnz(2);b=ri(3,9)}else if(r===1){do{a=rnum(3)}while(a%10===0);b=ri(3,9)}else{a=rnz(2);b=rnz(2)}
+  return areaQ(a,b)},
+/* 5 long multiplication */
+()=>{const a=Math.random()<.6?ri(12,99):rnum(3),b=rnz(2);return colQ(a,b)},
+/* 6 estimating */
+()=>{const r=ri(0,2);
+  if(r===0){if(Math.random()<.55){const a=two9(),b=two9(),ra=rnd(a,10),rb=rnd(b,10),e=ra*rb;
+      return{k:'num',est:1,ans:e,q:['ஒவ்வொரு எண்ணையும் அருகிலுள்ள பத்துக்கு முழுமையாக்கிப் பெருக்கு. தோராய விடை என்ன?','Round each number to the nearest ten, then multiply. What is the estimate?'],big:`${a} × ${b}`,
+       h:['ஒன்றுகள் இலக்கம் 5 அல்லது அதற்கு மேல் என்றால் அடுத்த பத்துக்கு ஏற்று; இல்லையென்றால் கீழே இறக்கு. பிறகு பூச்சியம் இல்லாத இலக்கங்களைப் பெருக்கி, பூச்சியங்களைச் சேர்.','If the ones digit is 5 or more, round up to the next ten; if not, round down. Then multiply the non-zero digits and put the zeros back.'],
+       w:[`${a} ≈ ${ra}, ${b} ≈ ${rb}. ${ra} × ${rb} = ${inr(e)}`,`${a} ≈ ${ra} and ${b} ≈ ${rb}. ${ra} × ${rb} = ${inr(e)}`],
+       diag:v=>v===a*b&&v!==e?['இது சரியான முழு விடை. இங்கே தோராய விடை வேண்டும்: முதலில் முழுமையாக்கு, பிறகு பெருக்கு.','That is the exact answer. Here we want the estimate: round first, then multiply.']:zeroMsg(v,e)}}
+    let a;do{a=ri(101,949)}while(a%100===0);const b=ri(3,9),ra=rnd(a,100),e=ra*b;
+    return{k:'num',est:1,ans:e,q:['மூவிலக்க எண்ணை அருகிலுள்ள நூறுக்கு முழுமையாக்கிப் பெருக்கு. தோராய விடை என்ன?','Round the 3-digit number to the nearest hundred, then multiply. What is the estimate?'],big:`${a} × ${b}`,
+     h:['பத்துகள் இலக்கம் 5 அல்லது அதற்கு மேல் என்றால் அடுத்த நூறுக்கு ஏற்று; இல்லையென்றால் கீழே இறக்கு.','If the tens digit is 5 or more, round up to the next hundred; if not, round down.'],
+     w:[`${a} ≈ ${ra}. ${ra} × ${b} = ${inr(e)}`,`${a} ≈ ${ra}. ${ra} × ${b} = ${inr(e)}`],
+     diag:v=>v===a*b&&v!==e?['இது சரியான முழு விடை. இங்கே தோராய விடை வேண்டும்: முதலில் முழுமையாக்கு, பிறகு பெருக்கு.','That is the exact answer. Here we want the estimate: round first, then multiply.']:zeroMsg(v,e)}}
+  if(r===1){let a,b,s,e,cand;do{a=near();b=near();s=a*b;e=rnd(a,10)*rnd(b,10);
+      cand=[s*10,Math.round(s/10),noShift(a,b),2*s,Math.round(s/2)].filter((d,j,ar)=>d!==s&&ar.indexOf(d)===j&&Math.abs(d-e)>=3*Math.abs(s-e)&&Math.abs(d-e)>=0.3*e)}while(cand.length<3);
+    const o=shuf([s,...shuf(cand).slice(0,3)]);
+    return{k:'mc',o:o.map(inr),num:true,ans:o.indexOf(s),chk:{close:[a,b],opts:o},q:['இவற்றுள் எந்த விடை தோராய விடைக்கு அருகில் உள்ளது? முழுமையாகப் பெருக்க வேண்டாம், மதிப்பிடு.','Which answer is close to the estimate? Do not multiply fully, estimate.'],big:`${a} × ${b}`,
+     h:['இரண்டு எண்களையும் அருகிலுள்ள பத்துக்கு முழுமையாக்கிப் பெருக்கு. அதற்கு அருகில் உள்ள விடையைத் தேர்ந்தெடு.','Round both numbers to the nearest ten and multiply. Choose the answer close to that.'],
+     w:[`${rnd(a,10)} × ${rnd(b,10)} = ${inr(e)}. ${inr(s)} மட்டுமே அதற்கு அருகில் உள்ளது.`,`${rnd(a,10)} × ${rnd(b,10)} = ${inr(e)}. Only ${inr(s)} is close to it.`]}}
+  const n=pick(NM),a=near(),b=near(),s=a*b,e=rnd(a,10)*rnd(b,10),ok=Math.random()<.5;
+  let c=s;if(!ok)c=pick([s*10,noShift(a,b),Math.round(s/10),2*s].filter(d=>Math.abs(d-e)>=0.4*e));
+  return{k:'mc',two:true,o:[bi('ஆம், அருகில் உள்ளது','Yes, it is close',1),bi('இல்லை, மீண்டும் பெருக்க வேண்டும்','No, multiply again',1)],ans:ok?0:1,chk:{claim:[a,b],c},
+   q:[`${n[0]} ${a} × ${b} = ${inr(c)} என்று எழுதினார். அருகிலுள்ள பத்துக்கு முழுமையாக்கி மதிப்பிடு. இந்த விடை தோராய விடைக்கு அருகில் உள்ளதா?`,`${n[1]} wrote ${a} × ${b} = ${inr(c)}. Estimate by rounding to the nearest ten. Is this answer close to the estimate?`],
+   h:['இரண்டு எண்களையும் அருகிலுள்ள பத்துக்கு முழுமையாக்கிப் பெருக்கு. எழுதிய விடை அதைவிடப் பத்து மடங்கு பெரியதாகவோ மிகச் சிறியதாகவோ இருந்தால் அது தவறு.','Round both numbers to the nearest ten and multiply. If the written answer is about ten times bigger or much smaller, it is wrong.'],
+   w:[`${rnd(a,10)} × ${rnd(b,10)} = ${inr(e)}. ${ok?`${inr(c)} அதற்கு அருகில் உள்ளது.`:`${inr(c)} வெகு தொலைவில் உள்ளது. சரியான விடை ${inr(s)}.`}`,`${rnd(a,10)} × ${rnd(b,10)} = ${inr(e)}. ${ok?`${inr(c)} is close to it.`:`${inr(c)} is far from it. The right answer is ${inr(s)}.`}`]}},
+/* 7 splitting and mental tricks */
+()=>{const r=ri(0,5);
+  if(r===0){let a;do{a=ri(13,49)}while(a%10===0);const d=ri(3,9),t=a-a%10,o=a%10;
+    return{k:'num',ab:[a,d],ans:a*d,q:['எண்ணைப் பிரித்து மனதில் பெருக்கு.','Split the number and multiply in your head.'],big:`${a} × ${d} = ?`,
+     h:[`${a} = ${t} + ${o}. ${t} × ${d} ஐயும் ${o} × ${d} ஐயும் தனித்தனியாகப் பெருக்கிக் கூட்டு.`,`${a} = ${t} + ${o}. Multiply ${t} × ${d} and ${o} × ${d} separately, then add.`],
+     w:[`${t} × ${d} + ${o} × ${d} = ${t*d} + ${o*d} = ${a*d}`,`${t} × ${d} + ${o} × ${d} = ${t*d} + ${o*d} = ${a*d}`]}}
+  if(r===1){let a;do{a=ri(23,89)}while(a%10===0);const d=ri(3,9),t=a-a%10,o=a%10;
+    return{k:'num',ans:o,q:['பங்கீட்டுப் பண்பு: விடுபட்ட எண் என்ன?','Distributive property: what is the missing number?'],big:`${d} × ${a} = ${d} × ${t} + ${d} × ?`,
+     h:[`${a} ஐ ${t} உம் இன்னொரு எண்ணும் எனப் பிரித்துள்ளோம். ${t} + ? = ${a}.`,`${a} has been split into ${t} and another number. ${t} + ? = ${a}.`],
+     w:[`${a} = ${t} + ${o}, எனவே ${d} × ${a} = ${d} × ${t} + ${d} × ${o} = ${d*t} + ${d*o} = ${d*a}`,`${a} = ${t} + ${o}, so ${d} × ${a} = ${d} × ${t} + ${d} × ${o} = ${d*t} + ${d*o} = ${d*a}`],
+     diag:v=>v===d*o?['நீ பெருக்கிவிட்டாய். இங்கே ? என்பது பிரித்த பகுதி மட்டுமே.','You multiplied. Here ? is just the part that was split off.']:v===a?['? என்பது முழு எண் அல்ல, பிரித்த மீதிப் பகுதி.','? is not the whole number, it is the part that is left after '+t+'.']:null}}
+  if(r===2){const n=ri(6,49)*2;
+    return{k:'num',ab:[n,5],ans:n*5,q:['மனதில் பெருக்கு.','Multiply in your head.'],big:`${n} × 5 = ?`,
+     h:['5 என்பது 10 இல் பாதி. எனவே 10 ஆல் பெருக்கி, பிறகு பாதியாக்கு (2 ஆல் வகு).','5 is half of 10. So multiply by 10, then halve (divide by 2).'],
+     w:[`${n} × 10 = ${n*10}, ${n*10} ÷ 2 = ${n*5}`,`${n} × 10 = ${n*10}, ${n*10} ÷ 2 = ${n*5}`]}}
+  if(r===3){const big=Math.random()<.4,k=big?99:9,n=big?ri(12,49):ri(12,89),u=k+1;
+    return{k:'num',ans:n*k,q:['மனதில் பெருக்கு.','Multiply in your head.'],big:`${n} × ${k} = ?`,
+     h:[`${k} = ${u} − 1. எனவே ${n} × ${u} கண்டுபிடித்து, அதிலிருந்து ${n} ஐக் கழி.`,`${k} = ${u} − 1. So find ${n} × ${u}, then take away ${n}.`],
+     w:[`${n} × ${u} = ${inr(n*u)}, ${inr(n*u)} − ${n} = ${inr(n*k)}`,`${n} × ${u} = ${inr(n*u)}, ${inr(n*u)} − ${n} = ${inr(n*k)}`],
+     diag:v=>v===n*u-1?[`நீ 1 ஐக் கழித்தாய். ${n} ஐக் கழிக்க வேண்டும்.`,`You took away 1. You must take away ${n}.`]:v===n*u?[`இது ${n} × ${u}. இன்னும் ${n} ஐக் கழிக்க வேண்டும்.`,`That is ${n} × ${u}. You still need to take away ${n}.`]:null}}
+  if(r===4){const [x,y,p]=pick(PAIRS),n=ri(11,99);
+    return{k:'num',ans:n*p,q:['வரிசையை மாற்றி எளிதாகப் பெருக்கு.','Change the order to multiply the easy way.'],big:`${x} × ${n} × ${y} = ?`,
+     h:[`${x} × ${y} = ${p}. அதை முதலில் பெருக்கு, பிறகு ${n} ஆல் பெருக்கு. பெருக்கும் வரிசையை மாற்றினாலும் விடை மாறாது.`,`${x} × ${y} = ${p}. Multiply that first, then multiply by ${n}. Changing the order does not change the answer.`],
+     w:[`${x} × ${y} = ${p}, ${n} × ${p} = ${inr(n*p)}`,`${x} × ${y} = ${p}, ${n} × ${p} = ${inr(n*p)}`],diag:v=>v===x+n+y?M_ADD:zeroMsg(v,n*p)}}
+  const n=ri(2,24)*4;
+  return{k:'num',ab:[n,25],ans:n*25,q:['மனதில் பெருக்கு.','Multiply in your head.'],big:`${n} × 25 = ?`,
+   h:['25 என்பது 100 இல் நான்கில் ஒரு பங்கு. எனவே எண்ணை 4 ஆல் வகுத்து, பிறகு 100 ஆல் பெருக்கு.','25 is a quarter of 100. So divide the number by 4, then multiply by 100.'],
+   w:[`${n} ÷ 4 = ${n/4}, ${n/4} × 100 = ${inr(n*25)}`,`${n} ÷ 4 = ${n/4}, ${n/4} × 100 = ${inr(n*25)}`]}},
+/* 8 word problems */
+()=>{const p=pick(WP)(),s=p.a*p.b;
+  return{k:'num',ab:[p.a,p.b],both:true,ans:s,wp:true,q:['கணக்கைப் படித்து விடையை எண்களாக எழுது.','Read the problem and type the answer in digits.'],big:`<div class="wp">${bi(p.ta,p.en)}</div>`,
+   h:['"ஒவ்வொன்றிலும்", "ஒரு ... விலை", "ஒவ்வொரு நாளும்" போன்ற சொற்கள் சம குழுக்களைக் காட்டுகின்றன. ஒரு குழுவில் உள்ளதைக் குழுக்களின் எண்ணிக்கையால் பெருக்கு.','Words like "each", "every", "per" and "one ... costs" show equal groups. Multiply the amount in one group by the number of groups.'],
+   w:[`${inr(p.a)} × ${inr(p.b)} = ${inr(s)}. விடை: ${p.u[0](s)}`,`${inr(p.a)} × ${inr(p.b)} = ${inr(s)}. Answer: ${p.u[1](s)}`]}}
+];
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const ptab=(rows)=>`<table class="tbl"><thead><tr><th></th>${['TTh','Th','H','T','O'].map(x=>`<th class="n">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([lab,n,z])=>{const s=String(n).padStart(5,' ');
+  return `<tr><td>${lab}</td>${[...s].map((c,k)=>`<td class="n${c==='0'&&k>=5-z?' mk':''}">${c.trim()}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+const STEPS=[
+{t:['10, 100, 1000 ஆல் பெருக்குதல்','Multiplying by 10, 100 and 1000'],chip:['×10, ×100','×10, ×100'],
+ idea:['10 ஆல் பெருக்கினால் ஒவ்வொரு இலக்கமும் ஓர் இடம் இடப்புறம் நகரும்; ஒன்றுகள் இடத்தில் 0 வரும். 100 ஆல் பெருக்கினால் இரண்டு இடங்கள், 1000 ஆல் பெருக்கினால் மூன்று இடங்கள்.','Multiplying by 10 moves every digit one place to the left, and a 0 fills the ones place. Multiplying by 100 moves them two places, and by 1000 three places.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ ${ptab([['46',46,0],['46 × 10',460,1],['46 × 100',4600,2],['46 × 1000',46000,3]])}
+ <p>${bi('46 × 10 = 460, 46 × 100 = 4,600, 46 × 1000 = 46,000. பூச்சியங்களை எண்ணு: 10 இல் ஒன்று, 100 இல் இரண்டு, 1000 இல் மூன்று.','46 × 10 = 460, 46 × 100 = 4,600, 46 × 1000 = 46,000. Count the zeros: one in 10, two in 100, three in 1000.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 20, 300 போன்ற எண்கள்','Example 2: numbers like 20 and 300')}</h3>
+ <p class="eq">23 × 40 = 23 × 4 × 10 = 92 × 10 = 920</p>
+ <p class="eq">300 × 50 → 3 × 5 = 15 → 15,000</p>
+ <p>${bi('பூச்சியம் இல்லாத பகுதிகளைப் பெருக்கு (3 × 5 = 15), பிறகு இரண்டு எண்களிலும் உள்ள எல்லாப் பூச்சியங்களையும் (2 + 1 = 3) பின்னால் சேர்.','Multiply the parts without zeros (3 × 5 = 15), then put all the zeros from both numbers (2 + 1 = 3) at the end.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 46 × 100 என்பது 460 அல்ல (அது 46 × 10). பூச்சியங்களை எண்ணு.','<span class="mk">Careful:</span> 46 × 100 is not 460 (that is 46 × 10). Count the zeros.')}</p>`},
+{t:['ஈரிலக்க எண்ணை ஓரிலக்க எண்ணால் பெருக்குதல்','2-digit × 1-digit, with carrying'],chip:['2 இலக்கம் × 1','2-digit × 1'],
+ idea:['ஒன்றுகள் இலக்கத்திலிருந்து தொடங்கி, ஒவ்வொரு இலக்கத்தையும் கீழ் எண்ணால் பெருக்கு. பெருக்கல் 10 அல்லது அதற்கு மேல் வந்தால், ஒன்றுகள் இலக்கத்தை எழுதி, பத்துகள் இலக்கத்தைக் கொண்டு செல். அடுத்த இலக்கத்தைப் பெருக்கிய பிறகு அதைக் கூட்டு.','Start at the ones and multiply each digit by the bottom number. If a product is 10 or more, write the ones digit and carry the tens digit. Add the carry after you multiply the next digit.'],
+ ex:()=>`<p class="note">${bi('இதற்கு 9 × 9 வரை வாய்ப்பாடு தேவை. ஏதாவது ஒன்று மெதுவாக வந்தால்','You need tables up to 9 × 9. If any is slow, practise it in the')} ${tblLink('வாய்ப்பாடு பாடத்தில் பயிற்சி செய்.','tables lesson.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு: ஒவ்வொரு படியாகப் பார்','Example: go one step at a time')}</h3><p class="eq">47 × 6</p>${exw('e2',true)}
+ <p>${bi('<span class="mk">கவனம்:</span> கொண்டு செல்ல மறந்தால் 242 என்று தவறான விடை வரும். பெருக்குவதற்கு முன்பே 4 ஐக் கூட்டினால் (4 + 4) × 6 = 48 என்று 482 வரும், அதுவும் தவறு. சரியான விடை 282.','<span class="mk">Careful:</span> if you forget to carry you get 242, which is wrong. If you add the 4 before multiplying, (4 + 4) × 6 = 48 gives 482, also wrong. The right answer is 282.')}</p>`},
+{t:['மூவிலக்க எண்ணை ஓரிலக்க எண்ணால் பெருக்குதல்','3-digit × 1-digit'],chip:['3 இலக்கம் × 1','3-digit × 1'],
+ idea:['அதே முறை, இன்னும் ஓர் இலக்கம். ஒவ்வொரு இலக்கத்தைப் பெருக்கிய பிறகும் கொண்டு வந்த இலக்கத்தைக் கூட்டு. கடைசி இலக்கத்தின் விடையை முழுமையாக எழுது.','The same way, with one more digit. After multiplying each digit, add the carried digit. Write the last result in full.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஒவ்வொரு படியாகப் பார்','Example 1: go one step at a time')}</h3><p class="eq">368 × 7</p>${exw('e3',true)}
+ <h3>${bi('எடுத்துக்காட்டு 2: நடுவில் பூச்சியம்','Example 2: a zero in the middle')}</h3><p class="eq">405 × 6</p>${exw('e3b',false)}
+ <p>${bi('பத்துகள் இலக்கம் 0. 6 × 0 = 0, ஆனால் கொண்டு வந்த 3 ஐக் கூட்ட மறக்காதே: 0 + 3 = 3. விடை 2,430.','The tens digit is 0. 6 × 0 = 0, but do not forget the carried 3: 0 + 3 = 3. The answer is 2,430.')}</p>`},
+{t:['கட்ட முறை (பரப்பு முறை)','The grid (area) method'],chip:['கட்ட முறை','Grid method'],
+ idea:['எண்களைப் பத்துகள், ஒன்றுகள் எனப் பிரி. ஒவ்வொரு பகுதியையும் ஒரு கட்டத்தில் பெருக்கு. பிறகு எல்லாக் கட்டங்களையும் கூட்டு. இது ஒரு செவ்வகத்தின் பரப்பைச் சிறு துண்டுகளாகப் பிரித்துக் கண்டுபிடிப்பது போன்றது.','Split the numbers into tens and ones. Multiply each part in a box of the grid, then add all the boxes. It is like finding the area of a rectangle by cutting it into small pieces.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">34 × 6</p>${agrid([30,4],[6],'full')}
+ <p class="eq">180 + 24 = 204</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">23 × 14</p>${agrid([20,3],[10,4],'full')}
+ <p class="eq">200 + 80 + 30 + 12 = 322</p>
+ <p>${bi('இது நீள் பெருக்கலைப் போன்றதே: 23 × 4 = 80 + 12 = 92, 23 × 10 = 200 + 30 = 230, 92 + 230 = 322.','This matches long multiplication: 23 × 4 = 80 + 12 = 92, 23 × 10 = 200 + 30 = 230, and 92 + 230 = 322.')}</p>`},
+{t:['ஈரிலக்க எண்ணால் பெருக்குதல் (நீள் பெருக்கல்)','Multiplying by a 2-digit number (long multiplication)'],chip:['நீள் பெருக்கல்','Long multiplication'],
+ idea:['முதலில் ஒன்றுகள் இலக்கத்தால் பெருக்கி முதல் வரிசையில் எழுது. பிறகு இரண்டாம் வரிசையின் ஒன்றுகள் இடத்தில் 0 எழுது (இடம் நிரப்பும் பூச்சியம்), பத்துகள் இலக்கத்தால் பெருக்கு. கடைசியில் இரண்டு வரிசைகளையும் கூட்டு.','First multiply by the ones digit and write row 1. Then write 0 in the ones place of row 2 (the placeholder zero) and multiply by the tens digit. Last, add the two rows.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஒவ்வொரு படியாகப் பார்','Example 1: go one step at a time')}</h3><p class="eq">37 × 25</p>${exw('e5',true)}
+ <p>${bi('<span class="mk">கவனம்:</span> பூச்சியத்தை மறந்தால் இரண்டாம் வரிசை 740 க்குப் பதிலாக 74 ஆகி, 185 + 74 = 259 என்று தவறான விடை வரும். சரியான விடை 925.','<span class="mk">Careful:</span> without the 0, row 2 is 74 instead of 740, and 185 + 74 = 259, which is wrong. The right answer is 925.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">243 × 32</p>${exw('e5b',false)}
+ <h3>${bi('உன் சொந்தக் கணக்கைச் செய்து பார்','Try your own sum')}</h3>
+ <div class="two-in"><input class="num" id="oa" inputmode="numeric" maxlength="4" value="64" aria-label="Top number"><b>×</b><input class="num" id="ob" inputmode="numeric" maxlength="2" value="23" aria-label="Bottom number"></div>
+ ${exw('e5c',true)}`},
+{t:['மதிப்பிட்டுச் சரிபார்த்தல்','Check by estimating'],chip:['மதிப்பீடு','Estimate'],
+ idea:['ஒவ்வொரு எண்ணையும் அருகிலுள்ள பத்து அல்லது நூறுக்கு முழுமையாக்கிப் பெருக்கு. இது தோராய விடை. உன் விடை இதற்கு அருகில் இருக்க வேண்டும். பத்து மடங்கு பெரியதாகவோ மிகச் சிறியதாகவோ இருந்தால், பூச்சியம் அல்லது கொண்டு செல்லுதலில் தவறு இருக்கும்.','Round each number to the nearest ten or hundred and multiply. This is the estimate. Your answer should be close to it. If it is ten times bigger or much smaller, a zero or a carry has gone wrong.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">48 × 31</p>
+ <p>${bi('48 ≈ 50, 31 ≈ 30. தோராய விடை 50 × 30 = 1,500. உண்மையான விடை 1,488, இது 1,500 க்கு அருகில் உள்ளது. சரி!','48 ≈ 50 and 31 ≈ 30. The estimate is 50 × 30 = 1,500. The real answer 1,488 is close to 1,500. Good!')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: மூவிலக்க எண்','Example 2: a 3-digit number')}</h3>
+ <p>${bi('412 × 6: 412 ≈ 400. 400 × 6 = 2,400. உண்மையான விடை 2,472, அருகில் உள்ளது.','412 × 6: 412 ≈ 400, and 400 × 6 = 2,400. The real answer 2,472 is close.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: தவறைக் கண்டுபிடி','Example 3: catch a mistake')}</h3>
+ <p>${bi('ரவி 38 × 42 = 15,960 என்று எழுதினார். மதிப்பீடு: 40 × 40 = 1,600. 15,960 என்பது சுமார் பத்து மடங்கு பெரியது, எனவே அது தவறு. சரியான விடை 1,596.','Ravi wrote 38 × 42 = 15,960. Estimate: 40 × 40 = 1,600. 15,960 is about ten times too big, so it is wrong. The right answer is 1,596.')}</p>`},
+{t:['பிரித்துப் பெருக்குதலும் மனக்கணக்கு உத்திகளும்','Splitting numbers and mental tricks'],chip:['மனக்கணக்கு','Mental tricks'],
+ idea:['ஒரு எண்ணைப் பகுதிகளாகப் பிரித்து, ஒவ்வொரு பகுதியையும் பெருக்கிக் கூட்டலாம். இது பங்கீட்டுப் பண்பு. பெருக்கும் வரிசையை மாற்றினாலும் விடை மாறாது, எனவே எளிய இணைகளை முதலில் பெருக்கலாம்.','You can split a number into parts, multiply each part and add. This is the distributive property. Changing the order of multiplying does not change the answer, so you can multiply easy pairs first.'],
+ ex:()=>`<div class="trick"><b>${bi('1. பிரித்துப் பெருக்கு (பங்கீட்டுப் பண்பு)','1. Split and multiply (distributive property)',1)}</b><p class="eq">23 × 4 = (20 + 3) × 4 = 80 + 12 = 92</p><p class="eq">7 × 36 = 7 × 30 + 7 × 6 = 210 + 42 = 252</p></div>
+ <div class="trick"><b>${bi('2. 5 ஆல் பெருக்க: 10 ஆல் பெருக்கிப் பாதியாக்கு','2. To multiply by 5: multiply by 10, then halve',1)}</b><p class="eq">48 × 5 = 480 ÷ 2 = 240</p></div>
+ <div class="trick"><b>${bi('3. 9, 99 ஆல் பெருக்க','3. Multiplying by 9 and 99',1)}</b><p class="eq">36 × 9 = 360 − 36 = 324</p><p class="eq">24 × 99 = 2,400 − 24 = 2,376</p></div>
+ <div class="trick"><b>${bi('4. எளிய இணையை முதலில்','4. The easy pair first',1)}</b><p class="eq">4 × 17 × 25 = 17 × (4 × 25) = 17 × 100 = 1,700</p><p class="eq">6 × 47 = 47 × 6 = 282</p></div>
+ <div class="trick"><b>${bi('5. 25 ஆல் பெருக்க: 4 ஆல் வகுத்து 100 ஆல் பெருக்கு','5. To multiply by 25: divide by 4, then multiply by 100',1)}</b><p class="eq">36 × 25 = 9 × 100 = 900</p></div>`},
+{t:['சொற்கணக்குகள்','Word problems'],chip:['சொற்கணக்கு','Word problems'],
+ idea:['சம குழுக்கள் இருந்தால் பெருக்கு: "ஒவ்வொரு", "ஒரு ... விலை", "ஒவ்வொரு நாளும்", "வரிசைக்கு" போன்ற சொற்களைத் தேடு. ஒரு குழுவில் உள்ளதைக் குழுக்களின் எண்ணிக்கையால் பெருக்கி, விடையுடன் அலகையும் எழுது.','When there are equal groups, multiply. Look for words like "each", "every", "per" and "one ... costs". Multiply the amount in one group by the number of groups, and write the unit with the answer.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <div class="wp">${bi('ஒரு நோட்டுப் புத்தகத்தின் விலை ₹18. 12 நோட்டுப் புத்தகங்களின் விலை என்ன?','One notebook costs ₹18. What do 12 notebooks cost?')}</div>
+ <ol class="stp"><li>${bi('ஒரு குழு: ₹18. குழுக்கள்: 12','One group: ₹18. Number of groups: 12')}</li><li>${bi('சம குழுக்கள்: பெருக்கு','Equal groups: multiply')}</li><li class="eq">18 × 12 = 216</li><li>${bi('விடை: ₹216','Answer: ₹216')}</li></ol>
+ <p>${bi('<span class="mk">கவனம்:</span> 18 + 12 = 30 என்று கூட்டினால் தவறு. 12 புத்தகங்கள் ₹30 ஐ விட மிக அதிகம் ஆகும்.','<span class="mk">Careful:</span> adding 18 + 12 = 30 is wrong. 12 notebooks cost much more than ₹30.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3>
+ <div class="wp">${bi('பள்ளிக் கூட்ட அரங்கில் 24 வரிசைகள் உள்ளன. ஒவ்வொரு வரிசையிலும் 35 இருக்கைகள். மொத்தம் எத்தனை இருக்கைகள்?','The school hall has 24 rows with 35 seats in each row. How many seats are there in all?')}</div>
+ <p class="eq">35 × 24 = 840</p><p>${bi('விடை: 840 இருக்கைகள். மதிப்பீடு: 40 × 20 = 800, அருகில் உள்ளது.','Answer: 840 seats. Estimate: 40 × 20 = 800, which is close.')}</p>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-ml-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-ml-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. வாய்ப்பாடு மெதுவாக வந்தால்','One step at a time. Get 5 practice questions right to finish a step. No login needed. If a table fact is slow, see the')+' '+tblLink('வாய்ப்பாடு பாடம் பார்.','tables lesson.');
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.two?' two':q.one?' one':''}">${q.o.map((o,j)=>`<button class="op${q.num?' num':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  if(q.k==='col')h+=`<form>${mform(q.ab[0],q.ab[1])}<p class="note">${len(q.ab[1])>1?bi('மேலே உள்ள சிறிய பெட்டிகள் கொண்டு செல்லும் இலக்கத்துக்கு. அவற்றையும் வரிசைகளையும் நிரப்புவது உன் விருப்பம்; கடைசி வரிசையில் விடை கட்டாயம்.','The small boxes on top are for carries. Filling them and the rows is up to you; the answer goes in the last row.'):bi('மேலே உள்ள சிறிய பெட்டிகள் கொண்டு செல்லும் இலக்கத்துக்கு. அவற்றை நிரப்புவது உன் விருப்பம்.','The small boxes on top are for carries. Filling them is up to you.')}</p><div class="ansrow"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div></form>`;
+  if(q.k==='area')h+=`<form>${agrid(q.R,q.C,'in')}<div class="totrow"><b>${bi('மொத்தம்','Total',1)} =</b><input class="num tot" inputmode="numeric" autocomplete="off" aria-label="Total"></div><div class="ansrow"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div></form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/[\s,]/g,'');
+      if(!/^\d{1,10}$/.test(v)){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}onAns(Number(v),inp)}}
+  if(q.k==='area'){const f=box.querySelector('form'),cells=[...f.querySelectorAll('input.cell')],tot=f.querySelector('input.tot');
+    f.querySelectorAll('input').forEach(b=>b.addEventListener('input',()=>{b.classList.remove('no')}));
+    f.onsubmit=e=>{e.preventDefault();const vs=cells.map(c=>c.value.replace(/[\s,]/g,''));
+      if(vs.some(x=>!/^\d{1,7}$/.test(x))){say(['கட்டத்தில் உள்ள ஒவ்வொரு பெட்டியையும் எண்களால் நிரப்பு.','Fill every box of the grid with digits.']);return}
+      q._bad=[];cells.forEach((c,k)=>{const x=+c.dataset.x,y=+c.dataset.y;if(Number(vs[k])!==q.R[x]*q.C[y])q._bad.push([x,y])});
+      const t=tot.value.replace(/[\s,]/g,'');
+      if(!q._bad.length&&t===''){say(['கட்டங்கள் சரி! இப்போது அவற்றைக் கூட்டி மொத்தத்தை எழுது.','The boxes are right! Now add them and write the total.']);tot.focus();return}
+      if(t!==''&&!/^\d{1,10}$/.test(t)){say(['மொத்தத்தில் எண்களை மட்டும் எழுது.','Type digits only in the total.']);return}
+      onAns(t===''?-1:Number(t),null,()=>{q._bad.forEach(([x,y])=>{const c=f.querySelector(`input.cell[data-x="${x}"][data-y="${y}"]`);if(c)c.classList.add('no')});if(!q._bad.length)tot.classList.add('no')})}}
+  if(q.k==='col'){const f=box.querySelector('form'),nb=len(q.ab[1]);
+    const rowBx=r=>[...f.querySelectorAll(`input.box[data-r="${r}"]`)];
+    f.querySelectorAll('input').forEach(b=>{b.addEventListener('input',()=>{b.value=b.value.replace(/\D/g,'').slice(-1);b.classList.remove('no');
+      if(b.classList.contains('box')&&b.value){const bx=rowBx(b.dataset.r),j=bx.indexOf(b);if(j>0)bx[j-1].focus()}})});
+    f.querySelectorAll('input.box').forEach(b=>b.addEventListener('keydown',e=>{const bx=rowBx(b.dataset.r),j=bx.indexOf(b);if(e.key==='Backspace'&&!b.value&&j<bx.length-1){e.preventDefault();bx[j+1].focus()}}));
+    const read=r=>{const s=rowBx(r).map(b=>b.value),fi=s.findIndex(x=>x!=='');if(fi<0)return{e:1};if(s.slice(fi).some(x=>x===''))return{g:1};return{v:Number(s.slice(fi).join(''))}};
+    f.onsubmit=e=>{e.preventDefault();const t=read('t');q._rows=null;
+      if(nb>1){const rs=[];for(let j=0;j<nb;j++){const r=read(j);if(r.g){say([`வரிசை ${j+1}: ஒன்றுகளிலிருந்து கடைசி இலக்கம் வரை எல்லாப் பெட்டிகளையும் நிரப்பு.`,`Row ${j+1}: fill every box from the ones up to your last digit.`]);return}rs.push(r.e?null:r.v)}
+        if(rs.some(r=>r!=null))q._rows=rs}
+      if(t.e){say(nb>1&&q._rows?['இப்போது வரிசைகளைக் கூட்டி, விடையைக் கடைசி வரிசையில் எழுது.','Now add the rows and write the answer in the last row.']:['ஒன்றுகள் பெட்டியிலிருந்து தொடங்கி விடையை எழுது.','Write the answer in the boxes, starting from the ones.']);const bx=rowBx('t');bx[bx.length-1].focus();return}
+      if(t.g){say(['ஒன்றுகளிலிருந்து கடைசி இலக்கம் வரை எல்லாப் பெட்டிகளையும் நிரப்பு.','Fill every box from the ones up to your last digit.']);return}
+      onAns(t.v,null,(i,r)=>{(i==='all'?rowBx(r):[f.querySelector(`input.box[data-r="${r}"][data-i="${i}"]`)]).forEach(b=>{if(b)b.classList.add('no')})})}}
+  return fb}
+const right=(q,v)=>v===q.ans&&!(q.k==='area'&&q._bad&&q._bad.length);
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${inr(q.ans)}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function dots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el,mark)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;dots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');const d=diag(p.q,v);
+      if(p.tries<2){if(mark){if(d&&d.i!=null)mark(d.i,d.r);else if(p.q.k==='area')mark()}fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);if(mark&&p.q.k==='area')mark();fb.className='fb no';fb.innerHTML=`${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  dots(i);if(focus){const r0=[...box.querySelectorAll('input.box[data-r="0"]')],rt=[...box.querySelectorAll('input.box[data-r="t"]')],o=box.querySelector('input.cell,input.num');const el=r0.length?r0.pop():rt.length?rt.pop():o;if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,4,5,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! பெருக்கல் உனக்கு நன்றாகத் தெரிகிறது.','Excellent! You know multiplication well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el,mark)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no');if(mark&&it.q.k==='area')mark()}
+    lockOpts(qa,it.q);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board and worked examples ---------- */
+const SAMPLE=[[47,6],[37,25],[368,7],[243,32],[405,6],[56,34]];
+let bw=null,bi0=0;
+function board(a,b){bw=worker(g('bwork'),g('bsay'),a,b);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{let a,b;if(Math.random()<.4){bi0=(bi0+1)%SAMPLE.length;[a,b]=SAMPLE[bi0]}else if(Math.random()<.5){a=ri(12,99);b=rnz(2)}else{do{a=rnum(3);b=ri(3,9)}while(dig(a,0)*b<10)}board(a,b)};
+const ex=(id,a,b,steps)=>{const w=worker(g(id),g(id+'s'),a,b);if(!steps)w.all();else{g(id+'n').onclick=()=>{if(w.next())g(id+'n').disabled=true};g(id+'r').onclick=()=>{w.reset();g(id+'n').disabled=false}}return w};
+let ow=null;
+function own(){const a=g('oa').value.replace(/[\s,]/g,''),b=g('ob').value.replace(/[\s,]/g,'');
+  if(/^[1-9]\d{0,3}$/.test(a)&&/^[1-9]\d?$/.test(b)){ow=worker(g('e5c'),g('e5cs'),+a,+b);g('e5cn').disabled=false}
+  else{g('e5c').innerHTML='';g('e5cs').innerHTML=bi('மேல் பெட்டியில் 4 இலக்கங்கள் வரை, கீழ்ப் பெட்டியில் 2 இலக்கங்கள் வரை ஓர் எண்ணை எழுது.','Type a number of up to 4 digits on top and up to 2 digits below.');ow=null;g('e5cn').disabled=true}}
+function examples(){ex('e2',47,6,true);ex('e3',368,7,true);ex('e3b',405,6,false);ex('e5',37,25,true);ex('e5b',243,32,false);own()}
+g('oa').addEventListener('input',own);g('ob').addEventListener('input',own);
+g('e5cn').onclick=()=>{if(ow&&ow.next())g('e5cn').disabled=true};g('e5cr').onclick=()=>{if(ow){ow.reset();g('e5cn').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(...SAMPLE[0]);examples();go(fromHash(),false);
+window.__ml={GEN,plan,diag,errs,nc1,whole1,cfirst,noShift,zeroMsg,mgrid,mform,inr,P,rowVal,parts};
+}
+</script>
+</body>
+</html>

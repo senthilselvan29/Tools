@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Division lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on division for upper primary students in classes 6 to 8 who are behind. A student moves through eight short steps: division as sharing and grouping with table facts, remainders, dividing by 10 and 100, long division by a 1-digit number (divide, multiply, subtract, bring down), zeros in the quotient, checking by multiplying back, dividing by a 2-digit number, and word problems with rupees, packing and buses where the remainder matters. Each step has a worked example and practice with instant feedback that spots a missed zero in the quotient, a remainder bigger than the divisor or a digit that was not brought down, then a ten-question check. It looks like a classroom blackboard where a chalk long division is worked one move at a time, above ruled notebook pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard with a chalk long multiplication, above ruled notebook pages
+   PICTURE a chalk multiplication worked one digit at a time, carries in marigold, placeholder zero in marigold, rows in blue
+   COLOUR blackboard green, chalk white, marigold accent for carries, red notebook margin; periods tinted
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, column working, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+/* column sums */
+.cw{display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.3rem));justify-content:start;gap:3px 5px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.cw>*{display:flex;align-items:center;justify-content:center}
+.cw .lb{font-size:13px;font-weight:700;border-radius:6px;padding:2px 0;min-height:24px}
+.cw .cy{font:800 clamp(15px,3.4vw,20px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--acc);min-height:24px}
+.cw .d,.cw .sg{font:800 clamp(26px,6.6vw,42px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;min-height:1.25em}
+.cw .sg{color:var(--mar)}
+.cw .rl{border-top:3px solid currentColor;padding-top:2px}
+.cw .a{color:var(--ok)}
+.cw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.cw .a span,.cw .cy span{display:inline-block;animation:drop .35s ease-out both}
+.paper .cw .c1{background:var(--p1)}.paper .cw .c2{background:var(--p2)}.paper .cw .c3{background:var(--p3)}.paper .cw .c4{background:var(--p4)}
+.board .cw .lb{background:rgba(255,255,255,.08);color:var(--chalk)}
+.board .cw .lb.c2,.board .cw .lb.c4{background:rgba(242,162,12,.16)}
+.board .cw .d{color:#fff}.board .cw .sg{color:#ffb3a8}.board .cw .a{color:#9ff0c4}.board .cw .rl{border-color:var(--chalk)}
+.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.8rem))}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.cw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cw input.cb{min-height:34px;font-size:16px;color:var(--acc);border-style:dashed;width:78%}
+.cw input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cw input:disabled{opacity:1;color:var(--ink)}
+.cw .ibx{border-top:3px solid var(--ink);padding-top:5px}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+@media(max-width:600px){.cw{gap:3px}.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.2rem))}}
+@media(prefers-reduced-motion:reduce){.cw .a span,.cw .cy span{animation:none}}
+/* division extras */
+.dw{display:grid;grid-template-columns:auto 1.3rem repeat(var(--n),minmax(0,3rem));justify-content:start;gap:2px 4px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.dw>*{display:flex;align-items:center;justify-content:center;min-height:1.3em}
+.dw .d,.dw .dv,.dw .br,.dw .sg{font:800 clamp(24px,6.2vw,40px)/1.2 "Baloo Thambi 2",system-ui,sans-serif}
+.dw .dv{justify-content:flex-end;padding-right:2px;color:var(--mar)}
+.dw .br{color:var(--mar);justify-content:flex-start}
+.dw .sg{color:var(--mar)}
+.dw .qt{color:var(--ok)}
+.dw .qbar{border-bottom:3px solid var(--ink)}
+.dw .pr{color:light-dark(#2f5fb0,#8fb4ff)}
+.dw .ul{border-bottom:3px solid var(--ink)}
+.dw .bd{color:var(--acc)}
+.dw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.dw .cur span{display:inline-block;animation:drop .35s ease-out both}
+.board .dw{grid-template-columns:auto 1.3rem repeat(var(--n),minmax(0,3.4rem))}
+.board .dw .d{color:#fff}.board .dw .qt{color:#9ff0c4}.board .dw .pr{color:#bcd6ff}.board .dw .bd{color:#ffd27a}
+.board .dw .dv,.board .dw .br,.board .dw .sg{color:#ffb3a8}
+.board .dw .qbar,.board .dw .ul{border-color:var(--chalk)}
+.dw .ib{padding-bottom:5px;border-bottom:3px solid var(--ink)}
+.dw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.dw input.no,.qrrow input.no,.totrow input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.dw input:disabled{opacity:1;color:var(--ink)}
+.qrrow{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.qrrow label{display:flex;gap:8px;align-items:center;font-weight:700;flex-wrap:wrap}
+.qrrow input.num{width:min(100%,9ch)}
+.pl{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pl .plate{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-width:4.5rem;text-align:center;font-size:20px;letter-spacing:2px;color:var(--acc);line-height:1.2}
+.pl .box{border-radius:10px}
+.pl .left{border-style:dashed;border-color:var(--mar);color:var(--mar)}
+.pl small{display:block;font-size:13px;color:var(--mut);letter-spacing:0;margin-top:4px}
+@media(max-width:600px){.dw{gap:2px 3px}.board .dw{grid-template-columns:auto 1.3rem repeat(var(--n),minmax(0,3rem))}}
+@media(prefers-reduced-motion:reduce){.dw .cur span{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">வகுத்தல்</span><small>Division · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னொரு கணக்கு|Another sum"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',TBL='tables.html',MUL='multiplication.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const rnum=len=>{const d=[ri(1,9)];for(let i=1;i<len;i++)d.push(ri(0,9));return Number(d.join(''))};
+const len=n=>String(n).length;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const DG=n=>String(n).split('').map(Number);
+const QR=(n,d)=>[Math.floor(n/d),n%d];
+const qrT=(Q,R)=>[`ஈவு ${inr(Q)}, மீதி ${inr(R)}`,`quotient ${inr(Q)}, remainder ${inr(R)}`];
+const PL=[
+{ta:'ஒன்றுகள்',en:'ones'},{ta:'பத்துகள்',en:'tens'},{ta:'நூறுகள்',en:'hundreds'},
+{ta:'ஆயிரங்கள்',en:'thousands'},{ta:'பத்தாயிரங்கள்',en:'ten thousands'},{ta:'இலட்சங்கள்',en:'lakhs'}];
+const ZT=k=>['பூச்சியம் இல்லை','ஒரு பூச்சியம்','இரண்டு பூச்சியங்கள்','மூன்று பூச்சியங்கள்','நான்கு பூச்சியங்கள்'][k];
+const ZE=k=>['no zeros','one zero','two zeros','three zeros','four zeros'][k];
+const CT=['','ஒரு','இரண்டு','மூன்று','நான்கு','ஐந்து'],CE=['','one','two','three','four','five'];
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+
+/* ---------- long division, worked one move at a time ---------- */
+function plan(n,d){
+  const D=DG(n),L=D.length,rows=[],q={},out=[];let hi={};
+  const snap=(say,fin)=>out.push({rows:rows.map(r=>({t:r.t,c:Object.assign({},r.c),b:Object.assign({},r.b),ul:r.ul})),q:Object.assign({},q),hi:Object.assign({},hi),say,fin:!!fin});
+  snap([`${inr(n)} ஐ ${d} ஆல் வகுப்போம். இடப்புறத்திலிருந்து தொடங்கு. ஒவ்வொரு சுற்றிலும்: வகு, பெருக்கு, கழி, கீழே இறக்கு.`,`Let us divide ${inr(n)} by ${d}. Start from the left. Each round: divide, multiply, subtract, bring down.`]);
+  let k=0,cur=D[0],row=-1;
+  if(cur<d&&L>1){const sm=[cur];while(cur<d&&k<L-1){k++;cur=cur*10+D[k];if(cur<d)sm.push(cur)}
+    hi={take:k};
+    snap([sm.length>1?`${sm.join(', ')} ஆகியவை ${d} ஐ விடச் சிறியவை. எனவே முதல் ${CT[k+1]} இலக்கங்களை எடு: ${inr(cur)}.`:`${sm[0]} என்பது ${d} ஐ விடச் சிறியது, எனவே ${d} அதில் போகாது. முதல் ${CT[k+1]} இலக்கங்களை எடு: ${inr(cur)}.`,
+          sm.length>1?`${sm.join(' and ')} are smaller than ${d}, so take the first ${CE[k+1]} digits: ${inr(cur)}.`:`${sm[0]} is smaller than ${d}, so ${d} does not go into it. Take the first ${CE[k+1]} digits: ${inr(cur)}.`])}
+  for(;;){
+    const qd=Math.floor(cur/d),p=qd*d;q[k]=qd;
+    if(qd===0){hi={row,q:k};
+      if(k<L-1){snap([`${inr(cur)} என்பது ${d} ஐ விடச் சிறியது, எனவே ${d} இதில் 0 முறை போகும். மேலே 0 எழுது. இந்தப் பூச்சியத்தை விட்டுவிடாதே!`,`${inr(cur)} is smaller than ${d}, so ${d} goes 0 times. Write 0 on top. Do not skip this zero!`]);
+        k++;rows[row].c[k]=D[k];rows[row].b[k]=1;cur=cur*10+D[k];hi={row,bd:k};
+        snap([`அடுத்த இலக்கம் ${D[k]} ஐக் கீழே இறக்கு. இப்போது ${inr(cur)}.`,`Bring down the next digit, ${D[k]}. Now we have ${inr(cur)}.`]);continue}
+      snap([`${inr(cur)} என்பது ${d} ஐ விடச் சிறியது, எனவே மேலே 0 எழுது. இறக்க இலக்கம் இல்லை, எனவே ${inr(cur)} தான் மீதி.`,`${inr(cur)} is smaller than ${d}, so write 0 on top. There are no digits left to bring down, so ${inr(cur)} is the remainder.`]);break}
+    hi={row,q:k};
+    snap([`வகு: ${inr(cur)} இல் ${d} எத்தனை முறை போகும்? ${d} × ${qd} = ${inr(p)}${p===cur?'':`, ${d} × ${qd+1} = ${inr(p+d)} அதிகம்`}. எனவே ${qd} ஐ மேலே, ${D[k]} க்கு நேர் மேலே எழுது.`,
+          `Divide: how many times does ${d} go into ${inr(cur)}? ${d} × ${qd} = ${inr(p)}${p===cur?'':`, and ${d} × ${qd+1} = ${inr(p+d)} is too big`}. So write ${qd} on top, right above the ${D[k]}.`]);
+    const pr={t:'p',c:{},b:{},ul:[k-len(cur)+1,k]},ps=String(p);for(let t=0;t<ps.length;t++)pr.c[k-t]=+ps[ps.length-1-t];
+    rows.push(pr);hi={row:rows.length-1,an:1};
+    snap([`பெருக்கு: ${d} × ${qd} = ${inr(p)}. அதை ${inr(cur)} க்குக் கீழே எழுது.`,`Multiply: ${d} × ${qd} = ${inr(p)}. Write it under ${inr(cur)}.`]);
+    const rem=cur-p,rr={t:'r',c:{},b:{}},rs=String(rem);for(let t=0;t<rs.length;t++)rr.c[k-t]=+rs[rs.length-1-t];
+    rows.push(rr);row=rows.length-1;hi={row,an:1};
+    snap([`கழி: ${inr(cur)} − ${inr(p)} = ${inr(rem)}. ${inr(rem)} என்பது ${d} ஐ விடச் சிறியது, சரி.`,`Subtract: ${inr(cur)} − ${inr(p)} = ${inr(rem)}. ${inr(rem)} is smaller than ${d}, good.`]);
+    if(k<L-1){k++;rr.c[k]=D[k];rr.b[k]=1;cur=rem*10+D[k];hi={row,bd:k};
+      snap([`அடுத்த இலக்கம் ${D[k]} ஐக் கீழே இறக்கு. இப்போது ${inr(cur)}.`,`Bring down the next digit, ${D[k]}. Now we have ${inr(cur)}.`])}
+    else break}
+  const [Q,R]=QR(n,d);hi={};
+  const ck=R?`${inr(Q)} × ${d} + ${R} = ${inr(Q*d)} + ${R} = ${inr(n)}`:`${inr(Q)} × ${d} = ${inr(n)}`;
+  snap([`இறக்க இலக்கம் இல்லை. ஈவு ${inr(Q)}, மீதி ${inr(R)}. சரிபார்: ${ck}.`,`No digits are left. The quotient is ${inr(Q)} and the remainder is ${inr(R)}. Check: ${ck}.`],true);
+  return out}
+
+/* draw one snapshot of the working */
+function dgrid(n,d,s){const D=DG(n),L=D.length,h0=s.hi,[Q,R]=QR(n,d);
+  const cell=(cls,v,cu,an)=>`<span class="${cls}${cu?' cur':''}">${v==null?'':an?`<span>${v}</span>`:v}</span>`;
+  let h=`<div class="dw" style="--n:${L}" role="img" aria-label="${inr(n)} divided by ${d}${s.fin?`, quotient ${inr(Q)}, remainder ${R}`:''}">`;
+  h+='<span></span><span></span>';for(let k=0;k<L;k++)h+=cell('d qt qbar',s.q[k],h0.q===k,h0.q===k);
+  h+=`<span class="dv">${d}</span><span class="br">)</span>`;
+  for(let k=0;k<L;k++)h+=cell('d',D[k],(h0.take!=null&&k<=h0.take)||(h0.row===-1&&h0.q!=null&&k<=h0.q)||h0.bd===k,false);
+  s.rows.forEach((r,j)=>{const ks=Object.keys(r.c).map(Number),lft=Math.min(...ks),sg=r.t==='p'?Math.min(lft,r.ul[0])-1:-9;
+    h+=`<span></span><span class="sg">${sg===-1?'−':''}</span>`;
+    for(let k=0;k<L;k++){const v=r.c[k];
+      if(v==null&&k===sg){h+='<span class="sg">−</span>';continue}
+      const cls='d'+(r.t==='p'?' pr':'')+(r.b[k]?' bd':'')+(r.t==='p'&&k>=r.ul[0]&&k<=r.ul[1]?' ul':''),on=h0.row===j&&v!=null&&(h0.bd==null||h0.bd===k);
+      h+=cell(cls,v,on,on&&(h0.an||h0.bd===k))}});
+  return h+'</div>'}
+function worker(box,say,n,d){const S=plan(n,d);let k=0,plain=false;
+  const w={S,draw(){const s=plain?Object.assign({},S[S.length-1],{hi:{}}):S[k];box.innerHTML=dgrid(n,d,s);say.innerHTML=B(s.say)},
+    next(){if(k<S.length-1)k++;w.draw();return k>=S.length-1},all(){k=S.length-1;plain=true;w.draw()},reset(){k=0;plain=false;w.draw()}};
+  w.draw();return w}
+
+/* the answer layout for long division practice */
+function dform(n,d){const D=DG(n),L=D.length;
+  let h=`<div class="dw" style="--n:${L}">`;
+  h+='<span></span><span></span>';for(let k=0;k<L;k++)h+=`<span class="ib"><input class="qb" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Quotient digit above the ${PL[L-1-k].en} digit" data-k="${k}"></span>`;
+  h+=`<span class="dv">${d}</span><span class="br">)</span>`;for(let k=0;k<L;k++)h+=`<span class="d">${D[k]}</span>`;
+  return h+'</div>'}
+
+/* the short working shown after an answer */
+function colInfo(n,d){const D=DG(n),out=[];let cur=0;for(let k=0;k<D.length;k++){cur=cur*10+D[k];const e=Math.floor(cur/d);out.push({e,cur});cur-=e*d}return out}
+function whyLD(n,d){const D=DG(n),L=D.length,ta=[],en=[];let cur=0,st=false;
+  for(let k=0;k<L;k++){cur=cur*10+D[k];if(!st&&cur<d&&k<L-1)continue;
+    const e=Math.floor(cur/d),p=e*d,r=cur-p,t=e?`${inr(cur)}: ${d} × ${e} = ${inr(p)}, ${inr(cur)} − ${inr(p)} = ${inr(r)}`:`${inr(cur)} < ${d} → 0`;
+    if(st){ta.push(`${D[k]} ஐ இறக்கு → ${t}`);en.push(`bring down ${D[k]} → ${t}`)}else{ta.push(t);en.push(t)}
+    st=true;cur=r}
+  const [Q,R]=QR(n,d),ck=R?`${inr(Q)} × ${d} + ${R} = ${inr(n)}`:`${inr(Q)} × ${d} = ${inr(n)}`;
+  return[ta.join('<br>')+`<br>ஈவு ${inr(Q)}, மீதி ${R}. சரிபார்: ${ck}`,en.join('<br>')+`<br>Quotient ${inr(Q)}, remainder ${R}. Check: ${ck}`]}
+
+/* ---------- mistakes children make ---------- */
+const M_MUL=['நீ பெருக்கிவிட்டாய். ÷ என்ற குறி வகுக்கச் சொல்கிறது: சமமாகப் பகிர் அல்லது சம குழுக்களாகப் பிரி.','You multiplied. The sign ÷ means divide: share equally or make equal groups.'];
+const M_SUB=['நீ ஒரு முறை மட்டும் கழித்தாய். வகுத்தல் என்பது எத்தனை முறை கழிக்க முடியும் அல்லது ஒவ்வொருவருக்கும் எத்தனை என்பதைக் கேட்கிறது.','You subtracted once. Division asks how many times you can take it away, or how many each one gets.'];
+const M_ADDD=['நீ கூட்டிவிட்டாய். ÷ என்ற குறி வகுக்கச் சொல்கிறது.','You added. The sign ÷ means divide.'];
+const M_GAP=['நடுவில் ஒரு பெட்டியைக் காலியாக விட்டுவிட்டாய். கீழே இறக்கிய பிறகு எண் வகுத்தியை விடச் சிறியதாக இருந்தால், மேலே 0 எழுதி, அடுத்த இலக்கத்தை இறக்கு.','You left a box empty in the middle. If, after bringing down, the number is smaller than the divisor, write 0 on top and bring down the next digit.'];
+const M_BRING=['இன்னும் கீழே இறக்க வேண்டிய இலக்கம் உள்ளது. இறக்கும் ஒவ்வொரு இலக்கத்துக்கும் ஈவில் ஓர் இலக்கம் வரும் (அது 0 ஆகவும் இருக்கலாம்). ஈவின் கடைசி இலக்கம் ஒன்றுகள் இலக்கத்துக்கு நேர் மேலே வர வேண்டும்.','There is still a digit to bring down. Every digit you bring down gives one more digit in the quotient (it may be 0). The last digit of the quotient must sit right above the ones digit.'];
+const M_ALONE=['ஒவ்வொரு இலக்கத்தையும் தனியாக வகுத்துவிட்டாய். கழித்த பிறகு மீதம் உள்ளதை விட்டுவிடக் கூடாது: அதன் அருகில் அடுத்த இலக்கத்தை இறக்கி, இரண்டையும் சேர்த்து வகு.','You divided each digit on its own. Do not drop what is left after subtracting: bring the next digit down beside it and divide the two together.'];
+const M_SWAP=['ஈவையும் மீதியையும் இடம் மாற்றி எழுதிவிட்டாய். ஈவு என்பது எத்தனை முறை போகும் என்பது; மீதி என்பது கடைசியில் மீதம் இருப்பது.','You swapped the quotient and the remainder. The quotient is how many times it goes; the remainder is what is left at the end.'];
+const mRbig=(d,r,fit)=>fit?[`உன் மீதி ${r}, அது ${d} ஐ விடச் சிறியதாக இல்லை. அதாவது ${d} இன்னும் குறைந்தது ஒரு முறை போகும்: ஈவுடன் 1 கூட்டி, மீதியிலிருந்து ${d} ஐக் கழி.`,`Your remainder ${r} is not smaller than ${d}. That means ${d} fits at least once more: add 1 to the quotient and take ${d} away from the remainder.`]
+  :[`மீதி எப்போதும் வகுத்தி ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும். உன் மீதி ${r} மிகப் பெரியது. கடைசிப் படியை மீண்டும் பார்.`,`A remainder must always be smaller than the divisor ${d}. Your remainder ${r} is too big. Look at your last step again.`];
+const mRem=(n,d,Q)=>[`உன் ஈவு சரி. இப்போது மீதியைக் கண்டுபிடி: ${inr(n)} − ${inr(Q)} × ${d} = ?`,`Your quotient is right. Now find the remainder: ${inr(n)} − ${inr(Q)} × ${d} = ?`];
+function factDiag(n,d,v){if(v===n*d)return M_MUL;if(v===n-d)return M_SUB;if(v===n+d)return M_ADDD;
+  if(v>0&&v*d!==n)return[`சரிபார்: ${d} × ${inr(v)} = ${inr(d*v)}, அது ${inr(n)} அல்ல. ${d} இன் வாய்ப்பாட்டில் ${inr(n)} ஐத் தேடு.`,`Check: ${d} × ${inr(v)} = ${inr(d*v)}, not ${inr(n)}. Look for ${inr(n)} in the ${d} times table.`];return null}
+function qrDiag(n,d,v){const [Q,R]=QR(n,d);
+  if(v.q===R&&v.r===Q&&Q!==R)return M_SWAP;
+  if(v.r>=d)return mRbig(d,v.r,v.q*d+v.r===n);
+  if(v.q*d>n)return[`${d} × ${inr(v.q)} = ${inr(v.q*d)}, இது ${inr(n)} ஐ விட அதிகம். எனவே அது மிக அதிகம். ஒன்று குறைவாக முயல்க.`,`${d} × ${inr(v.q)} = ${inr(v.q*d)} is more than ${inr(n)}, so that is too many. Try one less.`];
+  if(v.q<Q)return[`${d} × ${inr(v.q+1)} = ${inr((v.q+1)*d)} கூட ${inr(n)} ஐ விட அதிகம் இல்லை. எனவே ${d} இன்னும் அதிக முறை போகும். பெரிய ஈவை முயல்க.`,`${d} × ${inr(v.q+1)} = ${inr((v.q+1)*d)} is still not more than ${inr(n)}, so ${d} fits more times. Try a bigger quotient.`];
+  if(v.q===Q)return mRem(n,d,Q);
+  return null}
+const noZero=Q=>Number(String(Q).replace(/0/g,'')||0);
+function alone(n,d){let s='';for(const x of DG(n))s+=Math.floor(x/d);return Number(s)}
+function ldDiag(q,v){const {n,d,Q,R}=q,D=DG(n),L=D.length;
+  if(v.gap)return{m:M_GAP,mk:v.gap};
+  if(v.trail)return{m:M_BRING,mk:v.trail};
+  if(v.r>=d)return{m:mRbig(d,v.r,v.q*d+v.r===n),mk:'rem'};
+  if(/0/.test(String(Q))&&v.q===noZero(Q)&&v.q!==Q)return{m:[`ஈவில் ஒரு பூச்சியத்தை விட்டுவிட்டாய். கீழே இறக்கிய எண் வகுத்தியை விடச் சிறியதாக இருந்தால், மேலே 0 எழுத வேண்டும். சரிபார்: ${inr(v.q)} × ${d} = ${inr(v.q*d)}, இது ${inr(n)} இலிருந்து வெகு தொலைவு.`,`You missed a zero in the quotient. When the number you get after bringing down is smaller than the divisor, you must write 0 on top. Check: ${inr(v.q)} × ${d} = ${inr(v.q*d)}, which is far from ${inr(n)}.`],mk:'all'};
+  if(d<10&&L>1&&v.q===alone(n,d)&&v.q!==Q)return{m:M_ALONE,mk:'all'};
+  if(v.q===Q)return{m:mRem(n,d,Q),mk:'rem'};
+  const I=colInfo(n,d);
+  for(let k=0;k<L;k++){const s=v.cols[k],e=I[k].e,cur=I[k].cur;if(s===e)continue;const pl=PL[L-1-k];
+    if(s*d>cur)return{m:[`${cap(pl.ta)} இலக்கம் ${D[k]} க்கு மேலே உள்ள ஈவு இலக்கத்தைப் பார். ${d} × ${s} = ${inr(s*d)}, இது ${inr(cur)} ஐ விட அதிகம். சிறிய இலக்கத்தை முயல்க.`,`Look at the quotient digit above the ${pl.en} digit ${D[k]}. ${d} × ${s} = ${inr(s*d)} is more than ${inr(cur)}, so try a smaller digit.`],mk:[k]};
+    return{m:[`${cap(pl.ta)} இலக்கம் ${D[k]} க்கு மேலே உள்ள ஈவு இலக்கத்தைப் பார். ${d} × ${s+1} = ${inr((s+1)*d)} கூட ${inr(cur)} இல் போகும். பெரிய இலக்கத்தை முயல்க. மீதம் ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும்.`,`Look at the quotient digit above the ${pl.en} digit ${D[k]}. ${d} × ${s+1} = ${inr((s+1)*d)} still fits in ${inr(cur)}, so try a bigger digit. What is left must be smaller than ${d}.`],mk:[k]}}
+  return{m:mRem(n,d,Q),mk:'rem'}}
+function zeroDiv(v,ans,n,t){if(v===n*t)return M_MUL;
+  for(let j=1;j<=4;j++){if(v===ans*10**j)return[`நீ ${ZT(j)} குறைவாக நீக்கியுள்ளாய். வகுக்கும் எண்ணில் உள்ள பூச்சியங்களை எண்ணு.`,`You took off ${ZE(j)} too few. Count the zeros in the number you divide by.`];
+    if(v*10**j===ans)return[`நீ ${ZT(j)} அதிகமாக நீக்கியுள்ளாய். வகுக்கும் எண்ணில் உள்ள பூச்சியங்களை எண்ணு.`,`You took off ${ZE(j)} too many. Count the zeros in the number you divide by.`]}
+  return null}
+function diag(q,v){
+  if(q.k==='ld')return ldDiag(q,v);
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  if(q.k==='qr'){const m=qrDiag(q.n,q.d,v);return m?{m}:null}
+  return null}
+
+/* ---------- question makers ---------- */
+const H_LD=['வகு, பெருக்கு, கழி, கீழே இறக்கு. இலக்கங்கள் தீரும் வரை மீண்டும் செய். ஒவ்வொரு ஈவு இலக்கத்தையும், அப்போது பார்க்கும் எண்ணின் கடைசி இலக்கத்துக்கு நேர் மேலே எழுது. கடைசியில் மீதம் இருப்பது மீதி (எதுவும் இல்லையென்றால் 0).','Divide, multiply, subtract, bring down. Repeat until no digits are left. Write each quotient digit right above the last digit of the number you are dividing. What is left at the end is the remainder (0 if nothing is left).'];
+const H_ZERO=['கீழே இறக்கிய பிறகு எண் வகுத்தியை விடச் சிறியதாக இருந்தால், மேலே 0 எழுதி, அடுத்த இலக்கத்தையும் இறக்கு. வகுபடும் எண்ணின் ஒவ்வொரு இலக்கத்துக்கும் (தொடக்கத்துக்குப் பிறகு) ஈவில் ஓர் இலக்கம் வர வேண்டும்.','If after bringing down the number is smaller than the divisor, write 0 on top and bring down the next digit too. After the start, every digit of the dividend gives one digit in the quotient.'];
+const H_2D=['முதலில் வகுத்தியின் சிறிய வாய்ப்பாட்டை எழுது: 1 முறை, 2 முறை, 3 முறை... ஒவ்வொரு படியிலும், உன் எண்ணை விட அதிகமாகாத மிகப் பெரியதைத் தேர்ந்தெடு. பிறகு வழக்கம் போல் பெருக்கு, கழி, இறக்கு.','First write a mini table of the divisor: 1 time, 2 times, 3 times... At each step, pick the biggest one that is not more than your number. Then multiply, subtract and bring down as usual.'];
+function ldQ(n,d,h){const [Q,R]=QR(n,d);return{k:'ld',n,d,Q,R,q:['வகு. ஈவை மேலே உள்ள பெட்டிகளில் எழுது, மீதியைக் கீழே எழுது. வேலையை உன் நோட்டுப் புத்தகத்தில் செய்யலாம்.','Divide. Write the quotient in the boxes on top and the remainder below. You can do the working in your notebook.'],h:h||H_LD,w:whyLD(n,d),chk:{op:'qr',n,d}}}
+function qrQ(n,d,o){const [Q,R]=QR(n,d);return Object.assign({k:'qr',n,d,Q,R,q:['ஈவையும் மீதியையும் கண்டுபிடி.','Find the quotient and the remainder.'],big:`${inr(n)} ÷ ${inr(d)}`,
+  h:[`${d} இன் வாய்ப்பாட்டில் ${inr(n)} ஐ விட அதிகமாகாத மிகப் பெரிய எண்ணைத் தேடு. மீதம் இருப்பது மீதி; அது ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும்.`,`In the ${d} times table, find the biggest number that is not more than ${inr(n)}. What is left over is the remainder; it must be smaller than ${d}.`],
+  w:[`${d} × ${inr(Q)} = ${inr(d*Q)}, ${inr(n)} − ${inr(d*Q)} = ${R}. ${qrT(Q,R)[0]}`,`${d} × ${inr(Q)} = ${inr(d*Q)}, ${inr(n)} − ${inr(d*Q)} = ${R}. So the ${qrT(Q,R)[1]}`],chk:{op:'qr',n,d}},o||{})}
+const IT=[['லட்டுகள்','laddus'],['பென்சில்கள்','pencils'],['மாம்பழங்கள்','mangoes'],['சாக்லேட்டுகள்','chocolates'],['வளையல்கள்','bangles'],['நோட்டுப் புத்தகங்கள்','notebooks'],['பலூன்கள்','balloons']];
+const ROLE=[['வகுபடும் எண்','dividend'],['வகுத்தி','divisor'],['ஈவு','quotient']];
+const money=[v=>'₹'+inr(v),v=>'₹'+inr(v)];
+const unit=(ta,en)=>[v=>inr(v)+' '+ta,v=>inr(v)+' '+en];
+const DV2=[11,12,13,14,15,16,18,20,21,22,24,25,30,32,35,40,45,50];
+
+/* word problems: t is 'ex' exact share, 'dn' full groups, 'up' round up, 'lf' left over */
+const exact=(a,b,c,dd)=>{const d=ri(c,dd),q=ri(a,b);return[q*d,d]};
+const withRem=(a,b,c,dd)=>{const d=ri(c,dd),q=ri(a,b),r=ri(1,d-1);return[q*d+r,d]};
+const WP=[
+()=>{const [n,d]=exact(12,250,3,9);return{t:'ex',n,d,u:money,ta:`₹${inr(n)} பணத்தை ${d} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தனர். ஒவ்வொருவருக்கும் எவ்வளவு கிடைக்கும்?`,en:`₹${inr(n)} is shared equally among ${d} children. How much does each child get?`}},
+()=>{const nm=pick(NM),[n,d]=exact(15,85,4,12);return{t:'ex',n,d,u:money,ta:`${nm[0]} ஒரே விலையுள்ள ${d} நோட்டுப் புத்தகங்களுக்கு ₹${inr(n)} கொடுத்தார். ஒரு நோட்டுப் புத்தகத்தின் விலை என்ன?`,en:`${nm[1]} paid ₹${inr(n)} for ${d} notebooks of the same price. What does one notebook cost?`}},
+()=>{const [n,d]=exact(35,65,2,8);return{t:'ex',n,d,u:unit('கி.மீ','km'),ta:`ஒரு பேருந்து ஒரே வேகத்தில் ${d} மணி நேரத்தில் ${inr(n)} கி.மீ செல்கிறது. ஒரு மணி நேரத்தில் எத்தனை கி.மீ செல்லும்?`,en:`A bus goes ${inr(n)} km in ${d} hours at the same speed. How many km does it go in one hour?`}},
+()=>{const [n,d]=exact(45,95,5,30);return{t:'ex',n:n*10,d,u:money,ta:`ஒரு கொத்தனார் ${d} நாட்களில் ₹${inr(n*10)} சம்பாதித்தார். ஒவ்வொரு நாளும் ஒரே கூலி. ஒரு நாள் கூலி என்ன?`,en:`A mason earned ₹${inr(n*10)} in ${d} days, the same amount each day. How much does the mason earn in one day?`}},
+()=>{const k=pick([10,25,50]),q=ri(12,80);return{t:'ex',n:q*k,d:k,u:unit('மூட்டைகள்','bags'),ta:`ஒரு விவசாயி ${inr(q*k)} கி.கி அரிசியை ${k} கி.கி மூட்டைகளில் நிரப்புகிறார். எத்தனை மூட்டைகள் கிடைக்கும்?`,en:`A farmer fills ${inr(q*k)} kg of rice into ${k} kg bags. How many bags does the farmer get?`}},
+()=>{const [n,d]=withRem(12,60,6,12);return{t:'dn',n,d,u:unit('பெட்டிகள்','boxes'),ta:`ஒரு கடையில் ${inr(n)} லட்டுகள் உள்ளன. ஒரு பெட்டியில் ${d} லட்டுகள் வைக்கலாம். எத்தனை பெட்டிகளை முழுமையாக நிரப்பலாம்?`,en:`A shop has ${inr(n)} laddus. A box holds ${d} laddus. How many boxes can be filled completely?`}},
+()=>{const [n,d]=withRem(12,60,6,12);return{t:'lf',n,d,u:unit('லட்டுகள்','laddus'),ta:`ஒரு கடையில் ${inr(n)} லட்டுகள் உள்ளன. ஒவ்வொரு பெட்டியிலும் ${d} லட்டுகள் வைத்து, முடிந்த அளவு பெட்டிகளை நிரப்புகின்றனர். எத்தனை லட்டுகள் மீதம் இருக்கும்?`,en:`A shop has ${inr(n)} laddus. They fill as many boxes as they can, with ${d} laddus in each box. How many laddus are left over?`}},
+()=>{const [n,d]=withRem(3,9,40,56);return{t:'up',n,d,u:unit('பேருந்துகள்','buses'),ta:`${inr(n)} மாணவர்கள் கல்விச் சுற்றுலா செல்கின்றனர். ஒரு பேருந்தில் ${d} பேர் அமரலாம். எல்லோரும் செல்ல எத்தனை பேருந்துகள் வேண்டும்?`,en:`${inr(n)} students are going on a school trip. A bus seats ${d} people. How many buses are needed so that everyone can go?`}},
+()=>{const [n,d]=withRem(12,45,3,5);return{t:'up',n,d,u:unit('பெஞ்சுகள்','benches'),ta:`ஒரு பெஞ்சில் ${d} மாணவர்கள் அமரலாம். ${inr(n)} மாணவர்கள் அமர எத்தனை பெஞ்சுகள் வேண்டும்?`,en:`A bench seats ${d} students. How many benches are needed to seat ${inr(n)} students?`}},
+()=>{const q=ri(4,30),r=ri(1,29);return{t:'up',n:q*30+r,d:30,u:unit('தட்டுகள்','trays'),ta:`ஒரு தட்டில் 30 முட்டைகள் வைக்கலாம். ${inr(q*30+r)} முட்டைகளை வைக்க எத்தனை தட்டுகள் வேண்டும்?`,en:`A tray holds 30 eggs. How many trays are needed to hold ${inr(q*30+r)} eggs?`}},
+()=>{const nm=pick(NM),[n,d]=withRem(8,30,6,15);return{t:'up',n,d,u:unit('நாட்கள்','days'),ta:`${nm[0]} ஒரு ${inr(n)} பக்கப் புத்தகத்தை ஒவ்வொரு நாளும் ${d} பக்கங்கள் படிக்கிறார். புத்தகத்தை முடிக்க எத்தனை நாட்கள் ஆகும்?`,en:`${nm[1]} reads a ${inr(n)}-page book, ${d} pages every day. How many days will it take to finish the book?`}},
+()=>{const nm=pick(NM),[n,d]=withRem(5,40,6,15);return{t:'dn',n,d,u:unit('பேனாக்கள்','pens'),ta:`${nm[0]} இடம் ₹${inr(n)} உள்ளது. ஒரு பேனாவின் விலை ₹${d}. அதிகபட்சம் எத்தனை பேனாக்கள் வாங்கலாம்?`,en:`${nm[1]} has ₹${inr(n)}. One pen costs ₹${d}. What is the greatest number of pens ${nm[1]} can buy?`}},
+()=>{const [n,d]=withRem(5,30,4,9);return{t:'lf',n,d,u:unit('பென்சில்கள்','pencils'),ta:`${inr(n)} பென்சில்களை ${d} மாணவர்களுக்குச் சமமாக, ஒவ்வொருவருக்கும் முடிந்த அளவு அதிகமாகக் கொடுக்கின்றனர். எத்தனை பென்சில்கள் மீதம் இருக்கும்?`,en:`${inr(n)} pencils are given equally to ${d} students, as many as possible to each. How many pencils are left over?`}}];
+function wpAns(t,n,d){const [Q,R]=QR(n,d);return t==='up'?Q+(R?1:0):t==='lf'?R:Q}
+function wpDiag(p,v){const {t,n,d}=p,[Q,R]=QR(n,d);
+  if(v===n*d)return M_MUL;if(v===n-d||v===n+d)return['வகுக்க வேண்டும்: கூட்டவோ கழிக்கவோ கூடாது.','You need to divide, not add or subtract.'];
+  if(t==='up'&&v===Q)return[`${inr(Q)} × ${d} = ${inr(Q*d)} மட்டுமே. இன்னும் ${R} மீதம் உள்ளனர், அவர்களுக்கும் இடம் வேண்டும். எனவே இன்னும் ஒன்று சேர்.`,`${inr(Q)} × ${d} = ${inr(Q*d)} only. ${R} are still left, and they need a place too. So add one more.`];
+  if(t==='dn'&&v===Q+1)return[`கடைசிப் பெட்டியில் ${R} மட்டுமே இருக்கும், அது முழுமையானது அல்ல. முழுமையானவற்றை மட்டும் எண்ணு.`,`The last one would have only ${R}, so it is not full. Count only the full ones.`];
+  if((t==='up'||t==='dn')&&v===R)return['இது மீதி, அதாவது மீதம் இருப்பது. கேள்வி எத்தனை குழுக்கள் என்று கேட்கிறது.','That is the remainder, the part left over. The question asks how many groups.'];
+  if(t==='lf'&&(v===Q||v===Q+1))return[`${inr(Q)} என்பது நிரம்பிய குழுக்களின் எண்ணிக்கை (ஈவு). கேள்வி மீதம் எத்தனை என்று கேட்கிறது: அது மீதி.`,`${inr(Q)} is the number of full groups (the quotient). The question asks how many are left over: that is the remainder.`];
+  if(t==='ex'&&v>0&&v*d!==n)return[`சரிபார்: ${inr(v)} × ${d} = ${inr(v*d)}, அது ${inr(n)} அல்ல.`,`Check: ${inr(v)} × ${d} = ${inr(v*d)}, not ${inr(n)}.`];
+  return null}
+function wpWhy(p,u){const {t,n,d}=p,[Q,R]=QR(n,d),a=wpAns(t,n,d);
+  if(t==='ex')return[`${inr(n)} ÷ ${d} = ${inr(Q)}. விடை: ${u[0](a)}`,`${inr(n)} ÷ ${d} = ${inr(Q)}. Answer: ${u[1](a)}`];
+  const s=[`${inr(n)} ÷ ${d} → ${qrT(Q,R)[0]}.`,`${inr(n)} ÷ ${d} → ${qrT(Q,R)[1]}.`];
+  if(t==='up')return[`${s[0]} ${inr(Q)} இல் ${inr(Q*d)} அடங்கும்; ${R} மீதம், எனவே இன்னும் ஒன்று: ${inr(Q)} + 1 = ${inr(a)}. விடை: ${u[0](a)}`,`${s[1]} ${inr(Q)} hold ${inr(Q*d)}; ${R} are left, so one more: ${inr(Q)} + 1 = ${inr(a)}. Answer: ${u[1](a)}`];
+  if(t==='dn')return[`${s[0]} நிரம்பியவை ${inr(Q)}; மீதம் உள்ள ${R} முழுமையானது அல்ல. விடை: ${u[0](a)}`,`${s[1]} ${inr(Q)} are full; the ${R} left over is not a full one. Answer: ${u[1](a)}`];
+  return[`${s[0]} மீதம் இருப்பது மீதி. விடை: ${u[0](a)}`,`${s[1]} What is left over is the remainder. Answer: ${u[1](a)}`]}
+
+const GEN=[
+/* 1 sharing, grouping and table facts */
+()=>{const r=ri(0,5);let d=ri(2,10),q=ri(2,10);
+  if(r===5)while(q===d)q=ri(2,10);
+  const n=d*q,it=pick(IT);
+  if(r===0){const sp=Math.random()<.2?ri(0,2):-1;
+    if(sp===0){const m=ri(5,60);return{k:'num',ans:m,q:['வகு.','Divide.'],big:`${m} ÷ 1 = ?`,h:['1 ஆல் வகுத்தால் எண் மாறாது.','Dividing by 1 leaves the number the same.'],w:[`${m} ÷ 1 = ${m}`,`${m} ÷ 1 = ${m}`],chk:{op:'div',n:m,d:1}}}
+    if(sp===1){const m=ri(5,60);return{k:'num',ans:1,q:['வகு.','Divide.'],big:`${m} ÷ ${m} = ?`,h:['ஒரு எண்ணை அதே எண்ணால் வகுத்தால் 1 கிடைக்கும்.','A number divided by itself is 1.'],w:[`${m} ÷ ${m} = 1`,`${m} ÷ ${m} = 1`],chk:{op:'div',n:m,d:m},diag:v=>v===0?['ஒரே எண்ணைக் கழித்தால் 0 வரும்; வகுத்தால் 1 வரும்.','Taking a number from itself gives 0; dividing it by itself gives 1.']:null}}
+    if(sp===2){const m=ri(2,12);return{k:'num',ans:0,q:['வகு.','Divide.'],big:`0 ÷ ${m} = ?`,h:['0 ஐ எத்தனை பேருக்குப் பகிர்ந்தாலும் ஒவ்வொருவருக்கும் 0 தான்.','Share 0 among any number of people and each gets 0.'],w:[`0 ÷ ${m} = 0`,`0 ÷ ${m} = 0`],chk:{op:'div',n:0,d:m}}}
+    return{k:'num',ans:q,q:['வகு.','Divide.'],big:`${n} ÷ ${d} = ?`,h:[`${d} இன் வாய்ப்பாட்டில் ${n} ஐத் தேடு: ${d} × ? = ${n}.`,`Look for ${n} in the ${d} times table: ${d} × ? = ${n}.`],
+      w:[`${d} × ${q} = ${n}, எனவே ${n} ÷ ${d} = ${q}`,`${d} × ${q} = ${n}, so ${n} ÷ ${d} = ${q}`],diag:v=>factDiag(n,d,v),chk:{op:'div',n,d}}}
+  if(r===1)return{k:'num',ans:n,q:['விடுபட்ட எண் என்ன?','What is the missing number?'],big:`? ÷ ${d} = ${q}`,h:[`? ÷ ${d} = ${q} என்றால், ? = ${d} × ${q}.`,`If ? ÷ ${d} = ${q}, then ? = ${d} × ${q}.`],
+    w:[`${d} × ${q} = ${n}, எனவே ${n} ÷ ${d} = ${q}`,`${d} × ${q} = ${n}, so ${n} ÷ ${d} = ${q}`],chk:{op:'mul',a:d,b:q},diag:v=>v===d+q?['நீ கூட்டிவிட்டாய். ? ஐக் கண்டுபிடிக்கப் பெருக்கு.','You added. To find ?, multiply.']:null};
+  if(r===2)return{k:'num',ans:d,q:['விடுபட்ட எண் என்ன?','What is the missing number?'],big:`${n} ÷ ? = ${q}`,h:[`${q} × ? = ${n}. ${q} இன் வாய்ப்பாட்டைப் பார்.`,`${q} × ? = ${n}. Look at the ${q} times table.`],
+    w:[`${n} ÷ ${d} = ${q}, ஏனெனில் ${q} × ${d} = ${n}`,`${n} ÷ ${d} = ${q}, because ${q} × ${d} = ${n}`],chk:{op:'div',n,d:q},diag:v=>v===n*q?M_MUL:v===n-q?M_SUB:v>0&&v*q!==n?[`சரிபார்: ${q} × ${v} = ${q*v}, அது ${n} அல்ல.`,`Check: ${q} × ${v} = ${q*v}, not ${n}.`]:null};
+  if(r===3)return{k:'num',ans:q,q:['கணக்கைப் படித்து விடையை எழுது.','Read the problem and type the answer.'],big:`<div class="wp">${bi(`${n} ${it[0]} ${d} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்து கொடுக்கப்பட்டன. ஒவ்வொருவருக்கும் எத்தனை கிடைக்கும்?`,`${n} ${it[1]} are shared equally among ${d} children. How many does each child get?`)}</div>`,
+    h:['சமமாகப் பகிர்தல் என்றால் வகு: மொத்தம் ÷ பேர்.','Sharing equally means divide: total ÷ number of people.'],w:[`${n} ÷ ${d} = ${q}. ஒவ்வொருவருக்கும் ${q}`,`${n} ÷ ${d} = ${q}. Each child gets ${q}`],diag:v=>factDiag(n,d,v),chk:{op:'div',n,d}};
+  if(r===4)return{k:'num',ans:q,q:['கணக்கைப் படித்து விடையை எழுது.','Read the problem and type the answer.'],big:`<div class="wp">${bi(`${n} ${it[0]} உள்ளன. ஒவ்வொரு பையிலும் ${d} வைத்தால் எத்தனை பைகள் கிடைக்கும்?`,`There are ${n} ${it[1]}. If you put ${d} in each bag, how many bags do you get?`)}</div>`,
+    h:['சம குழுக்கள் என்றால் வகு: மொத்தம் ÷ ஒரு குழுவில் உள்ளவை.','Equal groups means divide: total ÷ number in one group.'],w:[`${n} ÷ ${d} = ${q}. ${q} பைகள்`,`${n} ÷ ${d} = ${q}. ${q} bags`],diag:v=>factDiag(n,d,v),chk:{op:'div',n,d}};
+  const ro=ri(0,2),o=shuf([n,d,q]);
+  return{k:'mc',num:true,o:o.map(String),ans:o.indexOf([n,d,q][ro]),q:[`${n} ÷ ${d} = ${q} இல், ${ROLE[ro][0]} எது?`,`In ${n} ÷ ${d} = ${q}, which number is the ${ROLE[ro][1]}?`],
+    h:['வகுபடும் எண்: பகிரப்படும் மொத்தம் (முதல் எண்). வகுத்தி: எதனால் வகுக்கிறோம் (÷ க்குப் பின்). ஈவு: விடை.','Dividend: the total being shared (the first number). Divisor: what we divide by (after ÷). Quotient: the answer.'],
+    w:[`${n} வகுபடும் எண், ${d} வகுத்தி, ${q} ஈவு.`,`${n} is the dividend, ${d} is the divisor, ${q} is the quotient.`],chk:{role:ro,nums:[n,d,q],opts:o}}},
+/* 2 remainders */
+()=>{const r=Math.random();
+  if(r<.6){const d=ri(2,9),Q=ri(2,9),R=ri(1,d-1);return qrQ(Q*d+R,d)}
+  if(r<.8){const d=ri(3,9),c=ri(1,d-1),wr=shuf([d,d+1,d+2,d+3,2*d,d+5].filter((x,i,a)=>a.indexOf(x)===i)).slice(0,3),o=shuf([c,...wr]);
+    return{k:'mc',num:true,o:o.map(String),ans:o.indexOf(c),q:[`${d} ஆல் வகுக்கும்போது, இவற்றுள் எது மீதியாக வர முடியும்?`,`When you divide by ${d}, which of these can be the remainder?`],
+      h:[`மீதி எப்போதும் வகுத்தி ${d} ஐ விடச் சிறியது.`,`A remainder is always smaller than the divisor ${d}.`],w:[`மீதி ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும். ${c} மட்டுமே சிறியது.`,`A remainder must be smaller than ${d}. Only ${c} is smaller.`],chk:{remOK:d,opts:o}}}
+  const d=ri(3,12);return{k:'num',ans:d-1,q:[`${d} ஆல் வகுக்கும்போது கிடைக்கக்கூடிய மிகப் பெரிய மீதி எது?`,`What is the biggest remainder you can get when you divide by ${d}?`],big:`… ÷ ${d}`,
+    h:[`மீதி ${d} ஐ விடச் சிறியது. ${d} ஐ விடச் சிறிய மிகப் பெரிய எண் எது?`,`The remainder is smaller than ${d}. What is the biggest number smaller than ${d}?`],w:[`மிகப் பெரிய மீதி ${d} − 1 = ${d-1}`,`The biggest remainder is ${d} − 1 = ${d-1}`],chk:{maxrem:d},
+    diag:v=>v>=d?[`மீதி ${v} என்றால் ${d} இன்னும் ஒரு முறை போகும். மீதி ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும்.`,`A remainder of ${v} means ${d} fits once more. The remainder must be smaller than ${d}.`]:null}},
+/* 3 dividing by 10, 100 and 1000 */
+()=>{const r=ri(0,3);
+  if(r===0){const k=ri(1,3),t=10**k,m=k===3?ri(2,99):rnum(ri(1,3)),n=m*t;
+    return{k:'num',ans:m,q:['வகு.','Divide.'],big:`${inr(n)} ÷ ${inr(t)} = ?`,h:[`${inr(t)} ஆல் வகுத்தால் ஒவ்வொரு இலக்கமும் ${k} இடம் வலப்புறம் நகரும். கடைசியில் உள்ள ${ZT(k)} நீக்கு.`,`Dividing by ${inr(t)} moves every digit ${k} place${k>1?'s':''} to the right. Take ${ZE(k)} off the end.`],
+      w:[`${inr(n)} ÷ ${inr(t)} = ${inr(m)}`,`${inr(n)} ÷ ${inr(t)} = ${inr(m)}`],chk:{op:'div',n,d:t},diag:v=>zeroDiv(v,m,n,t)}}
+  if(r===1){const t=pick([10,10,100]);let n;do{n=rnum(ri(3,4))}while(n%t===0||(t===100&&n%10===0));const [Q,R]=QR(n,t),ot=t===10?100:10,[Q2,R2]=QR(n,ot);
+    return qrQ(n,t,{h:[t===10?'10 ஆல் வகுத்தால், கடைசி இலக்கம் மீதி; மற்ற இலக்கங்கள் ஈவு.':'100 ஆல் வகுத்தால், கடைசி இரண்டு இலக்கங்கள் மீதி; மற்ற இலக்கங்கள் ஈவு.',t===10?'When you divide by 10, the last digit is the remainder and the other digits are the quotient.':'When you divide by 100, the last two digits are the remainder and the other digits are the quotient.'],
+      w:[`${inr(Q)} × ${t} + ${R} = ${inr(n)}. ${qrT(Q,R)[0]}`,`${inr(Q)} × ${t} + ${R} = ${inr(n)}. So the ${qrT(Q,R)[1]}`],
+      diag:v=>v.q===Q2&&v.r===R2?[`நீ ${ot} ஆல் வகுத்துவிட்டாய். ${t} ஆல் வகுத்தால் ${t===10?'கடைசி ஓர் இலக்கம்':'கடைசி இரண்டு இலக்கங்கள்'} மட்டுமே மீதி.`,`You divided by ${ot}. When you divide by ${t}, only the last ${t===10?'digit is':'two digits are'} the remainder.`]:null})}
+  if(r===2){const k=ri(1,2),t=10**k,m=rnum(ri(2,3)),n=m*t;
+    return{k:'num',ans:n,q:['விடுபட்ட எண் என்ன?','What is the missing number?'],big:`? ÷ ${inr(t)} = ${inr(m)}`,h:[`? ÷ ${inr(t)} = ${inr(m)} என்றால், ? = ${inr(m)} × ${inr(t)}. பின்னால் ${ZT(k)} சேர்.`,`If ? ÷ ${inr(t)} = ${inr(m)}, then ? = ${inr(m)} × ${inr(t)}. Put ${ZE(k)} on the end.`],
+      w:[`${inr(m)} × ${inr(t)} = ${inr(n)}, எனவே ${inr(n)} ÷ ${inr(t)} = ${inr(m)}`,`${inr(m)} × ${inr(t)} = ${inr(n)}, so ${inr(n)} ÷ ${inr(t)} = ${inr(m)}`],chk:{op:'mul',a:m,b:t},
+      diag:v=>v>0&&v*t===m?['நீ மீண்டும் வகுத்துவிட்டாய். ? ஐக் கண்டுபிடிக்கப் பெருக்கு: பூச்சியங்களைச் சேர்.','You divided again. To find ?, multiply: put the zeros on.']:v*10===n||v*100===n?[`பூச்சியங்கள் குறைவு. ${inr(t)} இல் உள்ள பூச்சியங்களை எண்ணு.`,`Too few zeros. Count the zeros in ${inr(t)}.`]:v===n*10||v===n*100?[`பூச்சியங்கள் அதிகம். ${inr(t)} இல் உள்ள பூச்சியங்களை எண்ணு.`,`Too many zeros. Count the zeros in ${inr(t)}.`]:null}}
+  const d=ri(2,9)*10,q=ri(2,9)*pick([1,10]),n=d*q;
+  return{k:'num',ans:q,q:['வகு.','Divide.'],big:`${inr(n)} ÷ ${d} = ?`,h:[`முதலில் இரண்டு எண்களிலிருந்தும் ஒரு பூச்சியத்தை நீக்கு: ${inr(n/10)} ÷ ${d/10}. விடை மாறாது.`,`First take one 0 off both numbers: ${inr(n/10)} ÷ ${d/10}. The answer stays the same.`],
+    w:[`${inr(n)} ÷ ${d} = ${inr(n/10)} ÷ ${d/10} = ${q}`,`${inr(n)} ÷ ${d} = ${inr(n/10)} ÷ ${d/10} = ${q}`],chk:{op:'div',n,d},diag:v=>zeroDiv(v,q,n,d)}},
+/* 4 long division by a 1-digit number */
+()=>{let n,d,Q,R;const r=Math.random();
+  do{d=ri(2,9);Q=r<.3?ri(11,49):r<.85?ri(11,199):ri(101,999);R=Math.random()<.45?0:ri(1,d-1);n=Q*d+R}
+  while(/0/.test(String(Q))||(r<.3&&n>99));
+  return ldQ(n,d,H_LD)},
+/* 5 zeros in the quotient */
+()=>{let n,d,Q,R;
+  do{d=ri(2,9);const t=ri(0,3);Q=t===0?ri(1,9)*100+ri(1,9):t===1?ri(1,9)*100+ri(1,9)*10:t===2?ri(1,9)*1000+ri(0,9)*10+ri(0,9):ri(11,99)*10;R=Math.random()<.5?0:ri(1,d-1);n=Q*d+R}
+  while(!/0/.test(String(Q).slice(1)));
+  return ldQ(n,d,H_ZERO)},
+/* 6 checking by multiplying back */
+()=>{const r=ri(0,3),d=ri(3,9);let Q=Math.random()<.4?pick([ri(1,9)*100+ri(1,9),ri(1,9)*100+ri(1,9)*10]):ri(12,199);const R=ri(0,d-1),n=Q*d+R;
+  if(r===0)return{k:'num',ans:n,q:[`${inr(n)} ÷ ${d} → ${qrT(Q,R)[0]}. பெருக்கிச் சரிபார்: விடை என்ன?`,`${inr(n)} ÷ ${d} → ${qrT(Q,R)[1]}. Check by multiplying back: what do you get?`],big:`${inr(Q)} × ${d} + ${R} = ?`,
+    h:['முதலில் ஈவை வகுத்தியால் பெருக்கு, பிறகு மீதியைக் கூட்டு.','First multiply the quotient by the divisor, then add the remainder.'],w:[`${inr(Q)} × ${d} = ${inr(Q*d)}, ${inr(Q*d)} + ${R} = ${inr(n)}. இது வகுபடும் எண்ணுக்குச் சமம்: சரி!`,`${inr(Q)} × ${d} = ${inr(Q*d)}, ${inr(Q*d)} + ${R} = ${inr(n)}. That is the dividend, so the division is right!`],chk:{op:'chk',d,Q,R},
+    diag:v=>R&&v===Q*d?['பெருக்கல் சரி. இப்போது மீதியையும் கூட்டு.','The multiplying is right. Now add the remainder too.']:v===Q+d+R?['நீ கூட்டிவிட்டாய். ஈவை வகுத்தியால் பெருக்கு, பிறகு மீதியைக் கூட்டு.','You added. Multiply the quotient by the divisor, then add the remainder.']:null};
+  if(r===1){const nm=pick(NM),ty=[0,0];if(/0/.test(String(Q).slice(1)))ty.push(1);if(Q>=2)ty.push(2);ty.push(3);const c=pick(ty);
+    let Qc=Q,Rc=R;if(c===1)Qc=noZero(Q);if(c===2){Qc=Q-1;Rc=R+d}if(c===3){Qc=Math.random()<.5||Q<20?Q+10:Q-10}
+    const ok=Qc===Q&&Rc===R,v=Qc*d+Rc;
+    return{k:'mc',two:true,o:[bi('ஆம், சரி','Yes, it is right',1),bi('இல்லை, தவறு','No, it is wrong',1)],ans:ok?0:1,chk:{claim:[n,d,Qc,Rc]},
+      q:[`${nm[0]} எழுதியது: ${inr(n)} ÷ ${d} → ${qrT(Qc,Rc)[0]}. பெருக்கிச் சரிபார். இது சரியா?`,`${nm[1]} wrote: ${inr(n)} ÷ ${d} → ${qrT(Qc,Rc)[1]}. Check by multiplying back. Is it right?`],
+      h:['ஈவு × வகுத்தி + மீதி = வகுபடும் எண் வர வேண்டும். மீதி வகுத்தியை விடச் சிறியதாகவும் இருக்க வேண்டும்.','Quotient × divisor + remainder must give the dividend. And the remainder must be smaller than the divisor.'],
+      w:ok?[`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)}, மீதி ${Rc} < ${d}. சரி!`,`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)}, and ${Rc} < ${d}. It is right!`]
+        :v===n?[`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)} வருகிறது, ஆனால் மீதி ${Rc} என்பது ${d} ஐ விடச் சிறியது அல்ல. எனவே தவறு. சரியான விடை: ${qrT(Q,R)[0]}.`,`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)} works, but the remainder ${Rc} is not smaller than ${d}. So it is wrong. The right answer: ${qrT(Q,R)[1]}.`]
+        :[`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)}, அது ${inr(n)} அல்ல. எனவே தவறு. சரியான விடை: ${qrT(Q,R)[0]}.`,`${inr(Qc)} × ${d} + ${Rc} = ${inr(v)}, not ${inr(n)}. So it is wrong. The right answer: ${qrT(Q,R)[1]}.`]}}
+  if(r===2)return{k:'num',ans:n,q:['வகுபடும் எண்ணைக் கண்டுபிடி.','Find the dividend.'],big:`? ÷ ${d} → ${bi(qrT(Q,R)[0],qrT(Q,R)[1],1)}`,
+    h:['வகுபடும் எண் = ஈவு × வகுத்தி + மீதி.','Dividend = quotient × divisor + remainder.'],w:[`${inr(Q)} × ${d} + ${R} = ${inr(n)}`,`${inr(Q)} × ${d} + ${R} = ${inr(n)}`],chk:{op:'chk',d,Q,R},
+    diag:v=>R&&v===Q*d?['மீதியைக் கூட்ட மறந்துவிட்டாய்.','You forgot to add the remainder.']:v===Q+d+R?['நீ கூட்டிவிட்டாய். ஈவை வகுத்தியால் பெருக்கு, பிறகு மீதியைக் கூட்டு.','You added. Multiply the quotient by the divisor, then add the remainder.']:null};
+  return{k:'num',ans:R,q:['மீதியைக் கண்டுபிடி. ஈவு சரியானது.','Find the remainder. The quotient is right.'],big:`${inr(n)} ÷ ${d} → ${bi(`ஈவு ${inr(Q)}, மீதி ?`,`quotient ${inr(Q)}, remainder ?`,1)}`,
+    h:['மீதி = வகுபடும் எண் − ஈவு × வகுத்தி.','Remainder = dividend − quotient × divisor.'],w:[`${inr(Q)} × ${d} = ${inr(Q*d)}, ${inr(n)} − ${inr(Q*d)} = ${R}`,`${inr(Q)} × ${d} = ${inr(Q*d)}, ${inr(n)} − ${inr(Q*d)} = ${R}`],chk:{op:'rem',n,d,Q},
+    diag:v=>v===Q*d?[`இது ${inr(Q)} × ${d}. இப்போது அதை ${inr(n)} இலிருந்து கழி.`,`That is ${inr(Q)} × ${d}. Now take it away from ${inr(n)}.`]:v>=d?[`மீதி ${d} ஐ விடச் சிறியதாக இருக்க வேண்டும்.`,`A remainder must be smaller than ${d}.`]:null}},
+/* 7 dividing by a 2-digit number */
+()=>{let n,d,Q,R;do{d=pick(DV2);Q=Math.random()<.4?ri(2,9):ri(11,49);R=Math.random()<.5?0:ri(1,d-1);n=Q*d+R}while(n>999||/0/.test(String(Q)));
+  return ldQ(n,d,H_2D)},
+/* 8 word problems */
+()=>{const p=pick(WP)(),a=wpAns(p.t,p.n,p.d);
+  return{k:'num',ans:a,wp:p.t,q:['கணக்கைப் படித்து விடையை எண்களாக எழுது.','Read the problem and type the answer in digits.'],big:`<div class="wp">${bi(p.ta,p.en)}</div>`,
+   h:['"சமமாகப் பகிர்", "ஒவ்வொன்றிலும் ... வைத்தால் எத்தனை", "ஒன்றின் விலை" போன்றவை வகுத்தலைக் காட்டுகின்றன. மீதி இருந்தால் கேள்வியைக் கவனமாகப் படி: முழுக் குழுக்கள் எத்தனை? மீதம் எத்தனை? எல்லோருக்கும் இடம் வேண்டுமா?','Words like "shared equally", "how many groups", "each" and "cost of one" mean divide. If there is a remainder, read the question carefully: how many full groups, how many are left, or does everyone need a place?'],
+   w:wpWhy(p,p.u),diag:v=>wpDiag(p,v),chk:{wp:p.t,n:p.n,d:p.d}}}
+];
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const dots=k=>'●'.repeat(k);
+const plates=(gr,per,left,box)=>`<div class="pl">${Array.from({length:gr},(_,i)=>`<span class="plate${box?' box':''}">${dots(per)}<small>${box?bi(`பெட்டி ${i+1}`,`Box ${i+1}`,1):bi(`நண்பர் ${i+1}`,`Friend ${i+1}`,1)}</small></span>`).join('')}${left?`<span class="plate box left">${dots(left)}<small>${bi('மீதம்','Left over',1)}</small></span>`:''}</div>`;
+const STEPS=[
+{t:['பகிர்தலும் குழுவாக்குதலும்','Sharing, grouping and table facts'],chip:['பகிர்தல்','Sharing'],
+ idea:['வகுத்தல் என்பது சமமாகப் பகிர்தல், அல்லது சம குழுக்களாகப் பிரித்தல். வகுத்தல் என்பது பெருக்கலின் தலைகீழ்: 3 × 4 = 12 எனில், 12 ÷ 3 = 4, 12 ÷ 4 = 3.','Division means sharing equally, or making equal groups. Division is multiplication turned around: if 3 × 4 = 12, then 12 ÷ 3 = 4 and 12 ÷ 4 = 3.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: சமமாகப் பகிர்தல்','Example 1: sharing equally')}</h3>
+ <p>${bi('12 லட்டுகளை 3 நண்பர்களுக்குச் சமமாகப் பகிர்: ஒவ்வொருவருக்கும் ஒன்று ஒன்றாகக் கொடு.','Share 12 laddus equally among 3 friends: give them out one at a time.')}</p>${plates(3,4,0)}
+ <p class="eq">12 ÷ 3 = 4</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: சம குழுக்கள்','Example 2: equal groups')}</h3>
+ <p>${bi('12 லட்டுகளை ஒவ்வொரு பெட்டியிலும் 4 ஆக வை. எத்தனை பெட்டிகள்?','Put 12 laddus into boxes of 4. How many boxes?')}</p>${plates(3,4,0,1)}
+ <p class="eq">12 ÷ 4 = 3</p><p>${bi('இது மீண்டும் மீண்டும் கழிப்பது போன்றது: 12 − 4 − 4 − 4 = 0. நான்கை மூன்று முறை எடுத்தோம்.','This is like taking away again and again: 12 − 4 − 4 − 4 = 0. We took 4 away three times.')}</p>
+ <h3>${bi('பெயர்கள்','The names')}</h3>
+ <p class="eq">35 ÷ 5 = 7</p>
+ <table class="tbl"><tbody><tr><td class="n">35</td><td><b>${bi('வகுபடும் எண்','dividend',1)}</b></td><td>${bi('பகிரப்படும் மொத்தம்','the total we share')}</td></tr>
+ <tr><td class="n">5</td><td><b>${bi('வகுத்தி','divisor',1)}</b></td><td>${bi('எதனால் வகுக்கிறோம்','what we divide by')}</td></tr>
+ <tr><td class="n">7</td><td><b>${bi('ஈவு','quotient',1)}</b></td><td>${bi('விடை','the answer')}</td></tr></tbody></table>
+ <h3>${bi('வாய்ப்பாட்டிலிருந்து வகுத்தல்','Division facts from the tables')}</h3>
+ <p class="eq">5 × 7 = 35 → 35 ÷ 5 = 7, 35 ÷ 7 = 5</p>
+ <p>${bi('56 ÷ 8 = ? என்றால், 8 இன் வாய்ப்பாட்டில் 56 ஐத் தேடு: 8 × 7 = 56. எனவே 56 ÷ 8 = 7. வாய்ப்பாடு மெதுவாக வந்தால்','For 56 ÷ 8 = ?, look for 56 in the 8 times table: 8 × 7 = 56. So 56 ÷ 8 = 7. If a table is slow, practise it in the')} ${link(TBL,'வாய்ப்பாடு பாடத்தில் பயிற்சி செய்.','tables lesson.')}</p>
+ <div class="trick"><b>${bi('சிறப்பு விதிகள்','Special rules',1)}</b><p class="eq">9 ÷ 1 = 9 · 9 ÷ 9 = 1 · 0 ÷ 9 = 0</p><p>${bi('0 ஆல் எந்த எண்ணையும் வகுக்க முடியாது.','We can never divide by 0.')}</p></div>`},
+{t:['மீதி','Remainders'],chip:['மீதி','Remainders'],
+ idea:['சில நேரம் எல்லாவற்றையும் சமமாகப் பகிர முடியாது. மீதம் இருப்பது மீதி. மீதி எப்போதும் வகுத்தியை விடச் சிறியதாக இருக்க வேண்டும்.','Sometimes things cannot all be shared equally. What is left over is the remainder. The remainder must always be smaller than the divisor.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <p>${bi('29 லட்டுகளை ஒவ்வொரு பெட்டியிலும் 5 ஆக வை.','Put 29 laddus into boxes of 5.')}</p>${plates(5,5,4,1)}
+ <p class="eq">5 × 5 = 25, 29 − 25 = 4</p>
+ <p>${bi('29 ÷ 5 → ஈவு 5, மீதி 4. மீதம் உள்ள 4 இல் இன்னொரு பெட்டியை நிரப்ப முடியாது, ஏனெனில் 4 என்பது 5 ஐ விடச் சிறியது.','29 ÷ 5 → quotient 5, remainder 4. The 4 left over cannot fill another box, because 4 is smaller than 5.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">50 ÷ 7</p>
+ <p>${bi('7 இன் வாய்ப்பாட்டில் 50 ஐ விட அதிகமாகாத மிகப் பெரியது: 7 × 7 = 49. 7 × 8 = 56 அதிகம். 50 − 49 = 1. ஈவு 7, மீதி 1.','In the 7 times table, the biggest that is not more than 50 is 7 × 7 = 49. 7 × 8 = 56 is too big. 50 − 49 = 1. Quotient 7, remainder 1.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> ஈவு 6, மீதி 8 என்பது தவறு: 8 என்பது 7 ஐ விடப் பெரியது, எனவே இன்னொரு 7 போகும்.','<span class="mk">Careful:</span> quotient 6, remainder 8 is wrong: 8 is bigger than 7, so one more 7 fits.')}</p>`},
+{t:['10, 100, 1000 ஆல் வகுத்தல்','Dividing by 10, 100 and 1000'],chip:['÷10, ÷100','÷10, ÷100'],
+ idea:['10 ஆல் வகுத்தால் ஒவ்வொரு இலக்கமும் ஓர் இடம் வலப்புறம் நகரும்: கடைசியில் உள்ள ஒரு பூச்சியம் போய்விடும். 100 ஆல் வகுத்தால் இரண்டு இடங்கள், 1000 ஆல் வகுத்தால் மூன்று இடங்கள்.','Dividing by 10 moves every digit one place to the right, so one zero at the end goes away. Dividing by 100 moves them two places, and by 1000 three places.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <p class="eq">4,500 ÷ 10 = 450</p><p class="eq">4,500 ÷ 100 = 45</p><p class="eq">7,000 ÷ 1000 = 7</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 4,500 ÷ 100 என்பது 450 அல்ல (அது 4,500 ÷ 10). 100 இல் இரண்டு பூச்சியங்கள், எனவே இரண்டு பூச்சியங்களை நீக்கு.','<span class="mk">Careful:</span> 4,500 ÷ 100 is not 450 (that is 4,500 ÷ 10). 100 has two zeros, so take two zeros off.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: மீதியுடன்','Example 2: with a remainder')}</h3>
+ <p>${bi('347 ÷ 10 → ஈவு 34, மீதி 7 (கடைசி இலக்கம்). 347 ÷ 100 → ஈவு 3, மீதி 47 (கடைசி இரண்டு இலக்கங்கள்).','347 ÷ 10 → quotient 34, remainder 7 (the last digit). 347 ÷ 100 → quotient 3, remainder 47 (the last two digits).')}</p>
+ <p class="eq">34 × 10 + 7 = 347 · 3 × 100 + 47 = 347</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 20, 40 போன்ற எண்கள்','Example 3: numbers like 20 and 40')}</h3>
+ <p class="eq">3,600 ÷ 40 = 360 ÷ 4 = 90</p>
+ <p>${bi('இரண்டு எண்களிலிருந்தும் ஒரு பூச்சியத்தை நீக்கினால் விடை மாறாது. பிறகு வாய்ப்பாட்டைப் பயன்படுத்து.','Taking one 0 off both numbers does not change the answer. Then use the tables.')}</p>`},
+{t:['நீள் வகுத்தல்: ஓரிலக்க எண்ணால்','Long division by a 1-digit number'],chip:['நீள் வகுத்தல்','Long division'],
+ idea:['இடப்புறத்திலிருந்து தொடங்கு. நான்கு செயல்களை மீண்டும் மீண்டும் செய்: வகு, பெருக்கு, கழி, கீழே இறக்கு. ஒவ்வொரு ஈவு இலக்கத்தையும், அது வந்த இலக்கத்துக்கு நேர் மேலே எழுது.','Start from the left. Repeat four moves: divide, multiply, subtract, bring down. Write each quotient digit right above the digit it came from.'],
+ ex:()=>`<table class="tbl"><tbody>
+ <tr><td class="n">1</td><td><b>${bi('வகு','Divide',1)} ÷</b></td><td>${bi('வகுத்தி எத்தனை முறை போகும்? மேலே எழுது.','How many times does the divisor go? Write it on top.')}</td></tr>
+ <tr><td class="n">2</td><td><b>${bi('பெருக்கு','Multiply',1)} ×</b></td><td>${bi('வகுத்தி × அந்த இலக்கம். கீழே எழுது.','Divisor × that digit. Write it below.')}</td></tr>
+ <tr><td class="n">3</td><td><b>${bi('கழி','Subtract',1)} −</b></td><td>${bi('விடை வகுத்தியை விடச் சிறியதாக இருக்க வேண்டும்.','The result must be smaller than the divisor.')}</td></tr>
+ <tr><td class="n">4</td><td><b>${bi('இறக்கு','Bring down',1)} ↓</b></td><td>${bi('அடுத்த இலக்கத்தைக் கீழே இறக்கு. மீண்டும் 1 இலிருந்து.','Bring down the next digit. Start again from 1.')}</td></tr></tbody></table>
+ <p class="note">${bi('இதற்கு 9 × 9 வரை வாய்ப்பாடு தேவை. ஏதாவது ஒன்று மெதுவாக வந்தால்','You need tables up to 9 × 9. If any is slow, practise it in the')} ${link(TBL,'வாய்ப்பாடு பாடத்தில் பயிற்சி செய்.','tables lesson.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 1: ஒவ்வொரு படியாகப் பார்','Example 1: go one step at a time')}</h3><p class="eq">896 ÷ 7</p>${exw('e4',true)}
+ <h3>${bi('எடுத்துக்காட்டு 2: முதல் இலக்கம் சிறியது','Example 2: the first digit is too small')}</h3><p class="eq">256 ÷ 4</p>${exw('e4b',false)}
+ <p>${bi('2 என்பது 4 ஐ விடச் சிறியது, எனவே 25 ஐ எடுத்தோம். ஈவின் முதல் இலக்கம் 5 க்கு மேலே வருகிறது. விடை 64.','2 is smaller than 4, so we took 25. The first quotient digit goes above the 5. The answer is 64.')}</p>
+ <h3>${bi('உன் சொந்தக் கணக்கைச் செய்து பார்','Try your own sum')}</h3>
+ <div class="two-in"><input class="num" id="oa" inputmode="numeric" maxlength="5" value="745" aria-label="Dividend"><b>÷</b><input class="num" id="ob" inputmode="numeric" maxlength="2" value="5" aria-label="Divisor"></div>
+ ${exw('e4c',true)}`},
+{t:['ஈவில் பூச்சியம்','Zeros in the quotient'],chip:['ஈவில் 0','Zeros in quotient'],
+ idea:['கீழே இறக்கிய பிறகு எண் வகுத்தியை விடச் சிறியதாக இருந்தால், மேலே 0 எழுது. பிறகு அடுத்த இலக்கத்தை இறக்கு. இந்தப் பூச்சியத்தை விட்டுவிட்டால் விடை மிகவும் சிறியதாகிவிடும்.','If after bringing down the number is smaller than the divisor, write 0 on top. Then bring down the next digit. If you skip this zero, the answer becomes far too small.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஒவ்வொரு படியாகப் பார்','Example 1: go one step at a time')}</h3><p class="eq">642 ÷ 6</p>${exw('e5',true)}
+ <p>${bi('<span class="mk">கவனம்:</span> பூச்சியத்தை விட்டுவிட்டால் 17 என்று தவறான விடை வரும். சரிபார்: 17 × 6 = 102, அது 642 இலிருந்து வெகு தொலைவு. சரியான விடை 107: 107 × 6 = 642.','<span class="mk">Careful:</span> if you skip the zero you get 17, which is wrong. Check: 17 × 6 = 102, far from 642. The right answer is 107: 107 × 6 = 642.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">4,235 ÷ 7</p>${exw('e5b',false)}
+ <h3>${bi('எடுத்துக்காட்டு 3: கடைசியில் பூச்சியம்','Example 3: a zero at the end')}</h3><p class="eq">3,250 ÷ 5</p>${exw('e5c',false)}
+ <p>${bi('கடைசியில் இறக்கிய 0 க்கும் ஈவில் ஓர் இலக்கம் வேண்டும்: 0 ÷ 5 = 0. விடை 650, 65 அல்ல.','The 0 brought down at the end needs a quotient digit too: 0 ÷ 5 = 0. The answer is 650, not 65.')}</p>`},
+{t:['பெருக்கிச் சரிபார்த்தல்','Check by multiplying back'],chip:['சரிபார்','Check'],
+ idea:['ஈவு × வகுத்தி + மீதி = வகுபடும் எண். இது சரியாக வந்து, மீதி வகுத்தியை விடச் சிறியதாகவும் இருந்தால், உன் விடை சரி.','Quotient × divisor + remainder = dividend. If this works, and the remainder is smaller than the divisor, your answer is right.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">389 ÷ 6 → ${bi('ஈவு 64, மீதி 5','quotient 64, remainder 5',1)}</p>
+ <p class="eq">64 × 6 + 5 = 384 + 5 = 389 ✓</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: தவறைக் கண்டுபிடி','Example 2: catch a mistake')}</h3>
+ <p>${bi('கவின் 642 ÷ 6 க்கு விடை 17 என்று எழுதினார். சரிபார்: 17 × 6 = 102, அது 642 அல்ல. தவறு! ஈவில் பூச்சியம் விடுபட்டுள்ளது. சரியான விடை 107: 107 × 6 = 642.','Kavin wrote 17 as the answer to 642 ÷ 6. Check: 17 × 6 = 102, not 642. Wrong! A zero is missing in the quotient. The right answer is 107: 107 × 6 = 642.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: மீதி மிகப் பெரியது','Example 3: the remainder is too big')}</h3>
+ <p>${bi('மீனா 50 ÷ 7 → ஈவு 6, மீதி 8 என்று எழுதினார். 6 × 7 + 8 = 50 வருகிறது, ஆனால் 8 என்பது 7 ஐ விடச் சிறியது அல்ல. எனவே இன்னொரு 7 போகும்: ஈவு 7, மீதி 1.','Meena wrote 50 ÷ 7 → quotient 6, remainder 8. 6 × 7 + 8 = 50 works, but 8 is not smaller than 7. So one more 7 fits: quotient 7, remainder 1.')}</p>
+ <p class="eq">7 × 7 + 1 = 50 ✓</p>`},
+{t:['ஈரிலக்க எண்ணால் வகுத்தல்','Dividing by a 2-digit number'],chip:['ஈரிலக்க வகுத்தி','2-digit divisor'],
+ idea:['அதே நான்கு செயல்கள். ஒவ்வொரு படியிலும் எத்தனை முறை போகும் என்று கண்டுபிடிக்க, முதலில் வகுத்தியின் சிறிய வாய்ப்பாட்டை எழுது (1 முறை, 2 முறை, 3 முறை...). உன் எண்ணை விட அதிகமாகாத மிகப் பெரியதைத் தேர்ந்தெடு.','The same four moves. To find how many times the divisor goes at each step, first write a mini table of the divisor (1 time, 2 times, 3 times...). Pick the biggest one that is not more than your number.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 21 இன் சிறிய வாய்ப்பாடு','Example 1: a mini table of 21')}</h3>
+ <table class="tbl"><tbody>${[1,2,3,4,5,6,7,8,9].map(k=>`<tr><td>21 × ${k}</td><td class="n">${21*k}</td></tr>`).join('')}</tbody></table>
+ <p class="eq">756 ÷ 21</p>${exw('e7',true)}
+ <h3>${bi('எடுத்துக்காட்டு 2: மதிப்பிட்டு முயல்','Example 2: estimate, then try')}</h3><p class="eq">98 ÷ 23</p>${exw('e7b',false)}
+ <p>${bi('23 என்பது சுமார் 20. 98 இல் 20 சுமார் 4 முறை போகும். முயல்: 23 × 4 = 92 போகும், 23 × 5 = 115 அதிகம். எனவே ஈவு 4, மீதி 98 − 92 = 6.','23 is about 20, and 20 goes into 98 about 4 times. Try: 23 × 4 = 92 fits, 23 × 5 = 115 is too big. So the quotient is 4 and the remainder is 98 − 92 = 6.')}</p>`},
+{t:['சொற்கணக்குகள்','Word problems'],chip:['சொற்கணக்கு','Word problems'],
+ idea:['சம பங்குகள் அல்லது சம குழுக்கள் கேட்டால் வகு. மீதி வந்தால் கேள்வியை மீண்டும் படி: எல்லோருக்கும் இடம் வேண்டுமென்றால் ஈவுடன் 1 கூட்டு; முழுக் குழுக்களைக் கேட்டால் ஈவு மட்டும்; மீதம் எத்தனை என்று கேட்டால் மீதி.','When a problem asks for equal shares or equal groups, divide. If there is a remainder, read the question again: if everyone needs a place, add 1 to the quotient; if it asks for full groups, give just the quotient; if it asks how many are left, give the remainder.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <div class="wp">${bi('₹750 பணத்தை 6 குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தனர். ஒவ்வொருவருக்கும் எவ்வளவு?','₹750 is shared equally among 6 children. How much does each child get?')}</div>
+ <p class="eq">750 ÷ 6 = 125</p><p>${bi('விடை: ₹125. சரிபார்: 125 × 6 = 750.','Answer: ₹125. Check: 125 × 6 = 750.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: எல்லோருக்கும் இடம்','Example 2: a place for everyone')}</h3>
+ <div class="wp">${bi('250 மாணவர்கள் சுற்றுலா செல்கின்றனர். ஒரு பேருந்தில் 45 பேர் அமரலாம். எத்தனை பேருந்துகள் வேண்டும்?','250 students go on a trip. A bus seats 45. How many buses are needed?')}</div>
+ <p class="eq">250 ÷ 45 → ${bi('ஈவு 5, மீதி 25','quotient 5, remainder 25',1)}</p>
+ <p>${bi('5 பேருந்துகளில் 45 × 5 = 225 பேர் மட்டுமே. மீதம் 25 பேர் விடுபடக் கூடாது, எனவே இன்னொரு பேருந்து: 6 பேருந்துகள்.','5 buses take only 45 × 5 = 225 students. The other 25 cannot be left behind, so one more bus: 6 buses.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: முழுப் பெட்டிகளும் மீதமும்','Example 3: full boxes and left over')}</h3>
+ <div class="wp">${bi('100 லட்டுகள், ஒவ்வொரு பெட்டியிலும் 8.','100 laddus, 8 in each box.')}</div>
+ <p class="eq">100 ÷ 8 → ${bi('ஈவு 12, மீதி 4','quotient 12, remainder 4',1)}</p>
+ <table class="tbl"><tbody><tr><td>${bi('எத்தனை பெட்டிகள் முழுமையாக நிரம்பும்?','How many boxes are full?')}</td><td class="n">12</td></tr>
+ <tr><td>${bi('எத்தனை லட்டுகள் மீதம்?','How many laddus are left over?')}</td><td class="n">4</td></tr>
+ <tr><td>${bi('எல்லா லட்டுகளையும் வைக்க எத்தனை பெட்டிகள் வேண்டும்?','How many boxes are needed for all the laddus?')}</td><td class="n">13</td></tr></tbody></table>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-dv-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-dv-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. வகுத்தலுக்கு வாய்ப்பாடும் பெருக்கலும் தேவை:','One step at a time. Get 5 practice questions right to finish a step. No login needed. Division needs tables and multiplication:')+' '+link(TBL,'வாய்ப்பாடு பாடம்','tables lesson')+' · '+link(MUL,'பெருக்கல் பாடம்','multiplication lesson');
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.two?' two':q.one?' one':''}">${q.o.map((o,j)=>`<button class="op${q.num?' num':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  if(q.k==='qr')h+=`<form><div class="qrrow"><label>${bi('ஈவு','Quotient',1)}<input class="num qq" inputmode="numeric" autocomplete="off" aria-label="Quotient"></label><label>${bi('மீதி','Remainder',1)}<input class="num rr" inputmode="numeric" autocomplete="off" aria-label="Remainder"></label></div><div class="ansrow"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div></form>`;
+  if(q.k==='ld')h+=`<form>${dform(q.n,q.d)}<div class="totrow"><b>${bi('மீதி','Remainder',1)} =</b><input class="num rr" inputmode="numeric" autocomplete="off" aria-label="Remainder"></div><p class="note">${bi('ஈவின் ஒவ்வொரு இலக்கத்தையும் சரியான இலக்கத்துக்கு நேர் மேலே எழுது. தேவையில்லாத முதல் பெட்டிகளைக் காலியாக விடலாம். மீதி இல்லையென்றால் 0 எழுது.','Write each quotient digit right above the matching digit. You may leave the first boxes empty if they are not needed. If nothing is left, write 0 as the remainder.')}</p><div class="ansrow"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div></form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  const clean=s=>s.replace(/[\s,]/g,'');
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=clean(inp.value);
+      if(!/^\d{1,10}$/.test(v)){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}onAns(Number(v),inp)}}
+  if(q.k==='qr'){const f=box.querySelector('form'),a=f.querySelector('.qq'),r=f.querySelector('.rr');
+    f.querySelectorAll('input').forEach(b=>b.addEventListener('input',()=>b.classList.remove('no')));
+    f.onsubmit=e=>{e.preventDefault();const x=clean(a.value),y=clean(r.value);
+      if(!/^\d{1,9}$/.test(x)||!/^\d{1,9}$/.test(y)){say(['ஈவு, மீதி இரண்டையும் எண்களாக எழுது. மீதி இல்லையென்றால் 0 எழுது.','Type both the quotient and the remainder in digits. If nothing is left, write 0.']);return}
+      onAns({q:Number(x),r:Number(y)},null,()=>{const v={q:Number(x),r:Number(y)};if(v.q!==q.Q)a.classList.add('no');if(v.r!==q.R)r.classList.add('no')})}}
+  if(q.k==='ld'){const f=box.querySelector('form'),qb=[...f.querySelectorAll('input.qb')],rr=f.querySelector('input.rr'),L=qb.length;
+    f.querySelectorAll('input').forEach(b=>b.addEventListener('input',()=>b.classList.remove('no')));
+    qb.forEach((b,j)=>{b.addEventListener('input',()=>{b.value=b.value.replace(/\D/g,'').slice(-1);if(b.value)(j<L-1?qb[j+1]:rr).focus()});
+      b.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!b.value&&j>0){e.preventDefault();qb[j-1].focus()}})});
+    f.onsubmit=e=>{e.preventDefault();const s=qb.map(b=>b.value),fi=s.findIndex(x=>x!=='');
+      if(fi<0){say(['ஈவை மேலே உள்ள பெட்டிகளில் எழுது.','Write the quotient in the boxes on top.']);qb[0].focus();return}
+      let li=L-1;while(s[li]==='')li--;
+      const gap=[];for(let j=fi+1;j<li;j++)if(s[j]==='')gap.push(j);
+      const trail=[];for(let j=li+1;j<L;j++)trail.push(j);
+      const y=clean(rr.value);
+      if(!gap.length&&!trail.length&&!/^\d{1,9}$/.test(y)){say(['மீதியையும் எழுது. மீதி இல்லையென்றால் 0 எழுது.','Write the remainder too. If nothing is left, write 0.']);rr.focus();return}
+      const cols=s.map(x=>x===''?0:Number(x)),v={q:Number(s.join('').replace(/^$/,'0'))||0,r:Number(y||0),cols};
+      if(gap.length)v.gap=gap;if(trail.length)v.trail=trail;if(v.gap||v.trail)v.q=NaN;
+      onAns(v,null,mk=>{if(mk==='rem')rr.classList.add('no');else(mk==='all'?qb:mk.map(j=>qb[j])).forEach(b=>b.classList.add('no'))})}}
+  return fb}
+const isQR=q=>q.k==='qr'||q.k==='ld';
+const right=(q,v)=>isQR(q)?!!v&&v.q===q.Q&&v.r===q.R:v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):isQR(q)?`${bi('விடை','Answer',1)}: ${bi(qrT(q.Q,q.R)[0],qrT(q.Q,q.R)[1],1)}`:`${bi('விடை','Answer',1)}: ${inr(q.ans)}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el,mark)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');const d=diag(p.q,v);
+      if(p.tries<2){if(mark)mark(d&&d.mk!=null?d.mk:'all');fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,3,4,5,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! வகுத்தல் உனக்கு நன்றாகத் தெரிகிறது.','Excellent! You know division well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el,mark)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no');if(mark){const d=diag(it.q,v);mark(d&&d.mk!=null?d.mk:'all')}}
+    lockOpts(qa,it.q);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board and worked examples ---------- */
+const SAMPLE=[[896,7],[642,6],[4235,7],[756,21],[389,6],[98,23],[3250,5]];
+let bw=null,bi0=0;
+function board(n,d){bw=worker(g('bwork'),g('bsay'),n,d);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{let n,d;const r=Math.random();if(r<.4){bi0=(bi0+1)%SAMPLE.length;[n,d]=SAMPLE[bi0]}else if(r<.75){d=ri(2,9);n=ri(100,9999)}else{d=pick(DV2);n=ri(d*2,999)}board(n,d)};
+const ex=(id,n,d,steps)=>{const w=worker(g(id),g(id+'s'),n,d);if(!steps)w.all();else{g(id+'n').onclick=()=>{if(w.next())g(id+'n').disabled=true};g(id+'r').onclick=()=>{w.reset();g(id+'n').disabled=false}}return w};
+let ow=null;
+function own(){const n=g('oa').value.replace(/[\s,]/g,''),d=g('ob').value.replace(/[\s,]/g,'');
+  if(/^[1-9]\d{0,4}$/.test(n)&&/^[1-9]\d?$/.test(d)&&+d>=2&&+n>=+d){ow=worker(g('e4c'),g('e4cs'),+n,+d);g('e4cn').disabled=false}
+  else{g('e4c').innerHTML='';g('e4cs').innerHTML=bi('முதல் பெட்டியில் 5 இலக்கங்கள் வரை ஓர் எண்ணையும், இரண்டாம் பெட்டியில் 2 முதல் 99 வரை ஓர் எண்ணையும் எழுது. முதல் எண் பெரியதாக இருக்க வேண்டும்.','Type a number of up to 5 digits in the first box and a number from 2 to 99 in the second. The first number must be the bigger one.');ow=null;g('e4cn').disabled=true}}
+function examples(){ex('e4',896,7,true);ex('e4b',256,4,false);ex('e5',642,6,true);ex('e5b',4235,7,false);ex('e5c',3250,5,false);ex('e7',756,21,true);ex('e7b',98,23,false);own()}
+g('oa').addEventListener('input',own);g('ob').addEventListener('input',own);
+g('e4cn').onclick=()=>{if(ow&&ow.next())g('e4cn').disabled=true};g('e4cr').onclick=()=>{if(ow){ow.reset();g('e4cn').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(...SAMPLE[0]);examples();go(fromHash(),false);
+window.__dv={GEN,plan,diag,ldDiag,qrDiag,wpAns,dgrid,colInfo,whyLD,alone,noZero,inr,P,QR,STEPS};
+}
+</script>
+</body>
+</html>

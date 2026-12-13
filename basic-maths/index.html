@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic maths corner</title>
+<meta name="claude:search" content="Home page of a bilingual Tamil and English basic maths portal for upper primary students in classes 6 to 8. It starts with a diagnostic test, then lists topic cards for the number system, integer operations, place value, addition, subtraction, multiplication tables, multiplication, division, prime numbers, fractions, decimals, lines and angles, and measurement, each with lesson, practice and worksheet links. It looks like a classroom blackboard over ruled notebook paper, with a number line that hops through a sum and a daily sum to solve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child, quick to scan for a teacher
+   IDEA the classroom blackboard above a ruled notebook index page (பொருளடக்கம்)
+   PICTURE a chalk number line that hops through a sum, new sum on each tap
+   COLOUR blackboard green, chalk white, marigold for the way forward, red notebook margin
+   TYPE Baloo Thambi 2 for titles + Noto Sans Tamil for text
+   LAYOUT board band full width (title row, number line under it); start-here card; topic index of 13 cards; sum of the day. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:26px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,50px);text-wrap:balance;letter-spacing:-.01em}
+h1 small{display:block;font-size:clamp(18px,3vw,22px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lead{margin:10px 0 0;max-width:40em;color:var(--chalk)}
+.lead .en{color:var(--chalk2)}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.lang button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.fig{position:relative;height:190px;margin-top:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.figbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;color:var(--chalk2);font-size:15px}
+.figbar .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.hop{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.hop.back{stroke:#ff9d8f}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.hop.anim{stroke-dasharray:var(--len);animation:draw .45s ease-out both}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:15px}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 22px 22px 48px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:var(--mar);opacity:.8}
+.start{margin:26px auto 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 28px;align-items:center}
+.start h2{font-size:clamp(26px,4vw,34px)}
+.tag{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;color:var(--mut);font-size:15px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);font-weight:700}
+.go{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.go .btn.pri{font-size:18px;min-height:52px;padding:10px 26px}
+.sec{margin:38px auto 0}
+.sec>h2{font-size:clamp(24px,3.6vw,30px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec>h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px}
+.sub{color:var(--mut);margin:6px 0 16px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px 44px}
+.card::before{left:26px}
+.ch{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.ic{width:56px;height:56px;border-radius:12px;background:var(--sel);display:grid;place-items:center}
+.ic svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic svg .f{fill:var(--acc);stroke:var(--ink)}
+.ic svg text{fill:var(--ink);stroke:none;font:700 15px "Noto Sans",system-ui,sans-serif}
+.no{color:var(--mar);font-weight:700;font-size:14px}
+.card h3{font-size:22px}
+.card h3 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:15px;margin-top:3px}
+.card p{margin:0;font-size:15px}
+.links{display:grid;gap:6px;margin-top:auto;padding-top:4px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);text-decoration:none;font-weight:600;font-size:15px}
+a.lk:hover{border-color:var(--acc);background:var(--sel)}
+.lk .st{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+a.lk .st{color:var(--ok)}
+span.lk{border-style:dashed;color:var(--mut)}
+.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 28px;align-items:center}
+.qq{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:clamp(30px,5vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.op{font:inherit;font-weight:700;font-size:18px;min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper));color:var(--ok)}
+.op.no2{border-color:var(--bad);color:var(--bad)}
+.why{margin:10px 0 0;font-weight:600;min-height:1.6em}
+footer{margin:40px 0 0;padding:20px 0 30px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.start,.daily{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.paper{padding:18px 14px 18px 36px}.paper::before{left:20px}.card::before{left:20px}.fig{height:150px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.hop.anim{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1><span class="ta">அடிப்படைக் கணிதம்</span><small>Basic maths corner · வகுப்பு 6 முதல் 8 · Classes 6 to 8</small></h1>
+        <p class="lead" data-t="முதலில் குறையறி சோதனை எழுதுக. பிறகு உனக்குத் தேவையான பகுதியைத் திறந்து, பாடம் படித்து, பயிற்சி செய்.|Take the diagnostic test first. Then open the topic you need, read the lesson and practise."></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div class="fig" id="nlf"><svg id="nl" role="img" aria-label="Number line"></svg></div>
+    <div class="figbar"><button class="btn" id="again" data-t="இன்னொரு கணக்கு|Another sum"></button><span id="nlsay" aria-live="polite"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="paper start" aria-labelledby="st">
+    <div>
+      <span class="tag" data-t="இங்கே தொடங்கு|Start here"></span>
+      <h2 id="st"><span class="ta">அடிப்படைக் கணிதம்: குறையறி சோதனை</span><span class="en">Basic maths diagnostic test</span></h2>
+      <p class="facts"><span data-t="32 வினாக்கள்|32 questions"></span><span data-t="சுமார் 35 நிமிடங்கள்|About 35 minutes"></span><span data-t="8 திறன்கள்|8 skills"></span></p>
+    </div>
+    <ol class="steps">
+      <li><span data-t="சோதனையை எழுது. உன் திறன் அறிக்கை உடனே வரும்.|Take the test. Your skill report comes at once."></span></li>
+      <li><span data-t="பயிற்சி தேவை எனக் காட்டும் பகுதியைக் கீழே திற.|Open the topic below that the report marks for practice."></span></li>
+      <li><span data-t="பயிற்சி செய்து, மீண்டும் சோதனை எழுது.|Practise, then take the test again."></span></li>
+    </ol>
+    <div class="go">
+      <a class="btn pri" id="testlink" href="diagnostic-test.html" target="_self"><span data-t="சோதனையைத் தொடங்கு|Start the test"></span></a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tp">
+    <h2 id="tp"><span class="ta">பாடப்பகுதிகள்</span><span class="en">Topics</span></h2>
+    <p class="sub" data-t="ஒவ்வொரு பகுதியிலும் பாடம், பயிற்சி, பணித்தாள் உண்டு. ‘விரைவில்’ எனக் குறித்தவை தயாராகி வருகின்றன.|Each topic has a lesson, practice and a worksheet. Ones marked ‘Coming soon’ are being prepared."></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="dq">
+    <h2 id="dq"><span class="ta">இன்றைய கணக்கு</span><span class="en">Sum of the day</span></h2>
+    <div class="paper daily">
+      <div><div class="qq" id="qq"></div><p class="sub" id="qhint" style="margin:6px 0 0"></p></div>
+      <div><div class="opts" id="opts"></div><p class="why" id="why" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <footer data-t="அரசுப் பள்ளி மேல்நிலை தொடக்க வகுப்பு மாணவர்களுக்கான அடிப்படைக் கணிதப் பயிற்சி. உள்நுழைவு தேவையில்லை.|Basic maths practice for upper primary students in government schools. No login needed."></footer>
+</main>
+
+<script>
+{
+/* TEACHERS: paste each page's link between the quotes. An empty link shows as "Coming soon". */
+const TOPICS=[
+{id:'ns',ta:'எண் அமைப்பு',en:'Number system',dta:'இயல் எண்கள், முழு எண்கள், முழுக்கள், எண்கோடு.',den:'Natural numbers, whole numbers and integers on the number line.',ic:'ns',links:{lesson:'number-system.html',practice:'practice.html#ns',sheet:'worksheets.html#number-system'}},
+{id:'io',ta:'முழுக்களின் செயல்பாடுகள்',en:'Integers operations',dta:'முழுக்களைக் கூட்டுதல், கழித்தல், பெருக்குதல், வகுத்தல், குறி விதிகள்.',den:'Add, subtract, multiply and divide integers with the sign rules.',ic:'io',links:{lesson:'integers.html',practice:'practice.html#io',sheet:'worksheets.html#integers'}},
+{id:'pv',ta:'எண் அறிவும் இடமதிப்பும்',en:'Number sense & place value',dta:'பெரிய எண்களைப் படித்தல், எழுதுதல், ஒப்பிடுதல், முழுமையாக்குதல்.',den:'Read, write, compare and round big numbers.',ic:'pv',links:{lesson:'place-value.html',practice:'practice.html#pv',sheet:'worksheets.html#place-value'}},
+{id:'ad',ta:'கூட்டல்',en:'Addition',dta:'கொண்டு செல்லுதலுடன் நெடுவரிசைக் கூட்டல், சொற்கணக்குகள்.',den:'Column addition with carrying, and word problems.',ic:'ad',links:{lesson:'addition.html',practice:'practice.html#ad',sheet:'worksheets.html#addition'}},
+{id:'sb',ta:'கழித்தல்',en:'Subtraction',dta:'கடன் வாங்கிக் கழித்தல், பூஜ்ஜியங்களைத் தாண்டிக் கழித்தல், கூட்டிச் சரிபார்த்தல்.',den:'Borrowing, subtracting across zeros, checking by adding back.',ic:'sb',links:{lesson:'subtraction.html',practice:'practice.html#sb',sheet:'worksheets.html#subtraction'}},
+{id:'tb',ta:'வாய்ப்பாடு',en:'Multiplication tables',dta:'2 முதல் 20 வரை வாய்ப்பாடு, விரைவு நினைவுப் பயிற்சி.',den:'Tables 2 to 20, with quick recall rounds.',ic:'tb',links:{lesson:'tables.html',practice:'practice.html#tb',sheet:'worksheets.html#tables'}},
+{id:'ml',ta:'பெருக்கல்',en:'Multiplication',dta:'2, 3 இலக்கப் பெருக்கல், 10, 100 ஆல் பெருக்குதல்.',den:'2- and 3-digit multiplication, and multiplying by 10 and 100.',ic:'ml',links:{lesson:'multiplication.html',practice:'practice.html#ml',sheet:'worksheets.html#multiplication'}},
+{id:'dv',ta:'வகுத்தல்',en:'Division',dta:'நீள் வகுத்தல், மீதி, பெருக்கிச் சரிபார்த்தல்.',den:'Long division, remainders, checking by multiplying.',ic:'dv',links:{lesson:'division.html',practice:'practice.html#dv',sheet:'worksheets.html#division'}},
+{id:'pr',ta:'பகா எண்கள்',en:'Prime numbers',dta:'காரணிகள், மடங்குகள், பகா, பகு எண்கள், மீ.பொ.கா, மீ.பொ.ம.',den:'Factors, multiples, prime and composite numbers, HCF and LCM.',ic:'pr',links:{lesson:'prime-numbers.html',practice:'practice.html#pr',sheet:'worksheets.html#primes'}},
+{id:'fr',ta:'பின்னங்கள்',en:'Fractions',dta:'முழுமையின் பகுதிகள், சமபின்னங்கள், ஒத்த பின்னங்களைக் கூட்டுதல்.',den:'Parts of a whole, equivalent fractions, adding like fractions.',ic:'fr',links:{lesson:'fractions.html',practice:'practice.html#fr',sheet:'worksheets.html#fractions'}},
+{id:'dc',ta:'தசம எண்கள்',en:'Decimals',dta:'பத்தில் ஒன்று, நூறில் ஒன்று, பணத்தில் தசமம், ஒப்பிடுதல்.',den:'Tenths and hundredths, money, and comparing decimals.',ic:'dc',links:{lesson:'decimals.html',practice:'practice.html#dc',sheet:'worksheets.html#decimals'}},
+{id:'la',ta:'கோடுகளும் கோணங்களும்',en:'Lines and angles',dta:'புள்ளி, கோடு, கதிர், கோட்டுத்துண்டு, கோணங்களும் அவற்றின் வகைகளும்.',den:'Points, lines, rays, segments, angles and the types of angles.',ic:'la',links:{lesson:'lines-angles.html',practice:'practice.html#la',sheet:'worksheets.html#angles'}},
+{id:'ms',ta:'அளவைகள்',en:'Measurement',dta:'நீளம், எடை, கொள்ளளவு, நேரம், அலகு மாற்றம்.',den:'Length, weight, capacity, time and changing units.',ic:'ms',links:{lesson:'measurement.html',practice:'practice.html#ms',sheet:'worksheets.html#measurement'}}
+];
+const KINDS=[['lesson','பாடம்','Lesson'],['practice','பயிற்சி','Practice'],['sheet','பணித்தாள்','Worksheet']];
+const ICONS={
+ns:'<path d="M3 26h38"/><path d="M8 22v8M15 22v8M22 20v12M29 22v8M36 22v8"/><circle cx="15" cy="26" r="4" class="f"/><path d="M15 16Q25 6 34 16"/>',
+io:'<path d="M7 13h12M13 7v12"/><path d="M25 31h12"/><path d="M33 7L11 37"/><circle cx="31" cy="13" r="3" class="f"/>',
+pv:'<rect x="3" y="12" width="9" height="20"/><rect x="12" y="12" width="9" height="20"/><rect x="21" y="12" width="9" height="20" class="f"/><rect x="30" y="12" width="9" height="20"/><text x="5" y="44">T H</text>',
+ad:'<path d="M22 8v28M8 22h28"/>',
+sb:'<path d="M8 22h28"/><circle cx="22" cy="12" r="2.5" class="f"/><circle cx="22" cy="32" r="2.5" class="f"/>',
+tb:'<rect x="6" y="6" width="32" height="32" rx="3"/><path d="M6 17h32M6 28h32M17 6v32M28 6v32"/><rect x="28" y="28" width="10" height="10" class="f"/>',
+ml:'<path d="M10 10l24 24M34 10L10 34"/>',
+dv:'<path d="M8 22h28"/><circle cx="22" cy="11" r="3" class="f"/><circle cx="22" cy="33" r="3" class="f"/>',
+pr:'<circle cx="10" cy="10" r="3"/><circle cx="22" cy="10" r="4.5" class="f"/><circle cx="34" cy="10" r="4.5" class="f"/><circle cx="10" cy="22" r="3"/><circle cx="22" cy="22" r="4.5" class="f"/><circle cx="34" cy="22" r="3"/><circle cx="10" cy="34" r="4.5" class="f"/><circle cx="22" cy="34" r="3"/><circle cx="34" cy="34" r="3"/>',
+fr:'<circle cx="22" cy="22" r="16"/><path d="M22 22V6A16 16 0 0 1 38 22z" class="f"/><path d="M22 6v32M6 22h32"/>',
+dc:'<text x="3" y="29" style="font-size:20px">0.5</text><circle cx="13" cy="27" r="2" class="f"/>',
+la:'<path d="M6 36H40M6 36L32 8"/><path d="M18 36A12 12 0 0 0 14.2 27.2"/><circle cx="6" cy="36" r="3" class="f"/>',
+ms:'<rect x="3" y="15" width="38" height="14" rx="2" class="f"/><path d="M9 15v6M15 15v4M21 15v6M27 15v4M33 15v6"/>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//.test(u||'');
+const g=id=>document.getElementById(id);
+
+g('grid').innerHTML=TOPICS.map((t,i)=>`<article class="paper card" id="t-${t.id}">
+  <div class="ch"><div class="ic"><svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[t.ic]}</svg></div>
+  <div><span class="no">${i+1}</span><h3><span class="ta">${esc(t.ta)}</span><span class="en">${esc(t.en)}</span></h3></div></div>
+  <p><span class="ta">${esc(t.dta)}</span><span class="en">${esc(t.den)}</span></p>
+  <div class="links">${KINDS.map(([k,ta,en])=>okUrl(t.links[k])
+    ?`<a class="lk" href="${esc(t.links[k])}" target="_self"><span><span class="ta">${ta}</span><span class="en">${en}</span></span><span class="st">→</span></a>`
+    :`<span class="lk" aria-disabled="true"><span><span class="ta">${ta}</span><span class="en">${en}</span></span><span class="st"><span class="ta">விரைவில்</span><span class="en">Coming soon</span></span></span>`).join('')}</div>
+</article>`).join('');
+
+/* language */
+function fill(){for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=`<span class="ta">${esc(ta)}</span><span class="en">${esc(en)}</span>`}}
+fill();
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  say();showQ()}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+
+/* number line picture */
+const s=g('nl');let a=3,b=4,neg=false,fresh=true;
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m=Math.max(18,W*.04),y=H-46,step=(W-2*m)/10,x=n=>m+n*step;
+  const end=neg?a-b:a+b,from=a,dir=neg?-1:1;
+  let h=`<line x1="${m-10}" y1="${y}" x2="${W-m+10}" y2="${y}" stroke="var(--chalk)" stroke-width="3" stroke-linecap="round"/>`;
+  h+=`<path d="M${W-m+4} ${y-7}l10 7-10 7M${m-4} ${y-7}l-10 7 10 7" fill="none" stroke="var(--chalk)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(let n=0;n<=10;n++){const mark=n===from||n===end;
+    h+=`<line x1="${x(n)}" y1="${y-9}" x2="${x(n)}" y2="${y+9}" stroke="var(--chalk)" stroke-width="2.5"/>`;
+    h+=`<text x="${x(n)}" y="${y+34}" text-anchor="middle" font-size="${W<520?16:20}" font-weight="700" fill="${mark?'var(--acc)':'var(--chalk)'}" font-family="Noto Sans,system-ui,sans-serif">${n}</text>`}
+  const r=Math.min(step/2,(y-50)/1);
+  for(let k=0;k<b;k++){const p=from+dir*k,q=p+dir,x1=x(p),x2=x(q),cx=(x1+x2)/2,top=y-Math.min(r*1.6,y-58);
+    const len=Math.round(step*1.6);
+    h+=`<path class="hop${neg?' back':''}${fresh?' anim':''}" style="--len:${len};animation-delay:${k*.4}s" d="M${x1} ${y-12}Q${cx} ${top} ${x2} ${y-12}"/>`;
+    if(W>=520)h+=`<text x="${cx}" y="${top+18}" text-anchor="middle" font-size="15" fill="var(--chalk2)" font-family="Noto Sans,system-ui,sans-serif">${neg?'−1':'+1'}</text>`}
+  h+=`<text x="${m-6}" y="28" font-size="${W<520?24:30}" font-weight="800" fill="var(--chalk)" font-family="Baloo Thambi 2,Noto Sans,system-ui,sans-serif">${a} ${neg?'−':'+'} ${b} = <tspan fill="var(--acc)">${end}</tspan></text>`;
+  s.innerHTML=h;fresh=false}
+const ro=new ResizeObserver(draw);ro.observe(g('nlf'));
+function say(){const end=neg?a-b:a+b;g('nlsay').textContent=neg
+  ?T(`${a} இலிருந்து ${b} தாவல்கள் இடப்புறம் சென்றால் ${end}.`,`Start at ${a}, hop ${b} steps left, land on ${end}.`)
+  :T(`${a} இலிருந்து ${b} தாவல்கள் வலப்புறம் சென்றால் ${end}.`,`Start at ${a}, hop ${b} steps right, land on ${end}.`);
+  s.setAttribute('aria-label',`${a} ${neg?'minus':'plus'} ${b} = ${end}`)}
+g('again').addEventListener('click',()=>{neg=Math.random()<.4;
+  if(neg){a=4+Math.floor(Math.random()*7);b=1+Math.floor(Math.random()*Math.min(a-1,5))}
+  else{a=Math.floor(Math.random()*7);b=1+Math.floor(Math.random()*Math.min(10-a,5))}
+  fresh=true;draw();say()});
+
+/* sum of the day: same sum for everyone on a given day */
+const d=new Date();let seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate();
+const rnd=n=>{seed=seed*16807%2147483647;return seed%n};
+const kinds=[
+()=>{const x=23+rnd(60),y=18+rnd(60);return{q:`${x} + ${y} = ?`,ans:x+y,near:[x+y+10,x+y-10,x+y+1],why:[`அலகு இலக்கங்களை முதலில் கூட்டு: ${x%10} + ${y%10}.`,`Add the ones first: ${x%10} + ${y%10}.`],h:['கூட்டல்','Addition']}},
+()=>{const x=6+rnd(7),y=6+rnd(4);return{q:`${x} × ${y} = ?`,ans:x*y,near:[x*y+x,x*y-y,x*y+1],why:[`${x} இன் வாய்ப்பாட்டில் ${y} ஆவது: ${x*y}.`,`The ${y}th line of the ${x} table is ${x*y}.`],h:['வாய்ப்பாடு','Multiplication tables']}},
+()=>{const y=3+rnd(6),z=4+rnd(9),x=y*z;return{q:`${x} ÷ ${y} = ?`,ans:z,near:[z+1,z-1,z+2],why:[`${y} × ${z} = ${x}, எனவே விடை ${z}.`,`${y} × ${z} = ${x}, so the answer is ${z}.`],h:['வகுத்தல்','Division']}},
+()=>{const p=[2,3,4,5][rnd(4)],k=2+rnd(8),x=p*k;return{q:`${x} இன் 1/${p} = ?`,qen:`1/${p} of ${x} = ?`,ans:k,near:[k*2,x-k,k+p],why:[`${x} ஐ ${p} சம பங்குகளாகப் பிரி: ${k}.`,`Split ${x} into ${p} equal parts: ${k}.`],h:['பின்னங்கள்','Fractions']}},
+()=>{const m=2+rnd(8),c=m*100+(1+rnd(9))*10;return{q:`${c} செ.மீ = ? மீ`,qen:`${c} cm = ? m`,ans:c/100,near:[c/10,c/1000,m],why:[`100 செ.மீ = 1 மீ, எனவே ${c} ÷ 100.`,`100 cm = 1 m, so divide ${c} by 100.`],h:['அளவைகள்','Measurement']}}
+];
+const Q=kinds[rnd(kinds.length)]();
+const opts=[...new Set([Q.ans,...Q.near,Q.ans+2,Q.ans+5].filter(v=>v>0))].slice(0,4);
+for(let i=opts.length-1;i>0;i--){const j=rnd(i+1);[opts[i],opts[j]]=[opts[j],opts[i]]}
+let picked=null;
+function showQ(){
+  g('qq').textContent=lang==='en'&&Q.qen?Q.qen:Q.q;
+  g('qhint').textContent=T(Q.h[0],Q.h[1]);
+  g('opts').innerHTML=opts.map(v=>`<button class="op${picked===Q.ans&&v===Q.ans?' ok':''}${picked===v&&v!==Q.ans?' no2':''}" data-v="${v}">${v}</button>`).join('');
+  g('why').textContent=picked===null?'':picked===Q.ans?T('சரி! ','Correct! ')+T(Q.why[0],Q.why[1]):T('மீண்டும் முயல்க. ','Try again. ')+T(Q.why[0],Q.why[1]);
+  g('why').style.color=picked===null?'':picked===Q.ans?'var(--ok)':'var(--bad)'}
+g('opts').addEventListener('click',e=>{const bt=e.target.closest('.op');if(!bt)return;picked=Number(bt.dataset.v);showQ()});
+
+setLang(lang);
+}
+</script>
+</body>
+</html>

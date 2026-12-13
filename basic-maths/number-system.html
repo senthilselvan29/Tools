@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number system lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on the number system for upper primary students in classes 6 to 8 who are behind. Eight short steps: natural numbers; whole numbers and zero; predecessor and successor; integers on the number line with everyday meanings such as temperature, floors and sea level; sorting numbers into natural, whole and integer sets; comparing and ordering integers with opposites and absolute value; adding and subtracting integers on the number line; integer word problems. Each step has practice with hints and feedback on common slips, and a 10-question final check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where a number is placed on a chalk number line, above ruled notebook pages
+   PICTURE a chalk number line from −8 to 8, the number marked in marigold, hops to its neighbours and a mirror arc to its opposite; nested set rings
+   COLOUR blackboard green, chalk white, marigold accent, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, number line, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.fig .tip{fill:var(--mar)}
+.fig .gd{stroke:var(--mar);stroke-width:1.4;stroke-dasharray:3 3}
+.fig .hh{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.fig .mh{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.fig .sh2{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fig text.hl{fill:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+/* number system */
+.fig .tk{stroke:currentColor;stroke-width:2}
+.fig .neg{fill:var(--mar)}
+.board .fig .neg{fill:#ffb3a8}
+.fig .pos{fill:var(--ok)}
+.board .fig .pos{fill:#9ff0c4}
+.fig .mk2{fill:var(--acc);stroke:currentColor;stroke-width:2}
+.fig .ghost{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:4 3}
+.fig .mir{stroke:var(--acc);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fig .dist{stroke:var(--acc);stroke-width:4;stroke-linecap:round}
+.fig .set{fill:none;stroke:currentColor;stroke-width:2.2}
+.fig .set.on{fill:color-mix(in srgb,var(--acc) 20%,transparent);stroke:var(--acc);stroke-width:3}
+.fig text.big{font-size:22px}
+.fig text.hl{fill:var(--acc)}
+.fig text.ng{fill:var(--mar)}
+.board .fig text.ng{fill:#ffb3a8}
+.board .fig text.hl{fill:#ffd27a}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .nlw{flex:1 1 420px;max-width:640px}
+.bw .vw{flex:0 1 220px}
+.bw .facts{display:grid;gap:6px;font-size:15px;line-height:1.35;min-width:200px}
+.bw .facts b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .facts b{color:var(--mar)}
+.bw .facts>*{animation:drop .35s ease-out both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.bw svg.fig{width:100%}
+.nlw svg{width:100%}
+.dnum{font:800 clamp(26px,6vw,38px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.u{font:800 22px "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.ansrow input.num{width:8rem;text-align:center}
+.ansrow .pm{font:800 22px "Baloo Thambi 2",system-ui,sans-serif;min-width:52px;min-height:48px;border-radius:10px}
+input.num.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+input.num:disabled{opacity:1;color:var(--ink)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sets span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600}
+.sets span b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:18px}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.try{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.try input.num{width:5.5rem;text-align:center}
+.try select{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.bw .facts>*{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">எண் அமைப்பு</span><small>Number system · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னோர் எண்|Another number"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',PVL='place-value.html',ADL='addition.html',SBL='subtraction.html',DCL='decimals.html',FRL='fractions.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+/* an integer as it is printed: a real minus sign for negatives */
+const S=n=>n<0?'−'+(-n):String(n);
+/* in brackets when negative, for sums like 3 + (−5) */
+const SB=n=>n<0?`(${S(n)})`:S(n);
+const nz=(a,b)=>{let x;do{x=ri(a,b)}while(x===0);return x};
+const dist=(k,a,b)=>{const s=new Set();while(s.size<k)s.add(ri(a,b));return[...s]};
+const deg=n=>`${S(n)}°C`;
+const rs=n=>`₹${n}`;
+
+/* ---------- pictures ---------- */
+/* a number line from lo to hi.
+   o.marks: [{v,c}] dots (c: 'mk2' marigold, 'dot' red, 'ghost' ring); o.hops: [{a,b,l}] arcs; o.mir: [a,b] dashed arc;
+   o.dist: v, a thick bar from 0 to v; o.show: list of labels to show (others hidden); o.big: bigger labels */
+function nline(lo,hi,o={}){const n=hi-lo,st=o.st||34,pad=24,W=n*st+2*pad,top=(o.hops&&o.hops.length)||o.mir?(o.tall?96:74):28,y=top,H=y+40,
+  x=v=>+(pad+st*(v-lo)).toFixed(1),fs=o.big?20:17;
+  let s=`<line x1="${pad-16}" y1="${y}" x2="${W-pad+16}" y2="${y}" class="ln"/><path d="M${W-pad+8} ${y-7}l9 7-9 7M${pad-8} ${y-7}l-9 7 9 7" class="ln"/>`;
+  if(o.dist!=null&&o.dist!==0)s+=`<line x1="${x(0)}" y1="${y}" x2="${x(o.dist)}" y2="${y}" class="dist"/>`;
+  for(let v=lo;v<=hi;v++){const z=v===0;s+=`<line x1="${x(v)}" y1="${y-(z?11:7)}" x2="${x(v)}" y2="${y+(z?11:7)}" class="tk"/>`;
+    if(!o.show||o.show.includes(v))s+=`<text x="${x(v)}" y="${y+30}" text-anchor="middle" style="font-size:${fs}px"${v<0?' class="ng"':''}>${S(v)}</text>`}
+  (o.hops||[]).forEach(h=>{const x1=x(h.a),x2=x(h.b),cx=(x1+x2)/2,hy=Math.min(y-14,y-12-Math.abs(x2-x1)*.45),ty=Math.max(12,hy-5);
+    s+=`<path d="M${x1} ${y-4}Q${cx} ${2*hy-y+8} ${x2} ${y-4}" class="hop"/><path d="M${x2} ${y-4}l${x2>x1?-7:7} -5" class="hop"/>`;
+    if(h.l)s+=`<text x="${cx}" y="${ty}" text-anchor="middle" class="sm hl">${h.l}</text>`});
+  if(o.mir){const [a,b]=o.mir,x1=x(a),x2=x(b),cx=(x1+x2)/2,hy=Math.max(10,y-10-Math.abs(x2-x1)*.4);s+=`<path d="M${x1} ${y-6}Q${cx} ${2*hy-y+6} ${x2} ${y-6}" class="mir"/>`}
+  (o.marks||[]).forEach(m=>{s+=`<circle cx="${x(m.v)}" cy="${y}" r="${m.c==='ghost'?9:7.5}" class="${m.c||'mk2'}"/>`});
+  return`<svg class="fig" viewBox="0 0 ${W} ${H}" style="width:${o.wd||'100%'};max-width:${W*(o.sc||1.1)}px" role="img" aria-label="${esc(o.aria||`number line from ${lo} to ${hi}`)}">${s}</svg>`}
+
+/* nested sets: N inside W inside Z, other numbers outside. o.put = {t,r} puts one number in region r ('N','W','Z','X') */
+const SPOT={N:[251,132],W:[147,128],Z:[62,128],X:[180,236]};
+function venn(o={}){const on=r=>o.put&&'NWZ'.indexOf(o.put.r)<='NWZ'.indexOf(r)&&o.put.r!=='X'?' on':'';
+  let s=`<rect x="4" y="4" width="352" height="246" rx="14" class="set"/>
+  <rect x="20" y="24" width="320" height="186" rx="30" class="set${on('Z')}"/><rect x="108" y="50" width="220" height="140" rx="26" class="set${on('W')}"/><rect x="186" y="76" width="130" height="102" rx="22" class="set${on('N')}"/>
+  <text x="34" y="50" class="big">Z</text><text x="120" y="76" class="big">W</text><text x="198" y="102" class="big">N</text>`;
+  if(o.put)s+=`<text x="${SPOT[o.put.r][0]}" y="${SPOT[o.put.r][1]}" text-anchor="middle" class="big hl">${o.put.t}</text>`;
+  else s+=`<g style="font-size:15px"><text x="44" y="110">−3</text><text x="40" y="146">−10</text><text x="62" y="182">−1</text><text x="140" y="132">0</text>
+  <text x="214" y="132">1</text><text x="248" y="132">7</text><text x="214" y="164">25</text><text x="252" y="164">100</text>
+  <text x="34" y="238">2.5</text><text x="120" y="238">1/2</text><text x="200" y="238">−0.5</text><text x="282" y="238">3/4</text></g>`;
+  return`<svg class="fig" viewBox="0 0 360 254" style="width:100%;max-width:380px" role="img" aria-label="${esc(o.aria||'Natural numbers N inside whole numbers W inside integers Z')}">${s}</svg>`}
+const SETKEY=bi('N = இயல் எண்கள் · W = முழு எண்கள் · Z = முழுக்கள் · வெளியே: மற்ற எண்கள்','N = natural numbers · W = whole numbers · Z = integers · outside: other numbers');
+
+/* where a number sits: 'N', 'W' (only 0), 'Z' (negative integers) or 'X' (not an integer) */
+const region=x=>!Number.isInteger(x)?'X':x>0?'N':x===0?'W':'Z';
+
+/* ---------- the board: one integer worked one move at a time ---------- */
+const SETNAME={N:['இயல் எண், முழு எண், முழு','natural, whole and integer'],W:['முழு எண், முழு (இயல் எண் அல்ல)','whole and integer (not natural)'],Z:['முழு மட்டும்','integer only']};
+function worker(box,say,v,o={}){const lo=o.lo??-8,hi=o.hi??8;let st=0;const M=5;
+  const kind=v>0?['மிகை முழு','positive integer']:v<0?['குறை முழு','negative integer']:['மிகையும் அல்ல, குறையும் அல்ல','neither positive nor negative'];
+  function draw(){const marks=[],hops=[];let mir=null,dd=null;
+    if(st>=1)marks.push({v,c:'mk2'});
+    if(st>=4){marks.push({v:v-1,c:'ghost'},{v:v+1,c:'ghost'});hops.push({a:v,b:v+1,l:'+1'},{a:v,b:v-1,l:'−1'})}
+    if(st>=5&&v!==0){mir=[v,-v];marks.push({v:-v,c:'dot'});dd=v}
+    let f=`<div class="facts"><div><b class="dnum">${S(v)}</b></div>`;
+    if(st>=1)f+=`<div>${bi(v>0?`0 இலிருந்து ${v} படிகள் வலப்புறம்.`:v<0?`0 இலிருந்து ${-v} படிகள் இடப்புறம்.`:'சரியாக நடுவில்.',v>0?`${v} steps right of 0.`:v<0?`${-v} steps left of 0.`:'Right in the middle.')}</div>`;
+    if(st>=2)f+=`<div>${bi(`<b>${kind[0]}</b>`,`<b>${kind[1]}</b>`)}</div>`;
+    if(st>=3)f+=`<div>${bi(`எண் வகை: ${SETNAME[region(v)][0]}`,`Sets: ${SETNAME[region(v)][1]}`)}</div>`;
+    if(st>=4)f+=`<div>${bi(`முன்னி ${S(v-1)}, தொடரி ${S(v+1)}`,`Predecessor ${S(v-1)}, successor ${S(v+1)}`)}</div>`;
+    if(st>=5)f+=`<div>${bi(`எதிர் எண் ${S(-v)}; தனி மதிப்பு |${S(v)}| = ${Math.abs(v)}`,`Opposite ${S(-v)}; absolute value |${S(v)}| = ${Math.abs(v)}`)}</div>`;
+    f+='</div>';
+    box.innerHTML=`<div class="bw"><div class="nlw">${nline(lo,hi,{marks,hops,mir,dist:st>=5?dd:null,st:32,aria:`number line from ${lo} to ${hi}${st?`, ${v} marked`:''}`})}</div>${st>=3?`<div class="vw">${venn({put:{t:S(v),r:region(v)},aria:`${v} in the sets picture`})}</div>`:''}${f}</div>`;
+    const m=[
+      [`எண்கோட்டில் ${S(v)} ஐக் குறிப்போம். "அடுத்த படி" ஐ அழுத்து.`,`Let us place ${S(v)} on the number line. Press "Next step".`],
+      v>0?[`${v} என்பது 0 இன் வலப்புறம் ${v} படிகள் தொலைவில் உள்ளது.`,`${v} is ${v} steps to the right of 0.`]:v<0?[`${S(v)} என்பது 0 இன் இடப்புறம் ${-v} படிகள் தொலைவில் உள்ளது.`,`${S(v)} is ${-v} steps to the left of 0.`]:['0 எண்கோட்டின் நடுவில் உள்ளது. வலப்புறம் மிகை எண்கள், இடப்புறம் குறை எண்கள்.','0 sits in the middle of the number line. Positive numbers are to its right, negative numbers to its left.'],
+      v>0?[`0 இன் வலப்புறம் உள்ளதால் ${v} ஒரு மிகை முழு.`,`It is right of 0, so ${v} is a positive integer.`]:v<0?[`0 இன் இடப்புறம் உள்ளதால் ${S(v)} ஒரு குறை முழு.`,`It is left of 0, so ${S(v)} is a negative integer.`]:['0 மிகையும் அல்ல, குறையும் அல்ல.','0 is neither positive nor negative.'],
+      v>0?[`${v} ஓர் எண்ணும் எண் (இயல் எண்). எனவே அது முழு எண்ணும் முழுவும் கூட.`,`${v} is a counting number (natural number), so it is also a whole number and an integer.`]:v<0?[`${S(v)} இயல் எண்ணோ முழு எண்ணோ அல்ல. அது ஒரு முழு மட்டும்.`,`${S(v)} is not a natural number or a whole number. It is an integer only.`]:['0 இயல் எண் அல்ல, ஆனால் அது முழு எண், முழுவும் கூட.','0 is not a natural number, but it is a whole number and an integer.'],
+      [`1 கழித்தால் முன்னி: ${S(v)} − 1 = ${S(v-1)}. 1 கூட்டினால் தொடரி: ${S(v)} + 1 = ${S(v+1)}.`,`Take 1 away for the predecessor: ${S(v)} − 1 = ${S(v-1)}. Add 1 for the successor: ${S(v)} + 1 = ${S(v+1)}.`],
+      v!==0?[`${S(v)} இன் எதிர் எண் ${S(-v)}: 0 இன் மறுபுறம் அதே தொலைவில். இரண்டும் 0 இலிருந்து ${Math.abs(v)} படிகள், எனவே தனி மதிப்பு ${Math.abs(v)}.`,`The opposite of ${S(v)} is ${S(-v)}: the same distance on the other side of 0. Both are ${Math.abs(v)} steps from 0, so the absolute value is ${Math.abs(v)}.`]:['0 இன் எதிர் எண் 0 தான். 0 இலிருந்து அதன் தொலைவு 0, எனவே தனி மதிப்பு 0.','The opposite of 0 is 0 itself. Its distance from 0 is 0, so its absolute value is 0.']][st];
+    say.innerHTML=B(m)}
+  draw();return{next(){if(st<M)st++;draw();return st>=M},reset(){st=0;draw()}}}
+
+/* hops for a sum: start a, move m (right if positive) */
+function hopper(box,say,a,m,eq){let st=0;const e=a+m,lo=Math.min(-2,a,e)-1,hi=Math.max(2,a,e)+1;
+  function draw(){const marks=[],hops=[];if(st>=0)marks.push({v:a,c:'mk2'});
+    if(st>=1)for(let k=0;k<Math.abs(m);k++){const p=a+Math.sign(m)*k;hops.push({a:p,b:p+Math.sign(m),l:Math.abs(m)<=6?(m>0?'+1':'−1'):''})}
+    if(st>=2)marks.push({v:e,c:'dot'});
+    box.innerHTML=`<div class="nlw">${nline(lo,hi,{marks,hops,st:Math.max(22,Math.min(36,520/(hi-lo))),aria:`start at ${a}, move ${m}`})}</div>`;
+    const t=[[`${S(a)} இல் தொடங்கு.`,`Start at ${S(a)}.`],
+      m>0?[`${m} தாவல்கள் வலப்புறம்.`,`Hop ${m} steps to the right.`]:[`${-m} தாவல்கள் இடப்புறம்.`,`Hop ${-m} steps to the left.`],
+      [`${S(e)} இல் வந்து நிற்கிறாய்: ${eq} = ${S(e)}.`,`You land on ${S(e)}: ${eq} = ${S(e)}.`]][st];say.innerHTML=B(t)}
+  draw();return{next(){if(st<2)st++;draw();return st>=2},reset(){st=0;draw()}}}
+
+/* ---------- answers ---------- */
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const retry=f=>{let q=null;while(!q)q=f();return q};
+const yes=bi('சரி (உண்மை)','True'),no=bi('தவறு (பொய்)','False');
+
+/* ---------- messages ---------- */
+const M_Z0=['0 இயல் எண் அல்ல. எண்ணுவது 1 இலிருந்து தொடங்குகிறது.','0 is not a natural number. Counting starts at 1.'];
+const M_NEGN=['குறை எண்கள் இயல் எண்கள் அல்ல. இயல் எண்கள் 1, 2, 3, ... மட்டுமே.','Negative numbers are not natural numbers. Natural numbers are only 1, 2, 3, ...'];
+const M_PART=['இது ஒரு பகுதி, முழுமையான எண்ணிக்கை அல்ல. இது இரண்டு முழுக்களுக்கு இடையே உள்ளது.','This is a part, not a whole count. It lies between two integers.'];
+const M_NEGW=['குறை எண்கள் முழு எண்கள் அல்ல. முழு எண்கள் 0, 1, 2, 3, ... மட்டுமே.','Negative numbers are not whole numbers. Whole numbers are only 0, 1, 2, 3, ...'];
+const M_SIGN=['எண் சரி, ஆனால் குறியைச் சரிபார்: கீழே, குளிர், நட்டம், எடுத்தல் போன்றவை குறை எண்கள்; மேலே, இலாபம், செலுத்துதல் போன்றவை மிகை எண்கள்.','The number is right, but check the sign: below, loss and taking out are negative; above, profit and putting in are positive.'];
+const M_SIGN2=['எண் சரி, ஆனால் குறி தவறு. எண்கோட்டில் 0 இன் எந்தப் பக்கம் வந்து நிற்கிறாய் என்று பார்.','The number is right but the sign is wrong. See which side of 0 you land on.'];
+const M_DROP=['குறிகளை விடாதே: குறை எண்ணைக் கூட்டுவது இடப்புறம் நகர்வதாகும்.','Do not drop the signs: adding a negative number means moving left.'];
+const M_RIGHT=(a,b)=>[`எண்கோட்டில் வலப்புறம் உள்ள எண் பெரியது. ${S(b)} என்பது ${S(a)} இன் வலப்புறம் உள்ளது, எனவே ${S(b)} பெரியது.`,`The number further right on the number line is bigger. ${S(b)} is to the right of ${S(a)}, so ${S(b)} is bigger.`];
+const M_NEGBIG=(a,b)=>[`குறை எண்களில் குறிக்குப் பின் உள்ள எண் பெரிதானால் மதிப்பு சிறியது. ${S(a)} என்பது 0 இலிருந்து இடப்புறம் அதிகத் தொலைவில் உள்ளது, எனவே ${S(a)} < ${S(b)}.`,`For negative numbers, the bigger the number after the minus sign, the smaller the value. ${S(a)} is further left of 0, so ${S(a)} < ${S(b)}.`];
+/* why a < b, said for a slip that picked a as bigger */
+const whyLess=(a,b)=>a<0&&b<0?M_NEGBIG(a,b):a<0&&b>0?['மிகை எண் எப்போதும் குறை எண்ணை விடப் பெரியது.','A positive number is always bigger than a negative number.']:a===0||b===0?['0 எல்லாக் குறை எண்களையும் விடப் பெரியது, எல்லா மிகை எண்களையும் விடச் சிறியது.','0 is bigger than every negative number and smaller than every positive number.']:M_RIGHT(a,b);
+const HLINE=['எண்கோட்டை வரைந்து பார்: வலப்புறம் செல்லச் செல்ல எண்கள் பெரிதாகும், இடப்புறம் செல்லச் செல்லச் சிறிதாகும்.','Draw a number line: numbers get bigger as you go right and smaller as you go left.'];
+
+/* ---------- question makers ---------- */
+const NATPOOL=()=>shuf([{h:'0',m:M_Z0},{h:S(-ri(1,20)),m:M_NEGN},{h:pick(['2.5','7.5','0.5','1.5']),m:M_PART},{h:pick(['1/2','3/4','2/3']),m:M_PART}]);
+const CLS=[bi('மூன்றும்: இயல் எண், முழு எண், முழு','all three: natural, whole and integer'),bi('முழு எண், முழு மட்டும்','whole number and integer only'),bi('முழு மட்டும்','integer only'),bi('மூன்றிலும் இல்லை','none of these three')];
+const CLSR=['N','W','Z','X'];
+const val=t=>{t=String(t).replace('−','-');if(t.includes('/')){const [a,b]=t.split('/');return Number(a)/Number(b)}return Number(t)};
+function clsMsg(t,r,c){const x=val(t);
+  if(c==='N')return r==='W'?M_Z0:r==='Z'?M_NEGN:M_PART;
+  if(c==='W')return r==='N'?[`${t} ஓர் எண்ணும் எண், எனவே அது இயல் எண்ணும் கூட.`,`${t} is a counting number, so it is a natural number too.`]:r==='Z'?M_NEGW:M_PART;
+  if(c==='Z')return r==='N'?[`${t} ஓர் இயல் எண்: அது முழு எண்ணும் முழுவும் கூட.`,`${t} is a natural number, so it is also a whole number and an integer.`]:r==='W'?['0 ஒரு முழு எண்: முழு எண்கள் 0 இலிருந்து தொடங்குகின்றன.','0 is a whole number: whole numbers start at 0.']:M_PART;
+  return[`${t} ஒரு முழு: அது எண்கோட்டில் ஒரு கோட்டின் மேல் சரியாக உள்ளது.`,`${t} is an integer: it sits exactly on a mark of the number line.`]}
+const TF=()=>{const k=ri(2,30);return pick([
+ {s:['ஒவ்வோர் இயல் எண்ணும் ஒரு முழு எண்.','Every natural number is a whole number.'],t:1,w:['உண்மை: 1, 2, 3, ... எல்லாம் முழு எண்களும் கூட.','True: 1, 2, 3, ... are all whole numbers too.']},
+ {s:['ஒவ்வொரு முழு எண்ணும் ஓர் இயல் எண்.','Every whole number is a natural number.'],t:0,w:['பொய்: 0 ஒரு முழு எண், ஆனால் இயல் எண் அல்ல.','False: 0 is a whole number but not a natural number.']},
+ {s:['ஒவ்வோர் இயல் எண்ணும் ஒரு முழு.','Every natural number is an integer.'],t:1,w:['உண்மை: N என்பது Z இன் உள்ளே உள்ளது.','True: N sits inside Z.']},
+ {s:['ஒவ்வொரு முழுவும் ஒரு முழு எண்.','Every integer is a whole number.'],t:0,w:['பொய்: −1, −2, ... முழுக்கள், ஆனால் முழு எண்கள் அல்ல.','False: −1, −2, ... are integers but not whole numbers.']},
+ {s:['ஒவ்வொரு முழு எண்ணும் ஒரு முழு.','Every whole number is an integer.'],t:1,w:['உண்மை: W என்பது Z இன் உள்ளே உள்ளது.','True: W sits inside Z.']},
+ {s:['0 ஓர் இயல் எண்.','0 is a natural number.'],t:0,w:['பொய்: இயல் எண்கள் 1 இலிருந்து தொடங்குகின்றன.','False: natural numbers start at 1.']},
+ {s:['0 ஒரு முழு எண்.','0 is a whole number.'],t:1,w:['உண்மை: 0 மிகச் சிறிய முழு எண்.','True: 0 is the smallest whole number.']},
+ {s:['0 ஒரு முழு.','0 is an integer.'],t:1,w:['உண்மை: 0 ஒரு முழு, அது மிகையும் அல்ல குறையும் அல்ல.','True: 0 is an integer that is neither positive nor negative.']},
+ {s:[`${S(-k)} ஒரு முழு எண்.`,`${S(-k)} is a whole number.`],t:0,w:['பொய்: குறை எண்கள் முழு எண்கள் அல்ல.','False: negative numbers are not whole numbers.']},
+ {s:[`${S(-k)} ஒரு முழு.`,`${S(-k)} is an integer.`],t:1,w:['உண்மை: குறை எண்களும் முழுக்களே.','True: negative whole counts are integers.']},
+ {s:[`${k}.5 ஒரு முழு.`,`${k}.5 is an integer.`],t:0,w:[`பொய்: ${k}.5 என்பது ${k} க்கும் ${k+1} க்கும் இடையே உள்ளது.`,`False: ${k}.5 lies between ${k} and ${k+1}.`]},
+ {s:['மிகப் பெரிய இயல் எண் ஒன்று உண்டு.','There is a largest natural number.'],t:0,w:['பொய்: எந்த எண்ணுடனும் 1 கூட்டினால் இன்னும் பெரிய எண் கிடைக்கும்.','False: add 1 to any number and you get a bigger one.']},
+ {s:['மிகச் சிறிய முழு எண் ஒன்று உண்டு.','There is a smallest whole number.'],t:1,w:['உண்மை: அது 0.','True: it is 0.']},
+ {s:['மிகச் சிறிய முழு ஒன்று உண்டு.','There is a smallest integer.'],t:0,w:['பொய்: எண்கோடு இடப்புறம் முடிவில்லாமல் செல்கிறது: −100, −1000, ...','False: the number line goes on for ever to the left: −100, −1000, ...']}])};
+const PL=[['ஸ்ரீநகர்','Srinagar'],['லே','Leh'],['சிம்லா','Shimla'],['ஊட்டி','Ooty'],['கொடைக்கானல்','Kodaikanal'],['டார்ஜிலிங்','Darjeeling'],['மணாலி','Manali'],['குல்மார்க்','Gulmarg']];
+const listTxt=a=>a.map(S).join(', ');
+const between=(a,b)=>{const r=[];for(let v=a+1;v<b;v++)r.push(v);return r};
+
+const SETW={N:['மூன்றும்: இயல் எண், முழு எண், முழு.','all three: natural, whole and integer.'],W:['முழு எண், முழு (இயல் எண் அல்ல).','whole number and integer (not natural).'],Z:['முழு மட்டும் (ஒரு குறை எண்).','integer only (a negative number).'],X:['மூன்றிலும் இல்லை: அது இரண்டு முழுக்களுக்கு இடையே உள்ளது.','none of the three: it lies between two integers.']};
+
+const GEN=[
+/* 1 natural numbers */
+()=>{const r=Math.random();
+  if(r<.3)return retry(()=>{const nat=ri(1,99),bad=NATPOOL().slice(0,3);
+    return mcq({q:['இவற்றில் இயல் எண் எது?','Which of these is a natural number?'],h:['இயல் எண்கள் என்பவை எண்ணும் எண்கள்: 1, 2, 3, 4, ... 0, குறை எண்கள், பகுதிகள் இல்லை.','Natural numbers are the counting numbers: 1, 2, 3, 4, ... No 0, no negative numbers, no parts.'],
+      w:[`${nat} ஓர் எண்ணும் எண்: அது இயல் எண்.`,`${nat} is a counting number, so it is a natural number.`],chk:{t:'pick',want:'N',yes:1}},[{h:String(nat),v:nat},...bad.map(b=>({h:b.h,v:b.h,m:b.m}))],0)});
+  if(r<.45)return retry(()=>{const ns=dist(3,1,99),bad=pick(NATPOOL());
+    return mcq({q:['இவற்றில் இயல் எண் அல்லாதது எது?','Which of these is NOT a natural number?'],h:['ஒவ்வொன்றையும் பார்: இது 1, 2, 3, ... என எண்ணும்போது வருமா?','Look at each one: does it come up when you count 1, 2, 3, ...?'],
+      w:bad.m,chk:{t:'pick',want:'N',yes:0}},[{h:bad.h,v:bad.h},...ns.map(n=>({h:String(n),v:n,m:[`${n} ஓர் எண்ணும் எண், எனவே அது இயல் எண்.`,`${n} is a counting number, so it is a natural number.`]}))],0)});
+  if(r<.6){if(Math.random()<.5)return mcq({q:['மிகச் சிறிய இயல் எண் எது?','What is the smallest natural number?'],h:['எண்ணத் தொடங்கும்போது முதலில் சொல்லும் எண் எது?','Which number do you say first when you start counting?'],w:['1. எண்ணுவது 1 இலிருந்து தொடங்குகிறது.','1. Counting starts at 1.'],chk:{t:'fix',a:'1'}},
+      [{h:'1',v:1},{h:'0',v:0,m:M_Z0},{h:'−1',v:-1,m:M_NEGN},{h:bi('மிகச் சிறியது இல்லை','there is no smallest'),v:'x',m:['இயல் எண்களில் மிகச் சிறியது உண்டு: 1.','There is a smallest natural number: 1.']}],0);
+    const big=pick(['1000','99999','1 கோடி|1 crore']);const bh=big.includes('|')?bi(...big.split('|')):big;
+    return mcq({q:['மிகப் பெரிய இயல் எண் எது?','What is the largest natural number?'],h:['எந்த எண்ணுடனும் 1 கூட்டிப் பார். என்ன ஆகிறது?','Add 1 to any number. What happens?'],w:['மிகப் பெரிய இயல் எண் இல்லை: எந்த எண்ணுடனும் 1 கூட்டினால் இன்னும் பெரிய எண் கிடைக்கும்.','There is no largest natural number: add 1 to any number and you get a bigger one.'],chk:{t:'fix',a:'none'}},
+      [{h:bi('மிகப் பெரியது இல்லை','there is no largest'),v:'x'},{h:bh,v:big,m:['அதனுடன் 1 கூட்டினால் இன்னும் பெரிய இயல் எண் கிடைக்கும்.','Add 1 to it and you get a bigger natural number.']},{h:'9',v:9,m:['9 மிகப் பெரிய ஓர் இலக்க எண் மட்டுமே. 10, 11, ... இன்னும் பெரியவை.','9 is only the largest 1-digit number. 10, 11, ... are bigger.']},{h:'0',v:0,m:M_Z0}],0)}
+  if(r<.85){const a=ri(2,40),b=a+ri(4,40);
+    if(Math.random()<.5)return{k:'int',ans:b-a+1,q:[`${a} முதல் ${b} வரை (இரண்டும் சேர்த்து) எத்தனை இயல் எண்கள் உள்ளன?`,`How many natural numbers are there from ${a} to ${b}, counting both ${a} and ${b}?`],
+      h:['3 முதல் 7 வரை: 3, 4, 5, 6, 7 = 5 எண்கள் = 7 − 3 + 1. இரு முனைகளையும் எண்ண 1 கூட்டு.','From 3 to 7: 3, 4, 5, 6, 7 is 5 numbers = 7 − 3 + 1. Add 1 so both ends are counted.'],
+      w:[`${b} − ${a} + 1 = ${b-a+1}.`,`${b} − ${a} + 1 = ${b-a+1}.`],diag:v=>v===b-a?['நீ ஒரு முனையை விட்டுவிட்டாய். இரண்டையும் எண்ண 1 கூட்டு.','You left out one end. Add 1 so both ends are counted.']:v===b-a-1?['இரு முனைகளையும் சேர்த்து எண்ண வேண்டும்: 2 கூட்டு.','Both ends are counted here: add 2.']:null,chk:{t:'cnt',a,b,inc:1}};
+    return{k:'int',ans:b-a-1,q:[`${a} க்கும் ${b} க்கும் இடையே எத்தனை இயல் எண்கள் உள்ளன?`,`How many natural numbers are there between ${a} and ${b}?`],
+      h:['"இடையே" என்றால் இரு முனைகளும் சேராது. 3 க்கும் 7 க்கும் இடையே: 4, 5, 6 = 3 எண்கள் = 7 − 3 − 1.','"Between" leaves out both ends. Between 3 and 7: 4, 5, 6 is 3 numbers = 7 − 3 − 1.'],
+      w:[`${b} − ${a} − 1 = ${b-a-1}. (${a+1} முதல் ${b-1} வரை.)`,`${b} − ${a} − 1 = ${b-a-1}. (From ${a+1} to ${b-1}.)`],diag:v=>v===b-a+1?['"இடையே" என்றால் இரு முனைகளையும் எண்ணக் கூடாது.','"Between" means do not count the two end numbers.']:v===b-a?['ஒரு முனையை மட்டும் விட்டாய். இரண்டையும் விடு.','You left out only one end. Leave out both.']:null,chk:{t:'cnt',a,b,inc:0}}}
+  const n=ri(5,60);return{k:'int',ans:n-1,q:[`${n} ஐ விடக் குறைவான இயல் எண்கள் எத்தனை?`,`How many natural numbers are less than ${n}?`],h:['1 இலிருந்து எண்ணு. 0 இயல் எண் அல்ல. அந்த எண்ணும் தன்னை விடக் குறைவு அல்ல.','Count from 1. 0 is not natural, and the number itself is not less than itself.'],
+    w:[`1, 2, ..., ${n-1}: ${n-1} எண்கள்.`,`1, 2, ..., ${n-1}: ${n-1} numbers.`],diag:v=>v===n?[`0 இயல் எண் அல்ல, ${n} உம் ${n} ஐ விடக் குறைவு அல்ல: 1 முதல் ${n-1} வரை எண்ணு.`,`0 is not natural and ${n} is not less than ${n}: count 1 to ${n-1}.`]:v===n+1?[`0, ${n} இரண்டும் சேராது: 1 முதல் ${n-1} வரை மட்டும்.`,`Neither 0 nor ${n} counts: only 1 to ${n-1}.`]:null,chk:{t:'lessN',n}}},
+
+/* 2 whole numbers and zero */
+()=>{const r=Math.random(),n=ri(2,999);
+  if(r<.15)return retry(()=>{const k=ri(1,50),m=ri(1,30);
+    return mcq({q:['முழு எண், ஆனால் இயல் எண் அல்லாதது எது?','Which is a whole number but NOT a natural number?'],h:['முழு எண்கள் = 0, 1, 2, 3, ... இயல் எண்கள் = 1, 2, 3, ... இரண்டுக்கும் உள்ள வேறுபாடு ஓர் எண் மட்டுமே.','Whole numbers are 0, 1, 2, 3, ... Natural numbers are 1, 2, 3, ... They differ by one number only.'],
+      w:['0: அது முழு எண், ஆனால் இயல் எண் அல்ல.','0: it is a whole number but not a natural number.'],chk:{t:'fix',a:'0'}},
+      [{h:'0',v:0},{h:String(k),v:k,m:[`${k} ஓர் இயல் எண்ணும் கூட. இயல் எண் அல்லாத ஒரே முழு எண் 0.`,`${k} is a natural number too. The only whole number that is not natural is 0.`]},{h:S(-m),v:-m,m:M_NEGW},{h:pick(['0.5','1.5','1/2']),v:'p',m:M_PART}],0)});
+  if(r<.25)return mcq({q:['மிகச் சிறிய முழு எண் எது?','What is the smallest whole number?'],h:['முழு எண்கள் எந்த எண்ணிலிருந்து தொடங்குகின்றன?','Which number do whole numbers start from?'],w:['0. முழு எண்கள் 0, 1, 2, 3, ...','0. Whole numbers are 0, 1, 2, 3, ...'],chk:{t:'fix',a:'0'}},
+      [{h:'0',v:0},{h:'1',v:1,m:['1 மிகச் சிறிய இயல் எண். முழு எண்கள் 0 இலிருந்து தொடங்குகின்றன.','1 is the smallest natural number. Whole numbers start at 0.']},{h:'−1',v:-1,m:M_NEGW},{h:bi('மிகச் சிறியது இல்லை','there is no smallest'),v:'x',m:['முழு எண்களில் மிகச் சிறியது உண்டு: 0.','There is a smallest whole number: 0.']}],0);
+  if(r<.65){const ops=[
+     {e:`${n} + 0`,a:n,d:0,m:['0 கூட்டினால் எண் மாறாது.','Adding 0 leaves a number as it is.']},{e:`0 + ${n}`,a:n,d:0,m:['0 கூட்டினால் எண் மாறாது.','Adding 0 leaves a number as it is.']},
+     {e:`${n} − 0`,a:n,d:0,m:['0 கழித்தால் எண் மாறாது.','Taking away 0 leaves a number as it is.']},
+     {e:`${n} × 0`,a:0,d:n,m:[`எந்த எண்ணையும் 0 ஆல் பெருக்கினால் 0: ${n} முறை ஒன்றுமில்லை = ஒன்றுமில்லை.`,`Any number times 0 is 0: ${n} lots of nothing is nothing.`]},
+     {e:`0 × ${n}`,a:0,d:n,m:['0 ஐ எந்த எண்ணால் பெருக்கினாலும் 0.','0 times any number is 0.']},
+     {e:`${n} − ${n}`,a:0,d:n,m:['ஓர் எண்ணிலிருந்து அதையே கழித்தால் 0 மிஞ்சும்.','Take a number away from itself and 0 is left.']},
+     {e:`0 ÷ ${n}`,a:0,d:n,m:[`0 ஐ ${n} பேருக்குப் பகிர்ந்தால் ஒவ்வொருவருக்கும் 0.`,`Share 0 among ${n} people: each gets 0.`]},
+     {e:`${n} × 1`,a:n,d:1,m:['1 ஆல் பெருக்கினால் எண் மாறாது.','Multiplying by 1 leaves a number as it is.']}],o=pick(ops);
+    return{k:'int',ans:o.a,big:`${o.e} = ?`,q:['விடை என்ன?','What is the answer?'],h:['0 உடன் கூட்டினால் அல்லது கழித்தால் எண் மாறாது. 0 ஆல் பெருக்கினால் விடை 0. 0 ஐ வகுத்தால் விடை 0.','Adding or taking away 0 changes nothing. Multiplying by 0 gives 0. 0 divided by a number is 0.'],
+      w:[`${o.e} = ${o.a}. ${o.m[0]}`,`${o.e} = ${o.a}. ${o.m[1]}`],diag:v=>v===o.d&&v!==o.a?o.m:null,chk:{t:'expr',e:o.e}}}
+  if(r<.75)return mcq({q:['விடை என்ன?','What is the answer?'],big:`${n} ÷ 0 = ?`,h:[`எந்த எண்ணை 0 ஆல் பெருக்கினால் ${n} வரும் என்று யோசி.`,`Think: which number times 0 gives ${n}?`],w:[`எந்த எண்ணை 0 ஆல் பெருக்கினாலும் ${n} வராது. எனவே ${n} ÷ 0 வரையறுக்கப்படவில்லை. 0 ஆல் வகுக்கக் கூடாது.`,`No number times 0 gives ${n}, so ${n} ÷ 0 is not defined. We never divide by 0.`],chk:{t:'fix',a:'undef'}},
+      [{h:bi('வரையறுக்கப்படவில்லை','not defined'),v:'u'},{h:'0',v:0,m:[`0 ÷ ${n} = 0 சரி, ஆனால் ${n} ÷ 0 வேறு. 0 ஆல் வகுக்க முடியாது.`,`0 ÷ ${n} = 0, but ${n} ÷ 0 is different. We cannot divide by 0.`]},{h:String(n),v:n,m:['0 கூட்டினால் அல்லது கழித்தால் எண் மாறாது, ஆனால் 0 ஆல் வகுக்க முடியாது.','Adding or taking away 0 changes nothing, but we cannot divide by 0.']},{h:'1',v:1,m:[`${n} ÷ ${n} = 1, ஆனால் இங்கே 0 ஆல் வகுக்கிறோம். 0 ஆல் வகுக்க முடியாது.`,`${n} ÷ ${n} = 1, but here we divide by 0. We cannot divide by 0.`]}],0);
+  const m=ri(4,60);
+  if(Math.random()<.5)return{k:'int',ans:m,q:[`${m} ஐ விடக் குறைவான முழு எண்கள் எத்தனை?`,`How many whole numbers are less than ${m}?`],h:['0 இலிருந்து எண்ணு: 0, 1, 2, ... அந்த எண்ணுக்கு முன் வரை.','Count from 0: 0, 1, 2, ... up to just before the number.'],
+    w:[`0, 1, 2, ..., ${m-1}: ${m} எண்கள் (0 ஐயும் சேர்த்து).`,`0, 1, 2, ..., ${m-1}: ${m} numbers (0 included).`],diag:v=>v===m-1?[`0 ஐயும் எண்ணு! 0, 1, 2, ..., ${m-1}.`,`Count 0 too! 0, 1, 2, ..., ${m-1}.`]:v===m+1?[`${m} தானே ${m} ஐ விடக் குறைவு அல்ல.`,`${m} itself is not less than ${m}.`]:null,chk:{t:'lessW',n:m}};
+  return{k:'int',ans:m+1,q:[`0 முதல் ${m} வரை (இரண்டும் சேர்த்து) எத்தனை முழு எண்கள்?`,`How many whole numbers are there from 0 to ${m}, counting both 0 and ${m}?`],h:['0 முதல் 3 வரை: 0, 1, 2, 3 = 4 எண்கள். 0 ஐ மறக்காதே.','From 0 to 3: 0, 1, 2, 3 is 4 numbers. Do not forget 0.'],
+    w:[`0 உடன் சேர்த்து: ${m} + 1 = ${m+1} எண்கள்.`,`With 0 included: ${m} + 1 = ${m+1} numbers.`],diag:v=>v===m?['0 ஐயும் எண்ணு: அது ஒரு முழு எண்.','Count 0 too: it is a whole number.']:null,chk:{t:'cnt',a:0,b:m,inc:1}}},
+
+/* 3 predecessor and successor */
+()=>{const r=Math.random(),pool=()=>{const t=ri(0,5);return t===0?ri(10,999):t===1?ri(1,9)*1000:t===2?P10m():t===3?ri(1,9)*100:t===4?ri(1000,99999):ri(1,99)*1000+ri(1,9)*100},P10m=()=>Math.pow(10,ri(1,5))-1;
+  const nm=['முன்னி','தொடரி'];
+  if(r<.35){const n=Math.random()<.4?P10m():pool();return{k:'int',ans:n+1,q:[`${n} இன் தொடரி என்ன?`,`What is the successor of ${n}?`],h:['தொடரி என்பது அடுத்து வரும் எண்: 1 கூட்டு. 999 + 1 = 1000 போல, 9 கள் 0 ஆக மாறும்.','The successor is the next number: add 1. As in 999 + 1 = 1000, the 9s turn into 0s.'],
+    w:[`${n} + 1 = ${n+1}.`,`${n} + 1 = ${n+1}.`],diag:v=>v===n-1?['அது முன்னி. தொடரி என்பது அடுத்த எண்: 1 கூட்டு.','That is the predecessor. The successor is the next number: add 1.']:v===n+10||v===n+100?['1 மட்டும் கூட்டு.','Add 1 only.']:null,chk:{t:'succ',n}}}
+  if(r<.7){const n=Math.max(2,pool());return{k:'int',ans:n-1,q:[`${n} இன் முன்னி என்ன?`,`What is the predecessor of ${n}?`],h:['முன்னி என்பது சற்று முன் வரும் எண்: 1 கழி. 4000 − 1 = 3999 போல, கடன் வாங்கும்போது 0 கள் 9 ஆக மாறும்.','The predecessor is the number just before: take away 1. As in 4000 − 1 = 3999, the 0s turn into 9s when you borrow.'],
+    w:[`${n} − 1 = ${n-1}.`,`${n} − 1 = ${n-1}.`],diag:v=>v===n+1?['அது தொடரி. முன்னி என்பது முந்தைய எண்: 1 கழி.','That is the successor. The predecessor is the number just before: take away 1.']:(v===n-10||v===n-100||v===n-1000)&&v!==n-1?['1 மட்டும் கழி, 10, 100 அல்லது 1000 அல்ல.','Take away 1 only, not 10, 100 or 1000.']:null,chk:{t:'pred',n}}}
+  if(r<.88){const n=ri(2,9999);if(Math.random()<.5)return{k:'int',ans:n-1,q:[`${n} என்பது எந்த எண்ணின் தொடரி?`,`${n} is the successor of which number?`],h:['ஓர் எண்ணின் தொடரி அதைவிட 1 அதிகம். எனவே நாம் தேடும் எண் 1 குறைவு.','A successor is 1 more than its number, so the number we want is 1 less.'],
+      w:[`${n-1} + 1 = ${n}, எனவே விடை ${n-1}.`,`${n-1} + 1 = ${n}, so the answer is ${n-1}.`],diag:v=>v===n+1?[`${n+1} இன் தொடரி ${n+2}. ${n} க்கு முன் உள்ள எண்ணைத் தேடு.`,`The successor of ${n+1} is ${n+2}. Look for the number just before ${n}.`]:null,chk:{t:'succOf',n}};
+    return{k:'int',ans:n+1,q:[`${n} என்பது எந்த எண்ணின் முன்னி?`,`${n} is the predecessor of which number?`],h:['ஓர் எண்ணின் முன்னி அதைவிட 1 குறைவு. எனவே நாம் தேடும் எண் 1 அதிகம்.','A predecessor is 1 less than its number, so the number we want is 1 more.'],
+      w:[`${n+1} − 1 = ${n}, எனவே விடை ${n+1}.`,`${n+1} − 1 = ${n}, so the answer is ${n+1}.`],diag:v=>v===n-1?[`${n-1} இன் முன்னி ${n-2}. ${n} க்குப் பின் உள்ள எண்ணைத் தேடு.`,`The predecessor of ${n-1} is ${n-2}. Look for the number just after ${n}.`]:null,chk:{t:'predOf',n}}}
+  if(Math.random()<.5)return mcq({q:['எந்த முழு எண்ணுக்கு முழு எண்களில் முன்னி இல்லை?','Which whole number has no predecessor among the whole numbers?'],h:['முழு எண்கள் 0, 1, 2, ... ஒவ்வொன்றிலிருந்தும் 1 கழித்துப் பார்.','Whole numbers are 0, 1, 2, ... Take 1 from each and see.'],w:['0: அதற்கு முன் உள்ள −1 முழு எண் அல்ல.','0: the number before it, −1, is not a whole number.'],chk:{t:'fix',a:'0'}},
+    [{h:'0',v:0},{h:'1',v:1,m:['1 இன் முன்னி 0, அது முழு எண்.','The predecessor of 1 is 0, which is a whole number.']},{h:'9',v:9,m:['9 இன் முன்னி 8.','The predecessor of 9 is 8.']},{h:bi('எல்லாவற்றுக்கும் முன்னி உண்டு','every one has a predecessor'),v:'x',m:['0 க்கு முன் உள்ள −1 முழு எண் அல்ல.','The number before 0 is −1, which is not a whole number.']}],0);
+  return mcq({q:['எந்த இயல் எண்ணுக்கு இயல் எண்களில் முன்னி இல்லை?','Which natural number has no predecessor among the natural numbers?'],h:['இயல் எண்கள் 1, 2, 3, ... மிகச் சிறியது எது?','Natural numbers are 1, 2, 3, ... Which is the smallest?'],w:['1: அதற்கு முன் உள்ள 0 இயல் எண் அல்ல.','1: the number before it, 0, is not a natural number.'],chk:{t:'fix',a:'1'}},
+    [{h:'1',v:1},{h:'0',v:0,m:M_Z0},{h:'2',v:2,m:['2 இன் முன்னி 1, அது இயல் எண்.','The predecessor of 2 is 1, which is a natural number.']},{h:'10',v:10,m:['10 இன் முன்னி 9.','The predecessor of 10 is 9.']}],0)},
+
+/* 4 integers on the number line */
+()=>{const r=Math.random();
+  if(r<.3){const v=nz(-6,6);return{k:'int',ans:v,q:['எண்கோட்டில் குறிக்கப்பட்ட முழு எது?','Which integer is marked on the number line?'],big:nline(-7,7,{marks:[{v,c:'mk2'}],show:[-5,0,5],st:30,aria:'number line from −7 to 7 with one point marked; only −5, 0 and 5 are labelled'}),
+    h:['0 இலிருந்து குறி வரை கோடுகளை எண்ணு. 0 இன் இடப்புறம் என்றால் குறை எண் (−).','Count the marks from 0 to the dot. Left of 0 means a negative number (−).'],
+    w:[`0 இலிருந்து ${Math.abs(v)} கோடுகள் ${v<0?'இடப்புறம்':'வலப்புறம்'}: ${S(v)}.`,`${Math.abs(v)} marks to the ${v<0?'left':'right'} of 0: ${S(v)}.`],
+    diag:v2=>v2===-v?['0 இன் இடப்புறம் உள்ள எண்கள் குறை எண்கள்; வலப்புறம் உள்ளவை மிகை எண்கள்.','Numbers left of 0 are negative; numbers right of 0 are positive.']:Math.abs(v2-v)===1?['0 இலிருந்து ஒவ்வொரு கோட்டையும் கவனமாக எண்ணு.','Count each mark from 0 carefully.']:null,chk:{t:'val',v}}}
+  if(r<.62){const pl=pick(PL.slice(0,3)),t=ri(2,12),c=ri(25,42),k=ri(1,3),f=ri(1,12),p=ri(2,18)*50,m=ri(2,40),h=ri(100,2500),d=ri(2,20)*100;
+    const SI=pick([
+     {ans:-t,su:'°C',ta:`ஒரு குளிர்கால இரவில் ${pl[0]} இல் வெப்பநிலை பூஜ்ஜியத்துக்குக் கீழே ${t}°C.`,en:`On a winter night in ${pl[1]} the temperature is ${t}°C below zero.`},
+     {ans:-pick([1,2,3]),su:'°C',ta:'ஒரு டிசம்பர் காலையில் ஊட்டியில் புல்வெளியில் பனி; வெப்பநிலை பூஜ்ஜியத்துக்குக் கீழே X°C.',en:'One December morning there is frost on the grass in Ooty; it is X°C below zero.'},
+     {ans:c,su:'°C',ta:`ஒரு கோடை மதியம் மதுரையில் வெப்பநிலை பூஜ்ஜியத்துக்கு மேலே ${c}°C.`,en:`On a summer afternoon in Madurai it is ${c}°C above zero.`},
+     {ans:-k,su:'',ta:`ஒரு வணிக வளாகத்தில் கார் நிறுத்துமிடம் தரைத்தளத்துக்குக் கீழே ${k} தளங்கள் உள்ளது.`,en:`In a shopping mall, the car park is ${k} floor${k>1?'s':''} below the ground floor.`},
+     {ans:f,su:'',ta:`ஒரு மருத்துவமனையில் கண் பிரிவு தரைத்தளத்துக்கு மேலே ${f} தளங்கள் உள்ளது.`,en:`In a hospital, the eye ward is ${f} floor${f>1?'s':''} above the ground floor.`},
+     {ans:p,su:'₹',ta:`ஒரு கடைக்காரருக்கு இன்று ₹${p} இலாபம்.`,en:`A shopkeeper makes a profit of ₹${p} today.`},
+     {ans:-p,su:'₹',ta:`ஒரு கடைக்காரருக்கு இன்று ₹${p} நட்டம்.`,en:`A shopkeeper makes a loss of ₹${p} today.`},
+     {ans:-m,su:'m',ta:`ஒரு நீர்மூழ்கிக் கப்பல் கடல் மட்டத்துக்குக் கீழே ${m} மீ ஆழத்தில் உள்ளது.`,en:`A submarine is ${m} m below sea level.`},
+     {ans:h,su:'m',ta:`ஒரு மலை உச்சி கடல் மட்டத்துக்கு மேலே ${h} மீ உயரத்தில் உள்ளது.`,en:`A hilltop is ${h} m above sea level.`},
+     {ans:d,su:'₹',ta:`அப்பா வங்கிக் கணக்கில் ₹${d} செலுத்தினார்.`,en:`Appa puts ₹${d} into his bank account.`},
+     {ans:-d,su:'₹',ta:`அம்மா வங்கிக் கணக்கிலிருந்து ₹${d} எடுத்தார்.`,en:`Amma takes ₹${d} out of her bank account.`}]);
+    const ta=SI.ta.replace('X',-SI.ans),en=SI.en.replace('X',-SI.ans);
+    return{k:'int',ans:SI.ans,q:[`${ta} இதை ஒரு முழுவாக எழுது.`,`${en} Write this as an integer.`],suf:SI.su==='°C'?['°C','°C']:SI.su==='m'?['மீ','m']:null,note:SI.su==='₹'?['ரூபாய்களில் எண்ணை மட்டும் எழுது; தேவைப்பட்டால் − குறி.','Write the number of rupees only, with a − sign if needed.']:null,
+      h:['பூஜ்ஜியத்துக்குக் கீழே, தரைக்குக் கீழே, கடல் மட்டத்துக்குக் கீழே, நட்டம், பணம் எடுத்தல்: குறை எண் (−). மேலே, இலாபம், பணம் செலுத்துதல்: மிகை எண்.','Below zero, below the ground, below sea level, a loss, taking money out: a negative number (−). Above, a profit, putting money in: a positive number.'],
+      w:[`${SI.ans<0?'கீழே / நட்டம் / எடுத்தல்: குறை எண்':'மேலே / இலாபம் / செலுத்துதல்: மிகை எண்'}: ${S(SI.ans)}.`,`${SI.ans<0?'Below, a loss or taking out is negative':'Above, a profit or putting in is positive'}: ${S(SI.ans)}.`],diag:v=>v===-SI.ans?M_SIGN:null,chk:{t:'sit',txt:en,ans:SI.ans}}}
+  if(r<.8){const x=pick([0,nz(-40,40),nz(-40,40)]);const items=[{h:bi('மிகை முழு','positive integer'),v:'p'},{h:bi('குறை முழு','negative integer'),v:'n'},{h:bi('மிகையும் அல்ல, குறையும் அல்ல','neither positive nor negative'),v:'z'}];
+    const r0=x>0?0:x<0?1:2,wm=x>0?[`${x} என்பது 0 இன் வலப்புறம் உள்ளது: மிகை முழு.`,`${x} is to the right of 0: a positive integer.`]:x<0?[`${S(x)} என்பது 0 இன் இடப்புறம் உள்ளது: குறை முழு.`,`${S(x)} is to the left of 0: a negative integer.`]:['0 மிகையும் அல்ல, குறையும் அல்ல. அது நடுவில் உள்ளது.','0 is neither positive nor negative. It is in the middle.'];
+    items.forEach((it,i)=>{if(i!==r0)it.m=wm});
+    return mcq({q:[`${S(x)} எந்த வகை முழு?`,`What kind of integer is ${S(x)}?`],big:`<span class="dnum">${S(x)}</span>`,h:['0 இன் வலப்புறம் மிகை, இடப்புறம் குறை. 0 இரண்டும் அல்ல.','Right of 0 is positive, left of 0 is negative. 0 is neither.'],w:wm,chk:{t:'kind',x}},items,r0,1)}
+  const a=ri(1,8),b=ri(1,8),L=between(-a,b);
+  if(Math.random()<.6)return{k:'int',ans:a+b-1,q:[`${S(-a)} க்கும் ${b} க்கும் இடையே எத்தனை முழுக்கள் உள்ளன?`,`How many integers are there between ${S(-a)} and ${b}?`],h:['எண்கோட்டை வரைந்து இடையே உள்ள முழுக்களை எழுது. 0 ஐ மறக்காதே. இரு முனைகளும் சேராது.','Draw a number line and list the integers in between. Do not forget 0. The two ends do not count.'],
+    w:[`${listTxt(L)}: ${L.length} முழுக்கள்.`,`${listTxt(L)}: ${L.length} integers.`],diag:v=>v===a+b+1?['"இடையே" என்றால் இரு முனைகளையும் எண்ணக் கூடாது.','"Between" means do not count the two end numbers.']:v===a+b?['ஒரு முனையை விட்டுவிட்டாய், மற்றதை விட வேண்டும். அல்லது 0 ஐ விட்டுவிட்டாய்.','You left out one end but not the other, or you left out 0.']:v===a+b-2?['0 ஐயும் எண்ணு: அது ஒரு முழு.','Count 0 too: it is an integer.']:null,chk:{t:'cntZ',a:-a,b,inc:0}};
+  return{k:'int',ans:a+b+1,q:[`${S(-a)} முதல் ${b} வரை (இரண்டும் சேர்த்து) எத்தனை முழுக்கள் உள்ளன?`,`How many integers are there from ${S(-a)} to ${b}, counting both ends?`],h:['குறை முழுக்கள், 0, மிகை முழுக்கள்: மூன்று பகுதிகளையும் எண்ணு.','Count the negative integers, 0 and the positive integers.'],
+    w:[`${a} குறை முழுக்கள் + 0 + ${b} மிகை முழுக்கள் = ${a} + 1 + ${b} = ${a+b+1}.`,`${a} negative + 0 + ${b} positive = ${a} + 1 + ${b} = ${a+b+1}.`],diag:v=>v===a+b?['0 ஐயும் எண்ணு: அது ஒரு முழு.','Count 0 too: it is an integer.']:v===a+b-1?['இரு முனைகளும் சேர்த்து எண்ண வேண்டும்.','Both ends are counted here.']:null,chk:{t:'cntZ',a:-a,b,inc:1}}},
+
+/* 5 sorting numbers into sets */
+()=>{const r=Math.random();
+  if(r<.4){const t=pick([String(ri(1,500)),'0','0',S(-ri(1,99)),S(-ri(1,99)),pick(['2.5','0.75','3.2','1/2','3/4','5/2','−1.5','−0.5'])]),rg=region(val(t)),ri0=CLSR.indexOf(rg);
+    const items=CLS.map((h,i)=>({h,v:CLSR[i],m:i===ri0?null:clsMsg(t,rg,CLSR[i])}));
+    return mcq({q:[`${t} எந்த எண் வகைகளில் உள்ளது?`,`Which sets does ${t} belong to?`],big:`<span class="dnum">${t}</span>`,h:['முதலில் அது முழுவா என்று பார் (எண்கோட்டின் ஒரு கோட்டில் உள்ளதா?). பிறகு 0 அல்லது அதற்கு மேல் என்றால் முழு எண். 1 அல்லது அதற்கு மேல் என்றால் இயல் எண்.','First see if it is an integer (does it sit on a mark of the number line?). If it is 0 or more, it is a whole number. If it is 1 or more, it is a natural number.'],
+      w:[`${t}: ${SETW[rg][0]}`,`${t}: ${SETW[rg][1]}`],chk:{t:'cls',x:t}},items,ri0,1)}
+  if(r<.75){const s=TF();return mcq({q:['இந்தக் கூற்று சரியா, தவறா?','Is this sentence true or false?'],big:`<span style="font-size:.8em">${B(s.s)}</span>`,h:['N (இயல் எண்கள்) W (முழு எண்கள்) க்குள் உள்ளது, W என்பது Z (முழுக்கள்) க்குள் உள்ளது. 0 மற்றும் குறை எண்களைக் கவனி.','N (natural numbers) sits inside W (whole numbers), and W sits inside Z (integers). Watch out for 0 and negative numbers.'],w:s.w,chk:{t:'tf',s:s.s[1],a:s.t}},[{h:yes,v:1,m:s.t?null:s.w},{h:no,v:0,m:s.t?s.w:null}],s.t?0:1,1)}
+  if(r<.88)return retry(()=>{const k=ri(1,40),j=ri(1,40);
+    return mcq({q:['முழு, ஆனால் முழு எண் அல்லாதது எது?','Which is an integer but NOT a whole number?'],h:['முழு எண்கள் 0, 1, 2, ... முழுக்களில் கூடுதலாக உள்ளவை எவை?','Whole numbers are 0, 1, 2, ... Which extra numbers do the integers have?'],w:[`${S(-k)}: குறை எண்கள் முழுக்கள், ஆனால் முழு எண்கள் அல்ல.`,`${S(-k)}: negative numbers are integers but not whole numbers.`],chk:{t:'fix',a:S(-k)}},
+      [{h:S(-k),v:-k},{h:'0',v:0,m:['0 ஒரு முழு எண்.','0 is a whole number.']},{h:String(j),v:j,m:[`${j} ஒரு முழு எண் (இயல் எண்ணும் கூட).`,`${j} is a whole number (and a natural number too).`]},{h:pick(['1.5','−2.5','1/2']),v:'p',m:M_PART}],0)});
+  return retry(()=>{const L=shuf([ri(1,99),ri(1,99),0,-ri(1,50),-ri(1,50),pick(['2.5','1/2','−1.5','0.3']),pick([ri(100,999),0,-ri(1,9)])].map(x=>typeof x==='number'?S(x):x)).slice(0,6);
+    if(new Set(L).size<6)return null;const rg=L.map(t=>region(val(t))),wc=rg.filter(x=>x==='N'||x==='W').length,nc=rg.filter(x=>x==='N').length,zc=rg.filter(x=>x!=='X').length;
+    if(nc===wc)return null;
+    return{k:'int',ans:wc,q:['இவற்றில் எத்தனை முழு எண்கள்?','How many of these are whole numbers?'],big:`<span class="seq">${L.join(', ')}</span>`,h:['முழு எண்கள் 0, 1, 2, 3, ... குறை எண்களும் பகுதிகளும் சேராது.','Whole numbers are 0, 1, 2, 3, ... Negative numbers and parts do not count.'],
+      w:[`முழு எண்கள்: ${L.filter((t,i)=>rg[i]==='N'||rg[i]==='W').join(', ')}: ${wc}.`,`Whole numbers: ${L.filter((t,i)=>rg[i]==='N'||rg[i]==='W').join(', ')}: ${wc}.`],
+      diag:v=>v===nc?['0 உம் ஒரு முழு எண்.','0 is a whole number too.']:v===zc?['குறை எண்கள் முழுக்கள், ஆனால் முழு எண்கள் அல்ல.','Negative numbers are integers but not whole numbers.']:null,chk:{t:'cntW',L}}})},
+
+/* 6 comparing, ordering, opposites, absolute value */
+()=>{const r=Math.random();
+  if(r<.34)return retry(()=>{let a,b;if(Math.random()<.55){a=-ri(1,15);b=-ri(1,15)}else{a=ri(-15,15);b=ri(-15,15)}if(a===b)return null;
+    const hi=Math.max(a,b),lo=Math.min(a,b),t=ri(0,2);
+    if(t===0)return mcq({q:['இவற்றில் பெரியது எது?','Which is bigger?'],big:`<span class="dnum">${S(a)} , ${S(b)}</span>`,h:HLINE,w:[`${S(hi)} > ${S(lo)}: ${S(hi)} எண்கோட்டில் வலப்புறம் உள்ளது.`,`${S(hi)} > ${S(lo)}: ${S(hi)} is further right on the number line.`],chk:{t:'max',L:[a,b]}},[{h:S(hi),v:hi},{h:S(lo),v:lo,m:whyLess(lo,hi)}],0,0);
+    if(t===1)return mcq({q:['இவற்றில் சிறியது எது?','Which is smaller?'],big:`<span class="dnum">${S(a)} , ${S(b)}</span>`,h:HLINE,w:[`${S(lo)} < ${S(hi)}: ${S(lo)} எண்கோட்டில் இடப்புறம் உள்ளது.`,`${S(lo)} < ${S(hi)}: ${S(lo)} is further left on the number line.`],chk:{t:'min',L:[a,b]}},[{h:S(lo),v:lo},{h:S(hi),v:hi,m:whyLess(lo,hi)}],0,0);
+    const c=a<b?0:1;return mcq({q:['சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign.'],big:`<span class="dnum">${S(a)} ☐ ${S(b)}</span>`,h:['&lt; என்றால் "விடச் சிறியது", &gt; என்றால் "விடப் பெரியது". வாய் பெரிய எண்ணை நோக்கித் திறக்கும். எண்கோட்டில் வலப்புறம் உள்ளது பெரியது.','&lt; means "is less than", &gt; means "is greater than". The open side faces the bigger number. Further right on the number line is bigger.'],
+      w:[`${S(a)} ${a<b?'&lt;':'&gt;'} ${S(b)}.`,`${S(a)} ${a<b?'&lt;':'&gt;'} ${S(b)}.`],chk:{t:'sym',a,b}},[{h:'&lt;',v:'<',m:a>b?whyLess(b,a):null},{h:'&gt;',v:'>',m:a<b?whyLess(a,b):null}],c,1)});
+  if(r<.52)return retry(()=>{const L=dist(4,-12,12);if(L.filter(x=>x<0).length<2||new Set(L.map(Math.abs)).size<4)return null;
+    const asc=L.slice().sort((x,y)=>x-y),up=Math.random()<.6,right=up?asc:asc.slice().reverse(),byAbs=L.slice().sort((x,y)=>Math.abs(x)-Math.abs(y)),
+      slip=[...L.filter(x=>x<0).sort((x,y)=>y-x),...L.filter(x=>x>=0).sort((x,y)=>x-y)],rev=up?asc.slice().reverse():asc;
+    const items=[{h:listTxt(right),v:'r'},{h:listTxt(up?byAbs:byAbs.slice().reverse()),v:'a',m:['குறிகளை விடாதே: குறை எண்கள் 0 இன் இடப்புறம் உள்ளன, அவை மிகை எண்களையும் 0 ஐயும் விடச் சிறியவை.','Do not drop the signs: negative numbers are left of 0, so they are smaller than 0 and every positive number.']},
+      {h:listTxt(up?slip:slip.slice().reverse()),v:'s',m:(()=>{const n=asc.filter(x=>x<0);return M_NEGBIG(n[0],n[n.length-1])})()},
+      {h:listTxt(rev),v:'v',m:up?['இது இறங்கு வரிசை (பெரியதிலிருந்து சிறியது). ஏறு வரிசை சிறியதிலிருந்து தொடங்கும்.','That is descending order (biggest first). Ascending starts from the smallest.']:['இது ஏறு வரிசை (சிறியதிலிருந்து பெரியது). இறங்கு வரிசை பெரியதிலிருந்து தொடங்கும்.','That is ascending order (smallest first). Descending starts from the biggest.']}];
+    return mcq({q:up?[`ஏறு வரிசையில் (சிறியதிலிருந்து பெரியது) எழுது: ${listTxt(L)}`,`Put in ascending order (smallest first): ${listTxt(L)}`]:[`இறங்கு வரிசையில் (பெரியதிலிருந்து சிறியது) எழுது: ${listTxt(L)}`,`Put in descending order (biggest first): ${listTxt(L)}`],
+      h:['ஒவ்வொரு எண்ணையும் எண்கோட்டில் குறி. இடப்புறத்திலிருந்து படித்தால் ஏறு வரிசை; வலப்புறத்திலிருந்து படித்தால் இறங்கு வரிசை.','Mark each number on a number line. Reading from the left gives ascending order; reading from the right gives descending order.'],w:[listTxt(right)+'.',listTxt(right)+'.'],one:1,chk:{t:'ord',L,up}},items,0)});
+  if(r<.64)return retry(()=>{const L=dist(4,-20,20);if(L.filter(x=>x<0).length<2)return null;const big=Math.random()<.5,ans=big?Math.max(...L):Math.min(...L);
+    const items=L.map(x=>({h:S(x),v:x,m:x===ans?null:big?whyLess(x,ans):whyLess(ans,x)}));
+    return mcq({q:big?['இவற்றில் மிகப் பெரியது எது?','Which is the greatest?']:['இவற்றில் மிகச் சிறியது எது?','Which is the smallest?'],h:HLINE,w:big?[`${S(ans)}: அது எண்கோட்டில் மிக வலப்புறம் உள்ளது.`,`${S(ans)}: it is furthest right on the number line.`]:[`${S(ans)}: அது எண்கோட்டில் மிக இடப்புறம் உள்ளது.`,`${S(ans)}: it is furthest left on the number line.`],chk:{t:big?'max':'min',L}},items,L.indexOf(ans))});
+  if(r<.74)return retry(()=>{const [p,q]=shuf(PL.slice()).slice(0,2),[a,b]=dist(2,-12,6);if(a>0&&b>0)return null;const c=a<b?0:1;
+    return mcq({q:[`ஒரு ஜனவரி இரவில் ${p[0]}: ${deg(a)}, ${q[0]}: ${deg(b)}. எந்த ஊர் அதிகக் குளிர்?`,`On a January night it is ${deg(a)} in ${p[1]} and ${deg(b)} in ${q[1]}. Which place is colder?`],h:['குறைவான வெப்பநிலை என்றால் அதிகக் குளிர். எண்கோட்டில் இடப்புறம் உள்ள எண் குறைவு.','The lower temperature is colder. On the number line, the number further left is lower.'],
+      w:[`${deg(Math.min(a,b))} < ${deg(Math.max(a,b))}, எனவே ${[p,q][c][0]} அதிகக் குளிர்.`,`${deg(Math.min(a,b))} < ${deg(Math.max(a,b))}, so ${[p,q][c][1]} is colder.`],chk:{t:'cold',a,b}},[{h:bi(p[0],p[1]),v:0,m:c===1?whyLess(b,a):null},{h:bi(q[0],q[1]),v:1,m:c===0?whyLess(a,b):null}],c,1)});
+  if(r<.86){const n=nz(-50,50);return{k:'int',ans:-n,q:[`${S(n)} இன் எதிர் எண் என்ன?`,`What is the opposite of ${S(n)}?`],h:['எதிர் எண் 0 இன் மறுபுறம் அதே தொலைவில் இருக்கும்: குறியை மாற்று. 5 இன் எதிர் எண் −5, −5 இன் எதிர் எண் 5.','The opposite is the same distance on the other side of 0: change the sign. The opposite of 5 is −5, and of −5 is 5.'],
+    w:[`${S(n)} இன் எதிர் எண் ${S(-n)}. இரண்டும் 0 இலிருந்து ${Math.abs(n)} தொலைவு.`,`The opposite of ${S(n)} is ${S(-n)}. Both are ${Math.abs(n)} from 0.`],diag:v=>v===n?['எதிர் எண் 0 இன் மறுபுறம் இருக்கும்: குறியை மாற்று.','The opposite is on the other side of 0: change the sign.']:null,chk:{t:'opp',n}}}
+  if(r<.95){const n=Math.random()<.75?-ri(1,60):ri(1,60);return{k:'int',ans:Math.abs(n),big:`|${S(n)}| = ?`,q:['தனி மதிப்பு என்ன?','What is the absolute value?'],h:['|எண்| என்பது அந்த எண் 0 இலிருந்து எவ்வளவு தொலைவு. தொலைவு ஒருபோதும் குறை எண் அல்ல.','|number| means how far the number is from 0. A distance is never negative.'],
+    w:[`${S(n)} என்பது 0 இலிருந்து ${Math.abs(n)} படிகள் தொலைவு: |${S(n)}| = ${Math.abs(n)}.`,`${S(n)} is ${Math.abs(n)} steps from 0: |${S(n)}| = ${Math.abs(n)}.`],diag:v=>n<0&&v===n?['தனி மதிப்பு என்பது 0 இலிருந்து தொலைவு. தொலைவு ஒருபோதும் குறை எண் அல்ல.','Absolute value is the distance from 0. A distance is never negative.']:null,chk:{t:'abs',n}}}
+  return retry(()=>{const a=-ri(2,15),b=ri(1,15);if(Math.abs(a)===b)return null;const f=Math.abs(a)>b?a:b,o=f===a?b:a;
+    return mcq({q:['0 இலிருந்து அதிகத் தொலைவில் உள்ளது எது?','Which is further from 0?'],big:`<span class="dnum">${S(a)} , ${S(b)}</span>`,h:['குறியைப் பார்க்காதே, 0 இலிருந்து எத்தனை படிகள் என்று மட்டும் பார்: தனி மதிப்புகளை ஒப்பிடு.','Ignore the sign and count steps from 0: compare the absolute values.'],
+      w:[`|${S(a)}| = ${-a}, |${b}| = ${b}. ${S(f)} அதிகத் தொலைவில் உள்ளது.`,`|${S(a)}| = ${-a} and |${b}| = ${b}, so ${S(f)} is further from 0.`],chk:{t:'far',a,b}},[{h:S(f),v:f},{h:S(o),v:o,m:[`தொலைவு என்பது பெரிய எண் அல்ல. ${S(o)} 0 இலிருந்து ${Math.abs(o)} படிகள், ${S(f)} ${Math.abs(f)} படிகள்.`,`Further does not mean bigger. ${S(o)} is ${Math.abs(o)} steps from 0 and ${S(f)} is ${Math.abs(f)} steps.`]}],0)})},
+
+/* 7 adding and subtracting on the number line */
+()=>{const r=Math.random();
+  if(r<.42)return retry(()=>{const a=ri(-8,8),b=nz(-8,8),e=a+b;if(e<-12||e>12)return null;const eq=`${S(a)} + ${SB(b)}`;
+    return{k:'int',ans:e,big:`${eq} = ?`,q:['எண்கோட்டில் நகர்ந்து விடை காண்.','Move on the number line to find the answer.'],h:[`${S(a)} இல் தொடங்கு. ${b>0?`மிகை எண்ணைக் கூட்டுவதால் ${b} படிகள் வலப்புறம் நகர்.`:`குறை எண்ணைக் கூட்டுவதால் ${-b} படிகள் இடப்புறம் நகர்.`}`,`Start at ${S(a)}. ${b>0?`Adding a positive number: move ${b} steps right.`:`Adding a negative number: move ${-b} steps left.`}`],
+      w:[`${S(a)} இலிருந்து ${Math.abs(b)} படிகள் ${b>0?'வலப்புறம்':'இடப்புறம்'}: ${eq} = ${S(e)}.`,`From ${S(a)}, ${Math.abs(b)} steps ${b>0?'right':'left'}: ${eq} = ${S(e)}.`],
+      diag:v=>v===a-b?['நீ தவறான திசையில் நகர்ந்தாய். மிகை எண்ணைக் கூட்டினால் வலப்புறம், குறை எண்ணைக் கூட்டினால் இடப்புறம்.','You moved the wrong way. Adding a positive number moves right; adding a negative number moves left.']:v===-e&&e!==0?M_SIGN2:v===Math.abs(a)+Math.abs(b)?M_DROP:null,chk:{t:'add',a,b}}});
+  if(r<.78)return retry(()=>{const a=ri(-8,10),b=ri(1,9),e=a-b;if(e<-12)return null;const eq=`${S(a)} − ${b}`;
+    return{k:'int',ans:e,big:`${eq} = ?`,q:['எண்கோட்டில் நகர்ந்து விடை காண்.','Move on the number line to find the answer.'],h:[`${S(a)} இல் தொடங்கு. ${b} ஐக் கழிப்பதால் ${b} படிகள் இடப்புறம் நகர். 0 ஐத் தாண்டினால் குறை எண்களுக்குள் செல்வாய்.`,`Start at ${S(a)}. Taking away ${b} means moving ${b} steps left. If you pass 0 you go into the negative numbers.`],
+      w:[`${S(a)} இலிருந்து ${b} படிகள் இடப்புறம்: ${eq} = ${S(e)}.`,`From ${S(a)}, ${b} steps left: ${eq} = ${S(e)}.`],
+      diag:v=>v===a+b?['கழித்தல் என்றால் இடப்புறம் நகர், வலப்புறம் அல்ல.','Taking away means moving left, not right.']:v===-e&&e!==0?M_SIGN2:v===b-a&&a!==0?[`முதல் எண்ணிலிருந்து தொடங்கு: ${S(a)}.`,`Start from the first number, ${S(a)}.`]:null,chk:{t:'sub',a,b}}});
+  if(r<.92)return retry(()=>{const a=ri(-6,6),m=nz(-6,6),e=a+m;if(e<-8||e>8)return null;const hops=[];for(let k=0;k<Math.abs(m);k++){const p=a+Math.sign(m)*k;hops.push({a:p,b:p+Math.sign(m)})}
+    return{k:'int',ans:e,q:[`${S(a)} இல் தொடங்கி, படத்தில் உள்ளபடி தாவு. எங்கே வந்து நிற்கிறாய்?`,`Start at ${S(a)} and hop as the picture shows. Where do you land?`],big:nline(-9,9,{marks:[{v:a,c:'mk2'}],hops,st:26,aria:`number line from −9 to 9; start at ${a}, ${Math.abs(m)} hops ${m>0?'right':'left'}`}),
+      h:['தாவல்களை எண்ணு, அம்புக்குறி எந்தப் பக்கம் செல்கிறது என்று பார்.','Count the hops and see which way the arrows go.'],w:[`${S(a)} இலிருந்து ${Math.abs(m)} தாவல்கள் ${m>0?'வலப்புறம்':'இடப்புறம்'}: ${S(e)}. இது ${S(a)} + ${SB(m)} = ${S(e)}.`,`From ${S(a)}, ${Math.abs(m)} hops ${m>0?'right':'left'}: ${S(e)}. This is ${S(a)} + ${SB(m)} = ${S(e)}.`],
+      diag:v=>v===a-m?['அம்புக்குறிகளின் திசையைப் பார்.','Look at which way the arrows point.']:v===m?[`0 இலிருந்து அல்ல, ${S(a)} இலிருந்து தொடங்கு.`,`Start from ${S(a)}, not from 0.`]:null,chk:{t:'add',a,b:m}}});
+  const k=ri(2,7);return mcq({q:[`எண்கோட்டில் ${S(-k)} ஐக் கூட்டும்போது எந்தப் பக்கம் நகர வேண்டும்?`,`On the number line, which way do you move to add ${S(-k)}?`],h:['மிகை எண்ணைக் கூட்டினால் எண் பெரிதாகும். குறை எண்ணைக் கூட்டினால்?','Adding a positive number makes it bigger. Adding a negative number?'],w:[`இடப்புறம் ${k} படிகள்: குறை எண்ணைக் கூட்டுவது ${k} ஐக் கழிப்பது போன்றது.`,`Left, ${k} steps: adding ${S(-k)} is like taking away ${k}.`],chk:{t:'fix',a:'left'}},
+    [{h:bi('இடப்புறம்','left'),v:'l'},{h:bi('வலப்புறம்','right'),v:'r',m:['வலப்புறம் நகர்வது மிகை எண்ணைக் கூட்டுவது. குறை எண்ணுக்கு இடப்புறம்.','Moving right is adding a positive number. For a negative number, move left.']},{h:bi('நகர வேண்டாம்','do not move'),v:'s',m:['0 ஐக் கூட்டும்போது மட்டுமே நகர வேண்டாம்.','You stay put only when you add 0.']}],0)},
+
+/* 8 everyday integer problems */
+()=>{const nm=pick(NM);const W8=[
+ ()=>{const t1=ri(1,4),t2=ri(8,20),e=t2-t1;return{ans:e,suf:['°C','°C'],q:[`ஊட்டியில் அதிகாலை வெப்பநிலை ${deg(-t1)}. மதியத்துக்குள் ${t2}°C உயர்ந்தது. மதிய வெப்பநிலை என்ன?`,`Early morning in Ooty it is ${deg(-t1)}. By noon the temperature rises by ${t2}°C. What is the temperature at noon?`],
+   w:[`${S(-t1)} + ${t2} = ${S(e)}. மதியம் ${deg(e)}.`,`${S(-t1)} + ${t2} = ${S(e)}. At noon it is ${deg(e)}.`],h:['உயர்வு என்றால் கூட்டு (எண்கோட்டில் வலப்புறம் / வெப்பமானியில் மேலே).','A rise means add (right on the number line, up on a thermometer).'],diag:v=>v===-t1-t2?['வெப்பநிலை உயர்கிறது: மேலே (வலப்புறம்) நகர்.','The temperature rises: move up (right).']:v===t1+t2?['காலை வெப்பநிலை 0 க்குக் கீழே: −'+t1+' இலிருந்து தொடங்கு.','The morning is below 0: start from −'+t1+'.']:null,chk:{t:'add',a:-t1,b:t2}}},
+ ()=>{const t1=ri(2,8),t2=ri(t1+1,t1+12),e=t1-t2,pl=pick(PL.slice(0,3));return{ans:e,suf:['°C','°C'],q:[`${pl[0]} இல் மதியம் வெப்பநிலை ${deg(t1)}. இரவில் ${t2}°C குறைந்தது. இரவு வெப்பநிலை என்ன?`,`In ${pl[1]} it is ${deg(t1)} in the afternoon. At night it falls by ${t2}°C. What is the temperature at night?`],
+   w:[`${t1} − ${t2} = ${S(e)}. இரவில் ${deg(e)}.`,`${t1} − ${t2} = ${S(e)}. At night it is ${deg(e)}.`],h:['குறைவு என்றால் கழி. 0 ஐத் தாண்டினால் குறை எண்களுக்குள் செல்.','A fall means take away. Keep going past 0 into the negative numbers.'],diag:v=>v===t1+t2?['வெப்பநிலை குறைகிறது: கழி.','The temperature falls: take away.']:v===t2-t1?M_SIGN2:null,chk:{t:'sub',a:t1,b:t2}}},
+ ()=>{const t1=ri(2,12),t2=ri(1,10),pl=pick(PL.slice(0,3));return{ans:t1+t2,suf:['°C','°C'],q:[`${pl[0]} இல் பகலில் ${deg(t1)}, இரவில் ${deg(-t2)}. இரவில் எத்தனை டிகிரி குறைந்தது?`,`In ${pl[1]} it is ${deg(t1)} by day and ${deg(-t2)} at night. By how many degrees did it fall?`],
+   w:[`${t1} இலிருந்து 0 வரை ${t1}, 0 இலிருந்து ${S(-t2)} வரை ${t2}: ${t1} + ${t2} = ${t1+t2}°C.`,`From ${t1} down to 0 is ${t1}, then from 0 to ${S(-t2)} is ${t2}: ${t1} + ${t2} = ${t1+t2}°C.`],h:['எண்கோட்டில் இரண்டுக்கும் இடையே உள்ள படிகளை எண்ணு: 0 வரை, பிறகு 0 க்குக் கீழே.','Count the steps between them on the number line: down to 0, then below 0.'],diag:v=>v===Math.abs(t1-t2)&&v!==t1+t2?[`0 வரை ${t1} டிகிரி, பிறகு 0 க்குக் கீழே இன்னும் ${t2} டிகிரி: கூட்டு.`,`Down to 0 is ${t1} degrees, then ${t2} more below 0: add them.`]:null,chk:{t:'gap',a:t1,b:-t2}}},
+ ()=>{const f=ri(0,6),d=ri(f+1,f+3),e=f-d;return{ans:e,q:[`ஒரு கட்டடத்தில் தரைத்தளம் 0, அடித்தளங்கள் −1, −2, −3. மின்தூக்கி ${f===0?'தரைத்தளத்தில்':`${f} ஆம் தளத்தில்`} உள்ளது. அது ${d} தளங்கள் கீழே இறங்குகிறது. இப்போது எந்தத் தளம்?`,`In a building the ground floor is 0 and the basements are −1, −2 and −3. A lift is on ${f===0?'the ground floor':`floor ${f}`}. It goes down ${d} floors. Which floor is it on now?`],
+   w:[`${f} − ${d} = ${S(e)}: அடித்தளம் ${S(e)}.`,`${f} − ${d} = ${S(e)}: basement ${S(e)}.`],h:['கீழே இறங்குதல் என்றால் கழி. 0 க்குக் கீழே குறை எண்கள்.','Going down means take away. Below 0 the floors are negative.'],diag:v=>v===f+d?['கீழே இறங்குகிறது: கழி.','It goes down: take away.']:v===d-f?M_SIGN2:null,chk:{t:'sub',a:f,b:d}}},
+ ()=>{const k=ri(1,3),u=ri(k+1,k+8),e=u-k;return{ans:e,q:[`தரைத்தளம் 0. ${nm[0]} அடித்தளம் ${S(-k)} இல் காரை நிறுத்திவிட்டு மின்தூக்கியில் ${u} தளங்கள் மேலே செல்கிறார். எந்தத் தளத்தை அடைகிறார்?`,`The ground floor is 0. ${nm[1]} parks in basement ${S(-k)} and takes the lift ${u} floors up. Which floor does ${nm[1]} reach?`],
+   w:[`${S(-k)} + ${u} = ${e}: ${e} ஆம் தளம்.`,`${S(-k)} + ${u} = ${e}: floor ${e}.`],h:['மேலே செல்வது என்றால் கூட்டு. 0 ஐத் தாண்டும் முன் எத்தனை தளங்கள்?','Going up means add. How many floors before you reach 0?'],diag:v=>v===-k-u?['மேலே செல்கிறார்: கூட்டு.','Going up: add.']:v===u+k?[`${S(-k)} இலிருந்து தொடங்கு: 0 ஐ அடைய ${k} தளங்கள், பிறகு இன்னும் ${u-k}.`,`Start from ${S(-k)}: ${k} floors to reach 0, then ${u-k} more.`]:null,chk:{t:'add',a:-k,b:u}}},
+ ()=>{const m=ri(3,20),d=ri(2,12),e=-m-d;return{ans:e,suf:['மீ','m'],q:[`ஒரு முத்துக்குளிப்பவர் கடல் மட்டத்துக்குக் கீழே ${m} மீ (${S(-m)} மீ) இல் இருக்கிறார். அவர் இன்னும் ${d} மீ கீழே செல்கிறார். இப்போது அவர் இருக்கும் இடத்தை முழுவாக எழுது.`,`A pearl diver is ${m} m below sea level (${S(-m)} m). The diver goes down ${d} m more. Write the diver's new position as an integer.`],
+   w:[`${S(-m)} − ${d} = ${S(e)} மீ.`,`${S(-m)} − ${d} = ${S(e)} m.`],h:['இன்னும் கீழே என்றால் இன்னும் குறை: கழி.','Further down means more negative: take away.'],diag:v=>v===-m+d?['அவர் கீழே செல்கிறார்: இன்னும் குறை எண்ணாகும்.','The diver goes down: the number gets more negative.']:v===m+d?M_SIGN:null,chk:{t:'sub',a:-m,b:d}}},
+ ()=>{const h1=ri(5,30),h2=ri(2,15);return{ans:h1+h2,suf:['மீ','m'],q:[`ஒரு பறவை கடல் மட்டத்துக்கு மேலே ${h1} மீ உயரத்தில் பறக்கிறது. ஒரு மீன் கடல் மட்டத்துக்குக் கீழே ${h2} மீ ஆழத்தில் நீந்துகிறது. இரண்டுக்கும் இடையே உள்ள தூரம் என்ன?`,`A bird flies ${h1} m above sea level. A fish swims ${h2} m below sea level. How far apart are they?`],
+   w:[`பறவை ${h1}, மீன் ${S(-h2)}. கடல் மட்டத்துக்கு மேலே ${h1} + கீழே ${h2} = ${h1+h2} மீ.`,`Bird at ${h1}, fish at ${S(-h2)}. ${h1} above sea level + ${h2} below = ${h1+h2} m.`],h:['கடல் மட்டம் = 0. பறவையிலிருந்து 0 வரை, பிறகு 0 இலிருந்து மீன் வரை.','Sea level is 0. From the bird down to 0, then from 0 down to the fish.'],diag:v=>v===Math.abs(h1-h2)&&v!==h1+h2?['ஒன்று மேலே, மற்றொன்று கீழே: இரண்டு தூரங்களையும் கூட்டு.','One is above and one is below: add the two distances.']:null,chk:{t:'gap',a:h1,b:-h2}}},
+ ()=>{let a,b;do{a=ri(2,18)*50;b=ri(2,18)*50}while(a===b);const e=a-b;return{ans:e,q:[`ஒரு பழக்கடைக்கு திங்களன்று ₹${a} இலாபம், செவ்வாயன்று ₹${b} நட்டம். இரண்டு நாட்களின் மொத்தம் என்ன? (இலாபம் +, நட்டம் −)`,`A fruit shop makes a profit of ₹${a} on Monday and a loss of ₹${b} on Tuesday. What is the total for the two days? (profit +, loss −)`],note:['ரூபாய்களில் எண்ணை மட்டும் எழுது; நட்டம் என்றால் − குறி.','Write the number of rupees only, with a − sign for a loss.'],
+   w:[`${a} + (${S(-b)}) = ${S(e)}: ${e>=0?`₹${e} இலாபம்`:`₹${-e} நட்டம்`}.`,`${a} + (${S(-b)}) = ${S(e)}: ${e>=0?`a profit of ₹${e}`:`a loss of ₹${-e}`}.`],h:['இலாபத்தை மிகை எண்ணாகவும் நட்டத்தைக் குறை எண்ணாகவும் எழுதிக் கூட்டு.','Write the profit as a positive number and the loss as a negative number, then add.'],diag:v=>v===a+b?['நட்டம் என்றால் கழி.','A loss is taken away.']:v===-e?M_SIGN2:null,chk:{t:'add',a,b:-b}}},
+ ()=>{const p=ri(3,10),q=ri(4,15),s=ri(1,8),e=p-q+s;return{ans:e,q:[`ஒரு விளையாட்டில் ${nm[0]} 0 இலிருந்து தொடங்குகிறார். முதலில் ${p} புள்ளிகள் பெறுகிறார், பிறகு ${q} புள்ளிகள் இழக்கிறார், பிறகு ${s} புள்ளிகள் பெறுகிறார். இறுதிப் புள்ளி என்ன?`,`In a game ${nm[1]} starts at 0, wins ${p} points, then loses ${q} points, then wins ${s} points. What is the final score?`],
+   w:[`0 + ${p} − ${q} + ${s} = ${S(e)}.`,`0 + ${p} − ${q} + ${s} = ${S(e)}.`],h:['பெறுதல் = கூட்டு (வலப்புறம்), இழத்தல் = கழி (இடப்புறம்). ஒவ்வொன்றாகச் செய்.','Winning means add (right), losing means take away (left). Do them one at a time.'],diag:v=>v===p+q+s?['இழந்த புள்ளிகளைக் கழிக்க வேண்டும்.','Points lost must be taken away.']:v===-e&&e!==0?M_SIGN2:v===p-q?[`கடைசியில் பெற்ற ${s} புள்ளிகளையும் கூட்டு.`,`Add the last ${s} points too.`]:null,chk:{t:'game',p,q,s}}}];
+  return Object.assign({k:'int'},pick(W8)())}
+];
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const OK='<span class="ok-x">✓</span>',NO='<span class="no-x">✗</span>';
+const dots=n=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${22+i*40}" cy="22" r="14" class="sh"/><text x="${22+i*40}" y="62" text-anchor="middle">${i+1}</text>`;return`<svg class="fig" viewBox="0 0 ${n*40+4} 70" style="width:${Math.min(100,n*12)}%;max-width:${n*40+4}px" role="img" aria-label="${n} mangoes counted 1 to ${n}">${s}</svg>`};
+const STEPS=[
+{t:['இயல் எண்கள்','Natural numbers'],chip:['இயல் எண்கள்','Natural numbers'],
+ idea:['பொருட்களை எண்ணப் பயன்படுத்தும் எண்கள் 1, 2, 3, 4, ... இவை இயல் எண்கள் (எண்ணும் எண்கள்). மிகச் சிறிய இயல் எண் 1. மிகப் பெரிய இயல் எண் இல்லை: எந்த எண்ணுடனும் 1 கூட்டினால் இன்னும் பெரிய எண் கிடைக்கும்.','The numbers we use to count things, 1, 2, 3, 4, ..., are the natural numbers (counting numbers). The smallest natural number is 1. There is no largest one: add 1 to any number and you get a bigger one.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: மாம்பழங்களை எண்ணுதல்','Example 1: counting mangoes')}</h3>
+ ${dots(5)}
+ <p>${bi('நாம் 1 இலிருந்து எண்ணத் தொடங்குகிறோம்: 1, 2, 3, 4, 5. எனவே இயல் எண்கள் N = {1, 2, 3, 4, 5, ...}. மூன்று புள்ளிகள் "இப்படியே முடிவில்லாமல் தொடரும்" என்று பொருள்.','We start counting at 1: 1, 2, 3, 4, 5. So the natural numbers are N = {1, 2, 3, 4, 5, ...}. The three dots mean "and so on for ever".')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: இது இயல் எண்ணா?','Example 2: is it a natural number?')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">7</td><td>${bi(`${OK} ஆம்: ஏழு பொருட்களை எண்ணலாம்.`,`${OK} yes: we can count seven things.`)}</td></tr>
+ <tr><td class="n">1</td><td>${bi(`${OK} ஆம்: மிகச் சிறிய இயல் எண்.`,`${OK} yes: the smallest natural number.`)}</td></tr>
+ <tr><td class="n">0</td><td>${bi(`${NO} இல்லை: எண்ணுவது 1 இலிருந்து தொடங்குகிறது.`,`${NO} no: counting starts at 1.`)}</td></tr>
+ <tr><td class="n">−3</td><td>${bi(`${NO} இல்லை: குறை எண்.`,`${NO} no: a negative number.`)}</td></tr>
+ <tr><td class="n">2.5</td><td>${bi(`${NO} இல்லை: இரண்டரை என்பது ஒரு பகுதி.`,`${NO} no: two and a half is a part.`)}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 3: எத்தனை இயல் எண்கள்?','Example 3: how many natural numbers?')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('4 முதல் 9 வரை (இரண்டும் சேர்த்து)','From 4 to 9, both counted')}</td><td class="n">4, 5, 6, 7, 8, 9 = 9 − 4 + 1 = 6</td></tr>
+ <tr><td>${bi('4 க்கும் 9 க்கும் இடையே','Between 4 and 9')}</td><td class="n">5, 6, 7, 8 = 9 − 4 − 1 = 4</td></tr>
+ <tr><td>${bi('6 ஐ விடக் குறைவானவை','Less than 6')}</td><td class="n">1, 2, 3, 4, 5 = 5</td></tr></tbody></table>`},
+{t:['முழு எண்களும் பூஜ்ஜியமும்','Whole numbers and zero'],chip:['முழு எண்கள்','Whole numbers'],
+ idea:['இயல் எண்களுடன் 0 ஐச் சேர்த்தால் முழு எண்கள் கிடைக்கும்: 0, 1, 2, 3, ... மிகச் சிறிய முழு எண் 0. ஒவ்வோர் இயல் எண்ணும் முழு எண், ஆனால் 0 இயல் எண் அல்ல.','Put 0 together with the natural numbers and you get the whole numbers: 0, 1, 2, 3, ... The smallest whole number is 0. Every natural number is a whole number, but 0 is not a natural number.'],
+ ex:()=>`<h3>${bi('0 ஏன் தேவை?','Why do we need 0?')}</h3>
+ <p>${bi('கூடையில் 3 மாம்பழங்கள் இருந்தன. 3 ஐயும் சாப்பிட்டுவிட்டால் எத்தனை மிஞ்சும்? ஒன்றுமில்லை: 0. "ஒன்றுமில்லை" என்பதைக் காட்ட 0 தேவை. 205 போன்ற எண்களில் இடத்தைக் காக்கவும் 0 தேவை.','A basket had 3 mangoes. If all 3 are eaten, how many are left? None: 0. We need 0 to show "nothing". We also need it to hold a place in numbers like 205.')} ${link(PVL,'இடமதிப்புப் பாடம்','place value lesson')}</p>
+ <p class="eq">W = {0, 1, 2, 3, 4, ...}</p>
+ <h3>${bi('0 இன் விதிகள்','Rules for 0')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">25 + 0 = 25</td><td>${bi('0 கூட்டினால் எண் மாறாது.','Adding 0 changes nothing.')}</td></tr>
+ <tr><td class="n">25 − 0 = 25</td><td>${bi('0 கழித்தால் எண் மாறாது.','Taking away 0 changes nothing.')}</td></tr>
+ <tr><td class="n">25 − 25 = 0</td><td>${bi('ஓர் எண்ணிலிருந்து அதையே கழித்தால் 0.','A number take away itself is 0.')}</td></tr>
+ <tr><td class="n">25 × 0 = 0</td><td>${bi('0 ஆல் பெருக்கினால் விடை 0.','Multiplying by 0 gives 0.')}</td></tr>
+ <tr><td class="n">0 ÷ 25 = 0</td><td>${bi('0 ஐப் பகிர்ந்தால் ஒவ்வொருவருக்கும் 0.','Sharing 0 gives each person 0.')}</td></tr>
+ <tr><td class="n">25 ÷ 0</td><td>${bi(`${NO} வரையறுக்கப்படவில்லை: 0 ஆல் வகுக்கக் கூடாது.`,`${NO} not defined: we never divide by 0.`)}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு: 5 ஐ விடக் குறைவான முழு எண்கள்','Example: whole numbers less than 5')}</h3>
+ <p class="eq">0, 1, 2, 3, 4 → 5 ${bi('எண்கள்','numbers',1)}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> முழு எண்களை எண்ணும்போது 0 ஐ மறக்காதே.','<span class="mk">Careful:</span> when you count whole numbers, do not forget 0.')}</p>`},
+{t:['முன்னியும் தொடரியும்','Predecessor and successor'],chip:['முன்னி, தொடரி','Before, after'],
+ idea:['ஓர் எண்ணுடன் 1 கூட்டினால் அதன் தொடரி (அடுத்த எண்) கிடைக்கும். 1 கழித்தால் அதன் முன்னி (சற்று முந்தைய எண்) கிடைக்கும்.','Add 1 to a number to get its successor (the next number). Take away 1 to get its predecessor (the number just before).'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>
+ <div class="figrow"><div style="flex:1 1 260px;max-width:340px">${nline(45,49,{marks:[{v:47,c:'mk2'},{v:46,c:'ghost'},{v:48,c:'ghost'}],hops:[{a:47,b:48,l:'+1'},{a:47,b:46,l:'−1'}],st:60,big:1,aria:'number line 45 to 49 with 47 marked, hops to 46 and 48'})}</div>
+ <p>${bi('47 இன் முன்னி 47 − 1 = 46. 47 இன் தொடரி 47 + 1 = 48.','The predecessor of 47 is 47 − 1 = 46. The successor of 47 is 47 + 1 = 48.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: 9 களும் 0 களும்','Example 2: 9s and 0s')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('999 இன் தொடரி','Successor of 999')}</td><td class="n">999 + 1 = 1000</td></tr>
+ <tr><td>${bi('4000 இன் முன்னி','Predecessor of 4000')}</td><td class="n">4000 − 1 = 3999</td></tr>
+ <tr><td>${bi('10000 இன் முன்னி','Predecessor of 10000')}</td><td class="n">10000 − 1 = 9999</td></tr></tbody></table>
+ <p>${bi(`<span class="mk">கவனம்:</span> 4000 இன் முன்னி 3000 அல்ல. 1 மட்டும் கழி. 0 களைத் தாண்டிக் கடன் வாங்குவதைப் பார்: ${link(SBL,'கழித்தல் பாடம்','subtraction lesson')}.`,`<span class="mk">Careful:</span> the predecessor of 4000 is not 3000. Take away 1 only. To see borrowing across zeros, open the ${link(SBL,'கழித்தல் பாடம்','subtraction lesson')}.`)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: முன்னி இல்லாத எண்கள்','Example 3: numbers with no predecessor')}</h3>
+ <p>${bi('இயல் எண்களில் 1 க்கு முன்னி இல்லை (0 இயல் எண் அல்ல). முழு எண்களில் 0 க்கு முன்னி இல்லை (−1 முழு எண் அல்ல). ஆனால் ஒவ்வோர் எண்ணுக்கும் தொடரி உண்டு.','Among natural numbers, 1 has no predecessor (0 is not natural). Among whole numbers, 0 has no predecessor (−1 is not a whole number). But every number has a successor.')}</p>`},
+{t:['முழுக்களும் எண்கோடும்','Integers and the number line'],chip:['முழுக்கள்','Integers'],
+ idea:['0 க்குக் கீழே உள்ள அளவுகளைக் காட்டக் குறை எண்கள் தேவை: −1, −2, −3, ... (குறை 1, குறை 2, ...). குறை எண்கள், 0, மிகை எண்கள் சேர்ந்தவை முழுக்கள். எண்கோட்டில் 0 இன் வலப்புறம் மிகை எண்கள், இடப்புறம் குறை எண்கள். 0 மிகையும் அல்ல, குறையும் அல்ல.','To show amounts below 0 we need negative numbers: −1, −2, −3, ... (minus 1, minus 2, ...). The negative numbers, 0 and the positive numbers together are the integers. On the number line, positive numbers are right of 0 and negative numbers are left of 0. 0 is neither positive nor negative.'],
+ ex:()=>`<p class="eq">Z = {..., −3, −2, −1, 0, 1, 2, 3, ...}</p>
+ ${nline(-6,6,{st:44,big:1,aria:'number line from −6 to 6'})}
+ <p class="note">${bi('இடப்புறம்: குறை முழுக்கள் · நடுவில்: 0 · வலப்புறம்: மிகை முழுக்கள்','Left: negative integers · middle: 0 · right: positive integers')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 1: அன்றாட வாழ்வில் முழுக்கள்','Example 1: integers in everyday life')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('ஸ்ரீநகரில் பூஜ்ஜியத்துக்குக் கீழே 5°C','5°C below zero in Srinagar')}</td><td class="n">−5</td></tr>
+ <tr><td>${bi('மதுரையில் பூஜ்ஜியத்துக்கு மேலே 38°C','38°C above zero in Madurai')}</td><td class="n">38</td></tr>
+ <tr><td>${bi('தரைத்தளத்துக்குக் கீழே 2 தளங்கள் (அடித்தளம்)','2 floors below the ground floor (basement)')}</td><td class="n">−2</td></tr>
+ <tr><td>${bi('₹300 நட்டம்','a loss of ₹300')}</td><td class="n">−300</td></tr>
+ <tr><td>${bi('₹500 இலாபம்','a profit of ₹500')}</td><td class="n">500</td></tr>
+ <tr><td>${bi('கேரளாவின் குட்டநாட்டில் வயல்கள் கடல் மட்டத்துக்குக் கீழே சுமார் 2 மீ','Fields in Kuttanad, Kerala, about 2 m below sea level')}</td><td class="n">−2</td></tr></tbody></table>
+ <p>${bi('கீழே, குளிர், நட்டம், எடுத்தல்: குறை (−). மேலே, இலாபம், செலுத்துதல்: மிகை (+ குறியை எழுத வேண்டியதில்லை).','Below, loss, taking out: negative (−). Above, profit, putting in: positive (no need to write the + sign).')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: இடையே உள்ள முழுக்கள்','Example 2: integers in between')}</h3>
+ <p>${bi('−3 க்கும் 2 க்கும் இடையே: −2, −1, 0, 1 = 4 முழுக்கள். 0 ஐயும் எண்ண வேண்டும்.','Between −3 and 2: −2, −1, 0, 1 is 4 integers. Remember to count 0.')}</p>`},
+{t:['எண்களை வகைப்படுத்துதல்','Sorting numbers into sets'],chip:['வகைப்படுத்துதல்','Sorting'],
+ idea:['இயல் எண்கள் (N) முழு எண்களுக்குள் (W) உள்ளன; முழு எண்கள் முழுக்களுக்குள் (Z) உள்ளன. எனவே ஒவ்வோர் இயல் எண்ணும் முழு எண், ஒவ்வொரு முழு எண்ணும் முழு. 2.5, 1/2 போன்ற பகுதிகள் இவற்றில் எதிலும் இல்லை.','Natural numbers (N) sit inside the whole numbers (W), and the whole numbers sit inside the integers (Z). So every natural number is a whole number, and every whole number is an integer. Parts such as 2.5 and 1/2 are in none of them.'],
+ ex:()=>`<div class="figrow"><div style="flex:1 1 280px;max-width:380px">${venn()}</div><p class="note" style="flex:1 1 200px">${SETKEY}</p></div>
+ <table class="tbl"><thead><tr><th></th><th>N</th><th>W</th><th>Z</th></tr></thead><tbody>
+ <tr><td class="n">7</td><td>${OK}</td><td>${OK}</td><td>${OK}</td></tr>
+ <tr><td class="n">0</td><td>${NO}</td><td>${OK}</td><td>${OK}</td></tr>
+ <tr><td class="n">−4</td><td>${NO}</td><td>${NO}</td><td>${OK}</td></tr>
+ <tr><td class="n">2.5</td><td>${NO}</td><td>${NO}</td><td>${NO}</td></tr></tbody></table>
+ <p>${bi(`2.5, 1/2 போன்ற எண்கள் எண்கோட்டில் இரண்டு முழுக்களுக்கு இடையே உள்ளன. அவற்றைப் பற்றி: ${link(FRL,'பின்னங்கள்','fractions')} · ${link(DCL,'தசம எண்கள்','decimals')}.`,`Numbers like 2.5 and 1/2 lie between two integers on the number line. More about them: ${link(FRL,'பின்னங்கள்','fractions')} · ${link(DCL,'தசம எண்கள்','decimals')}.`)}</p>
+ <h3>${bi('நீயே முயன்று பார்','Try your own')}</h3>
+ <div class="try"><input class="num" id="sv" autocomplete="off" maxlength="8" value="−4" aria-label="A number"><span class="note">${bi('எ.கா. 12, 0, −7, 2.5, 3/4','e.g. 12, 0, −7, 2.5, 3/4',1)}</span></div>
+ <div class="figrow"><div id="svf" style="flex:1 1 260px;max-width:340px"></div><p id="svo" aria-live="polite" style="flex:1 1 200px"></p></div>`},
+{t:['ஒப்பிடுதல், எதிர் எண், தனி மதிப்பு','Comparing, opposites, absolute value'],chip:['ஒப்பிடுதல்','Comparing'],
+ idea:['எண்கோட்டில் வலப்புறம் உள்ள எண் எப்போதும் பெரியது. எனவே ஒவ்வொரு மிகை எண்ணும் 0 ஐ விடப் பெரியது, 0 ஒவ்வொரு குறை எண்ணையும் விடப் பெரியது. −3 > −7, ஏனெனில் −3 வலப்புறம் உள்ளது.','On the number line, the number further right is always bigger. So every positive number is bigger than 0, and 0 is bigger than every negative number. −3 > −7, because −3 is further right.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: −7, −3','Example 1: −7 and −3')}</h3>
+ ${nline(-8,1,{marks:[{v:-7,c:'dot'},{v:-3,c:'mk2'}],st:44,big:1,aria:'number line from −8 to 1 with −7 and −3 marked'})}
+ <p class="eq">−7 &lt; −3 &nbsp; · &nbsp; −3 &gt; −7</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 7 > 3, ஆனால் −7 < −3. குறை எண்களில், குறிக்குப் பின் உள்ள எண் பெரிதானால் மதிப்பு சிறியது: 0 இலிருந்து இடப்புறம் அதிகத் தொலைவு.','<span class="mk">Careful:</span> 7 > 3, but −7 < −3. For negative numbers, the bigger the number after the sign, the smaller the value: it is further left of 0.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: வரிசைப்படுத்துதல்','Example 2: putting in order')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('எண்கள்','Numbers')}</td><td class="n">−5, 3, −1, 0, −8</td></tr>
+ <tr><td>${bi('ஏறு வரிசை (சிறியது முதல்)','Ascending (smallest first)')}</td><td class="n">−8, −5, −1, 0, 3</td></tr>
+ <tr><td>${bi('இறங்கு வரிசை (பெரியது முதல்)','Descending (biggest first)')}</td><td class="n">3, 0, −1, −5, −8</td></tr></tbody></table>
+ <p>${bi('லே: −8°C, ஸ்ரீநகர்: −2°C. −8 < −2, எனவே லே அதிகக் குளிர்.','Leh: −8°C, Srinagar: −2°C. −8 < −2, so Leh is colder.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: எதிர் எண்ணும் தனி மதிப்பும்','Example 3: opposites and absolute value')}</h3>
+ ${nline(-5,5,{marks:[{v:-4,c:'dot'},{v:4,c:'mk2'}],mir:[4,-4],dist:4,st:44,big:1,aria:'number line from −5 to 5; 4 and −4 marked, mirror images about 0'})}
+ <p>${bi('4 உம் −4 உம் எதிர் எண்கள்: 0 இன் இரு பக்கங்களிலும் அதே தொலைவில். ஓர் எண்ணின் தனி மதிப்பு என்பது 0 இலிருந்து அதன் தொலைவு:','4 and −4 are opposites: the same distance on the two sides of 0. The absolute value of a number is its distance from 0:')}</p>
+ <p class="eq">|4| = 4 &nbsp; · &nbsp; |−4| = 4 &nbsp; · &nbsp; |0| = 0</p>
+ <p>${bi('தொலைவு ஒருபோதும் குறை எண் அல்ல, எனவே தனி மதிப்பும் அப்படியே.','A distance is never negative, so an absolute value never is either.')}</p>`},
+{t:['எண்கோட்டில் கூட்டல், கழித்தல்','Adding and subtracting on the number line'],chip:['கூட்டல், கழித்தல்','Add, subtract'],
+ idea:['முதல் எண்ணில் தொடங்கு. மிகை எண்ணைக் கூட்டினால் வலப்புறம் நகர். குறை எண்ணைக் கூட்டினால் இடப்புறம் நகர். மிகை எண்ணைக் கழித்தால் இடப்புறம் நகர்.','Start at the first number. Adding a positive number: move right. Adding a negative number: move left. Taking away a positive number: move left.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: −3 + 5','Example 1: −3 + 5')}</h3>
+ ${nline(-4,3,{marks:[{v:-3,c:'mk2'},{v:2,c:'dot'}],hops:[-3,-2,-1,0,1].map(p=>({a:p,b:p+1,l:'+1'})),st:48,big:1,aria:'start at −3, five hops right, land on 2'})}
+ <p>${bi('−3 இல் தொடங்கி 5 படிகள் வலப்புறம்: −3 + 5 = 2.','Start at −3 and hop 5 steps right: −3 + 5 = 2.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 2 + (−6)','Example 2: 2 + (−6)')}</h3>
+ ${nline(-5,3,{marks:[{v:2,c:'mk2'},{v:-4,c:'dot'}],hops:[2,1,0,-1,-2,-3].map(p=>({a:p,b:p-1,l:'−1'})),st:44,big:1,aria:'start at 2, six hops left, land on −4'})}
+ <p>${bi('குறை எண்ணைக் கூட்டுவதால் 6 படிகள் இடப்புறம்: 2 + (−6) = −4.','Adding a negative number: hop 6 steps left: 2 + (−6) = −4.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 1 − 4','Example 3: 1 − 4')}</h3>
+ <p>${bi('1 இல் தொடங்கி 4 படிகள் இடப்புறம்: 0, −1, −2, −3. எனவே 1 − 4 = −3. சிறிய எண்ணிலிருந்து பெரிய எண்ணைக் கழிக்கலாம்: விடை குறை எண்.','Start at 1 and hop 4 steps left: 0, −1, −2, −3. So 1 − 4 = −3. You can take a bigger number from a smaller one: the answer is negative.')}</p>
+ <p class="note">${bi('இங்கே மிகை எண்களை மட்டுமே கழிக்கிறோம். குறை எண்ணைக் கழித்தல் பின் வகுப்புகளில் வரும்.','Here we only take away positive numbers. Taking away a negative number comes in a later class.')}</p>
+ <h3>${bi('நீயே முயன்று பார்','Try your own')}</h3>
+ <div class="try"><input class="num" id="ha" autocomplete="off" maxlength="3" value="−2" aria-label="Start number"><select id="hop" aria-label="Add or take away"><option value="+">+</option><option value="-">−</option></select><input class="num" id="hbn" autocomplete="off" maxlength="3" value="5" aria-label="Number of steps"></div>
+ ${exw('e7',true)}`},
+{t:['அன்றாட முழுக் கணக்குகள்','Everyday integer problems'],chip:['சொற்கணக்குகள்','Word problems'],
+ idea:['முதலில் ஒவ்வோர் அளவையும் முழுவாக எழுது: மேலே, இலாபம், பெறுதல் = மிகை; கீழே, நட்டம், இழத்தல் = குறை. பிறகு எண்கோட்டில் நகர்ந்து விடை காண். விடையின் குறி என்ன சொல்கிறது என்றும் பார்.','First write each amount as an integer: above, profit or winning is positive; below, loss or losing is negative. Then move on the number line to find the answer. See what the sign of the answer tells you.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஸ்ரீநகரில் குளிர் இரவு','Example 1: a cold night in Srinagar')}</h3>
+ <div class="wp">${bi('மாலையில் 3°C. இரவில் 7°C குறைந்தது. இரவு வெப்பநிலை என்ன?','It is 3°C in the evening. At night it falls by 7°C. What is the night temperature?')}</div>
+ <p class="eq">3 − 7 = −4 → −4°C</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: மின்தூக்கி','Example 2: a lift')}</h3>
+ <div class="wp">${bi('அடித்தளம் −2 இலிருந்து மின்தூக்கி 6 தளங்கள் மேலே செல்கிறது. எந்தத் தளம்?','A lift goes up 6 floors from basement −2. Which floor does it reach?')}</div>
+ <p class="eq">−2 + 6 = 4 → ${bi('4 ஆம் தளம்','floor 4',1)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: எத்தனை டிகிரி வேறுபாடு?','Example 3: how many degrees apart?')}</h3>
+ <div class="wp">${bi('பகலில் 5°C, இரவில் −3°C. எத்தனை டிகிரி குறைந்தது?','It is 5°C by day and −3°C at night. By how many degrees did it fall?')}</div>
+ <p>${bi('5 இலிருந்து 0 வரை 5, 0 இலிருந்து −3 வரை 3: 5 + 3 = 8°C. 5 − 3 = 2 அல்ல!','From 5 down to 0 is 5, from 0 to −3 is 3 more: 5 + 3 = 8°C. Not 5 − 3 = 2!')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 4: இலாபமும் நட்டமும்','Example 4: profit and loss')}</h3>
+ <div class="wp">${bi('ஒரு கடைக்குத் திங்களன்று ₹400 இலாபம், செவ்வாயன்று ₹650 நட்டம். மொத்தம்?','A shop makes a profit of ₹400 on Monday and a loss of ₹650 on Tuesday. What is the total?')}</div>
+ <p class="eq">400 + (−650) = −250</p>
+ <p>${bi('விடை குறை எண்: மொத்தத்தில் ₹250 நட்டம்.','The answer is negative: a loss of ₹250 overall.')}</p>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-num-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-num-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. இந்தப் பாடம் இடமதிப்பு, கூட்டல், கழித்தல் ஆகியவற்றுடன் இணைகிறது:','One step at a time. Get 5 practice questions right to finish a step. No login needed. This lesson links with place value, addition and subtraction:')+' '+link(PVL,'இடமதிப்புப் பாடம்','place value lesson')+' · '+link(ADL,'கூட்டல் பாடம்','addition lesson')+' · '+link(SBL,'கழித்தல் பாடம்','subtraction lesson');
+
+/* ---------- checking an answer ---------- */
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(right(q,v))return null;
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  if(q.k==='int'&&v===-q.ans&&q.ans!==0)return{m:M_SIGN2};
+  return null}
+/* read a typed integer: accepts -, −, – and a leading + */
+const readInt=t=>{t=String(t).replace(/[\s,₹]/g,'').replace(/[−–]/g,'-');return /^[+-]?\d{1,7}$/.test(t)?Number(t):null};
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.one?' one':''}">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='int')h+=`<form class="ansrow"><button type="button" class="btn pm" aria-label="Change sign: plus or minus">±</button><input class="num" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}">${q.suf?`<span class="u">${bi(q.suf[0],q.suf[1],1)}</span>`:''}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>${q.note?`<p class="note">${B(q.note)}</p>`:''}<p class="note">${bi('குறை எண்ணுக்கு ± பொத்தானை அழுத்து அல்லது − குறியை முன்னால் எழுது.','For a negative number press ± or type a − sign in front.')}</p>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='int'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.querySelector('.pm').onclick=()=>{const t=inp.value.replace(/^\s+/,'');inp.value=/^[-−–]/.test(t)?t.replace(/^[-−–]/,''):/^\+/.test(t)?'−'+t.slice(1):'−'+t;inp.classList.remove('no');inp.focus()};
+    inp.addEventListener('input',()=>inp.classList.remove('no'));
+    f.onsubmit=e=>{e.preventDefault();const t=inp.value.replace(/[\s,₹]/g,'');
+      if(!t||/^[-−–+]$/.test(t)){say(['உன் விடையை எழுது.','Write your answer.']);inp.focus();return}
+      const v=readInt(t);if(v===null){say(['ஒரு முழுவை மட்டும் எழுது: இலக்கங்கள், தேவையென்றால் முன்னால் − குறி.','Type a whole integer only: digits, with a − sign in front if needed.']);return}
+      onAns(v,inp)}}
+  return fb}
+const right=(q,v)=>v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${S(q.ans)}${q.suf?' '+bi(q.suf[0],q.suf[1],1):''}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,5,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! எண் அமைப்பு உனக்கு நன்றாகத் தெரிகிறது.','Excellent! You know the number system well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no')}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board ---------- */
+const SAMPLE=[5,-3,0,-7,2,-1,8,-5];
+let bw=null,bi0=0;
+function board(v){bw=worker(g('bwork'),g('bsay'),v);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{bi0=(bi0+1)%SAMPLE.length;board(Math.random()<.5?SAMPLE[bi0]:ri(-7,7))};
+
+/* ---------- try your own: sorting (step 5) ---------- */
+function sortOwn(){const raw=g('sv').value.replace(/\s/g,''),t=raw.replace(/[−–]/g,'-');
+  const ok=/^-?(\d{1,4}(\.\d{1,3})?|\.\d{1,3})$/.test(t)||/^-?\d{1,3}\/[1-9]\d{0,2}$/.test(t);
+  if(!ok){g('svf').innerHTML=venn();g('svo').innerHTML=bi('ஓர் எண்ணை எழுது: 12, 0, −7, 2.5 அல்லது 3/4 போல.','Type a number like 12, 0, −7, 2.5 or 3/4.');return}
+  const x=val(t),r=region(x),shown=t.replace('-','−');
+  g('svf').innerHTML=venn({put:{t:esc(shown),r},aria:`${shown} placed in the sets`});
+  g('svo').innerHTML=bi(`<b>${esc(shown)}</b>: ${SETW[r][0]}`,`<b>${esc(shown)}</b>: ${SETW[r][1]}`)}
+g('sv').addEventListener('input',sortOwn);
+
+/* ---------- try your own: hops (step 7) ---------- */
+let ow=null;
+function own(){const a=readInt(g('ha').value),op=g('hop').value,b=readInt(g('hbn').value);
+  const okA=a!==null&&a>=-9&&a<=9,okB=b!==null&&(op==='+'?b>=-9&&b<=9&&b!==0:b>=1&&b<=9);
+  if(okA&&okB){const m=op==='+'?b:-b,eq=op==='+'?`${S(a)} + ${SB(b)}`:`${S(a)} − ${b}`;ow=hopper(g('e7'),g('e7s'),a,m,eq);g('e7n').disabled=false}
+  else{g('e7').innerHTML='';ow=null;g('e7n').disabled=true;
+    g('e7s').innerHTML=bi(`முதல் பெட்டியில் −9 முதல் 9 வரை ஓர் எண். ${op==='+'?'மூன்றாம் பெட்டியில் −9 முதல் 9 வரை ஓர் எண் (0 தவிர).':'மூன்றாம் பெட்டியில் 1 முதல் 9 வரை ஓர் எண்.'}`,`First box: a number from −9 to 9. ${op==='+'?'Third box: a number from −9 to 9 (not 0).':'Third box: a number from 1 to 9.'}`)}}
+['ha','hbn'].forEach(id=>g(id).addEventListener('input',own));g('hop').addEventListener('change',own);
+g('e7n').onclick=()=>{if(ow&&ow.next())g('e7n').disabled=true};g('e7r').onclick=()=>{if(ow){ow.reset();g('e7n').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(SAMPLE[0]);sortOwn();own();go(fromHash(),false);
+window.__num={GEN,STEPS,P,diag,right,readInt,worker,hopper,venn,nline,region,val,ansLine};
+}
+</script>
+</body>
+</html>

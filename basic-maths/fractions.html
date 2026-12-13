@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fractions lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on fractions for upper primary students in classes 6 to 8 who are behind. A student moves through eight short steps: equal parts of a whole with strips, rotis and grids, numerator and denominator, a fraction of a collection and of a quantity, fractions on a number line, equivalent fractions and simplest form, comparing fractions, proper, improper and mixed fractions, adding and subtracting like fractions, and word problems with rotis, pizza, rupees and a class of students. Each step has worked examples and practice with instant feedback that spots adding the denominators, thinking a bigger denominator means a bigger fraction, unequal parts and counting tick marks instead of gaps, then a ten-question check. It looks like a classroom blackboard where a fraction is built one move at a time, above ruled notebook pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where a fraction is built in chalk, above ruled notebook pages
+   PICTURE a chalk strip and roti cut into equal parts, pieces shaded in marigold, then the fraction and its number line
+   COLOUR blackboard green, chalk white, marigold accent for shaded parts, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, fraction pictures, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+/* column sums */
+.cw{display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.3rem));justify-content:start;gap:3px 5px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.cw>*{display:flex;align-items:center;justify-content:center}
+.cw .lb{font-size:13px;font-weight:700;border-radius:6px;padding:2px 0;min-height:24px}
+.cw .cy{font:800 clamp(15px,3.4vw,20px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--acc);min-height:24px}
+.cw .d,.cw .sg{font:800 clamp(26px,6.6vw,42px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;min-height:1.25em}
+.cw .sg{color:var(--mar)}
+.cw .rl{border-top:3px solid currentColor;padding-top:2px}
+.cw .a{color:var(--ok)}
+.cw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.cw .a span,.cw .cy span{display:inline-block;animation:drop .35s ease-out both}
+.paper .cw .c1{background:var(--p1)}.paper .cw .c2{background:var(--p2)}.paper .cw .c3{background:var(--p3)}.paper .cw .c4{background:var(--p4)}
+.board .cw .lb{background:rgba(255,255,255,.08);color:var(--chalk)}
+.board .cw .lb.c2,.board .cw .lb.c4{background:rgba(242,162,12,.16)}
+.board .cw .d{color:#fff}.board .cw .sg{color:#ffb3a8}.board .cw .a{color:#9ff0c4}.board .cw .rl{border-color:var(--chalk)}
+.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.8rem))}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.cw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cw input.cb{min-height:34px;font-size:16px;color:var(--acc);border-style:dashed;width:78%}
+.cw input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cw input:disabled{opacity:1;color:var(--ink)}
+.cw .ibx{border-top:3px solid var(--ink);padding-top:5px}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+@media(max-width:600px){.cw{gap:3px}.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.2rem))}}
+@media(prefers-reduced-motion:reduce){.cw .a span,.cw .cy span{animation:none}}
+.pl{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pl .plate{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-width:4.5rem;text-align:center;font-size:20px;letter-spacing:2px;color:var(--acc);line-height:1.2}
+.pl .box{border-radius:10px}
+.pl .left{border-style:dashed;border-color:var(--mar);color:var(--mar)}
+.pl small{display:block;font-size:13px;color:var(--mut);letter-spacing:0;margin-top:4px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-variant-numeric:tabular-nums;font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-weight:800}
+.fr>span{padding:0 .14em;min-width:.9em;text-align:center}
+.fr>span:first-child{border-bottom:.09em solid currentColor}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800}
+.pq .fr,.idea .fr,p .fr,td .fr,.wp .fr,.say .fr,.hint .fr,.fb .fr{font-size:.92em}
+.eq .fr{font-size:.85em}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.opts .op.fo{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:24px;text-align:center}
+.opts .op svg{margin:0 auto;width:min(100%,220px)}
+.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.pic .op{display:flex;align-items:center;justify-content:center;padding:10px}
+.fbig{font:800 clamp(30px,7vw,44px)/1.2 "Baloo Thambi 2",system-ui,sans-serif}
+.fin{display:inline-flex;align-items:center;gap:10px}
+.fin input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:4.4rem;min-height:46px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.fin input.wh{width:3.6rem;min-height:56px;font-size:26px}
+.fin .stk{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px}
+.fin .stk i{display:block;height:3px;background:var(--ink);border-radius:2px}
+.fin input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.fin input:disabled{opacity:1;color:var(--ink)}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .bfr{display:flex;gap:14px;align-items:center}
+.bw .bfr .fr{font-size:clamp(44px,10vw,64px)}
+.bw .flab{display:grid;gap:10px;font-size:15px;line-height:1.3}
+.bw .flab b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .flab b{color:var(--mar)}
+.bw .xtra{font:800 clamp(24px,5vw,32px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.bw .xtra .fr{font-size:.95em}
+.bw>*{animation:drop .35s ease-out both}
+.tryfr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tryfr .stk{display:inline-flex;flex-direction:column;gap:5px}
+.tryfr .stk i{display:block;height:3px;background:var(--ink)}
+.tryfr input.num{width:5.5rem;text-align:center}
+.pl .plate.tk{background:color-mix(in srgb,var(--acc) 22%,var(--paper));border-color:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+@media(max-width:600px){.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.opts .op.fo{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bw>*{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">பின்னங்கள்</span><small>Fractions · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னொரு பின்னம்|Another fraction"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',DIV='division.html',TBL='tables.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const red=(n,d)=>{const k=gcd(n,d)||1;return[n/k,d/k]};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+/* a value written the nicest way: whole number, proper fraction or mixed number, in simplest form */
+const nice=(n,d)=>{const [a,b]=red(n,d);if(a%b===0)return String(a/b);if(a>b)return mx(Math.floor(a/b),a%b,b);return fr(a,b)};
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+
+/* ---------- pictures ---------- */
+const svgw=(w,h,body,label)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" style="width:min(100%,${w}px)" role="img" aria-label="${esc(label||'')}">${body}</svg>`;
+const asSet=(sh,tot)=>typeof sh==='number'?new Set(Array.from({length:Math.min(sh,tot)},(_,i)=>i)):sh;
+const randSet=(tot,k,spread)=>{const ix=Array.from({length:tot},(_,i)=>i);return new Set(spread?shuf(ix).slice(0,k):ix.slice(0,k))};
+const LBL=(d,k,shape)=>`${shape}: ${d} parts, ${k} shaded`;
+function strip(d,sh,o={}){const W=o.w||300,H=o.h||40,wh=o.wh||1,ws=o.ws||Array(d).fill(1),tot=ws.reduce((a,b)=>a+b,0),S=asSet(sh,wh*d);
+  let s='',y=3;
+  for(let k=0;k<wh;k++){let x=3;for(let i=0;i<d;i++){const pw=(W-6)*ws[i]/tot;s+=`<rect x="${x.toFixed(1)}" y="${y}" width="${pw.toFixed(1)}" height="${H}" class="pt${S.has(k*d+i)?' sh':''}"/>`;x+=pw}y+=H+10}
+  return svgw(W,y-7,s,o.lab||LBL(d,S.size,'strip'))}
+function pie(d,sh,o={}){const r=o.r||46,wh=o.wh||1,ws=o.ws||Array(d).fill(1),tot=ws.reduce((a,b)=>a+b,0),S=asSet(sh,wh*d);let s='';
+  for(let k=0;k<wh;k++){const cx=r+4+k*(2*r+16),cy=r+4;
+    if(d===1){s+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="pt${S.has(k)?' sh':''}"/>`;continue}
+    let a0=0;for(let i=0;i<d;i++){const a1=a0+ws[i]/tot*2*Math.PI,P=a=>[(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)],[x0,y0]=P(a0),[x1,y1]=P(a1);
+      s+=`<path d="M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}Z" class="pt${S.has(k*d+i)?' sh':''}"/>`;a0=a1}}
+  return svgw(wh*(2*r+16)-8,2*r+8,s,o.lab||LBL(d,S.size,'circle'))}
+function grid(R,C,sh,o={}){const c=o.c||38,S=asSet(sh,R*C);let s='';
+  for(let i=0;i<R;i++)for(let j=0;j<C;j++)s+=`<rect x="${3+j*c}" y="${3+i*c}" width="${c}" height="${c}" class="pt${S.has(i*C+j)?' sh':''}"/>`;
+  return svgw(C*c+6,R*c+6,s,o.lab||LBL(R*C,S.size,'grid'))}
+function balls(T,sh,o={}){const per=o.per||6,S=asSet(sh,T),rows=Math.ceil(T/per);let s='';
+  for(let i=0;i<T;i++){const x=20+(i%per)*36,y=20+Math.floor(i/per)*36;s+=`<circle cx="${x}" cy="${y}" r="14" class="pt${S.has(i)?' sh':''}"/>`}
+  return svgw(Math.min(T,per)*36+4,rows*36+4,s,o.lab||`${T} balls, ${S.size} coloured`)}
+/* number line from 0 to max, each whole cut into d gaps; dot at pt/d */
+function nline(d,max,pt,o={}){const W=o.w||(max>1?340:320),x0=18,x1=W-18,y=o.lab||o.hops?40:30,u=(x1-x0)/max,X=i=>(x0+u*i/d).toFixed(1);let s='';
+  if(o.hops&&pt){s+=`<line x1="${x0}" y1="${y}" x2="${X(pt)}" y2="${y}" class="seg"/>`;for(let i=0;i<pt;i++){const a=+X(i),b=+X(i+1);s+=`<path d="M${a} ${y-5}Q${((a+b)/2).toFixed(1)} ${y-24} ${b} ${y-5}" class="hop"/>`}}
+  s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="ln"/>`;
+  for(let i=0;i<=max*d;i++){const big=i%d===0,x=X(i);s+=`<line x1="${x}" y1="${y-(big?12:7)}" x2="${x}" y2="${y+(big?12:7)}" class="ln"/>`;
+    if(big)s+=`<text x="${x}" y="${y+32}" text-anchor="middle">${i/d}</text>`;else if(o.lab)s+=`<text x="${x}" y="${y-16}" text-anchor="middle" class="sm">${i}/${d}</text>`}
+  if(pt!=null)s+=`<circle cx="${X(pt)}" cy="${y}" r="7.5" class="dot"/>`;
+  return svgw(W,y+40,s,o.alab||`number line 0 to ${max}, each whole in ${d} equal gaps`)}
+
+/* ---------- the board: a fraction built one move at a time ---------- */
+function worker(box,say,n,d){const W=Math.max(1,Math.ceil(n/d)),k=gcd(n,d),q=Math.floor(n/d),r=n%d,[a,b]=red(n,d);
+  const extra=[];
+  if(n<d&&k>1)extra.push('simp');
+  if(n>=d)extra.push('mix');
+  const M=5+extra.length;let st=0;
+  const pics=s=>s<1?`${strip(1,0,{wh:W})}${pie(1,0,{wh:W})}`:`${strip(d,s>=2?n:0,{wh:W})}${pie(d,s>=2?n:0,{wh:W})}`;
+  const frbox=()=>`<div class="bfr">${fr(n,d)}<div class="flab"><div><b>${n}</b> ${bi('தொகுதி (மேல் எண்): எடுத்த பாகங்கள்','numerator (top): parts taken')}</div><div><b>${d}</b> ${bi('பகுதி (கீழ் எண்): ஒரு முழுமையின் சம பாகங்கள்','denominator (bottom): equal parts in one whole')}</div></div></div>`;
+  const xtra=e=>e==='simp'?`<div class="xtra">${fr(n,d)} = ${fr(a,b)}</div>`:(r===0?`<div class="xtra">${fr(n,d)} = ${q}</div>`:`<div class="xtra">${fr(n,d)} = ${mx(q,r,d)}</div>`);
+  const SAY=[
+   W===1?['இது ஒரு முழுமை: ஒரு பட்டை, ஒரு ரொட்டி.','This is one whole: one strip, one roti.']:[`இவை ${W} முழுமைகள், எல்லாம் ஒரே அளவு.`,`These are ${W} wholes, all the same size.`],
+   [`ஒவ்வொரு முழுமையையும் ${d} சம பாகங்களாக வெட்டு. ஒவ்வொரு பாகமும் ${fr(1,d)}.`,`Cut each whole into ${d} equal parts. Each part is ${fr(1,d)}.`],
+   [`${n} பாகங்களை எடு (வண்ணமிட்டவை).`,`Take ${n} parts (the shaded ones).`],
+   [`எடுத்த பாகங்கள் மேலே, ஒரு முழுமையின் சம பாகங்கள் கீழே: ${fr(n,d)}.`,`Parts taken on top, equal parts in one whole below: ${fr(n,d)}.`],
+   [`எண்கோட்டில் 0 முதல் 1 வரை ${d} சம இடைவெளிகள். 0 இலிருந்து ${n} தாவல்கள் தாவு.`,`On the number line, 0 to 1 is cut into ${d} equal gaps. Jump ${n} gaps from 0.`]];
+  const XSAY={simp:[`${n}, ${d} இரண்டையும் ${k} ஆல் வகுக்கலாம்: ${fr(n,d)} = ${fr(a,b)}. அதே அளவு, எளிய வடிவில்.`,`${n} and ${d} can both be divided by ${k}: ${fr(n,d)} = ${fr(a,b)}. The same amount, in simplest form.`],
+   mix:r===0?[`${n} ÷ ${d} = ${q}. ${q} முழுமைகள் முழுதாக வண்ணமிடப்பட்டுள்ளன: ${fr(n,d)} = ${q}.`,`${n} ÷ ${d} = ${q}. ${q} wholes are fully shaded: ${fr(n,d)} = ${q}.`]:
+     [`${n} ÷ ${d} = ${q}, மீதி ${r}. ${q} முழுமை${q>1?'கள்':''}, மேலும் ${fr(r,d)}: ${fr(n,d)} = ${mx(q,r,d)}.`,`${n} ÷ ${d} = ${q}, remainder ${r}. ${q} whole${q>1?'s':''} and ${fr(r,d)} more: ${fr(n,d)} = ${mx(q,r,d)}.`]};
+  function draw(){let h=`<div class="bw"><div>${pics(st)}</div>`;
+    if(st>=3)h+=frbox();
+    h+='</div>';
+    if(st>=4)h+=`<div class="bw">${nline(d,W,n,{hops:1,lab:d<=8&&W===1})}${extra.slice(0,st-4).map(xtra).join('')}</div>`;
+    box.innerHTML=h;say.innerHTML=B(st<5?SAY[st]:XSAY[extra[st-5]])}
+  draw();
+  return{next(){if(st<M-1){st++;draw()}return st>=M-1},reset(){st=0;draw()},all(){st=M-1;draw()}}}
+
+/* ---------- answers ---------- */
+const val=v=>v.n==null?[v.w,1]:[v.w*v.d+v.n,v.d];
+function frOK(q,v){if(!v||typeof v!=='object')return false;if(v.n!=null&&!v.d)return false;
+  const [x,y]=val(v),[A,D]=q.A;if(x*D!==A*y)return false;
+  if(q.mode==='simp')return !v.w&&v.n===A&&v.d===D;
+  if(q.mode==='mixed')return v.w>0&&v.n!=null&&v.n>0&&v.n<v.d;
+  if(q.mode==='improper')return !v.w&&v.n!=null;
+  return true}
+/* mc builder: items [{h,v,m}], r = index of the right item; keep = keep the order */
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const fi=(n,d,m)=>({h:fr(n,d),v:`${n}/${d}`,m});
+const retry=f=>{let q=null;while(!q)q=f();return q};
+
+/* ---------- messages ---------- */
+const M_FLIP=['பின்னத்தைத் தலைகீழாக எழுதியுள்ளாய். கீழ் எண் (பகுதி) மொத்த சம பாகங்களை எண்ணுகிறது; மேல் எண் (தொகுதி) எடுத்த பாகங்களை எண்ணுகிறது.','You wrote it upside down. The bottom number (denominator) counts all the equal parts; the top number (numerator) counts the parts taken.'];
+const M_CMP=['வண்ணமிட்ட பாகங்களை வண்ணமிடாத பாகங்களுடன் ஒப்பிட்டுள்ளாய். கீழ் எண் எல்லாப் பாகங்களையும் எண்ண வேண்டும்.','You compared the shaded parts with the unshaded parts. The bottom number must count all the parts.'];
+const M_UNS=['இது வண்ணமிடாத பாகம். கேள்வி வண்ணமிட்ட பாகத்தைக் கேட்கிறது.','That is the part that is not shaded. The question asks about the shaded part.'];
+const M_BCMP=['வண்ணப் பந்துகளை மற்ற பந்துகளுடன் ஒப்பிட்டுள்ளாய். கீழ் எண் எல்லாப் பந்துகளையும் எண்ண வேண்டும்.','You compared the coloured balls with the other balls. The bottom number must count all the balls.'];
+const M_BUNS=['இது வண்ணமில்லாத பந்துகளின் பின்னம். கேள்வி வண்ணப் பந்துகளைக் கேட்கிறது.','That is the fraction of balls that are not coloured. The question asks about the coloured ones.'];
+const M_ADDD=d=>[`கீழ் எண்களையும் கூட்டியுள்ளாய். பாகங்களின் அளவு மாறாது: ஒவ்வொன்றும் ${fr(1,d)}. மேல் எண்களை மட்டும் கூட்டு, கீழ் எண் ${d} அப்படியே இருக்கும்.`,`You added the bottom numbers too. The size of the pieces does not change: each is ${fr(1,d)}. Add only the top numbers and keep the bottom number ${d}.`];
+const M_SUBD=d=>[`கீழ் எண்களையும் கழித்ததால் 0 வந்தது. கீழ் எண் ஒருபோதும் 0 ஆக இருக்க முடியாது. மேல் எண்களை மட்டும் கழி, கீழ் எண் ${d} அப்படியே இருக்கும்.`,`You subtracted the bottom numbers too, which gives 0. A bottom number can never be 0. Subtract only the top numbers and keep the bottom number ${d}.`];
+const M_KEEPD=d=>[`கீழ் எண் மாறக் கூடாது: அது ${d} ஆகவே இருக்க வேண்டும். பாகங்களின் அளவு அதேதான்.`,`The bottom number must not change: keep it ${d}. The pieces are still the same size.`];
+
+/* ---------- question makers ---------- */
+const H_SH=['முதலில் எல்லாச் சம பாகங்களையும் எண்ணு: அது கீழ் எண். பிறகு வண்ணமிட்ட பாகங்களை எண்ணு: அது மேல் எண்.','First count all the equal parts: that is the bottom number. Then count the shaded parts: that is the top number.'];
+const H_OF=(n,d,Q)=>n===1?[`${Q} இல் ${fr(1,d)} என்றால் ${Q} ஐ ${d} சம பங்குகளாகப் பிரித்து ஒரு பங்கை எடு. அதாவது ${Q} ÷ ${d}.`,`${fr(1,d)} of ${Q} means: share ${Q} into ${d} equal parts and take one part. So work out ${Q} ÷ ${d}.`]:
+  [`முதலில் ${Q} இல் ${fr(1,d)} கண்டுபிடி: ${Q} ÷ ${d}. பிறகு அதை ${n} ஆல் பெருக்கு.`,`First find ${fr(1,d)} of ${Q}: ${Q} ÷ ${d}. Then multiply that by ${n}.`];
+const ofW=(n,d,Q)=>{const m=Q/d;return n===1?[`${Q} ÷ ${d} = ${m}. எனவே ${Q} இல் ${fr(1,d)} = ${m}.`,`${Q} ÷ ${d} = ${m}. So ${fr(1,d)} of ${Q} = ${m}.`]:
+  [`${Q} ÷ ${d} = ${m}, ${m} × ${n} = ${m*n}. எனவே ${Q} இல் ${fr(n,d)} = ${m*n}.`,`${Q} ÷ ${d} = ${m}, then ${m} × ${n} = ${m*n}. So ${fr(n,d)} of ${Q} = ${m*n}.`]};
+function ofDiag(n,d,Q,v){const m=Q/d;if(v===n*m)return null;
+  if(v===Q*d||v===Q*n*d)return[`நீ பெருக்கிவிட்டாய். ஒரு பின்னப் பங்கு முழுமையை விடச் சிறியது. முதலில் ${d} ஆல் வகு.`,`You multiplied. A fraction of a number is smaller than the number. First divide by ${d}.`];
+  if(n>1&&v===m)return[`நீ ${fr(1,d)} மட்டும் கண்டுபிடித்துள்ளாய் (${m}). இப்போது ${n} பங்குகள் எடு: ${m} × ${n}.`,`You found only ${fr(1,d)} (${m}). Now take ${n} parts: ${m} × ${n}.`];
+  if(n>1&&v===Q*n)return[`நீ ${n} ஆல் பெருக்கினாய், ஆனால் ${d} ஆல் வகுக்கவில்லை. ${Q} ÷ ${d} = ${m}, பிறகு ${m} × ${n}.`,`You multiplied by ${n} but did not divide by ${d}. ${Q} ÷ ${d} = ${m}, then ${m} × ${n}.`];
+  if(n>1&&Q%n===0&&v===Q/n)return[`நீ மேல் எண் ${n} ஆல் வகுத்துள்ளாய். கீழ் எண் ${d} ஆல் வகு, பிறகு ${n} ஆல் பெருக்கு.`,`You divided by the top number ${n}. Divide by the bottom number ${d}, then multiply by ${n}.`];
+  if(v===Q-m*n)return[`இது மீதமுள்ள பங்கு (${Q} − ${m*n}). கேள்வி ${fr(n,d)} பங்கைக் கேட்கிறது.`,`That is the part left over (${Q} − ${m*n}). The question asks for the ${fr(n,d)} part itself.`];
+  if(v===Q)return[`இது முழுமை. அதை ${d} சம பங்குகளாகப் பிரி.`,`That is the whole. Share it into ${d} equal parts.`];
+  return null}
+
+const GEN=[
+/* 1 equal parts, numerator and denominator */
+()=>{const r=Math.random();
+  if(r<.45)return retry(()=>{const sh=pick(['strip','pie','grid']);let d,n,fig;
+    if(sh==='grid'){const [R,C]=pick([[2,2],[2,3],[2,4],[3,3],[2,5],[3,4]]);d=R*C;n=ri(1,d-1);if(2*n===d)return null;fig=grid(R,C,randSet(d,n,Math.random()<.6))}
+    else{d=ri(3,sh==='pie'?8:10);n=ri(1,d-1);if(2*n===d)return null;fig=sh==='pie'?pie(d,n):strip(d,randSet(d,n,Math.random()<.5))}
+    return mcq({q:['வடிவத்தின் எந்தப் பின்னம் வண்ணமிடப்பட்டுள்ளது?','What fraction of the shape is shaded?'],big:fig,fo:1,h:H_SH,
+      w:[`${d} சம பாகங்கள், அவற்றில் ${n} வண்ணமிடப்பட்டுள்ளன: ${fr(n,d)}.`,`There are ${d} equal parts and ${n} are shaded: ${fr(n,d)}.`],chk:{t:'shade',n,d}},
+      [fi(n,d),fi(d,n,M_FLIP),fi(n,d-n,M_CMP),fi(d-n,d,M_UNS)],0)});
+  if(r<.7){const d=ri(3,6),un=Math.random()<.5,shp=pick(['strip','pie']);let ws=Array(d).fill(1);
+    if(un){do{ws=ws.map(()=>pick([.6,1,1.5,2.2]))}while(Math.max(...ws)/Math.min(...ws)<2)}
+    const si=un?ws.indexOf(pick([Math.max(...ws),Math.min(...ws)])):ri(0,d-1),S=new Set([si]);
+    const fig=shp==='pie'?pie(d,S,{ws}):strip(d,S,{ws});
+    return mcq({q:[`ஒரு பாகம் வண்ணமிடப்பட்டுள்ளது. அது இந்த வடிவத்தின் ${fr(1,d)} ஆகுமா?`,`One part is shaded. Is it ${fr(1,d)} of this shape?`],big:fig,one:1,
+      h:['பின்னத்துக்குப் பாகங்கள் சமமாக இருக்க வேண்டும். ஒவ்வொரு பாகத்தின் அளவையும் பார்.','A fraction needs equal parts. Look at the size of each part.'],
+      w:un?[`பாகங்கள் வெவ்வேறு அளவுகளில் உள்ளன. எனவே வண்ணமிட்ட பாகம் ${fr(1,d)} அல்ல. பின்னத்துக்குச் சம பாகங்கள் தேவை.`,`The parts are of different sizes, so the shaded part is not ${fr(1,d)}. A fraction needs equal parts.`]:
+        [`${d} பாகங்களும் ஒரே அளவு. எனவே ஒவ்வொரு பாகமும் ${fr(1,d)}.`,`All ${d} parts are the same size, so each part is ${fr(1,d)}.`],chk:{t:'eqp',ws}},
+      [{h:bi(`ஆம், ${d} பாகங்களும் சமம், எனவே ${fr(1,d)}`,`Yes, the ${d} parts are equal, so it is ${fr(1,d)}`),v:'yes',m:[`அளவுகளை மீண்டும் பார். சில பாகங்கள் மற்றவற்றை விடப் பெரியவை. எல்லாப் பாகங்களும் சமமாக இருந்தால் மட்டுமே ஒரு பாகத்தை ${fr(1,d)} என்று சொல்லலாம்.`,`Look at the sizes again. Some parts are bigger than others. We can call one part ${fr(1,d)} only when all ${d} parts are equal.`]},
+       {h:bi('இல்லை, பாகங்கள் சமம் அல்ல','No, the parts are not equal'),v:'no',m:[`மீண்டும் பார்: எல்லாப் பாகங்களும் ஒரே அளவு. முழுமை ${d} சம பாகங்களாக வெட்டப்பட்டால் ஒவ்வொரு பாகமும் ${fr(1,d)}.`,`Look again: all the parts are the same size. When the whole is cut into ${d} equal parts, each part is ${fr(1,d)}.`]}],un?1:0,1)}
+  const d=ri(3,12),n=ri(1,d-1);
+  if(r<.85){const t=pick(['num','den','parts','taken']),top=t==='num'||t==='taken',ans=top?n:d;
+    const QS={num:[`${fr(n,d)} என்ற பின்னத்தின் தொகுதி (மேல் எண்) எது?`,`What is the numerator of ${fr(n,d)}?`],den:[`${fr(n,d)} என்ற பின்னத்தின் பகுதி (கீழ் எண்) எது?`,`What is the denominator of ${fr(n,d)}?`],
+      parts:[`${fr(n,d)} இல், முழுமை எத்தனை சம பாகங்களாக வெட்டப்பட்டுள்ளது?`,`In ${fr(n,d)}, into how many equal parts is the whole cut?`],taken:[`${fr(n,d)} இல், எத்தனை பாகங்கள் எடுக்கப்பட்டுள்ளன?`,`In ${fr(n,d)}, how many parts are taken?`]};
+    return{k:'num',ans,q:QS[t],h:['மேல் எண் தொகுதி: எடுத்த பாகங்கள். கீழ் எண் பகுதி: முழுமையின் சம பாகங்கள்.','The top number is the numerator: parts taken. The bottom number is the denominator: equal parts in the whole.'],
+      w:[`${fr(n,d)} இல் மேல் எண் ${n} தொகுதி (எடுத்த பாகங்கள்), கீழ் எண் ${d} பகுதி (முழுமையின் சம பாகங்கள்).`,`In ${fr(n,d)}, the top number ${n} is the numerator (parts taken) and the bottom number ${d} is the denominator (equal parts in the whole).`],
+      diag:v=>v===(top?d:n)?(top?['இது கீழ் எண் (பகுதி). கேள்வி மேல் எண்ணைப் பற்றியது.','That is the bottom number (denominator). The question is about the top number.']:['இது மேல் எண் (தொகுதி). கேள்வி கீழ் எண்ணைப் பற்றியது.','That is the top number (numerator). The question is about the bottom number.']):v===n+d?['எண்களைக் கூட்டத் தேவையில்லை. மேல் எண், கீழ் எண் இவற்றில் ஒன்றே விடை.','No need to add. The answer is just the top number or the bottom number.']:null,chk:{t:'nd',n,d,top}}}
+  const nm=pick(NM);
+  return{k:'fr',A:[n,d],mode:'eq',show:fr(n,d),q:['பின்னத்தை எழுது: மேல் பெட்டியில் தொகுதி, கீழ் பெட்டியில் பகுதி.','Write the fraction: numerator in the top box, denominator in the bottom box.'],
+    big:`<div class="wp">${bi(`ஒரு ரொட்டி ${d} சம துண்டுகளாக வெட்டப்பட்டது. ${nm[0]} ${n} துண்டு${n>1?'களைச்':'ச்'} சாப்பிட்டார். ரொட்டியின் எந்தப் பின்னம் சாப்பிடப்பட்டது?`,`A roti is cut into ${d} equal pieces. ${nm[1]} ate ${n} piece${n>1?'s':''}. What fraction of the roti was eaten?`)}</div>`,
+    h:['மொத்தம் எத்தனை சம துண்டுகள்? அது கீழ் எண். எத்தனை சாப்பிடப்பட்டன? அது மேல் எண்.','How many equal pieces in all? That is the bottom number. How many were eaten? That is the top number.'],
+    w:[`${d} சம துண்டுகளில் ${n} சாப்பிடப்பட்டன: ${fr(n,d)}.`,`${n} of the ${d} equal pieces were eaten: ${fr(n,d)}.`],
+    diag:v=>v.n===d-n&&v.d===d&&!v.w?['இது மீதமுள்ள துண்டுகளின் பின்னம். கேள்வி சாப்பிட்டதைக் கேட்கிறது.','That is the fraction left over. The question asks what was eaten.']:v.n===n&&v.d===d-n&&!v.w?['சாப்பிட்ட துண்டுகளை மீதமுள்ளவற்றுடன் ஒப்பிட்டுள்ளாய். கீழ் எண் எல்லாத் துண்டுகளையும் எண்ண வேண்டும்.','You compared the eaten pieces with the pieces left. The bottom number must count all the pieces.']:null,chk:{t:'frv',n,d}}},
+/* 2 fraction of a collection and of a quantity */
+()=>{const r=Math.random();
+  if(r<.35)return retry(()=>{const T=ri(4,12),k=ri(1,T-1);if(2*k===T)return null;
+    return mcq({q:['எந்தப் பின்னம் பந்துகள் வண்ணமிடப்பட்டுள்ளன?','What fraction of the balls are coloured?'],big:balls(T,randSet(T,k,Math.random()<.5)),fo:1,
+      h:['எல்லாப் பந்துகளையும் எண்ணு: அது கீழ் எண். வண்ணப் பந்துகளை எண்ணு: அது மேல் எண்.','Count all the balls: that is the bottom number. Count the coloured balls: that is the top number.'],
+      w:[`${T} பந்துகளில் ${k} வண்ணப் பந்துகள்: ${fr(k,T)}.`,`${k} of the ${T} balls are coloured: ${fr(k,T)}.`],chk:{t:'coll',k,T}},
+      [fi(k,T),fi(T,k,M_FLIP),fi(k,T-k,M_BCMP),fi(T-k,T,M_BUNS)],0)});
+  const one=r<.6,d=ri(one?2:3,10),n=one?1:ri(2,d-1),m=ri(2,12),Q=d*m,rs=Math.random()<.3;
+  return{k:'num',ans:n*m,q:['கண்டுபிடி.','Find it.'],big:`${bi(`${rs?'₹':''}${Q} இல் ${fr(n,d)}`,`${fr(n,d)} of ${rs?'₹':''}${Q}`)}`,h:H_OF(n,d,Q),w:ofW(n,d,Q),diag:v=>ofDiag(n,d,Q,v),chk:{t:'of',n,d,Q}}},
+/* 3 number line */
+()=>{if(Math.random()<.65){const d=ri(2,10),n=ri(1,d-1);
+    return retry(()=>mcq({q:['புள்ளி எந்தப் பின்னத்தைக் காட்டுகிறது?','What fraction does the dot show?'],big:nline(d,1,n),fo:1,
+      h:['0 க்கும் 1 க்கும் இடையே உள்ள இடைவெளிகளை (தாவல்களை) எண்ணு, குறிகளை அல்ல: அது கீழ் எண். பிறகு 0 இலிருந்து புள்ளி வரை தாவல்களை எண்ணு.','Count the gaps (jumps) between 0 and 1, not the marks: that is the bottom number. Then count the jumps from 0 to the dot.'],
+      w:[`0 முதல் 1 வரை ${d} சம இடைவெளிகள். புள்ளி 0 இலிருந்து ${n} இடைவெளிகள் தொலைவில்: ${fr(n,d)}.`,`0 to 1 is cut into ${d} equal gaps. The dot is ${n} gaps from 0, so it shows ${fr(n,d)}.`],chk:{t:'nl',n,d}},
+      [fi(n,d),fi(n,d+1,[`நீ குறிகளை எண்ணியுள்ளாய். 0 முதல் 1 வரை ${d+1} குறிகள், ஆனால் ${d} இடைவெளிகள் மட்டுமே. கீழ் எண் இடைவெளிகளை எண்ணுகிறது.`,`You counted the tick marks. From 0 to 1 there are ${d+1} marks but only ${d} gaps. The bottom number counts the gaps.`]),
+       fi(n+1,d,['0 இல் உள்ள குறியையும் எண்ணியுள்ளாய். 0 இலிருந்து தொடங்கி, தாவல்களை எண்ணு.','You counted the mark at 0 as well. Start at 0 and count the jumps.']),fi(d,n,M_FLIP)],0))}
+  const d=ri(2,6),n=ri(d+1,2*d-1);
+  return retry(()=>mcq({q:['புள்ளி எந்தப் பின்னத்தைக் காட்டுகிறது?','What fraction does the dot show?'],big:nline(d,2,n),fo:1,
+    h:['ஒவ்வொரு முழுமையும் (0 முதல் 1, 1 முதல் 2) எத்தனை சம இடைவெளிகள்? அது கீழ் எண். 0 இலிருந்து புள்ளி வரை எல்லாத் தாவல்களையும் எண்ணு.','How many equal gaps are in each whole (0 to 1, 1 to 2)? That is the bottom number. Count all the jumps from 0 to the dot.'],
+    w:[`ஒவ்வொரு முழுமையும் ${d} சம இடைவெளிகள், எனவே ஒவ்வொன்றும் ${fr(1,d)}. புள்ளி 0 இலிருந்து ${n} இடைவெளிகள்: ${fr(n,d)} = ${mx(Math.floor(n/d),n%d,d)}.`,`Each whole is cut into ${d} equal gaps, so each gap is ${fr(1,d)}. The dot is ${n} gaps from 0: ${fr(n,d)} = ${mx(Math.floor(n/d),n%d,d)}.`],chk:{t:'nl',n,d}},
+    [fi(n,d),fi(n-d,d,['நீ 1 இலிருந்து மட்டும் எண்ணியுள்ளாய். 0 இலிருந்து தொடங்கி எல்லாத் தாவல்களையும் எண்ணு.','You counted only from 1. Start at 0 and count all the jumps.']),
+     fi(n,2*d,[`கீழ் எண் ஒரு முழுமையில் (0 முதல் 1 வரை) உள்ள இடைவெளிகளை மட்டும் எண்ணும்: ${d}.`,`The bottom number counts the gaps in one whole only (0 to 1): ${d}.`]),
+     fi(n+1,d,['0 இல் உள்ள குறியையும் எண்ணியுள்ளாய். 0 இலிருந்து தொடங்கி, தாவல்களை எண்ணு.','You counted the mark at 0 as well. Start at 0 and count the jumps.'])],0))},
+/* 4 equivalent fractions and simplest form */
+()=>{const r=Math.random();const base=()=>{let a,b;do{b=ri(2,9);a=ri(1,b-1)}while(gcd(a,b)!==1);return[a,b]};
+  if(r<.35){const [a,b]=base(),k=ri(2,6),top=Math.random()<.6;
+    if(top)return{k:'num',ans:a*k,q:['கட்டத்தில் வரும் எண் எது?','Which number goes in the box?'],big:`${fr(a,b)} = ${fr('□',b*k)}`,
+      h:[`கீழ் எண் ${b} எதனால் பெருக்கப்பட்டு ${b*k} ஆனது? மேல் எண்ணையும் அதே எண்ணால் பெருக்கு.`,`What was ${b} multiplied by to get ${b*k}? Multiply the top number by the same number.`],
+      w:[`${b} × ${k} = ${b*k}, எனவே மேலும் × ${k}: ${a} × ${k} = ${a*k}. ${fr(a,b)} = ${fr(a*k,b*k)}.`,`${b} × ${k} = ${b*k}, so the top is also × ${k}: ${a} × ${k} = ${a*k}. ${fr(a,b)} = ${fr(a*k,b*k)}.`],
+      diag:v=>v===a+b*k-b?[`நீ ${b*k-b} ஐக் கூட்டியுள்ளாய். சமான பின்னம் பெற மேலும் கீழும் ஒரே எண்ணால் பெருக்க வேண்டும், கூட்டக் கூடாது.`,`You added ${b*k-b}. To get an equivalent fraction, multiply the top and the bottom by the same number. Do not add.`]:v===k?[`${k} என்பது கீழ் எண் பெருக்கப்பட்ட எண். மேல் எண்ணையும் ${k} ஆல் பெருக்கு: ${a} × ${k}.`,`${k} is what the bottom was multiplied by. Multiply the top by ${k} too: ${a} × ${k}.`]:v===b*k?['இது கீழ் எண். மேல் எண் கட்டத்தில் வர வேண்டும்.','That is the bottom number. The box needs the top number.']:null,chk:{t:'eqv',a,b,k,top}};
+    return{k:'num',ans:b*k,q:['கட்டத்தில் வரும் எண் எது?','Which number goes in the box?'],big:`${fr(a,b)} = ${fr(a*k,'□')}`,
+      h:[`மேல் எண் ${a} எதனால் பெருக்கப்பட்டு ${a*k} ஆனது? கீழ் எண்ணையும் அதே எண்ணால் பெருக்கு.`,`What was ${a} multiplied by to get ${a*k}? Multiply the bottom number by the same number.`],
+      w:[`${a} × ${k} = ${a*k}, எனவே கீழும் × ${k}: ${b} × ${k} = ${b*k}. ${fr(a,b)} = ${fr(a*k,b*k)}.`,`${a} × ${k} = ${a*k}, so the bottom is also × ${k}: ${b} × ${k} = ${b*k}. ${fr(a,b)} = ${fr(a*k,b*k)}.`],
+      diag:v=>v===b+a*k-a?[`நீ ${a*k-a} ஐக் கூட்டியுள்ளாய். சமான பின்னம் பெற மேலும் கீழும் ஒரே எண்ணால் பெருக்க வேண்டும், கூட்டக் கூடாது.`,`You added ${a*k-a}. To get an equivalent fraction, multiply the top and the bottom by the same number. Do not add.`]:v===k?[`${k} என்பது மேல் எண் பெருக்கப்பட்ட எண். கீழ் எண்ணையும் ${k} ஆல் பெருக்கு: ${b} × ${k}.`,`${k} is what the top was multiplied by. Multiply the bottom by ${k} too: ${b} × ${k}.`]:v===a*k?['இது மேல் எண். கீழ் எண் கட்டத்தில் வர வேண்டும்.','That is the top number. The box needs the bottom number.']:null,chk:{t:'eqv',a,b,k,top}}}
+  if(r<.5){const [a,b]=base(),k=ri(2,6);
+    return{k:'num',ans:a,q:['கட்டத்தில் வரும் எண் எது?','Which number goes in the box?'],big:`${fr(a*k,b*k)} = ${fr('□',b)}`,
+      h:[`${b*k} ஐ எதனால் வகுத்தால் ${b} வரும்? மேல் எண்ணையும் அதே எண்ணால் வகு.`,`What do you divide ${b*k} by to get ${b}? Divide the top number by the same number.`],
+      w:[`${b*k} ÷ ${k} = ${b}, எனவே மேலும் ÷ ${k}: ${a*k} ÷ ${k} = ${a}.`,`${b*k} ÷ ${k} = ${b}, so the top is also ÷ ${k}: ${a*k} ÷ ${k} = ${a}.`],
+      diag:v=>v===a*k-(b*k-b)?[`நீ ${b*k-b} ஐக் கழித்துள்ளாய். மேலும் கீழும் ஒரே எண்ணால் வகுக்க வேண்டும், கழிக்கக் கூடாது.`,`You subtracted ${b*k-b}. Divide the top and the bottom by the same number. Do not subtract.`]:v===k?[`${k} ஆல் வகுக்க வேண்டும். மேல் எண்: ${a*k} ÷ ${k}.`,`${k} is what you divide by. The top number: ${a*k} ÷ ${k}.`]:v===a*k?[`மேல் எண்ணையும் ${k} ஆல் வகுக்க வேண்டும்.`,`Divide the top number by ${k} too.`]:null,chk:{t:'eqd',a,b,k}}}
+  if(r<.82){let a,b,k;do{b=ri(2,12);a=ri(1,b-1);k=ri(2,9)}while(gcd(a,b)!==1||b*k>100);
+    return{k:'fr',A:[a,b],mode:'simp',show:fr(a,b),q:['எளிய வடிவில் எழுது.','Write in simplest form.'],big:fr(a*k,b*k),
+      h:['மேல் எண்ணையும் கீழ் எண்ணையும் வகுக்கும் ஓர் எண்ணைக் கண்டுபிடி. இரண்டையும் அதனால் வகு. 1 ஐத் தவிர வேறு எந்த எண்ணும் இரண்டையும் வகுக்காத வரை தொடர்.','Find a number that divides both the top and the bottom. Divide both by it. Keep going until only 1 divides both.'],
+      w:[`${a*k}, ${b*k} இரண்டையும் ${k} ஆல் வகுக்கலாம்: ${a*k} ÷ ${k} = ${a}, ${b*k} ÷ ${k} = ${b}. ${fr(a*k,b*k)} = ${fr(a,b)}.`,`${a*k} and ${b*k} can both be divided by ${k}: ${a*k} ÷ ${k} = ${a}, ${b*k} ÷ ${k} = ${b}. ${fr(a*k,b*k)} = ${fr(a,b)}.`],
+      diag:v=>!v.w&&v.n!=null&&v.d===b*k&&v.n!==a*k?['கீழ் எண்ணையும் வகுக்க வேண்டும். மேலும் கீழும் ஒரே எண்ணால் வகு.','Divide the bottom number too. Divide the top and the bottom by the same number.']:!v.w&&v.n===a*k&&v.d!==b*k?['மேல் எண்ணையும் வகுக்க வேண்டும். மேலும் கீழும் ஒரே எண்ணால் வகு.','Divide the top number too. Divide the top and the bottom by the same number.']:null,chk:{t:'simp',a,b,k}}}
+  return retry(()=>{const [a,b]=base(),k=ri(2,5);let m;do{m=ri(2,5)}while(m===k);
+    return mcq({q:[`${fr(a,b)} க்குச் சமமான பின்னம் எது?`,`Which fraction is equivalent to ${fr(a,b)}?`],fo:1,
+      h:['மேல் எண்ணையும் கீழ் எண்ணையும் ஒரே எண்ணால் பெருக்கிய பின்னத்தைத் தேடு.','Look for the fraction where the top and the bottom were multiplied by the same number.'],
+      w:[`${fr(a,b)} = ${fr(`${a} × ${k}`,`${b} × ${k}`)} = ${fr(a*k,b*k)}.`,`${fr(a,b)} = ${fr(`${a} × ${k}`,`${b} × ${k}`)} = ${fr(a*k,b*k)}.`],chk:{t:'eqmc',a,b}},
+      [fi(a*k,b*k),fi(a+k,b+k,[`இங்கே மேலும் கீழும் ${k} கூட்டப்பட்டுள்ளது. கூட்டினால் பின்னம் மாறிவிடும். ஒரே எண்ணால் பெருக்க வேண்டும்.`,`Here ${k} was added to the top and the bottom. Adding changes the fraction. You must multiply by the same number.`]),
+       fi(a*k,b*m,[`இங்கே மேல் எண் × ${k}, கீழ் எண் × ${m}. இரண்டும் ஒரே எண்ணால் பெருக்கப்பட வேண்டும்.`,`Here the top was × ${k} and the bottom × ${m}. Both must be multiplied by the same number.`]),
+       fi(a*k,b,[`இங்கே மேல் எண் மட்டும் பெருக்கப்பட்டுள்ளது. கீழ் எண்ணையும் அதே எண்ணால் பெருக்க வேண்டும்.`,`Here only the top was multiplied. The bottom must be multiplied by the same number too.`])],0)})},
+/* 5 comparing */
+()=>{const r=Math.random(),sign=Math.random()<.35;let a,b,c,d,t;
+  if(r<.3){t='sd';b=d=ri(3,12);do{a=ri(1,d-1);c=ri(1,d-1)}while(a===c)}
+  else if(r<.65){t='sn';a=c=ri(1,5);do{b=ri(a+1,12);d=ri(a+1,12)}while(b===d)}
+  else{t='df';const b0=ri(2,6),k=ri(2,3);b=b0;d=b0*k;a=ri(1,b-1);if(Math.random()<.2)c=a*k;else{do{c=ri(1,d-1)}while(c===a*k)}
+    if(Math.random()<.5){[a,b,c,d]=[c,d,a,b]}}
+  const cmp=Math.sign(a*d-c*b),lo=Math.min(b,d),hi=Math.max(b,d);
+  const LB=b<d?d:b; // for 'df' the bigger bottom
+  const small=b<d?[a,b]:[c,d],bigd=b<d?[c,d]:[a,b];
+  const conv=t==='df'?(b<d?[a*d/b,d,c,d]:[a,b,c*b/d,b]):null; // both over the bigger bottom
+  const M={sd:[`இரண்டின் கீழ் எண்ணும் ${b}. எனவே பாகங்கள் ஒரே அளவு. அதிகப் பாகங்கள் உள்ளது பெரியது: மேல் எண்களை ஒப்பிடு.`,`Both have the bottom number ${b}, so the pieces are the same size. More pieces is more: compare the top numbers.`],
+    sn:[`கீழ் எண் பெரியதாக இருந்தால், முழுமை அதிகப் பாகங்களாக வெட்டப்படுகிறது, எனவே ஒவ்வொரு பாகமும் சிறியது. ஒரு ரொட்டியின் ${fr(1,hi)} என்பது ${fr(1,lo)} ஐ விடச் சிறியது.`,`A bigger bottom number means the whole is cut into more pieces, so each piece is smaller. ${fr(1,hi)} of a roti is smaller than ${fr(1,lo)}.`],
+    df:conv?[`முதலில் கீழ் எண்களைச் சமமாக்கு: ${fr(a,b)} = ${fr(conv[0],conv[1])}, ${fr(c,d)} = ${fr(conv[2],conv[3])}. இப்போது மேல் எண்களை ஒப்பிடு.`,`First make the bottom numbers the same: ${fr(a,b)} = ${fr(conv[0],conv[1])} and ${fr(c,d)} = ${fr(conv[2],conv[3])}. Now compare the top numbers.`]:null};
+  const why=cmp===0?[`${fr(a,b)} = ${fr(c,d)}: இரண்டும் சமம்.`,`${fr(a,b)} = ${fr(c,d)}: they are equal.`]:
+    t==='sd'?[`ஒரே அளவுப் பாகங்களில் ${Math.max(a,c)} பாகங்கள் ${Math.min(a,c)} ${Math.min(a,c)===1?'பாகத்தை':'பாகங்களை'} விட அதிகம். எனவே ${cmp>0?fr(a,b):fr(c,d)} பெரியது.`,`${Math.max(a,c)} pieces are more than ${Math.min(a,c)} ${Math.min(a,c)===1?'piece':'pieces'} of the same size, so ${cmp>0?fr(a,b):fr(c,d)} is bigger.`]:
+    t==='sn'?[`இரண்டிலும் ${a} பாகங்கள். ${lo} ஆக வெட்டிய பாகம் ${hi} ஆக வெட்டிய பாகத்தை விடப் பெரியது. எனவே ${fr(a,lo)} பெரியது.`,`Both have ${a} pieces. A piece from cutting into ${lo} is bigger than a piece from cutting into ${hi}. So ${fr(a,lo)} is bigger.`]:
+    [`${fr(conv[0],conv[1])}, ${fr(conv[2],conv[3])}: ${Math.max(conv[0],conv[2])} > ${Math.min(conv[0],conv[2])}. எனவே ${cmp>0?fr(a,b):fr(c,d)} பெரியது.`,`${fr(conv[0],conv[1])} and ${fr(conv[2],conv[3])}: ${Math.max(conv[0],conv[2])} > ${Math.min(conv[0],conv[2])}. So ${cmp>0?fr(a,b):fr(c,d)} is bigger.`];
+  const NE=[`இவை சமம் அல்ல. ${M[t][0]}`,`They are not equal. ${M[t][1]}`],EQ=[`இவை சமம்: ${fr(a,b)} = ${fr(c,d)}. ${M[t]?M[t][0]:''}`,`They are equal: ${fr(a,b)} = ${fr(c,d)}. ${M[t]?M[t][1]:''}`];
+  const H=t==='sd'?['கீழ் எண்கள் சமம் என்றால் மேல் எண்களை ஒப்பிடு.','If the bottom numbers are the same, compare the top numbers.']:t==='sn'?['மேல் எண்கள் சமம் என்றால், சிறிய கீழ் எண் உள்ள பின்னமே பெரியது: பாகங்கள் பெரியவை.','If the top numbers are the same, the fraction with the smaller bottom number is bigger: its pieces are bigger.']:['ஒரு பின்னத்தை மாற்றி, இரண்டின் கீழ் எண்ணையும் சமமாக்கு. பிறகு மேல் எண்களை ஒப்பிடு.','Change one fraction so both have the same bottom number. Then compare the top numbers.'];
+  const base={h:H,w:why,chk:{t:'cmp',a,b,c,d,sign}};
+  if(sign){const R=cmp<0?0:cmp>0?1:2,wm=cmp===0?EQ:R===2?NE:M[t];
+    return mcq(Object.assign(base,{q:['சரியான குறியைத் தேர்ந்தெடு: <, > அல்லது =.','Choose the right sign: <, > or =.'],big:`${fr(a,b)} <b class="mk">?</b> ${fr(c,d)}`,sg:1}),
+      [{h:'&lt;',v:'<',m:cmp===0?EQ:M[t]||NE},{h:'&gt;',v:'>',m:cmp===0?EQ:M[t]||NE},{h:'=',v:'=',m:NE}],R,1)}
+  const R=cmp>0?0:cmp<0?1:2;
+  return mcq(Object.assign(base,{q:['எது பெரியது?','Which is bigger?'],fo:1}),
+    [{h:fr(a,b),v:'A',m:cmp===0?EQ:M[t]},{h:fr(c,d),v:'B',m:cmp===0?EQ:M[t]},{h:bi('இரண்டும் சமம்','Both are equal'),v:'=',m:NE}],R,1)},
+/* 6 proper, improper and mixed */
+()=>{const r=Math.random();
+  if(r<.35){const kind=pick(['p','i','m']);let n,d,w=0,fig;
+    d=ri(2,9);if(kind==='p')n=ri(1,d-1);else if(kind==='i')n=Math.random()<.15?d:ri(d+1,3*d);else{w=ri(1,5);n=ri(1,d-1)}
+    fig=kind==='m'?mx(w,n,d):fr(n,d);
+    const MP=[`மேல் எண் ${n}, கீழ் எண் ${d} ஐ விடச் சிறியது. எனவே இது ஒரு முழுமையை விடக் குறைவு: தகு பின்னம்.`,`The top number ${n} is smaller than the bottom number ${d}, so it is less than one whole: a proper fraction.`],
+      MI=[`மேல் எண் ${n}, கீழ் எண் ${d} க்குச் ${n===d?'சமம்':'பெரியது'}. எனவே இது ஒரு முழுமை அல்லது அதற்கு மேல்: தகா பின்னம். முன்னால் முழு எண் இல்லை.`,`The top number ${n} is ${n===d?'equal to':'bigger than'} the bottom number ${d}, so it is one whole or more: an improper fraction. There is no whole number in front.`],
+      MM=[`இதில் ஒரு முழு எண்ணும் (${w}) ஒரு தகு பின்னமும் (${fr(n,d)}) சேர்ந்து உள்ளன: கலப்பு பின்னம்.`,`It has a whole number (${w}) and a proper fraction (${fr(n,d)}) together: a mixed fraction.`],why={p:MP,i:MI,m:MM}[kind];
+    return mcq({q:['இது எந்த வகைப் பின்னம்?','What kind of fraction is this?'],big:`<span class="fbig">${fig}</span>`,
+      h:['மேல் எண் சிறியது என்றால் தகு பின்னம். மேல் எண் சமம் அல்லது பெரியது என்றால் தகா பின்னம். முன்னால் முழு எண் இருந்தால் கலப்பு பின்னம்.','Top number smaller: proper. Top number equal or bigger: improper. A whole number in front: mixed.'],w:why,chk:{t:'kind',kind,n,d,w}},
+      [{h:bi('தகு பின்னம்','Proper fraction'),v:'p',m:why},{h:bi('தகா பின்னம்','Improper fraction'),v:'i',m:why},{h:bi('கலப்பு பின்னம்','Mixed fraction'),v:'m',m:why}],{p:0,i:1,m:2}[kind],1)}
+  const d=ri(2,9),w=ri(1,5),rr=ri(1,d-1),n=w*d+rr;
+  if(r<.7)return{k:'fr',A:[n,d],mode:'mixed',wh:1,show:mx(w,rr,d),q:['கலப்பு பின்னமாக எழுது.','Write as a mixed fraction.'],big:`<span class="fbig">${fr(n,d)}</span>`,
+    h:[`${n} ÷ ${d} செய். ஈவு முழு எண், மீதி மேல் எண், கீழ் எண் ${d} அப்படியே.`,`Work out ${n} ÷ ${d}. The quotient is the whole number, the remainder is the top number, and the bottom stays ${d}.`],
+    w:[`${n} ÷ ${d} = ${w}, மீதி ${rr}. எனவே ${fr(n,d)} = ${mx(w,rr,d)}.`,`${n} ÷ ${d} = ${w}, remainder ${rr}. So ${fr(n,d)} = ${mx(w,rr,d)}.`],
+    diag:v=>v.w===rr&&v.n===w&&w!==rr?['முழு எண்ணையும் மேல் எண்ணையும் இடம் மாற்றியுள்ளாய். ஈவு முழு எண்ணாகும், மீதி மேல் எண்ணாகும்.','You swapped the whole number and the top number. The quotient is the whole number and the remainder is the top number.']:
+      v.w===w&&v.n===rr&&v.d!==d?M_KEEPD(d):v.w===w&&v.n!==rr&&v.d===d?[`முழு எண் சரி. மேல் எண் என்பது மீதம்: ${n} − ${w} × ${d} = ${rr}.`,`The whole number is right. The top number is what is left: ${n} − ${w} × ${d} = ${rr}.`]:
+      v.w&&v.w!==w&&v.d===d?[`முழு எண் என்பது ${d}, ${n} இல் எத்தனை முறை போகும் என்பது: ${d} × ${w} = ${w*d}.`,`The whole number is how many times ${d} goes into ${n}: ${d} × ${w} = ${w*d}.`]:null,chk:{t:'tomix',n,d}};
+  return{k:'fr',A:[n,d],mode:'improper',show:fr(n,d),q:['தகா பின்னமாக எழுது.','Write as an improper fraction.'],big:`<span class="fbig">${mx(w,rr,d)}</span>`,
+    h:[`முழு எண்ணைக் கீழ் எண்ணால் பெருக்கு, மேல் எண்ணைக் கூட்டு: ${w} × ${d} + ${rr}. கீழ் எண் ${d} அப்படியே.`,`Multiply the whole number by the bottom number and add the top number: ${w} × ${d} + ${rr}. The bottom stays ${d}.`],
+    w:[`${w} × ${d} + ${rr} = ${w*d} + ${rr} = ${n}. எனவே ${mx(w,rr,d)} = ${fr(n,d)}.`,`${w} × ${d} + ${rr} = ${w*d} + ${rr} = ${n}. So ${mx(w,rr,d)} = ${fr(n,d)}.`],
+    diag:v=>v.d===d&&v.n===w+rr?[`நீ ${w} + ${rr} என்று கூட்டியுள்ளாய். முதலில் முழு எண்ணைக் கீழ் எண்ணால் பெருக்கு: ${w} × ${d} = ${w*d}, பிறகு ${rr} கூட்டு.`,`You added ${w} + ${rr}. First multiply the whole number by the bottom number: ${w} × ${d} = ${w*d}, then add ${rr}.`]:
+      v.d===d&&v.n===w*d?[`மேல் எண் ${rr} ஐயும் கூட்ட வேண்டும்: ${w*d} + ${rr}.`,`Add the top number ${rr} too: ${w*d} + ${rr}.`]:
+      v.d===d&&v.n===w*rr+d?[`முழு எண்ணைக் கீழ் எண் ${d} ஆல் பெருக்கு, மேல் எண்ணால் அல்ல: ${w} × ${d} + ${rr}.`,`Multiply the whole number by the bottom number ${d}, not by the top: ${w} × ${d} + ${rr}.`]:
+      v.n===n&&v.d!==d?M_KEEPD(d):null,chk:{t:'toimp',w,r:rr,d}}},
+/* 7 adding and subtracting like fractions */
+()=>{const r=Math.random(),N=(n,d)=>(n%d===0&&n>=d)||gcd(n,d)>1||n>d?` = ${nice(n,d)}`:'';
+  const base={k:'fr',mode:'eq',wh:1};
+  if(r<.4){const d=ri(3,12),a=ri(1,d-1),b=ri(1,Math.random()<.75?Math.max(1,d-a):d-1),s=a+b;
+    return Object.assign(base,{A:[s,d],show:fr(s,d)+N(s,d),q:['கூட்டு.','Add.'],big:`${fr(a,d)} + ${fr(b,d)} =`,
+      h:[`கீழ் எண்கள் சமம்: பாகங்கள் ஒரே அளவு. மேல் எண்களைக் கூட்டு, கீழ் எண் ${d} அப்படியே.`,`The bottom numbers are the same, so the pieces are the same size. Add the top numbers and keep the bottom ${d}.`],
+      w:[`${fr(a,d)} + ${fr(b,d)} = ${fr(`${a} + ${b}`,d)} = ${fr(s,d)}${N(s,d)}.`,`${fr(a,d)} + ${fr(b,d)} = ${fr(`${a} + ${b}`,d)} = ${fr(s,d)}${N(s,d)}.`],
+      diag:v=>v.n===s&&v.d===2*d?M_ADDD(d):v.n===s&&v.d===d*d?M_KEEPD(d):v.n===a*b&&v.d===d&&a*b!==s?[`மேல் எண்களைப் பெருக்கியுள்ளாய். கூட்ட வேண்டும்: ${a} + ${b}.`,`You multiplied the top numbers. Add them: ${a} + ${b}.`]:null,chk:{t:'add',ns:[a,b],d}})}
+  if(r<.7){const d=ri(3,12),a=ri(2,d-1),b=ri(1,a-1),s=a-b;
+    return Object.assign(base,{A:[s,d],show:fr(s,d)+N(s,d),q:['கழி.','Subtract.'],big:`${fr(a,d)} − ${fr(b,d)} =`,
+      h:[`மேல் எண்களைக் கழி, கீழ் எண் ${d} அப்படியே.`,`Subtract the top numbers and keep the bottom ${d}.`],
+      w:[`${fr(a,d)} − ${fr(b,d)} = ${fr(`${a} − ${b}`,d)} = ${fr(s,d)}${N(s,d)}.`,`${fr(a,d)} − ${fr(b,d)} = ${fr(`${a} − ${b}`,d)} = ${fr(s,d)}${N(s,d)}.`],
+      diag:v=>v.n!=null&&v.d===0?M_SUBD(d):v.n===a+b&&v.d===d?[`நீ கூட்டியுள்ளாய். இது கழித்தல்: ${a} − ${b}.`,`You added. This is subtraction: ${a} − ${b}.`]:v.n===s&&v.d!==d?M_KEEPD(d):null,chk:{t:'sub',a,b,d}})}
+  if(r<.85){const d=ri(3,10),a=ri(1,d-1),s=d-a;
+    return Object.assign(base,{A:[s,d],show:fr(s,d)+N(s,d),q:['கழி.','Subtract.'],big:`1 − ${fr(a,d)} =`,
+      h:[`1 ஐ ${fr(d,d)} என்று எழுது. பிறகு மேல் எண்களைக் கழி.`,`Write 1 as ${fr(d,d)}. Then subtract the top numbers.`],
+      w:[`1 = ${fr(d,d)}. ${fr(d,d)} − ${fr(a,d)} = ${fr(s,d)}${N(s,d)}.`,`1 = ${fr(d,d)}. ${fr(d,d)} − ${fr(a,d)} = ${fr(s,d)}${N(s,d)}.`],
+      diag:v=>!v.w&&v.n===a&&v.d===d?[`இது எடுத்த பகுதி. மீதம் எவ்வளவு? 1 ஐ ${fr(d,d)} என்று எழுது: ${fr(d,d)} − ${fr(a,d)}.`,`That is the part taken away. How much is left? Write 1 as ${fr(d,d)}: ${fr(d,d)} − ${fr(a,d)}.`]:v.n===s&&v.d!==d&&!v.w?M_KEEPD(d):null,chk:{t:'one',a,d}})}
+  const d=ri(5,12);let a,b,c;do{a=ri(1,4);b=ri(1,4);c=ri(1,4)}while(a+b+c>d);const s=a+b+c;
+  return Object.assign(base,{A:[s,d],show:fr(s,d)+N(s,d),q:['கூட்டு.','Add.'],big:`${fr(a,d)} + ${fr(b,d)} + ${fr(c,d)} =`,
+    h:[`எல்லா மேல் எண்களையும் கூட்டு, கீழ் எண் ${d} அப்படியே.`,`Add all the top numbers and keep the bottom ${d}.`],
+    w:[`${fr(`${a} + ${b} + ${c}`,d)} = ${fr(s,d)}${N(s,d)}.`,`${fr(`${a} + ${b} + ${c}`,d)} = ${fr(s,d)}${N(s,d)}.`],
+    diag:v=>v.n===s&&(v.d===3*d||v.d===2*d)?M_ADDD(d):v.n===s&&v.d!==d?M_KEEPD(d):null,chk:{t:'add',ns:[a,b,c],d}})},
+/* 8 word problems */
+()=>{const p=pick(WP)();return Object.assign({h:['"இல் ... பங்கு" என்றால் கீழ் எண்ணால் வகுத்து, மேல் எண்ணால் பெருக்கு. "சேர்த்து" என்றால் கூட்டு. "மீதம்" என்றால் முழுமையிலிருந்து கழி.','"A fraction of" a number: divide by the bottom number, then multiply by the top. "Together" or "in all": add. "Left": take away from the whole.'],
+  q:p.k==='num'?['கணக்கைப் படித்து விடையை எண்களாக எழுது.','Read the problem and type the answer in digits.']:p.k==='fr'?['கணக்கைப் படித்து விடையைப் பின்னமாக எழுது.','Read the problem and write the answer as a fraction.']:['கணக்கைப் படித்து விடையைத் தேர்ந்தெடு.','Read the problem and choose the answer.'],
+  big:`<div class="wp">${bi(p.ta,p.en)}</div>`},p,p.k==='fr'?{mode:'eq',wh:1}:{})}
+];
+
+/* word problems: each returns a question; chk lets the test check the answer */
+const QD=(dd,lo,hi)=>{const d=pick(dd);let m;do{m=ri(2,40)}while(d*m<lo||d*m>hi);return[d,d*m]};
+const WP=[
+()=>{const [d,Q]=QD([2,3,4,6],8,24),n=ri(1,d-1);return{k:'num',ans:Q/d*n,ta:`அம்மா குடும்பத்துக்காக ${Q} ரொட்டிகள் செய்தார். காலை உணவில் அவற்றில் ${fr(n,d)} பங்கு சாப்பிடப்பட்டது. எத்தனை ரொட்டிகள் சாப்பிடப்பட்டன?`,en:`Amma made ${Q} rotis for the family. ${fr(n,d)} of them were eaten at breakfast. How many rotis were eaten?`,w:ofW(n,d,Q),diag:v=>ofDiag(n,d,Q,v),chk:{t:'of',n,d,Q}}},
+()=>{const [d,Q]=QD([2,3,4,5,6,8],20,48),n=ri(1,d-1);return{k:'num',ans:Q/d*n,ta:`ஒரு வகுப்பில் ${Q} மாணவர்கள் உள்ளனர். அவர்களில் ${fr(n,d)} பங்கு மிதிவண்டியில் பள்ளிக்கு வருகின்றனர். எத்தனை மாணவர்கள் மிதிவண்டியில் வருகின்றனர்?`,en:`There are ${Q} students in a class. ${fr(n,d)} of them come to school by bicycle. How many students come by bicycle?`,w:ofW(n,d,Q),diag:v=>ofDiag(n,d,Q,v),chk:{t:'of',n,d,Q}}},
+()=>{const [d,Q]=QD([3,4,5,6,8],20,48),n=ri(1,d-1),t=Q/d*n;return{k:'num',ans:Q-t,ta:`ஒரு வகுப்பில் ${Q} மாணவர்கள் உள்ளனர். அவர்களில் ${fr(n,d)} பங்கு பேருந்தில் வருகின்றனர். பேருந்தில் வராதவர்கள் எத்தனை பேர்?`,en:`There are ${Q} students in a class. ${fr(n,d)} of them come by bus. How many students do not come by bus?`,
+  w:[`${Q} இல் ${fr(n,d)} = ${t} பேர் பேருந்தில் வருகின்றனர். வராதவர்கள்: ${Q} − ${t} = ${Q-t}.`,`${fr(n,d)} of ${Q} = ${t} come by bus. The rest: ${Q} − ${t} = ${Q-t}.`],
+  diag:v=>v===t?[`இது பேருந்தில் வருபவர்கள். கேள்வி வராதவர்களைக் கேட்கிறது: ${Q} − ${t}.`,`That is the number who do come by bus. The question asks for those who do not: ${Q} − ${t}.`]:ofDiag(n,d,Q,v),chk:{t:'ofleft',n,d,Q}}},
+()=>{const [d,Q]=QD([2,4,5,10],40,500),n=ri(1,d-1),nm=pick(NM);return{k:'num',ans:Q/d*n,ta:`${nm[0]} இடம் ₹${Q} இருந்தது. அதில் ${fr(n,d)} பங்கைப் புத்தகங்களுக்குச் செலவழித்தார். புத்தகங்களுக்கு எவ்வளவு செலவு?`,en:`${nm[1]} had ₹${Q} and spent ${fr(n,d)} of it on books. How much was spent on books?`,w:ofW(n,d,Q),diag:v=>ofDiag(n,d,Q,v),chk:{t:'of',n,d,Q}}},
+()=>{const [d,Q]=QD([2,4,5,10],40,500),n=ri(1,d-1),nm=pick(NM),t=Q/d*n;return{k:'num',ans:Q-t,ta:`${nm[0]} இடம் ₹${Q} இருந்தது. அதில் ${fr(n,d)} பங்கைப் புத்தகங்களுக்குச் செலவழித்தார். மீதம் எவ்வளவு பணம் உள்ளது?`,en:`${nm[1]} had ₹${Q} and spent ${fr(n,d)} of it on books. How much money is left?`,
+  w:[`செலவு: ${Q} இல் ${fr(n,d)} = ₹${t}. மீதம்: ${Q} − ${t} = ₹${Q-t}.`,`Spent: ${fr(n,d)} of ${Q} = ₹${t}. Left: ${Q} − ${t} = ₹${Q-t}.`],
+  diag:v=>v===t?[`இது செலவழித்த பணம். கேள்வி மீதமுள்ள பணத்தைக் கேட்கிறது: ${Q} − ${t}.`,`That is the money spent. The question asks how much is left: ${Q} − ${t}.`]:ofDiag(n,d,Q,v),chk:{t:'ofleft',n,d,Q}}},
+()=>{const d=pick([6,8,10,12]);let a,b;do{a=ri(1,4);b=ri(1,4)}while(a+b>=d);const nm=shuf(NM.slice()),s=a+b;
+  return{k:'fr',A:[s,d],show:fr(s,d)+(gcd(s,d)>1?` = ${nice(s,d)}`:''),ta:`ஒரு பீட்சா ${d} சம துண்டுகளாக வெட்டப்பட்டது. ${nm[0][0]} ${a} ${a===1?'துண்டும்':'துண்டுகளும்'}, ${nm[1][0]} ${b} ${b===1?'துண்டும்':'துண்டுகளும்'} சாப்பிட்டனர். இருவரும் சேர்ந்து பீட்சாவின் எந்தப் பின்னத்தைச் சாப்பிட்டனர்?`,en:`A pizza is cut into ${d} equal slices. ${nm[0][1]} ate ${a} slice${a>1?'s':''} and ${nm[1][1]} ate ${b} slice${b>1?'s':''}. What fraction of the pizza did they eat together?`,
+  w:[`${fr(a,d)} + ${fr(b,d)} = ${fr(s,d)}.`,`${fr(a,d)} + ${fr(b,d)} = ${fr(s,d)}.`],diag:v=>v.n===s&&v.d===2*d?M_ADDD(d):!v.w&&v.n===d-s&&v.d===d?['இது மீதமுள்ள பகுதி. கேள்வி சாப்பிட்டதைக் கேட்கிறது.','That is the part left. The question asks what was eaten.']:null,chk:{t:'add',ns:[a,b],d}}},
+()=>{const d=pick([6,8,10,12]);let a,b;do{a=ri(1,4);b=ri(1,4)}while(a+b>=d);const nm=shuf(NM.slice()),s=d-a-b;
+  return{k:'fr',A:[s,d],show:fr(s,d)+(gcd(s,d)>1?` = ${nice(s,d)}`:''),ta:`ஒரு பீட்சா ${d} சம துண்டுகளாக வெட்டப்பட்டது. ${nm[0][0]} ${a} ${a===1?'துண்டும்':'துண்டுகளும்'}, ${nm[1][0]} ${b} ${b===1?'துண்டும்':'துண்டுகளும்'} சாப்பிட்டனர். பீட்சாவின் எந்தப் பின்னம் மீதம் உள்ளது?`,en:`A pizza is cut into ${d} equal slices. ${nm[0][1]} ate ${a} slice${a>1?'s':''} and ${nm[1][1]} ate ${b} slice${b>1?'s':''}. What fraction of the pizza is left?`,
+  w:[`சாப்பிட்டது ${fr(a+b,d)}. மீதம்: ${fr(d,d)} − ${fr(a+b,d)} = ${fr(s,d)}.`,`Eaten: ${fr(a+b,d)}. Left: ${fr(d,d)} − ${fr(a+b,d)} = ${fr(s,d)}.`],
+  diag:v=>!v.w&&v.n===a+b&&v.d===d?['இது சாப்பிட்ட பகுதி. கேள்வி மீதம் உள்ளதைக் கேட்கிறது.','That is the part eaten. The question asks what is left.']:v.n===s&&v.d!==d?M_KEEPD(d):null,chk:{t:'left',ns:[a,b],d}}},
+()=>{const d=pick([10,8,5]);const a=ri(1,d-1),b=ri(1,d-1),s=a+b,nm=pick(NM);
+  return{k:'fr',A:[s,d],show:fr(s,d)+(s>=d||gcd(s,d)>1?` = ${nice(s,d)}`:''),ta:`${nm[0]} இடம் ${fr(a,d)} மீ நீளமுள்ள சிவப்பு ரிப்பனும் ${fr(b,d)} மீ நீளமுள்ள நீல ரிப்பனும் உள்ளன. மொத்த நீளம் எத்தனை மீட்டர்?`,en:`${nm[1]} has a red ribbon ${fr(a,d)} m long and a blue ribbon ${fr(b,d)} m long. What is the total length in metres?`,
+  w:[`${fr(a,d)} + ${fr(b,d)} = ${fr(s,d)}${s>=d||gcd(s,d)>1?` = ${nice(s,d)}`:''} மீ.`,`${fr(a,d)} + ${fr(b,d)} = ${fr(s,d)}${s>=d||gcd(s,d)>1?` = ${nice(s,d)}`:''} m.`],diag:v=>v.n===s&&v.d===2*d?M_ADDD(d):null,chk:{t:'add',ns:[a,b],d}}},
+()=>{const d=pick([4,5,6,8,10]),a=ri(2,d-1),b=ri(1,a-1),s=a-b;
+  return{k:'fr',A:[s,d],show:fr(s,d)+(gcd(s,d)>1?` = ${nice(s,d)}`:''),ta:`ஒரு தண்ணீர்த் தொட்டி ${fr(a,d)} பங்கு நிறைந்திருந்தது. குடும்பம் தொட்டியின் ${fr(b,d)} பங்கு தண்ணீரைப் பயன்படுத்தியது. இப்போது தொட்டியின் எந்தப் பின்னம் நிறைந்துள்ளது?`,en:`A water tank was ${fr(a,d)} full. The family used ${fr(b,d)} of the tank. What fraction of the tank is full now?`,
+  w:[`${fr(a,d)} − ${fr(b,d)} = ${fr(s,d)}.`,`${fr(a,d)} − ${fr(b,d)} = ${fr(s,d)}.`],diag:v=>v.n!=null&&v.d===0?M_SUBD(d):v.n===a+b&&v.d===d?['தண்ணீர் பயன்படுத்தப்பட்டது, எனவே குறையும்: கழி.','Water was used, so there is less: subtract.']:v.n===s&&v.d!==d?M_KEEPD(d):null,chk:{t:'sub',a,b,d}}},
+()=>{const nm=shuf(NM.slice()),n=ri(1,2);let d1,d2;do{d1=ri(n+1,8);d2=ri(n+1,8)}while(d1===d2);const big=d1<d2?0:1,lo=Math.min(d1,d2),hi=Math.max(d1,d2);
+  const M=[`கீழ் எண் பெரியதாக இருந்தால் கேக் அதிகத் துண்டுகளாக வெட்டப்படுகிறது, எனவே ஒவ்வொரு துண்டும் சிறியது. ${fr(n,lo)} என்பது ${fr(n,hi)} ஐ விடப் பெரியது.`,`A bigger bottom number means the cake is cut into more pieces, so each piece is smaller. ${fr(n,lo)} is bigger than ${fr(n,hi)}.`];
+  return{k:'mc',o:[bi(nm[0][0],nm[0][1]),bi(nm[1][0],nm[1][1]),bi('இருவரும் சமம்','Both ate the same')],ov:['A','B','='],ans:big,om:[0,1,2].map(i=>i===big?null:M),one:0,
+   ta:`இரண்டு ஒரே அளவுக் கேக்குகள். ${nm[0][0]} ஒரு கேக்கின் ${fr(n,d1)} பங்கைச் சாப்பிட்டார். ${nm[1][0]} மற்றொன்றின் ${fr(n,d2)} பங்கைச் சாப்பிட்டார். யார் அதிகம் சாப்பிட்டார்?`,en:`There are two cakes of the same size. ${nm[0][1]} ate ${fr(n,d1)} of one cake. ${nm[1][1]} ate ${fr(n,d2)} of the other. Who ate more?`,
+   w:M,chk:{t:'cmp',a:n,b:d1,c:n,d:d2,sign:false}}},
+()=>{const P=pick([6,8,10,12]),k=ri(1,P-1),nm=pick(NM);
+  return{k:'fr',A:[k,P],show:fr(k,P)+(gcd(k,P)>1?` = ${nice(k,P)}`:''),ta:`ஒரு சாக்லேட் பட்டையில் ${P} சம துண்டுகள் உள்ளன. ${nm[0]} ${k} துண்டு${k>1?'கள்':''} சாப்பிட்டார். பட்டையின் எந்தப் பின்னம் சாப்பிடப்பட்டது?`,en:`A chocolate bar has ${P} equal pieces. ${nm[1]} ate ${k} piece${k>1?'s':''}. What fraction of the bar was eaten?`,
+  w:[`${P} துண்டுகளில் ${k}: ${fr(k,P)}${gcd(k,P)>1?` = ${nice(k,P)}`:''}.`,`${k} of the ${P} pieces: ${fr(k,P)}${gcd(k,P)>1?` = ${nice(k,P)}`:''}.`],diag:v=>!v.w&&v.n===P-k&&v.d===P?['இது மீதமுள்ள பகுதி. கேள்வி சாப்பிட்டதைக் கேட்கிறது.','That is the part left. The question asks what was eaten.']:null,chk:{t:'frv',n:k,d:P}}},
+()=>{const [p,T]=pick([[25,100],[50,100],[20,100],[10,100],[5,20],[10,50],[20,50],[25,50],[10,40],[5,10],[2,10],[50,200],[100,500]]);
+  return{k:'fr',A:[p,T],show:fr(p,T)+` = ${nice(p,T)}`,ta:`₹${T} இல் ₹${p} என்பது எந்தப் பின்னம்?`,en:`What fraction of ₹${T} is ₹${p}?`,
+  w:[`${fr(p,T)} = ${nice(p,T)}. சரிபார்: ${T} ÷ ${red(p,T)[1]} = ${T/red(p,T)[1]}, அதை ${red(p,T)[0]} ஆல் பெருக்கினால் ${p}.`,`${fr(p,T)} = ${nice(p,T)}. Check: ${T} ÷ ${red(p,T)[1]} = ${T/red(p,T)[1]}, and that times ${red(p,T)[0]} is ${p}.`],
+  diag:v=>!v.w&&v.n!=null&&v.n*p===v.d*T?['பின்னத்தைத் தலைகீழாக எழுதியுள்ளாய். சிறிய தொகை மேலே வர வேண்டும், மொத்தத் தொகை கீழே.','You wrote it upside down. The part (the smaller amount) goes on top and the whole amount goes below.']:null,chk:{t:'frv',n:p,d:T}}}
+];
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const cap=(pic,txt)=>`<div class="cap">${pic}<div>${txt}</div></div>`;
+const plates=(gr,per,take)=>`<div class="pl">${Array.from({length:gr},(_,i)=>`<span class="plate${i<take?' tk':''}">${'●'.repeat(per)}<small>${bi(`பங்கு ${i+1}`,`Part ${i+1}`,1)}</small></span>`).join('')}</div>`;
+const STEPS=[
+{t:['சம பாகங்கள்: பின்னம் என்றால் என்ன?','Equal parts: what is a fraction?'],chip:['சம பாகங்கள்','Equal parts'],
+ idea:['ஒரு முழுமையைச் சம பாகங்களாக வெட்டி, சில பாகங்களை எடுத்தால் அது ஒரு பின்னம். கீழ் எண் (பகுதி) மொத்தச் சம பாகங்களைச் சொல்லும். மேல் எண் (தொகுதி) எடுத்த பாகங்களைச் சொல்லும்.','When a whole is cut into equal parts and we take some of the parts, we get a fraction. The bottom number (denominator) tells how many equal parts in all. The top number (numerator) tells how many parts are taken.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஒரு ரொட்டி','Example 1: one roti')}</h3>
+ <div class="figrow">${pie(4,3)}<div><p class="eq">${fr(3,4)}</p><p>${bi('ரொட்டி 4 சம துண்டுகள். 3 துண்டுகள் வண்ணமிடப்பட்டுள்ளன. இதை "நான்கில் மூன்று" என்று படி.','The roti is cut into 4 equal pieces. 3 pieces are shaded. Read it as "three-fourths" or "three out of four".')}</p></div></div>
+ <table class="tbl"><tbody><tr><td class="n">3</td><td><b>${bi('தொகுதி','numerator',1)}</b></td><td>${bi('மேல் எண்: எடுத்த பாகங்கள்','top number: parts taken')}</td></tr>
+ <tr><td class="n">4</td><td><b>${bi('பகுதி','denominator',1)}</b></td><td>${bi('கீழ் எண்: முழுமையின் சம பாகங்கள்','bottom number: equal parts in the whole')}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 2: வேறு வடிவங்கள், அதே எண்ணம்','Example 2: other shapes, the same idea')}</h3>
+ <div class="figrow">${cap(strip(5,2,{w:220}),fr(2,5))}${cap(grid(2,3,new Set([0,2,4,5])),fr(4,6))}${cap(strip(8,new Set([1,4,6]),{w:240}),fr(3,8))}</div>
+ <p>${bi('வண்ணமிட்ட பாகங்கள் அடுத்தடுத்து இருக்க வேண்டியதில்லை. எல்லாப் பாகங்களும் சமமாக இருக்க வேண்டும், அவ்வளவுதான்.','The shaded parts do not have to sit together. All the parts only have to be equal.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: பாகங்கள் சமமாக இருக்க வேண்டும்','Example 3: the parts must be equal')}</h3>
+ <div class="figrow">${cap(strip(4,new Set([0]),{w:220,ws:[2.4,1,.8,.8]}),`<span class="no-x">✗</span> ${bi('இது '+fr(1,4)+' அல்ல','not '+fr(1,4),1)}`)}${cap(strip(4,new Set([0]),{w:220}),`<span class="ok-x">✓</span> ${fr(1,4)}`)}</div>
+ <p>${bi('இடப்புறப் பட்டையிலும் 4 பாகங்கள் உள்ளன, ஆனால் அவை சமம் அல்ல. எனவே வண்ணமிட்ட பாகம் '+fr(1,4)+' அல்ல. வலப்புறம் 4 சம பாகங்கள், எனவே ஒரு பாகம் '+fr(1,4)+'.','The left strip also has 4 parts, but they are not equal, so the shaded part is not '+fr(1,4)+'. On the right there are 4 equal parts, so one part is '+fr(1,4)+'.')}</p>
+ <div class="trick"><b>${bi('அலகுப் பின்னங்கள்','Unit fractions',1)}</b><p class="eq">${fr(1,2)} ${fr(1,3)} ${fr(1,4)} ${fr(1,5)} ${fr(1,10)}</p><p>${bi('மேல் எண் 1 என்றால் அது ஒரே ஒரு சம பாகம்: அலகுப் பின்னம்.','When the top number is 1, it is just one equal part: a unit fraction.')}</p></div>
+ <h3>${bi('உன் சொந்தப் பின்னத்தைச் செய்து பார்','Make your own fraction')}</h3>
+ <div class="tryfr"><span class="stk"><input class="num" id="oa" inputmode="numeric" maxlength="2" value="5" aria-label="Top number"><i></i><input class="num" id="ob" inputmode="numeric" maxlength="2" value="6" aria-label="Bottom number"></span></div>
+ ${exw('e1',true)}`},
+{t:['பொருட்களின் தொகுப்பிலும் எண்ணிலும் பின்னம்','A fraction of a group and of a number'],chip:['எண்ணில் பின்னம்','Fraction of a number'],
+ idea:['பின்னம் பொருட்களின் தொகுப்புக்கும் பொருந்தும். ஒரு எண்ணின் பின்னம் கண்டுபிடிக்க: கீழ் எண்ணால் வகு (ஒரு பங்கு), பிறகு மேல் எண்ணால் பெருக்கு.','A fraction can be a part of a group of things too. To find a fraction of a number: divide by the bottom number (one part), then multiply by the top number.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: பந்துகளின் தொகுப்பு','Example 1: a group of balls')}</h3>
+ <div class="figrow">${balls(12,3)}<div><p class="eq">${fr(3,12)}</p><p>${bi('12 பந்துகளில் 3 வண்ணப் பந்துகள்.','3 of the 12 balls are coloured.')}</p></div></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: 20 இல் '+fr(1,4),'Example 2: '+fr(1,4)+' of 20')}</h3>
+ <p>${bi('20 லட்டுகளை 4 சம பங்குகளாகப் பிரி. ஒரு பங்கு எடு.','Share 20 laddus into 4 equal parts. Take one part.')}</p>${plates(4,5,1)}
+ <p class="eq">20 ÷ 4 = 5</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 20 இல் '+fr(3,4),'Example 3: '+fr(3,4)+' of 20')}</h3>${plates(4,5,3)}
+ <p class="eq">20 ÷ 4 = 5, 5 × 3 = 15</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 20 இல் '+fr(1,4)+' என்பது 20 × 4 = 80 அல்ல. ஒரு பங்கு முழுமையை விடச் சிறியதாகவே இருக்கும்.','<span class="mk">Careful:</span> '+fr(1,4)+' of 20 is not 20 × 4 = 80. A part is always smaller than the whole.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 4: பணம்','Example 4: money')}</h3>
+ <p>${bi('₹50 இல் '+fr(2,5)+':','For '+fr(2,5)+' of ₹50:')}</p><p class="eq">50 ÷ 5 = 10, 10 × 2 = 20</p><p>${bi('விடை ₹20.','The answer is ₹20.')}</p>
+ <p class="note">${bi('இதற்கு வகுத்தல் தேவை. மெதுவாக வந்தால்','This needs division. If it is slow, practise in the')} ${link(DIV,'வகுத்தல் பாடத்தில் பயிற்சி செய்.','division lesson.')}</p>`},
+{t:['எண்கோட்டில் பின்னங்கள்','Fractions on the number line'],chip:['எண்கோடு','Number line'],
+ idea:['0 முதல் 1 வரை உள்ள இடத்தைச் சம இடைவெளிகளாக வெட்டு. இடைவெளிகளின் எண்ணிக்கை கீழ் எண். 0 இலிருந்து எத்தனை இடைவெளிகள் தாவுகிறோம் என்பது மேல் எண்.','Cut the space from 0 to 1 into equal gaps. The number of gaps is the bottom number. How many gaps we jump from 0 is the top number.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3>${nline(4,1,3,{lab:1,hops:1})}
+ <p>${bi('0 முதல் 1 வரை 4 சம இடைவெளிகள். புள்ளி 0 இலிருந்து 3 தாவல்கள்: '+fr(3,4)+'.','0 to 1 is cut into 4 equal gaps. The dot is 3 jumps from 0: '+fr(3,4)+'.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> இங்கே 5 குறிகள் உள்ளன, ஆனால் 4 இடைவெளிகள் மட்டுமே. குறிகளை அல்ல, இடைவெளிகளை எண்ணு.','<span class="mk">Careful:</span> there are 5 marks here but only 4 gaps. Count the gaps, not the marks.')}</p>
+ <p class="eq">1 = ${fr(4,4)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 1 ஐத் தாண்டி','Example 2: past 1')}</h3>${nline(3,2,5,{hops:1})}
+ <p>${bi('ஒவ்வொரு முழுமையும் 3 சம இடைவெளிகள். புள்ளி 0 இலிருந்து 5 தாவல்கள்: '+fr(5,3)+'. இது 1 முழுமையும் இன்னும் '+fr(2,3)+' பங்கும்.','Each whole is cut into 3 equal gaps. The dot is 5 jumps from 0: '+fr(5,3)+'. That is 1 whole and '+fr(2,3)+' more.')}</p>
+ <p class="eq">${fr(5,3)} = ${mx(1,2,3)}</p>`},
+{t:['சமான பின்னங்களும் எளிய வடிவமும்','Equivalent fractions and simplest form'],chip:['சமான பின்னம்','Equivalent'],
+ idea:['மேல் எண்ணையும் கீழ் எண்ணையும் ஒரே எண்ணால் பெருக்கினாலோ வகுத்தாலோ பின்னத்தின் மதிப்பு மாறாது. இவை சமான பின்னங்கள். இனி வகுக்க முடியாத போது அது எளிய வடிவம்.','If we multiply or divide the top and the bottom by the same number, the value does not change. These are equivalent fractions. When we cannot divide any more, it is in simplest form.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ஒரே அளவு','Example 1: the same amount')}</h3>
+ <div class="figrow"><div>${strip(2,1,{w:260,h:30})}${strip(4,2,{w:260,h:30})}${strip(8,4,{w:260,h:30})}</div><div class="eq">${fr(1,2)} = ${fr(2,4)} = ${fr(4,8)}</div></div>
+ <p>${bi('மூன்று பட்டைகளிலும் வண்ணமிட்ட நீளம் ஒன்றே.','The shaded length is the same in all three strips.')}</p>
+ <p class="eq">${fr(1,2)} = ${fr('1 × 2','2 × 2')} = ${fr(2,4)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: சமான பின்னங்களின் வரிசை','Example 2: a row of equivalent fractions')}</h3>
+ <p class="eq">${fr(2,3)} = ${fr(4,6)} = ${fr(6,9)} = ${fr(8,12)}</p><p>${bi('மேலும் கீழும் × 2, × 3, × 4.','Top and bottom × 2, × 3, × 4.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: எளிய வடிவம்','Example 3: simplest form')}</h3>
+ <p class="eq">${fr(12,18)} = ${fr('12 ÷ 2','18 ÷ 2')} = ${fr(6,9)} = ${fr('6 ÷ 3','9 ÷ 3')} = ${fr(2,3)}</p>
+ <p>${bi('2, 3 இரண்டையும் 1 ஐத் தவிர வேறு எந்த எண்ணும் வகுக்காது. எனவே '+fr(2,3)+' எளிய வடிவம். 6 ஆல் ஒரே தடவையில் வகுத்தாலும் அதே விடை.','Only 1 divides both 2 and 3, so '+fr(2,3)+' is the simplest form. Dividing by 6 in one go gives the same answer.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> ஒரே எண்ணைக் கூட்டினால் சமான பின்னம் வராது: '+fr(1,2)+' இன் மேல் எண்ணிலும் கீழ் எண்ணிலும் 1 கூட்டினால் '+fr(2,3)+' வரும், அது '+fr(1,2)+' ஐ விடப் பெரியது.','<span class="mk">Careful:</span> adding the same number does not give an equivalent fraction: adding 1 to the top and bottom of '+fr(1,2)+' gives '+fr(2,3)+', which is bigger than '+fr(1,2)+'.')}</p>
+ <div class="figrow">${cap(strip(2,1,{w:220,h:30}),fr(1,2))}${cap(strip(3,2,{w:220,h:30}),fr(2,3))}</div>`},
+{t:['பின்னங்களை ஒப்பிடுதல்','Comparing fractions'],chip:['ஒப்பிடுதல்','Comparing'],
+ idea:['கீழ் எண்கள் சமம் என்றால் மேல் எண்களை ஒப்பிடு. மேல் எண்கள் சமம் என்றால் சிறிய கீழ் எண் உள்ளதே பெரியது. இரண்டும் வேறு என்றால் முதலில் கீழ் எண்களைச் சமமாக்கு.','Same bottom numbers: compare the top numbers. Same top numbers: the one with the smaller bottom number is bigger. Both different: first make the bottom numbers the same.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கீழ் எண்கள் சமம்','Example 1: the same bottom number')}</h3>
+ <div class="figrow">${cap(strip(8,3,{w:220,h:30}),fr(3,8))}${cap(strip(8,5,{w:220,h:30}),fr(5,8))}</div>
+ <p>${bi('ஒரே அளவுத் துண்டுகள். 5 துண்டுகள் 3 துண்டுகளை விட அதிகம்: '+fr(5,8)+' பெரியது.','Pieces of the same size. 5 pieces are more than 3 pieces: '+fr(5,8)+' is bigger.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: மேல் எண்கள் சமம்','Example 2: the same top number')}</h3>
+ <div class="figrow">${cap(pie(3,1,{r:40}),fr(1,3))}${cap(pie(5,1,{r:40}),fr(1,5))}</div>
+ <p>${bi('ஒரு ரொட்டியை 3 பேர் பகிர்ந்தால் கிடைக்கும் துண்டு, 5 பேர் பகிர்ந்தால் கிடைக்கும் துண்டை விடப் பெரியது. '+fr(1,3)+' பெரியது.','A roti shared by 3 people gives a bigger piece than a roti shared by 5. '+fr(1,3)+' is bigger.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> கீழ் எண் பெரியது என்றால் பின்னம் பெரியது அல்ல. கீழ் எண் பெரியதாக ஆக, துண்டுகள் சிறியதாகின்றன.','<span class="mk">Careful:</span> a bigger bottom number does not mean a bigger fraction. The bigger the bottom number, the smaller the pieces.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: இரண்டும் வேறு','Example 3: both different')}</h3>
+ <p class="eq">${fr(2,3)} ? ${fr(3,4)}</p>
+ <p class="eq">${fr(2,3)} = ${fr(8,12)}, ${fr(3,4)} = ${fr(9,12)}</p>
+ <p>${bi('இப்போது இரண்டின் கீழ் எண்ணும் 12. 9 > 8, எனவே '+fr(3,4)+' பெரியது.','Now both have the bottom number 12. 9 > 8, so '+fr(3,4)+' is bigger.')}</p>
+ <p class="eq">${fr(2,3)} &lt; ${fr(3,4)}</p>`},
+{t:['தகு, தகா, கலப்பு பின்னங்கள்','Proper, improper and mixed fractions'],chip:['தகு, தகா, கலப்பு','Proper, improper, mixed'],
+ idea:['மேல் எண் கீழ் எண்ணை விடச் சிறியது: தகு பின்னம் (1 ஐ விடக் குறைவு). மேல் எண் சமம் அல்லது பெரியது: தகா பின்னம். முழு எண்ணும் தகு பின்னமும் சேர்ந்தது: கலப்பு பின்னம்.','Top smaller than bottom: a proper fraction (less than 1). Top equal to or bigger than bottom: an improper fraction. A whole number with a proper fraction: a mixed fraction.'],
+ ex:()=>`<table class="tbl"><tbody><tr><td><b>${bi('தகு பின்னம்','Proper fraction',1)}</b></td><td>${fr(3,5)} ${fr(1,4)} ${fr(7,9)}</td></tr>
+ <tr><td><b>${bi('தகா பின்னம்','Improper fraction',1)}</b></td><td>${fr(7,4)} ${fr(5,5)} ${fr(9,2)}</td></tr>
+ <tr><td><b>${bi('கலப்பு பின்னம்','Mixed fraction',1)}</b></td><td>${mx(1,3,4)} ${mx(2,1,3)} ${mx(4,1,2)}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 1: தகா பின்னம் → கலப்பு பின்னம்','Example 1: improper → mixed')}</h3>
+ <div class="figrow">${pie(4,7,{wh:2,r:40})}<div class="eq">${fr(7,4)} = ${mx(1,3,4)}</div></div>
+ <p>${bi('7 கால் பங்குகள் = 1 முழு ரொட்டியும் இன்னும் 3 கால் பங்குகளும்.','7 quarters = 1 whole roti and 3 more quarters.')}</p>
+ <p class="eq">7 ÷ 4 = 1, ${bi('மீதி 3','remainder 3',1)}</p>
+ <p>${bi('ஈவு முழு எண்ணாகும். மீதி மேல் எண்ணாகும். கீழ் எண் அதேதான்.','The quotient becomes the whole number. The remainder becomes the top number. The bottom number stays the same.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: கலப்பு பின்னம் → தகா பின்னம்','Example 2: mixed → improper')}</h3>
+ <p class="eq">${mx(2,1,3)} = ${fr('2 × 3 + 1',3)} = ${fr(7,3)}</p>
+ <p>${bi('2 முழுமைகள் = 6 மூன்றில் ஒரு பங்குகள். இன்னும் 1 சேர்த்தால் 7.','2 wholes = 6 thirds. 1 more makes 7 thirds.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> '+fr('2 + 1',3)+' = '+fr(3,3)+' என்பது தவறு. முதலில் முழு எண்ணைக் கீழ் எண்ணால் பெருக்கு.','<span class="mk">Careful:</span> '+fr('2 + 1',3)+' = '+fr(3,3)+' is wrong. First multiply the whole number by the bottom number.')}</p>`},
+{t:['ஒத்த பின்னங்களைக் கூட்டுதலும் கழித்தலும்','Adding and subtracting like fractions'],chip:['கூட்டல், கழித்தல்','Add, subtract'],
+ idea:['ஒரே கீழ் எண் உள்ள பின்னங்கள் ஒத்த பின்னங்கள். அவற்றைக் கூட்ட அல்லது கழிக்க, மேல் எண்களை மட்டும் கூட்டு அல்லது கழி. கீழ் எண் மாறாது, ஏனெனில் துண்டுகளின் அளவு மாறாது.','Fractions with the same bottom number are like fractions. To add or subtract them, add or subtract only the top numbers. The bottom number stays, because the size of the pieces does not change.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கூட்டல்','Example 1: adding')}</h3>
+ <div class="figrow">${strip(7,new Set([0,1]),{w:260,h:30})}</div><div class="figrow">${strip(7,new Set([2,3,4]),{w:260,h:30})}</div><div class="figrow">${strip(7,5,{w:260,h:30})}</div>
+ <p class="eq">${fr(2,7)} + ${fr(3,7)} = ${fr('2 + 3',7)} = ${fr(5,7)}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> '+fr(5,14)+' என்பது தவறு. 2 துண்டுகளும் 3 துண்டுகளும் சேர்ந்தால் 5 துண்டுகள், ஒவ்வொன்றும் அதே '+fr(1,7)+' அளவு. கீழ் எண்களைக் கூட்டக் கூடாது.','<span class="mk">Careful:</span> '+fr(5,14)+' is wrong. 2 pieces and 3 pieces make 5 pieces, each still '+fr(1,7)+' in size. Do not add the bottom numbers.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: கழித்தல்','Example 2: subtracting')}</h3>
+ <p class="eq">${fr(5,8)} − ${fr(2,8)} = ${fr('5 − 2',8)} = ${fr(3,8)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 1 இலிருந்து கழித்தல்','Example 3: taking away from 1')}</h3>
+ <p class="eq">1 − ${fr(3,8)} = ${fr(8,8)} − ${fr(3,8)} = ${fr(5,8)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 4: விடையைச் சுருக்கு','Example 4: tidy the answer')}</h3>
+ <p class="eq">${fr(1,6)} + ${fr(3,6)} = ${fr(4,6)} = ${fr(2,3)}</p>
+ <p class="eq">${fr(4,5)} + ${fr(3,5)} = ${fr(7,5)} = ${mx(1,2,5)}</p>
+ <p>${bi('இந்தப் பாடத்தில் சமான வடிவில் எழுதினாலும் விடை சரி. எளிய வடிவம் இன்னும் நல்லது.','In this lesson an equivalent answer is also marked right. The simplest form is even better.')}</p>`},
+{t:['சொற்கணக்குகள்','Word problems'],chip:['சொற்கணக்கு','Word problems'],
+ idea:['கேள்வியைக் கவனமாகப் படி. ஒரு எண்ணின் பின்னம் கேட்டால் வகுத்துப் பெருக்கு. சேர்த்து எவ்வளவு என்றால் கூட்டு. மீதம் எவ்வளவு என்றால் முழுமையிலிருந்து கழி.','Read the question carefully. A fraction of a number: divide, then multiply. How much together: add. How much is left: take away from the whole.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ரொட்டிகள்','Example 1: rotis')}</h3>
+ <div class="wp">${bi('அம்மா 12 ரொட்டிகள் செய்தார். அவற்றில் '+fr(3,4)+' பங்கு இரவு உணவில் சாப்பிடப்பட்டது. எத்தனை ரொட்டிகள்?','Amma made 12 rotis. '+fr(3,4)+' of them were eaten at dinner. How many rotis?')}</div>
+ <p class="eq">12 ÷ 4 = 3, 3 × 3 = 9</p><p>${bi('விடை: 9 ரொட்டிகள்.','Answer: 9 rotis.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: பீட்சா','Example 2: pizza')}</h3>
+ <div class="wp">${bi('ஒரு பீட்சா 8 சம துண்டுகள். மீனா 3 துண்டுகளும், அருண் 2 துண்டுகளும் சாப்பிட்டனர்.','A pizza has 8 equal slices. Meena ate 3 slices and Arun ate 2.')}</div>
+ <table class="tbl"><tbody><tr><td>${bi('இருவரும் சேர்ந்து சாப்பிட்டது','Eaten by the two together')}</td><td class="n">${fr(3,8)} + ${fr(2,8)} = ${fr(5,8)}</td></tr>
+ <tr><td>${bi('மீதம்','Left over')}</td><td class="n">${fr(8,8)} − ${fr(5,8)} = ${fr(3,8)}</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 3: பணம்','Example 3: money')}</h3>
+ <div class="wp">${bi('செல்வியிடம் ₹60 இருந்தது. அதில் '+fr(1,3)+' பங்கைப் பேனாவுக்குச் செலவழித்தார். மீதம் எவ்வளவு?','Selvi had ₹60 and spent '+fr(1,3)+' of it on a pen. How much is left?')}</div>
+ <p class="eq">60 ÷ 3 = 20, 60 − 20 = 40</p><p>${bi('செலவு ₹20, மீதம் ₹40.','Spent ₹20, left ₹40.')}</p>`}
+];
+
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-fr-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-fr-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. ஒரு எண்ணின் பின்னம் கண்டுபிடிக்க வகுத்தல் தேவை:','One step at a time. Get 5 practice questions right to finish a step. No login needed. Finding a fraction of a number needs division:')+' '+link(DIV,'வகுத்தல் பாடம்','division lesson')+' · '+link(TBL,'வாய்ப்பாடு பாடம்','tables lesson');
+
+/* ---------- checking an answer ---------- */
+function frGen(q,v){const [A,D]=q.A;
+  if(v.n!=null&&v.d===0)return{m:['கீழ் எண் (பகுதி) ஒருபோதும் 0 ஆக இருக்க முடியாது.','The bottom number can never be 0.']};
+  const [x,y]=val(v);
+  if(x*D===A*y){
+    if(q.mode==='simp'){const k=gcd(v.n,v.d);return{m:[`இது சமமான பின்னம், ஆனால் எளிய வடிவம் அல்ல. ${v.n}, ${v.d} இரண்டையும் இன்னும் ${k} ஆல் வகுக்கலாம்.`,`This is equal, but not in simplest form. ${v.n} and ${v.d} can both still be divided by ${k}.`]}}
+    if(q.mode==='mixed')return{m:!v.w?['மதிப்பு சரி. ஆனால் கலப்பு பின்னமாக எழுது: இடப்புறப் பெட்டியில் முழு எண், வலப்புறம் தகு பின்னம்.','The value is right, but write it as a mixed fraction: the whole number in the left box and a proper fraction on the right.']:['பின்னப் பகுதி 1 ஐ விடக் குறைவாக இருக்க வேண்டும்: மேல் எண் கீழ் எண்ணை விடச் சிறியது.','The fraction part must be less than 1: the top number smaller than the bottom number.']}}
+  if(!v.w&&v.n!=null&&A!==D&&v.n*A===v.d*D)return{m:M_FLIP};
+  return null}
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  if(q.k==='fr')return frGen(q,v);
+  return null}
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.sg?' sg':q.one?' one':q.pic?' pic':''}">${q.o.map((o,j)=>`<button class="op${q.fo?' fo':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  if(q.k==='fr')h+=`<form><div class="ansrow"><span class="fin">${q.wh?`<input class="wh" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Whole number">`:''}<span class="stk"><input class="nu" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Top number"><i></i><input class="de" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Bottom number"></span></span><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div>${q.wh?`<p class="note">${bi('முழு எண் இல்லையென்றால் இடப்புறப் பெட்டியைக் காலியாக விடு.','Leave the left box empty if there is no whole number.')}</p>`:''}</form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  const clean=s=>s.replace(/[\s,]/g,'');
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=clean(inp.value);
+      if(!/^\d{1,9}$/.test(v)){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}onAns(Number(v),inp)}}
+  if(q.k==='fr'){const f=box.querySelector('form'),I=[...f.querySelectorAll('input')],wi=f.querySelector('.wh'),ni=f.querySelector('.nu'),di=f.querySelector('.de');
+    I.forEach(b=>b.addEventListener('input',()=>b.classList.remove('no')));
+    f.onsubmit=e=>{e.preventDefault();const w=wi?clean(wi.value):'',n=clean(ni.value),d=clean(di.value);
+      if([w,n,d].some(x=>x&&!/^\d{1,6}$/.test(x))){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}
+      if(!w&&!n&&!d){say(['உன் விடையை எழுது.','Write your answer.']);ni.focus();return}
+      if(!n!==!d){say(['மேல் எண், கீழ் எண் இரண்டையும் எழுது.','Fill in both the top number and the bottom number.']);(n?di:ni).focus();return}
+      onAns({w:w?Number(w):0,n:n?Number(n):null,d:d?Number(d):null},null,()=>I.forEach(b=>b.classList.add('no')))}}
+  return fb}
+const right=(q,v)=>q.k==='fr'?frOK(q,v):v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${q.k==='fr'?q.show:inr(q.ans)}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el,mark)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');if(mark)mark();const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,6,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! பின்னங்கள் உனக்கு நன்றாகத் தெரிகின்றன.','Excellent! You know fractions well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el,mark)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no');if(mark)mark()}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board and worked example ---------- */
+const SAMPLE=[[3,4],[5,8],[6,8],[7,4],[2,3],[4,10],[9,6],[3,5]];
+let bw=null,bi0=0;
+function board(n,d){bw=worker(g('bwork'),g('bsay'),n,d);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{let n,d;if(Math.random()<.5){bi0=(bi0+1)%SAMPLE.length;[n,d]=SAMPLE[bi0]}else{d=ri(2,10);n=ri(1,Math.random()<.75?d-1:2*d-1)}board(n,d)};
+let ow=null;
+function own(){const n=g('oa').value.replace(/\s/g,''),d=g('ob').value.replace(/\s/g,'');
+  if(/^\d{1,2}$/.test(n)&&/^\d{1,2}$/.test(d)&&+d>=2&&+d<=12&&+n>=1&&+n<=2*+d){ow=worker(g('e1'),g('e1s'),+n,+d);g('e1n').disabled=false}
+  else{g('e1').innerHTML='';g('e1s').innerHTML=bi('கீழ் பெட்டியில் 2 முதல் 12 வரை ஓர் எண்ணை எழுது. மேல் பெட்டியில் 1 முதல் கீழ் எண்ணின் இரு மடங்கு வரை ஓர் எண்ணை எழுது.','Type a number from 2 to 12 in the bottom box. In the top box, type a number from 1 up to twice the bottom number.');ow=null;g('e1n').disabled=true}}
+g('oa').addEventListener('input',own);g('ob').addEventListener('input',own);
+g('e1n').onclick=()=>{if(ow&&ow.next())g('e1n').disabled=true};g('e1r').onclick=()=>{if(ow){ow.reset();g('e1n').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(...SAMPLE[0]);own();go(fromHash(),false);
+window.__fr={GEN,WP,frOK,diag,right,worker,STEPS,P,gcd,red,val};
+}
+</script>
+</body>
+</html>

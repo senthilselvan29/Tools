@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lines and angles lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on lines and angles for upper primary students in classes 6 to 8 who are behind. Eight short steps: points and line segments; lines and rays with correct notation; intersecting and parallel lines and collinear points; what an angle is, its arms and vertex and how to name it; measuring angles with an on-screen protractor that students drag; types of angles (zero, acute, right, obtuse, straight, reflex, complete); angles around us on clocks, turns, letters and set squares; complementary, supplementary and missing angles. Each step has practice with hints and feedback on common slips, and a 10-question final check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where the teacher draws two chalk rays from a point and lays the big wooden protractor on them, above ruled notebook pages
+   PICTURE chalk rays with arrowheads, points as dots with capital letters, a protractor with an inner and an outer scale in two colours, angle arcs in marigold
+   COLOUR blackboard green, chalk white, marigold accent, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, angle maker, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.fig .tip{fill:var(--mar)}
+.fig .gd{stroke:var(--mar);stroke-width:1.4;stroke-dasharray:3 3}
+.fig .hh{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.fig .mh{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.fig .sh2{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fig text.hl{fill:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+/* number system */
+.fig .tk{stroke:currentColor;stroke-width:2}
+.fig .neg{fill:var(--mar)}
+.board .fig .neg{fill:#ffb3a8}
+.fig .pos{fill:var(--ok)}
+.board .fig .pos{fill:#9ff0c4}
+.fig .mk2{fill:var(--acc);stroke:currentColor;stroke-width:2}
+.fig .ghost{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:4 3}
+.fig .mir{stroke:var(--acc);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fig .dist{stroke:var(--acc);stroke-width:4;stroke-linecap:round}
+.fig .set{fill:none;stroke:currentColor;stroke-width:2.2}
+.fig .set.on{fill:color-mix(in srgb,var(--acc) 20%,transparent);stroke:var(--acc);stroke-width:3}
+.fig text.big{font-size:22px}
+.fig text.hl{fill:var(--acc)}
+.fig text.ng{fill:var(--mar)}
+.board .fig text.ng{fill:#ffb3a8}
+.board .fig text.hl{fill:#ffd27a}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .nlw{flex:1 1 420px;max-width:640px}
+.bw .vw{flex:0 1 220px}
+.bw .facts{display:grid;gap:6px;font-size:15px;line-height:1.35;min-width:200px}
+.bw .facts b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .facts b{color:var(--mar)}
+.bw .facts>*{animation:drop .35s ease-out both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.bw svg.fig{width:100%}
+.nlw svg{width:100%}
+.dnum{font:800 clamp(26px,6vw,38px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.u{font:800 22px "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.ansrow input.num{width:8rem;text-align:center}
+.ansrow .pm{font:800 22px "Baloo Thambi 2",system-ui,sans-serif;min-width:52px;min-height:48px;border-radius:10px}
+input.num.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+input.num:disabled{opacity:1;color:var(--ink)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sets span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600}
+.sets span b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:18px}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.try{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.try input.num{width:5.5rem;text-align:center}
+.try select{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.bw .facts>*{animation:none}}
+/* shared from primes */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--chalk2);font-size:15px}
+.bar input.num{width:5.5rem;text-align:center;min-height:44px}
+.opts.pk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.pk .op{text-align:center;font:800 22px "Baloo Thambi 2",system-ui,sans-serif}
+.op[aria-pressed=true]{background:var(--sel);border-color:var(--acc);border-width:3px}
+.op.ok[aria-pressed=true],.op.ok{border-color:var(--ok)}
+/* geometry */
+.g{display:block;height:auto;color:var(--ink);max-width:100%;overflow:visible}
+.board .g{color:var(--chalk)}
+.g .ln{stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.g .ln2{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linecap:round}
+.g .thin{stroke:currentColor;stroke-width:1.2;fill:none}
+.g .dash{stroke:var(--mar);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.g .ah{fill:currentColor;stroke:none}
+.g .ah2{fill:var(--acc);stroke:none}
+.g .pt{fill:var(--mar);stroke:var(--paper);stroke-width:1.5}
+.board .g .pt{fill:#ffb3a8;stroke:none}
+.g .arc{fill:color-mix(in srgb,var(--acc) 26%,transparent);stroke:var(--acc);stroke-width:2.2}
+.g .arcl{fill:none;stroke:var(--acc);stroke-width:2.4}
+.g .sq{fill:color-mix(in srgb,var(--acc) 26%,transparent);stroke:var(--acc);stroke-width:2}
+.g text{fill:currentColor;font:800 17px "Baloo Thambi 2",system-ui,sans-serif}
+.g text.s{font-size:12px;font-weight:600}
+.g text.d{fill:var(--acc);font-size:16px}
+.board .g text.d{fill:#ffd27a}
+.g text.m{fill:var(--mar)}
+.board .g text.m{fill:#ffb3a8}
+/* protractor */
+.g .pro{fill:color-mix(in srgb,#7fb2ff 16%,transparent);stroke:currentColor;stroke-width:1.6}
+.g .pro.on{stroke:var(--ok);stroke-width:2.6}
+.g .tk{stroke:currentColor;stroke-width:1}
+.g .tk.b{stroke-width:1.6}
+:root{--pin:light-dark(#2056b8,#8ab8ff);--pout:light-dark(#c2352b,#ff8a80)}
+.g text.in{fill:var(--pin);font-size:11px;font-weight:700}
+.g text.out{fill:var(--pout);font-size:11px;font-weight:700}
+.board .g text.in{fill:#a9cdff}.board .g text.out{fill:#ffb3a8}
+.sc-in{color:var(--pin);font-weight:700}.sc-out{color:var(--pout);font-weight:700}
+.g text.hl{fill:var(--ok);font-size:14px}
+.board .g text.hl{fill:#9ff0c4}
+.g .rd{stroke:var(--ok);stroke-width:2.6}
+.board .g .rd{stroke:#9ff0c4}
+.g .ruler{fill:color-mix(in srgb,var(--acc) 22%,var(--paper));stroke:currentColor;stroke-width:1.4}
+.g .clk{fill:var(--paper);stroke:currentColor;stroke-width:2.4}
+.g .hh{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.g .mh{stroke:var(--mar);stroke-width:3.5;stroke-linecap:round}
+.drag{cursor:grab;touch-action:none}
+.drag:active{cursor:grabbing}
+.g .grip{fill:var(--acc);stroke:currentColor;stroke-width:2}
+.board .g .grip{fill:#ffd27a;stroke:#1d3a31}
+.gw{max-width:560px}
+.gw svg{touch-action:none}
+.optfig{display:block;margin:0 auto}
+.op .g{margin:0 auto}
+.opts.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.fg .op{text-align:center;padding:6px}
+@media(max-width:600px){.opts.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* notation: a small mark above the letters */
+.nt{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:bottom;line-height:1;font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800}
+.nt svg{display:block;width:100%;height:.5em;margin-bottom:1px;overflow:visible}
+.nt svg *{stroke:currentColor;stroke-width:1.6;fill:none;vector-effect:non-scaling-stroke}
+.nt span{padding:0 .08em}
+.ang{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800;white-space:nowrap}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.types figure{margin:0;border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:var(--paper)}
+.types figcaption{font-weight:700;font-size:15px;line-height:1.3}
+.types figcaption .en{font-weight:400}
+.types figcaption b{display:block;font-family:"Baloo Thambi 2",system-ui,sans-serif;color:var(--mar)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctl input[type=range]{flex:1 1 180px;accent-color:var(--acc);min-height:36px}
+.ctl .btn{min-width:52px}
+.msg{font-weight:600;min-height:2.6em;margin:6px 0}
+.msg.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">கோடுகளும் கோணங்களும்</span><small>Lines and angles · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னொரு கோணம்|Another angle"></button>
+    <label><span data-t="உன் கோணம் (0–360)|Your angle (0–360)" data-i="1"></span><input class="num" id="bown" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Your angle from 0 to 360 degrees"></label></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',MSL='measurement.html',FRL='fractions.html',NSL='number-system.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- small tools ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const LET=['A','B','C','D','E','F','G','H','K','L','M','N','O','P','Q','R','S','T','X','Y','Z'];
+const lets=n=>shuf(LET.slice()).slice(0,n);
+const rad=d=>d*Math.PI/180;
+const f1=v=>Math.round(v*10)/10;
+/* a point at distance r from (x,y) in direction a (degrees, turning anticlockwise from the right, like a protractor) */
+const at=(x,y,r,a)=>[f1(x+r*Math.cos(rad(a))),f1(y-r*Math.sin(rad(a)))];
+const P2=p=>`${p[0]},${p[1]}`;
+const seg=(p,q,c)=>`<line class="${c||'ln'}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
+const head=(p,a,c)=>`<polygon class="${c||'ah'}" points="${P2(p)} ${P2(at(p[0],p[1],14,a+155))} ${P2(at(p[0],p[1],14,a+205))}"/>`;
+const dot=p=>`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4.6"/>`;
+const lab=(p,t,c)=>`<text${c?` class="${c}"`:''} x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+/* wrap shapes in an svg sized to fit the listed points */
+function svgFit(body,pts,o={}){const pad=o.pad??16;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const[p,q]of pts){x0=Math.min(x0,p);y0=Math.min(y0,q);x1=Math.max(x1,p);y1=Math.max(y1,q)}
+  x0-=pad;y0-=pad;x1+=pad;y1+=pad;const W=f1(x1-x0),H=f1(y1-y0);
+  return`<svg class="g${o.cls?' '+o.cls:''}" viewBox="${f1(x0)} ${f1(y0)} ${W} ${H}" style="width:100%;max-width:${Math.round(W*(o.z||1))}px" role="img" aria-label="${esc(o.aria||'figure')}">${body}</svg>`}
+
+/* ---------- notation: AB with a bar, an arrow or a double arrow above it ---------- */
+const NK={seg:['கோட்டுத்துண்டு','line segment'],ray:['கதிர்','ray'],line:['கோடு','line']};
+function nota(kind,s){const ln='<line x1="1" y1="5" x2="39" y2="5"/>';
+  const m=kind==='seg'?ln:kind==='ray'?ln+'<polyline points="33,1.5 39,5 33,8.5"/>':ln+'<polyline points="33,1.5 39,5 33,8.5"/><polyline points="7,1.5 1,5 7,8.5"/>';
+  return`<span class="nt" role="img" aria-label="${NK[kind][1]} ${s}"><svg viewBox="0 0 40 10" preserveAspectRatio="none" aria-hidden="true">${m}</svg><span aria-hidden="true">${s}</span></span>`}
+const angN=s=>`<span class="ang">∠${s}</span>`;
+
+/* ---------- a segment, ray or line through two named points. A ray starts at the first point ---------- */
+function lfig(kind,p,q,o={}){const dir=o.dir??ri(-18,18)+(Math.random()<.5?0:180),h=o.half||68;
+  const A=at(0,0,h,dir+180),Bq=at(0,0,h,dir),E1=at(0,0,h+46,dir+180),E2=at(0,0,h+46,dir);let s='';
+  if(kind==='seg')s+=seg(A,Bq);
+  if(kind==='ray')s+=seg(A,E2)+head(E2,dir);
+  if(kind==='line')s+=seg(E1,E2)+head(E1,dir+180)+head(E2,dir);
+  s+=dot(A)+dot(Bq)+lab(at(A[0],A[1],19,dir+90),p)+lab(at(Bq[0],Bq[1],19,dir+90),q);
+  const pts=[A,Bq,at(A[0],A[1],28,dir+90),at(Bq[0],Bq[1],28,dir+90),at(0,0,h+50,dir+180),at(0,0,h+50,dir),[0,-40],[0,40]];
+  return svgFit(s,pts,{aria:o.aria||`${NK[kind][1]} ${p}${q}`,z:o.z||1,pad:6})}
+
+/* ---------- an angle: vertex at 0,0, arm 1 at direction rot, arm 2 turned deg anticlockwise from it ---------- */
+function afig(deg,o={}){const rot=o.rot??0,L1=o.L1||o.L||100,L2=o.L2||o.L||100,r=o.r||(deg>180?24:30),N=o.names;
+  const E1=at(0,0,L1,rot),E2=at(0,0,L2,rot+deg);let s='';const pts=[[0,0],E1,E2];
+  if(o.mark!==false){
+    if(deg===90&&!o.arcOnly){const k=r*.62;const a=at(0,0,k,rot),b=at(0,0,k*Math.SQRT2,rot+45),c=at(0,0,k,rot+90);s+=`<polygon class="sq" points="0,0 ${P2(a)} ${P2(b)} ${P2(c)}"/>`}
+    else if(deg>=360){s+=`<circle class="arc" cx="0" cy="0" r="${r}"/>`;pts.push([-r,-r],[r,r])}
+    else if(deg>0){const a=at(0,0,r,rot),b=at(0,0,r,rot+deg);s+=`<path class="arc" d="M0,0 L${P2(a)} A${r},${r} 0 ${deg>180?1:0} 0 ${P2(b)} Z"/>`;
+      for(let t=0;t<=deg;t+=15)pts.push(at(0,0,r,rot+t))}}
+  const ar=o.rays?24:0;
+  if(ar){const F1=at(0,0,L1+ar,rot),F2=at(0,0,L2+ar,rot+deg);s+=seg([0,0],F1)+head(F1,rot)+seg([0,0],F2)+head(F2,rot+deg);pts.push(F1,F2)}
+  else s+=seg([0,0],E1)+seg([0,0],E2);
+  if(N){const s1=deg>=180?-90:-90,s2=90;
+    const l1=at(E1[0],E1[1],18,rot+s1),l2=at(E2[0],E2[1],18,rot+deg+s2),lv=deg===0||deg>=360?at(0,0,20,rot+180):at(0,0,19,rot+deg/2+180);
+    s+=dot(E1)+dot(E2)+dot([0,0])+lab(l1,N[0])+lab(lv,N[1])+lab(l2,N[2]);pts.push(at(l1[0],l1[1],10,rot+s1),at(l2[0],l2[1],10,rot+deg+s2),at(lv[0],lv[1],10,rot+deg/2+180))}
+  else s+=dot([0,0]);
+  if(o.show){const lp=at(0,0,r+(deg>180?18:20),rot+deg/2);s+=lab(lp,`${o.show===true?deg:o.show}°`,'d');pts.push(at(lp[0],lp[1],14,rot+deg/2))}
+  return svgFit(s,pts,{aria:o.aria||`angle of ${deg} degrees`,z:o.z||1,pad:o.pad??10})}
+
+/* ---------- a protractor (centre 0,0, base line along y = 0) with an angle on it ----------
+   inner scale: 0 on the right, counting anticlockwise. outer scale: 0 on the left. */
+const PR_R=150;
+function protractor(o={}){const R=o.R||PR_R,b=o.b||0,fl=b===180?0:1;let s=`<path class="pro${o.on?' on':''}" d="M${-R},0 A${R},${R} 0 0 ${fl} ${R},0 Z"/>`;
+  s+=`<path class="thin" d="M${-(R-52)},0 A${R-52},${R-52} 0 0 ${fl} ${R-52},0"/>`;
+  for(let k=0;k<=180;k+=o.fine?1:5){const L=k%10===0?13:k%5===0?8:4,a=b+k;s+=`<line class="tk${k%10===0?' b':''}" x1="${at(0,0,R,a)[0]}" y1="${at(0,0,R,a)[1]}" x2="${at(0,0,R-L,a)[0]}" y2="${at(0,0,R-L,a)[1]}"/>`}
+  for(let k=0;k<=180;k+=10){const a=b+k,p=at(0,0,R-23,a),q=at(0,0,R-41,a),rt=90-k;
+    s+=`<text class="out" x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rt} ${p[0]} ${p[1]})">${180-k}</text>`;
+    s+=`<text class="in" x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rt} ${q[0]} ${q[1]})">${k}</text>`}
+  s+=`<line class="thin" x1="${-R}" y1="0" x2="${R}" y2="0"/><line class="thin" x1="0" y1="0" x2="0" y2="${b===180?10:-10}"/><circle cx="0" cy="0" r="3" class="thin"/>`;
+  return s}
+/* the angle a with arm 1 on the right (side 'r': read the inner scale) or on the left (side 'l': read the outer scale) */
+function pfig(a,side,o={}){const R=PR_R,d2=side==='r'?a:180-a,d1=side==='r'?0:180,L=R+30,N=o.names||['A','O','B'];
+  const E1=at(0,0,L,d1),E2=at(0,0,L,d2);
+  let s=protractor({R})+seg([0,0],E1,'ln2')+seg([0,0],E2,'ln2')+dot(E1)+dot(E2)+dot([0,0]);
+  s+=lab(at(E1[0],E1[1],16,d1),N[0])+lab([0,20],N[1])+lab(at(E2[0],E2[1],16,d2),N[2]);
+  return svgFit(s,[[-R-54,-R-54],[R+54,30]],{aria:o.aria||`protractor with an angle on it`,z:o.z||1.05,pad:4})}
+
+/* ---------- a ruler with a segment above it ---------- */
+function rfig(st,len,p,q){const u=30,y0=0;let s=`<rect class="ruler" x="-10" y="${y0}" width="${10*u+20}" height="40" rx="4"/>`;
+  for(let k=0;k<=100;k+=5){const x=k*u/10,L=k%10===0?14:8;s+=`<line class="tk${k%10===0?' b':''}" x1="${x}" y1="${y0}" x2="${x}" y2="${y0+L}"/>`;if(k%10===0)s+=`<text class="s" x="${x}" y="${y0+27}" text-anchor="middle">${k/10}</text>`}
+  s+=`<text class="s" x="${10*u+4}" y="${y0+36}" text-anchor="end">cm</text>`;
+  const A=[st*u,-14],Bq=[(st+len)*u,-14];s+=seg(A,Bq)+dot(A)+dot(Bq)+lab([A[0],-32],p)+lab([Bq[0],-32],q)+`<line class="dash" x1="${A[0]}" y1="-14" x2="${A[0]}" y2="0"/><line class="dash" x1="${Bq[0]}" y1="-14" x2="${Bq[0]}" y2="0"/>`;
+  return svgFit(s,[[-12,-44],[10*u+12,42]],{aria:`segment ${p}${q} above a ruler`,pad:4})}
+
+/* ---------- a clock at h o'clock ---------- */
+function cfig(h,o={}){const R=62;let s=`<circle class="clk" cx="0" cy="0" r="${R}"/>`;
+  for(let k=1;k<=12;k++){const p=at(0,0,R-15,90-30*k);s+=lab(p,k,'s')}
+  for(let k=0;k<60;k++){const a=90-6*k,L=k%5?3:7;s+=`<line class="tk${k%5?'':' b'}" x1="${at(0,0,R,a)[0]}" y1="${at(0,0,R,a)[1]}" x2="${at(0,0,R-L,a)[0]}" y2="${at(0,0,R-L,a)[1]}"/>`}
+  const H=at(0,0,R*.5,90-30*(h%12)),M=at(0,0,R*.78,90);s+=`<line class="hh" x1="0" y1="0" x2="${H[0]}" y2="${H[1]}"/><line class="mh" x1="0" y1="0" x2="${M[0]}" y2="${M[1]}"/><circle cx="0" cy="0" r="4" class="pt"/>`;
+  return svgFit(s,[[-R,-R],[R,R]],{aria:o.aria||`clock at ${h} o'clock`,z:o.z||1.3,pad:4})}
+
+/* ---------- two or three whole lines ---------- */
+function longLine(p,dir,h,cls){const a=at(p[0],p[1],h,dir),b=at(p[0],p[1],h,dir+180);return seg(a,b,cls)+head(a,dir,cls==='ln2'?'ah2':'ah')+head(b,dir+180,cls==='ln2'?'ah2':'ah')}
+/* kind: cross (they meet here), par (parallel), far (not parallel, they meet only when made longer) */
+function twoFig(kind,o={}){const rot=o.rot??ri(-30,30),h=110;let s='';const pts=[];
+  const LL=(p,dir,cls)=>{pts.push(at(p[0],p[1],h+4,dir),at(p[0],p[1],h+4,dir+180));return longLine(p,dir,h,cls)};
+  if(kind==='cross'){const d=ri(35,80)*(Math.random()<.5?1:-1);s=LL([0,0],rot)+LL([0,0],rot+d,'ln2');
+    if(o.names){const N=o.names;const lo=at(0,0,18,rot+d/2+180);s+=dot([0,0])+lab(lo,N[0]);pts.push(at(lo[0],lo[1],10,0),at(lo[0],lo[1],10,180),at(lo[0],lo[1],10,90),at(lo[0],lo[1],10,270));
+      [[rot,N[1]],[rot+180,N[2]],[rot+d,N[3]],[rot+d+180,N[4]]].forEach(([a,t])=>{const p=at(0,0,h*.72,a),q=at(p[0],p[1],17,a+90);s+=dot(p)+lab(q,t);pts.push([q[0]-10,q[1]-10],[q[0]+10,q[1]+10])})}}
+  else if(kind==='par'){const off=ri(36,52);s=LL(at(0,0,off,rot+90),rot)+LL(at(0,0,off,rot-90),rot,'ln2')}
+  else{const dl=ri(6,9)*(Math.random()<.5?1:-1),off=ri(26,34);s=LL(at(0,0,off,rot+90),rot+dl)+LL(at(0,0,off,rot-90),rot-dl,'ln2')}
+  return svgFit(s,pts,{aria:o.aria||'two lines',z:o.z||1,pad:8})}
+/* where the two 'far' lines would meet: always outside the drawn part (checked in tests) */
+function threeFig(kind,o={}){const rot=o.rot??ri(0,179),h=120;let s='';
+  if(kind==='one'){const d1=ri(40,65),d2=ri(40,65);s=longLine([0,0],rot,h)+longLine([0,0],rot+d1,h,'ln2')+longLine([0,0],rot+d1+d2,h)}
+  else if(kind==='three'){const V=[[-62,36],[62,36],[ri(-20,20),-56]].map(([x,y])=>{const c=Math.cos(rad(-rot/3)),sn=Math.sin(rad(-rot/3));return[f1(x*c-y*sn),f1(x*sn+y*c)]});
+    for(let i=0;i<3;i++){const p=V[i],q=V[(i+1)%3],dir=Math.atan2(-(q[1]-p[1]),q[0]-p[0])*180/Math.PI,m=[(p[0]+q[0])/2,(p[1]+q[1])/2];s+=longLine(m,dir,h,i===1?'ln2':'ln')}}
+  else if(kind==='two'){const off=40,d=ri(40,70);s=longLine(at(0,0,off,rot+90),rot,h)+longLine(at(0,0,off,rot-90),rot,h)+longLine([0,0],rot+d,h*.9,'ln2')}
+  else{s=longLine(at(0,0,44,rot+90),rot,h*.9)+longLine([0,0],rot,h*.9,'ln2')+longLine(at(0,0,44,rot-90),rot,h*.9)}
+  return svgFit(s,[[-h,-h],[h,h]],{aria:o.aria||'three lines',z:o.z||.95,pad:6})}
+
+/* ---------- points: on one line or not ---------- */
+function colFig(on,N,o={}){const rot=o.rot??ri(-35,35),ds=[-90,ri(-25,25),90].map(x=>x+ri(-8,8)),off=on?0:ri(20,26)*(Math.random()<.5?1:-1);
+  const P=ds.map((d,i)=>{const p=at(0,0,d,rot);return i===1?at(p[0],p[1],off,rot+90):p});let s='';
+  P.forEach((p,i)=>{s+=dot(p)+lab(at(p[0],p[1],18,rot+90),N[i])});
+  return svgFit(s,[[-110,-60],[110,60]],{aria:`three points ${N.join(', ')}`,z:o.z||1,pad:4})}
+
+/* ---------- points marked on one segment, or simple shapes, for counting segments ---------- */
+function segCountFig(kind,N){let s='',pts;
+  if(kind==='3'||kind==='4'){const n=+kind,xs=n===3?[-110,-10,110]:[-120,-45,35,120];const P=xs.map(x=>[x,0]);s=seg(P[0],P[n-1]);P.forEach((p,i)=>s+=dot(p)+lab([p[0],-20],N[i]));pts=[[-130,-34],[130,14]]}
+  else if(kind==='tri'){const P=[[-80,50],[80,50],[0,-60]];s=seg(P[0],P[1])+seg(P[1],P[2])+seg(P[2],P[0]);[[0,22],[0,22],[0,-20]].forEach((d,i)=>s+=dot(P[i])+lab([P[i][0]+(i===0?-14:i===1?14:0),P[i][1]+d[1]*.6],N[i]));pts=[[-100,-80],[100,70]]}
+  else{const P=[[-60,-60],[60,-60],[60,60],[-60,60]];s=seg(P[0],P[1])+seg(P[1],P[2])+seg(P[2],P[3])+seg(P[3],P[0])+seg(P[0],P[2]);
+    [[-14,-14],[14,-14],[14,14],[-14,14]].forEach((d,i)=>s+=dot(P[i])+lab([P[i][0]+d[0],P[i][1]+d[1]],N[i]));pts=[[-82,-82],[82,82]]}
+  return svgFit(s,pts,{aria:'figure with points',pad:6})}
+
+/* ---------- rays from one point, for counting angles ---------- */
+function raysFig(n,N){const rot=ri(-20,10);let a=rot,s='',pts=[[0,0]];const D=[];for(let i=0;i<n;i++){D.push(a);a+=ri(30,48)}
+  D.forEach((d,i)=>{const E=at(0,0,110,d);s+=seg([0,0],E)+head(E,d)+dot(at(0,0,84,d))+lab(at(...at(0,0,84,d),16,d-90),N[i+1]);pts.push(E,at(...at(0,0,84,d),26,d-90))});
+  s+=dot([0,0])+lab(at(0,0,18,(D[0]+D[n-1])/2+180),N[0]);pts.push(at(0,0,30,(D[0]+D[n-1])/2+180));
+  return svgFit(s,pts,{aria:`${n} rays from point ${N[0]}`,pad:8})}
+
+/* ---------- a big letter ---------- */
+const LTR={L:'M18,8 V52 H44',T:'M10,8 H50 M30,8 V52',E:'M44,8 H16 V52 H44 M16,30 H38',F:'M44,8 H16 V52 M16,30 H38',H:'M14,8 V52 M46,8 V52 M14,30 H46',V:'M10,8 L30,52 L50,8',N:'M14,52 V8 L46,52 V8',Z:'M12,8 H48 L12,52 H48',A:'M10,52 L30,8 L50,52 M19,34 H41'};
+const letFig=c=>`<svg class="g" viewBox="0 0 60 60" style="width:100%;max-width:70px" role="img" aria-label="letter ${c}"><path d="${LTR[c]}" style="fill:none;stroke:currentColor;stroke-width:6;stroke-linejoin:miter;stroke-linecap:square"/></svg>`;
+
+/* ---------- answers ---------- */
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const retry=f=>{let q=null;while(!q)q=f();return q};
+const tf1=bi('சரி','True'),tf0=bi('தவறு','False');
+const yes=bi('ஆம்','Yes'),no=bi('இல்லை','No');
+function tfq(it,chk){const[st,t,w]=it;return mcq({q:['இந்தக் கூற்று சரியா, தவறா?','Is this sentence true or false?'],big:`<span class="pq">${B(st)}</span>`,h:['படத்தை மனத்தில் வரைந்து பார். ஒவ்வொரு சொல்லின் பொருளையும் யோசி.','Picture it in your mind. Think about what each word means.'],w,two:1,chk:chk||{t:'tf',v:t}},[{h:tf1,v:1,m:t?null:w},{h:tf0,v:0,m:t?w:null}],t?0:1,1)}
+const deg=v=>`${v}°`;
+
+/* types of angle */
+const TY=[
+ {ta:'பூஜ்ஜியக் கோணம்',en:'zero angle',rt:'சரியாக 0°',re:'exactly 0°'},
+ {ta:'குறுங்கோணம்',en:'acute angle',rt:'0° க்கும் 90° க்கும் இடையில்',re:'between 0° and 90°'},
+ {ta:'செங்கோணம்',en:'right angle',rt:'சரியாக 90°',re:'exactly 90°'},
+ {ta:'விரிகோணம்',en:'obtuse angle',rt:'90° க்கும் 180° க்கும் இடையில்',re:'between 90° and 180°'},
+ {ta:'நேர்கோணம்',en:'straight angle',rt:'சரியாக 180°',re:'exactly 180°'},
+ {ta:'பின்வளை கோணம்',en:'reflex angle',rt:'180° க்கும் 360° க்கும் இடையில்',re:'between 180° and 360°'},
+ {ta:'முழுக்கோணம்',en:'complete angle',rt:'சரியாக 360°',re:'exactly 360°'}];
+const typeOf=x=>x===0?0:x<90?1:x===90?2:x<180?3:x===180?4:x<360?5:6;
+const an=w=>/^[aeiou]/.test(w)?'an':'a';
+const tyH=i=>bi(TY[i].ta,TY[i].en);
+const tyLine=(x,i)=>[`${x}° என்பது ${TY[i].rt}, எனவே அது ${TY[i].ta}.`,`${x}° is ${TY[i].re}, so it is ${an(TY[i].en)} ${TY[i].en}.`];
+function tyMsg(x,c,w){const C=TY[c],W=TY[w];
+  if(x===90&&(w===1||w===3))return['சரியாக 90° என்பது செங்கோணம். அது 90° ஐ விடக் குறைவும் அல்ல, அதிகமும் அல்ல.','Exactly 90° is a right angle. It is not less than 90° and not more than 90°.'];
+  if(x===180&&(w===3||w===5))return['சரியாக 180° என்பது நேர்கோணம்: இரண்டு கரங்களும் ஒரே நேர்கோட்டில் உள்ளன.','Exactly 180° is a straight angle: the two arms make one straight line.'];
+  return[`${x}° என்பது ${C.rt}, எனவே அது ${C.ta}. ${W.ta} என்பது ${W.rt}.`,`${x}° is ${C.re}, so it is ${an(C.en)} ${C.en}. ${an(W.en)==='an'?'An':'A'} ${W.en} is ${W.re}.`]}
+function tyOpts(x,extra){const c=typeOf(x);let others=[c-1,c+1,c-2,c+2].filter(i=>i>=0&&i<7);others=others.slice(0,2);
+  const rest=shuf([0,1,2,3,4,5,6].filter(i=>i!==c&&!others.includes(i)));others.push(rest[0]);
+  return[{h:tyH(c),v:c},...others.map(i=>({h:tyH(i),v:i,m:extra&&extra(i)||tyMsg(x,c,i)}))]}
+
+/* names of figures */
+const KN={pt:['புள்ளி','point'],seg:['கோட்டுத்துண்டு','line segment'],ray:['கதிர்','ray'],line:['கோடு','line']};
+function kindMsg(ch,act,p,q){
+  if(act==='seg')return ch==='line'?['கோட்டுக்கு இரு முனைகளிலும் அம்புக்குறி இருக்கும். இதில் அம்புக்குறியே இல்லை, இரண்டு முனைப்புள்ளிகள் உள்ளன: இது கோட்டுத்துண்டு.','A line has arrows at both ends. This has no arrows and two end points: it is a line segment.']
+    :ch==='pt'?[`${p} என்பது ஒரு புள்ளியின் பெயர் மட்டுமே. ${p} இலிருந்து ${q} வரை உள்ள பகுதி கோட்டுத்துண்டு.`,`${p} is the name of just one point. The part from ${p} to ${q} is a line segment.`]
+    :['இதில் அம்புக்குறி இல்லை: இது இரு முனைகளிலும் நின்றுவிடுகிறது. கதிர் ஒரு பக்கம் முடிவின்றி நீளும்.','There is no arrow here: it stops at both ends. A ray goes on without end on one side.'];
+  if(act==='ray')return ch==='seg'?['ஒரு பக்கம் அம்புக்குறி உள்ளது: அந்தப் பக்கம் இது முடிவின்றி நீளும். கோட்டுத்துண்டு இரு முனைகளிலும் நின்றுவிடும்.','There is an arrow on one side: it goes on without end that way. A line segment stops at both ends.']
+    :ch==='line'?[`கோட்டுக்கு இரு பக்கமும் அம்புக்குறி இருக்கும். இது ${p} இல் தொடங்கி ஒரு பக்கம் மட்டுமே நீள்கிறது: இது கதிர்.`,`A line has arrows on both sides. This starts at ${p} and goes on only one way: it is a ray.`]
+    :[`தொடக்கப் புள்ளியை முதலில் எழுத வேண்டும். இந்தக் கதிர் ${p} இல் தொடங்கி ${q} வழியாகச் செல்கிறது, எனவே கதிர் ${p}${q}.`,`Write the starting point first. This ray starts at ${p} and goes through ${q}, so it is ray ${p}${q}.`];
+  return ch==='seg'?['இரு பக்கமும் அம்புக்குறிகள்: இது இரு பக்கமும் முடிவின்றி நீளும். கோட்டுத்துண்டு நின்றுவிடும்.','Arrows on both sides: it goes on without end both ways. A line segment stops.']
+    :['கதிருக்கு ஒரு முனைப்புள்ளியும் ஒரு பக்கம் மட்டும் அம்புக்குறியும் இருக்கும். இதில் இரு பக்கமும் அம்புக்குறி: இது கோடு.','A ray has one end point and an arrow on one side only. This has arrows on both sides: it is a line.']}
+const H_KIND=['அம்புக்குறிகளைப் பார். அம்புக்குறி இல்லை = கோட்டுத்துண்டு (2 முனைப்புள்ளிகள்). ஒரு பக்கம் அம்புக்குறி = கதிர் (1 முனைப்புள்ளி). இரு பக்கமும் அம்புக்குறி = கோடு (முனைப்புள்ளி இல்லை).','Look at the arrows. No arrow = line segment (2 end points). Arrow on one side = ray (1 end point). Arrows on both sides = line (no end points).'];
+const H_ANG=['கோணத்தின் முனை என்பது இரண்டு கரங்களும் சந்திக்கும் மூலைப் புள்ளி. கோணத்தின் பெயரில் முனையின் எழுத்து எப்போதும் நடுவில் வரும்.','The vertex of an angle is the corner point where the two arms meet. In the name of an angle, the vertex letter always comes in the middle.'];
+const H_PRO=['பாகைமானியின் மையத்தை முனையில் வை. அடிக்கோட்டை ஒரு கரத்தின் மேல் வை. அந்தக் கரத்தில் 0 காட்டும் அளவுகோலைத் தேர்ந்தெடுத்து, அதே அளவுகோலில் மற்ற கரத்தைப் படி.','Put the centre of the protractor on the vertex and its base line on one arm. Choose the scale that shows 0 on that arm, and read the other arm on that same scale.'];
+const H_TY=['0° < குறுங்கோணம் < 90° = செங்கோணம் < விரிகோணம் < 180° = நேர்கோணம் < பின்வளை கோணம் < 360° = முழுக்கோணம்.','0° < acute < 90° = right < obtuse < 180° = straight < reflex < 360° = complete.'];
+
+const NUM=['பூஜ்ஜியம்','ஒன்று','இரண்டு','மூன்று'];
+const TF1=[
+ [['ஒரு புள்ளிக்கு நீளமோ அகலமோ இல்லை; அது ஓர் இடத்தை மட்டுமே காட்டும்.','A point has no length or width; it only shows a position.'],1,['சரி: புள்ளி ஓர் இடத்தைக் குறிக்கிறது. அதற்கு அளவு இல்லை.','True: a point marks a position. It has no size.']],
+ [['கோட்டுத்துண்டு AB உம் கோட்டுத்துண்டு BA உம் ஒன்றே.','Line segment AB and line segment BA are the same.'],1,['சரி: இரண்டும் A, B என்ற அதே இரு முனைப்புள்ளிகளை இணைக்கின்றன.','True: both join the same two end points, A and B.']],
+ [['ஒரு கோட்டுத்துண்டுக்கு ஒரே ஒரு முனைப்புள்ளி உண்டு.','A line segment has only one end point.'],0,['தவறு: கோட்டுத்துண்டுக்கு இரண்டு முனைப்புள்ளிகள் உண்டு.','False: a line segment has two end points.']],
+ [['ஒரு கோட்டுத்துண்டின் நீளத்தை அளவுகோலால் அளக்க முடியும்.','We can measure the length of a line segment with a ruler.'],1,['சரி: அது இரு முனைகளிலும் நின்றுவிடுவதால் அதன் நீளத்தை அளக்கலாம்.','True: it stops at both ends, so its length can be measured.']],
+ [['புள்ளிகளுக்கு a, b போன்ற சிறிய எழுத்துகளால் பெயரிடுவோம்.','We name points with small letters such as a and b.'],0,['தவறு: புள்ளிகளுக்கு A, B, P போன்ற ஆங்கிலப் பெரிய எழுத்துகளால் பெயரிடுவோம்.','False: we name points with capital letters such as A, B and P.']],
+ [['இரண்டு புள்ளிகளை இணைக்க ஒரே ஒரு கோட்டுத்துண்டு மட்டுமே வரைய முடியும்.','Only one line segment can join two given points.'],1,['சரி: இரண்டு புள்ளிகளுக்கு இடையிலான நேரான பாதை ஒன்றே.','True: there is only one straight path between two points.']]];
+const TF2=[
+ [['கதிர் AB உம் கதிர் BA உம் ஒன்றே.','Ray AB and ray BA are the same.'],0,['தவறு: கதிர் AB, A இல் தொடங்குகிறது; கதிர் BA, B இல் தொடங்கி எதிர்த் திசையில் செல்கிறது.','False: ray AB starts at A; ray BA starts at B and goes the other way.']],
+ [['ஒரு கோட்டுக்கு முனைப்புள்ளிகள் இல்லை.','A line has no end points.'],1,['சரி: கோடு இரு பக்கமும் முடிவின்றி நீள்கிறது.','True: a line goes on without end both ways.']],
+ [['ஒரு கதிரின் நீளத்தை அளக்க முடியும்.','We can measure the length of a ray.'],0,['தவறு: கதிர் ஒரு பக்கம் முடிவின்றி நீள்கிறது, எனவே அதன் நீளத்தை அளக்க முடியாது.','False: a ray goes on without end on one side, so its length cannot be measured.']],
+ [['ஒரு புள்ளி வழியாக எண்ணற்ற கோடுகளை வரையலாம்.','Many lines can be drawn through one point.'],1,['சரி: ஒரு புள்ளி வழியாக எந்தத் திசையிலும் கோடு வரையலாம்.','True: a line can go through one point in any direction.']],
+ [['இரண்டு புள்ளிகள் வழியாக ஒரே ஒரு கோடு மட்டுமே வரைய முடியும்.','Exactly one line can be drawn through two points.'],1,['சரி: இரண்டு புள்ளிகள் ஒரு கோட்டைக் குறிப்பிடும்.','True: two points fix one line.']],
+ [['ஒரு கதிருக்கு இரண்டு முனைப்புள்ளிகள் உண்டு.','A ray has two end points.'],0,['தவறு: கதிருக்கு ஒரே ஒரு முனைப்புள்ளி: அதன் தொடக்கப் புள்ளி.','False: a ray has only one end point, its starting point.']]];
+const TF3=[
+ [['இணைகோடுகளை நீட்டிக்கொண்டே போனால் ஓரிடத்தில் சந்திக்கும்.','Parallel lines meet somewhere if we make them long enough.'],0,['தவறு: இணைகோடுகள் எப்போதும் ஒரே இடைவெளியில் இருக்கும்; அவை ஒருபோதும் சந்திக்காது.','False: parallel lines always stay the same distance apart; they never meet.']],
+ [['எந்த இரண்டு புள்ளிகளும் எப்போதும் ஒரு கோடமைப் புள்ளிகள்.','Any two points are always collinear.'],1,['சரி: எந்த இரண்டு புள்ளிகள் வழியாகவும் ஒரு கோடு வரையலாம்.','True: a line can always be drawn through any two points.']],
+ [['இரண்டு வெட்டும் கோடுகள் ஒரே ஒரு புள்ளியில் சந்திக்கும்.','Two intersecting lines meet at exactly one point.'],1,['சரி: அந்தப் புள்ளி வெட்டும் புள்ளி எனப்படும்.','True: that point is called the point of intersection.']],
+ [['ஒரு கோடமைப் புள்ளிகள் அனைத்தும் ஒரே நேர்கோட்டில் இருக்கும்.','Collinear points all lie on one straight line.'],1,['சரி: அதுவே ஒரு கோடமைப் புள்ளிகள் என்பதன் பொருள்.','True: that is what collinear means.']]];
+const TF4=[
+ [['∠ABC உம் ∠CBA உம் ஒரே கோணம்.','∠ABC and ∠CBA are the same angle.'],1,['சரி: இரண்டிலும் முனை B நடுவில் உள்ளது; கரங்கள் BA, BC.','True: in both, the vertex B is in the middle; the arms are BA and BC.']],
+ [['கரங்களின் நீளம் அதிகமானால் கோணமும் பெரிதாகும்.','The longer the arms, the bigger the angle.'],0,['தவறு: கோணத்தின் அளவு கரங்களுக்கு இடையிலான திருப்பம் மட்டுமே. கரங்களை நீட்டினாலும் கோணம் மாறாது.','False: the size of an angle is only the turn between its arms. Making the arms longer does not change it.']],
+ [['ஒரே தொடக்கப் புள்ளியிலிருந்து செல்லும் இரண்டு கதிர்கள் ஒரு கோணத்தை உருவாக்கும்.','Two rays from the same starting point make an angle.'],1,['சரி: அந்தக் கதிர்கள் கரங்கள், பொதுத் தொடக்கப் புள்ளி முனை.','True: the rays are the arms and the common starting point is the vertex.']],
+ [['∠PQR இல் முனை P.','In ∠PQR, the vertex is P.'],0,['தவறு: நடு எழுத்து Q தான் முனை.','False: the middle letter, Q, is the vertex.']],
+ [['ஒரு கோணத்துக்கு மூன்று கரங்கள் உண்டு.','An angle has three arms.'],0,['தவறு: ஒரு கோணத்துக்கு இரண்டு கரங்களும் ஒரு முனையும் உண்டு.','False: an angle has two arms and one vertex.']]];
+const TF6=[
+ [['செங்கோணம் என்பது 90°.','A right angle is 90°.'],1,['சரி: நோட்டுப் புத்தகப் பக்கத்தின் மூலை ஒரு செங்கோணம்.','True: the corner of a notebook page is a right angle.']],
+ [['180° ஐ விடக் குறைவான எல்லாக் கோணங்களும் விரிகோணங்கள்.','Every angle less than 180° is obtuse.'],0,['தவறு: 90° க்கும் 180° க்கும் இடையிலானவை மட்டுமே விரிகோணங்கள். 40° ஒரு குறுங்கோணம்.','False: only angles between 90° and 180° are obtuse. 40° is acute.']],
+ [['பின்வளை கோணம் 180° ஐ விட அதிகம், 360° ஐ விடக் குறைவு.','A reflex angle is more than 180° and less than 360°.'],1,['சரி: எ.கா. 200°, 270°, 300°.','True: for example 200°, 270° and 300°.']],
+ [['ஒரு குறுங்கோணம் 90° ஆக இருக்கலாம்.','An acute angle can be 90°.'],0,['தவறு: 90° செங்கோணம். குறுங்கோணம் 90° ஐ விடக் குறைவு.','False: 90° is a right angle. An acute angle is less than 90°.']],
+ [['இரண்டு செங்கோணங்கள் சேர்ந்தால் ஒரு நேர்கோணம்.','Two right angles together make a straight angle.'],1,['சரி: 90° + 90° = 180°.','True: 90° + 90° = 180°.']],
+ [['முழுக்கோணம் என்பது 180°.','A complete angle is 180°.'],0,['தவறு: முழுக்கோணம் 360°, ஒரு முழுச் சுற்று. 180° நேர்கோணம்.','False: a complete angle is 360°, one full turn. 180° is a straight angle.']]];
+
+/* things around us */
+const OBJ=[
+ [['நோட்டுப் புத்தகப் பக்கத்தின் மூலை','the corner of a notebook page'],2],
+ [['மேசையில் முழுவதும் விரித்து வைத்த புத்தகத்தின் இரண்டு அட்டைகள்','the two covers of a book opened flat on a table'],4],
+ [['சிறிதளவு திறந்த கத்தரிக்கோலின் இரண்டு அலகுகள்','the two blades of a pair of scissors opened a little'],1],
+ [['6 மணிக்குக் கடிகாரத்தின் இரண்டு முட்கள்','the two hands of a clock at 6 o\'clock'],4],
+ [['3 மணிக்குக் கடிகாரத்தின் இரண்டு முட்கள்','the two hands of a clock at 3 o\'clock'],2],
+ [['5 மணிக்குக் கடிகாரத்தின் இரண்டு முட்கள்','the two hands of a clock at 5 o\'clock'],3],
+ [['ஒரு மணி நேரத்தில் நிமிட முள் சுற்றும் முழுச் சுற்று','the full turn of the minute hand in one hour'],6],
+ [['ஆங்கில எழுத்து V இன் இரண்டு கோடுகள்','the two strokes of the letter V'],1],
+ [['சுவரும் தரையும் சந்திக்கும் மூலை','the corner where a wall meets the floor'],2]];
+const DIRS=[['வடக்கு','North'],['கிழக்கு','East'],['தெற்கு','South'],['மேற்கு','West']];
+const TURN=[[1,['கால் சுற்று','a quarter turn']],[2,['அரைச் சுற்று','a half turn']],[3,['முக்கால் சுற்று','a three-quarter turn']],[4,['முழுச் சுற்று','a full turn']]];
+const SQ=[[30,'30° மூலை','the 30° corner'],[45,'45° மூலை','the 45° corner'],[60,'60° மூலை','the 60° corner'],[90,'90° மூலை','the 90° corner']];
+
+const GEN=[
+/* 1 points and line segments */
+()=>{const r=Math.random(),[p,q]=lets(2);
+  if(r<.18)return{k:'int',ans:2,q:[`கோட்டுத்துண்டு ${p}${q} க்கு எத்தனை முனைப்புள்ளிகள் உள்ளன?`,`How many end points does line segment ${p}${q} have?`],big:lfig('seg',p,q),h:H_KIND,
+    w:[`2: ${p} உம் ${q} உம். கோட்டுத்துண்டு இரண்டு முனைகளிலும் நின்றுவிடுகிறது.`,`2: ${p} and ${q}. A line segment stops at both ends.`],
+    diag:v=>v===1?['ஒரு முனைப்புள்ளி மட்டும் இருந்தால் அது கதிர். கோட்டுத்துண்டு இரண்டு பக்கமும் நின்றுவிடும்.','One end point makes a ray. A line segment stops on both sides.']:v===0?['முனைப்புள்ளி இல்லாதது கோடு. கோட்டுத்துண்டுக்கு இரண்டு முனைப்புள்ளிகள் உண்டு.','A line has no end points. A line segment has two.']:null,chk:{t:'ends',kind:'seg'}};
+  if(r<.38)return retry(()=>mcq({q:['இந்தப் படத்தின் சரியான பெயர் எது?','What is the correct name of this figure?'],big:lfig('seg',p,q),h:H_KIND,w:[`இது கோட்டுத்துண்டு ${p}${q}: மேலே ஒரு சிறு கோடு போட்டு எழுதுவோம். ${p}${q} உம் ${q}${p} உம் ஒன்றே.`,`This is line segment ${p}${q}: we write it with a small bar on top. ${p}${q} and ${q}${p} are the same.`],chk:{t:'name',kind:'seg',p,q}},
+    [{h:nota('seg',p+q),v:'seg'},{h:nota('ray',p+q),v:'ray',m:kindMsg('ray','seg',p,q)},{h:nota('line',p+q),v:'line',m:kindMsg('line','seg',p,q)},{h:`<b class="ang">${p}</b>`,v:'pt',m:kindMsg('pt','seg',p,q)}],0));
+  if(r<.6){const kind=pick(['3','3','4','tri','sq']),N=lets(4),ans={3:3,4:6,tri:3,sq:5}[kind];
+    const all=kind==='3'?`${N[0]}${N[1]}, ${N[1]}${N[2]}, ${N[0]}${N[2]}`:kind==='4'?`${N[0]}${N[1]}, ${N[1]}${N[2]}, ${N[2]}${N[3]}, ${N[0]}${N[2]}, ${N[1]}${N[3]}, ${N[0]}${N[3]}`:kind==='tri'?`${N[0]}${N[1]}, ${N[1]}${N[2]}, ${N[2]}${N[0]}`:`${N[0]}${N[1]}, ${N[1]}${N[2]}, ${N[2]}${N[3]}, ${N[3]}${N[0]}, ${N[0]}${N[2]}`;
+    return{k:'int',ans,q:['இந்தப் படத்தில் எத்தனை கோட்டுத்துண்டுகளுக்குப் பெயரிட முடியும்? (பெயரிட்ட புள்ளிகளை மட்டும் முனைகளாகக் கொள்.)','How many line segments can you name in this figure? (Use only the named points as end points.)'],big:segCountFig(kind,N),
+      h:['ஒவ்வோர் இணைப் புள்ளிகளையும் எடுத்துப் பார்: அவை ஒரு கோட்டால் இணைக்கப்பட்டிருந்தால் அது ஒரு கோட்டுத்துண்டு. சிறு துண்டுகளுடன் நீண்ட துண்டுகளையும் எண்ணு. AB, BA இரண்டையும் தனியாக எண்ணாதே.','Take each pair of points: if a straight line joins them, that is a segment. Count the long segments as well as the short pieces. Do not count AB and BA separately.'],
+      w:[`${ans} கோட்டுத்துண்டுகள்: ${all}.`,`${ans} line segments: ${all}.`],
+      diag:v=>(kind==='3'&&v===2)||(kind==='4'&&v===3)?[`நீ சிறு துண்டுகளை மட்டும் எண்ணினாய். ${N[0]}${N[2]} போன்ற நீண்ட துண்டுகளும் கோட்டுத்துண்டுகள் தான்.`,`You counted only the short pieces. Longer ones such as ${N[0]}${N[2]} are line segments too.`]
+        :kind==='sq'&&v===4?[`மூலைவிட்டம் ${N[0]}${N[2]} ஐ மறந்துவிட்டாய். அதுவும் ஒரு கோட்டுத்துண்டு.`,`You left out the diagonal ${N[0]}${N[2]}. It is a line segment too.`]
+        :v===2*ans?['ஒவ்வொன்றையும் இரண்டு முறை எண்ணிவிட்டாய்: AB உம் BA உம் ஒரே கோட்டுத்துண்டு.','You counted each one twice: AB and BA are the same segment.']:null,chk:{t:'segcount',kind}}}
+  if(r<.82){const st=Math.random()<.8?ri(1,3):0,L=ri(2,Math.min(7,10-st));
+    return{k:'int',ans:L,suf:['செ.மீ','cm'],q:[`கோட்டுத்துண்டு ${p}${q} இன் நீளம் என்ன?`,`How long is line segment ${p}${q}?`],big:rfig(st,L,p,q),
+      h:[`${p} எந்த எண்ணில் உள்ளது, ${q} எந்த எண்ணில் உள்ளது என்று பார். பெரிய எண்ணிலிருந்து சிறிய எண்ணைக் கழி.`,`See which number ${p} is at and which number ${q} is at. Subtract the smaller from the bigger.`],
+      w:st?[`${q} ${st+L} இல், ${p} ${st} இல் உள்ளது: ${st+L} − ${st} = ${L} செ.மீ.`,`${q} is at ${st+L} and ${p} is at ${st}: ${st+L} − ${st} = ${L} cm.`]:[`${p} 0 இல் தொடங்குகிறது, ${q} ${L} இல் உள்ளது: ${L} செ.மீ.`,`${p} starts at 0 and ${q} is at ${L}: ${L} cm.`],
+      diag:v=>st&&v===st+L?[`${p} 0 இல் தொடங்கவில்லை, ${st} இல் தொடங்குகிறது. எனவே ${st+L} − ${st} = ${L}.`,`${p} does not start at 0; it starts at ${st}. So ${st+L} − ${st} = ${L}.`]:st&&v===L+1?['முனைகளுக்கு இடையிலான இடைவெளிகளை எண்ணு, கோடுகளை அல்ல.','Count the gaps between the marks, not the marks.']:null,chk:{t:'ruler',st,L}}}
+  return tfq(pick(TF1))},
+
+/* 2 lines and rays */
+()=>{const r=Math.random(),[p,q]=lets(2);
+  if(r<.35){const kind=pick(['seg','ray','ray','line']);
+    return retry(()=>mcq({q:['இந்தப் படத்துக்குப் பொருத்தமான பெயர் எது?','Which name fits this figure?'],big:lfig(kind,p,q),h:H_KIND,
+      w:kind==='seg'?[`அம்புக்குறி இல்லை: கோட்டுத்துண்டு ${p}${q}.`,`No arrows: line segment ${p}${q}.`]:kind==='ray'?[`${p} இல் தொடங்கி ${q} வழியாக ஒரு பக்கம் நீள்கிறது: கதிர் ${p}${q}.`,`It starts at ${p} and goes on through ${q} one way: ray ${p}${q}.`]:[`இரு பக்கமும் அம்புக்குறிகள்: கோடு ${p}${q}.`,`Arrows on both sides: line ${p}${q}.`],chk:{t:'name',kind,p,q}},
+      [{h:nota('seg',p+q),v:'seg'},{h:nota('ray',p+q),v:'ray'},{h:nota('line',p+q),v:'line'},{h:nota('ray',q+p),v:'rev'}].map(x=>Object.assign(x,{m:x.v===kind?null:kindMsg(x.v==='rev'?'rev':x.v,kind,p,q)})),['seg','ray','line'].indexOf(kind)))}
+  if(r<.52){const kind=pick(['ray','line','seg']),a={seg:2,ray:1,line:0}[kind];
+    return{k:'int',ans:a,q:[`${KN[kind][0]} ${p}${q} க்கு எத்தனை முனைப்புள்ளிகள் உள்ளன?`,`How many end points does ${KN[kind][1]} ${p}${q} have?`],big:lfig(kind,p,q),h:H_KIND,
+      w:kind==='ray'?[`1: தொடக்கப் புள்ளி ${p} மட்டும். மறுபக்கம் முடிவின்றி நீள்கிறது.`,`1: only the starting point ${p}. The other side goes on without end.`]:kind==='line'?['0: கோடு இரு பக்கமும் முடிவின்றி நீள்கிறது.','0: a line goes on without end both ways.']:[`2: ${p} உம் ${q} உம்.`,`2: ${p} and ${q}.`],
+      diag:v=>v!==a&&v<=2?[`${['முனைப்புள்ளி இல்லாதது கோடு','ஒரு முனைப்புள்ளி உள்ளது கதிர்','இரண்டு முனைப்புள்ளிகள் உள்ளது கோட்டுத்துண்டு'][v]}. இந்தப் படத்தின் அம்புக்குறிகளைப் பார்.`,`${['A line has no end points','A ray has one end point','A line segment has two end points'][v]}. Look at the arrows in this figure.`]:null,chk:{t:'ends',kind}}}
+  if(r<.66)return retry(()=>mcq({q:[`கதிர் ${p}${q} எந்தப் புள்ளியில் தொடங்குகிறது?`,`At which point does ray ${p}${q} start?`],h:['கதிரின் பெயரில் முதல் எழுத்து அதன் தொடக்கப் புள்ளி. இரண்டாவது எழுத்து அது செல்லும் வழியில் உள்ள ஒரு புள்ளி.','In the name of a ray, the first letter is its starting point. The second letter is a point it passes through.'],
+    w:[`${p}: கதிர் ${p}${q}, ${p} இல் தொடங்கி ${q} வழியாகச் செல்கிறது.`,`${p}: ray ${p}${q} starts at ${p} and passes through ${q}.`],chk:{t:'start',p}},
+    [{h:`<b class="ang">${p}</b>`,v:p},{h:`<b class="ang">${q}</b>`,v:q,m:[`${q} கதிர் செல்லும் வழியில் உள்ள புள்ளி. தொடக்கப் புள்ளி முதல் எழுத்து ${p}.`,`${q} is a point the ray passes through. The starting point is the first letter, ${p}.`]},{h:bi(`${p} உம் ${q} உம்`,`both ${p} and ${q}`),v:'b',m:['கதிருக்கு ஒரே ஒரு தொடக்கப் புள்ளி தான்.','A ray has only one starting point.']}],0));
+  if(r<.83){const it=pick([[['டார்ச் விளக்கிலிருந்து வரும் ஒளிக்கற்றை','a beam of light from a torch'],'ray'],[['சூரியனிலிருந்து வரும் ஒளிக்கதிர்','a ray of sunlight from the sun'],'ray'],[['அளவுகோலின் ஒரு விளிம்பு','one edge of a ruler'],'seg'],[['இரண்டு ஆணிகளுக்கு இடையே இழுத்துக் கட்டிய கயிறு','a string pulled tight between two nails'],'seg'],[['ஒரு பென்சில்','a pencil'],'seg'],[['இரு பக்கமும் முடிவின்றி நீளும் நேரான சாலை (கற்பனையில்)','a straight road that goes on forever both ways (imagine it)'],'line']]);
+    const k=it[1],M={seg:['இது இரு முனைகளிலும் நின்றுவிடுகிறது: கோட்டுத்துண்டு.','It stops at both ends: a line segment.'],ray:['இது ஓரிடத்தில் தொடங்கி ஒரு திசையில் முடிவின்றிச் செல்கிறது: கதிர்.','It starts at one place and goes on without end in one direction: a ray.'],line:['இது இரு திசைகளிலும் முடிவின்றிச் செல்கிறது: கோடு.','It goes on without end in both directions: a line.']};
+    return mcq({q:[`${it[0][0]}: இது எதைப் போன்றது?`,`${it[0][1][0].toUpperCase()+it[0][1].slice(1)}: what is it like?`],h:['இது எங்காவது தொடங்குகிறதா? எங்காவது நிற்கிறதா? தொடக்கமும் முடிவும் = கோட்டுத்துண்டு. தொடக்கம் மட்டும் = கதிர். இரண்டும் இல்லை = கோடு.','Does it start somewhere? Does it stop somewhere? Start and stop = segment. Start only = ray. Neither = line.'],w:M[k],chk:{t:'life',k}},
+      [{h:tyH0('seg'),v:'seg',m:k==='seg'?null:M[k]},{h:tyH0('ray'),v:'ray',m:k==='ray'?null:M[k]},{h:tyH0('line'),v:'line',m:k==='line'?null:M[k]},{h:tyH0('pt'),v:'pt',m:['புள்ளி ஓர் இடத்தை மட்டுமே காட்டும்; அதற்கு நீளம் இல்லை.','A point only shows a position; it has no length.']}],['seg','ray','line'].indexOf(k),1)}
+  return tfq(pick(TF2))},
+
+/* 3 intersecting lines, parallel lines, collinear points */
+()=>{const r=Math.random();
+  if(r<.3){const kind=pick(['cross','par','far','far']),ans=kind==='par'?1:0;
+    const mP=kind==='far'?['இந்தக் கோடுகள் நெருங்கிக்கொண்டே வருகின்றன. கோடுகள் முடிவின்றி நீளும்; நீட்டினால் அவை சந்திக்கும். இணைகோடுகள் எப்போதும் ஒரே இடைவெளியில் இருக்கும்.','These lines come closer and closer. Lines go on forever; made longer, they meet. Parallel lines always stay the same distance apart.']:['இந்தக் கோடுகள் ஒரு புள்ளியில் ஒன்றையொன்று வெட்டுகின்றன: அவை வெட்டும் கோடுகள்.','These lines cross each other at a point: they are intersecting lines.'];
+    return mcq({q:['இந்த இரண்டு கோடுகள் எவை?','What are these two lines?'],big:twoFig(kind),h:['இணைகோடுகள் எல்லா இடத்திலும் ஒரே இடைவெளியில் இருக்கும். இடைவெளி குறைந்துகொண்டே வந்தால், நீட்டும்போது அவை சந்திக்கும்.','Parallel lines are the same distance apart everywhere. If the gap keeps shrinking, they will meet when made longer.'],
+      w:kind==='par'?['எல்லா இடத்திலும் ஒரே இடைவெளி: இணைகோடுகள்.','The same distance apart everywhere: parallel lines.']:kind==='cross'?['ஒரு புள்ளியில் சந்திக்கின்றன: வெட்டும் கோடுகள்.','They meet at a point: intersecting lines.']:['இடைவெளி குறைகிறது; நீட்டினால் சந்திக்கும்: வெட்டும் கோடுகள்.','The gap shrinks; made longer, they meet: intersecting lines.'],chk:{t:'two',kind}},
+      [{h:bi('வெட்டும் கோடுகள்','intersecting lines'),v:0,m:ans?['இந்தக் கோடுகள் எங்கும் ஒரே இடைவெளியில் உள்ளன; அவை ஒருபோதும் சந்திக்காது: இணைகோடுகள்.','These lines are the same distance apart all along; they never meet: parallel lines.']:null},{h:bi('இணைகோடுகள்','parallel lines'),v:1,m:ans?null:mP}],ans,1)}
+  if(r<.5){const kind=pick(['one','three','two','zero']),a={one:1,three:3,two:2,zero:0}[kind];
+    return{k:'int',ans:a,q:['இந்த மூன்று கோடுகளும் எத்தனை புள்ளிகளில் ஒன்றையொன்று வெட்டுகின்றன?','At how many points do these three lines cross one another?'],big:threeFig(kind),
+      h:['கோடுகள் சந்திக்கும் ஒவ்வோர் இடத்தையும் விரலால் தொட்டு எண்ணு. இணைகோடுகள் ஒருபோதும் சந்திக்காது.','Touch and count each place where lines meet. Parallel lines never meet.'],
+      w:kind==='one'?['1: மூன்று கோடுகளும் ஒரே புள்ளி வழியாகச் செல்கின்றன.','1: all three lines pass through the same point.']:kind==='three'?['3: ஒவ்வோர் இணைக் கோடுகளும் வெவ்வேறு இடத்தில் சந்திக்கின்றன.','3: each pair of lines meets at a different place.']:kind==='two'?['2: குறுக்குக் கோடு ஒவ்வோர் இணைகோட்டையும் ஒரு முறை வெட்டுகிறது. இணைகோடுகள் ஒன்றையொன்று சந்திப்பதில்லை.','2: the slanting line crosses each parallel line once. The parallel lines never meet each other.']:['0: மூன்றும் இணைகோடுகள்; எந்த இரண்டும் சந்திப்பதில்லை.','0: all three are parallel; no two of them meet.'],
+      diag:v=>kind==='one'&&v===3?['மூன்று கோடுகளும் ஒரே புள்ளியில் சந்திக்கின்றன. அந்த ஒரு புள்ளியை ஒரு முறை மட்டும் எண்ணு.','All three lines meet at one single point. Count that point only once.']:kind==='two'&&v===3?['இணைகோடுகள் இரண்டும் ஒன்றையொன்று சந்திப்பதில்லை.','The two parallel lines never meet each other.']:kind==='zero'&&v>0?['இந்த மூன்று கோடுகளும் இணைகோடுகள்: எங்கும் சந்திப்பதில்லை.','These three lines are parallel: they never meet.']:null,chk:{t:'three',kind}}}
+  if(r<.68){const on=Math.random()<.5,N=lets(3);
+    return mcq({q:[`${N[0]}, ${N[1]}, ${N[2]} ஆகிய புள்ளிகள் ஒரு கோடமைப் புள்ளிகளா?`,`Are the points ${N[0]}, ${N[1]} and ${N[2]} collinear?`],big:colFig(on,N),h:[`${N[0]} இலிருந்து ${N[2]} வரை ஓர் அளவுகோலை வைப்பதாகக் கற்பனை செய். ${N[1]} அந்த விளிம்பின் மேல் இருக்கிறதா?`,`Imagine a ruler laid from ${N[0]} to ${N[2]}. Is ${N[1]} on its edge?`],
+      w:on?[`ஆம்: மூன்றும் ஒரே நேர்கோட்டில் உள்ளன.`,`Yes: all three lie on one straight line.`]:[`இல்லை: ${N[1]}, ${N[0]}${N[2]} கோட்டின் மேல் இல்லை. அவை ஒரு கோடமையாப் புள்ளிகள்.`,`No: ${N[1]} is not on the line ${N[0]}${N[2]}. They are non-collinear.`],chk:{t:'col',on}},
+      [{h:yes,v:1,m:on?null:[`${N[1]}, ${N[0]} ஐயும் ${N[2]} ஐயும் இணைக்கும் கோட்டுக்கு வெளியே உள்ளது. அளவுகோல் வைத்துச் சரிபார்.`,`${N[1]} is off the line that joins ${N[0]} and ${N[2]}. Check with a ruler.`]},{h:no,v:0,m:on?[`${N[0]}, ${N[2]} வழியாக அளவுகோலை வை: ${N[1]} அதன் மேலேயே உள்ளது.`,`Lay a ruler through ${N[0]} and ${N[2]}: ${N[1]} is right on it.`]:null}],on?0:1,1)}
+  if(r<.82){const N=lets(5);
+    return retry(()=>mcq({q:[`கோடு ${N[1]}${N[2]} உம் கோடு ${N[3]}${N[4]} உம் எந்தப் புள்ளியில் சந்திக்கின்றன?`,`At which point do line ${N[1]}${N[2]} and line ${N[3]}${N[4]} meet?`],big:twoFig('cross',{names:N}),h:['இரண்டு கோடுகளும் ஒன்றையொன்று கடக்கும் இடத்தைப் பார்.','Look for the place where the two lines cross.'],
+      w:[`${N[0]}: இதுவே வெட்டும் புள்ளி.`,`${N[0]}: it is the point of intersection.`],chk:{t:'meet',v:N[0]}},
+      [{h:`<b class="ang">${N[0]}</b>`,v:N[0]},...[N[1],N[3],N[4]].map(x=>({h:`<b class="ang">${x}</b>`,v:x,m:[`${x} ஒரு கோட்டின் மேல் மட்டுமே உள்ளது. கோடுகள் சந்திக்கும் இடம் இரண்டு கோடுகளிலும் இருக்கும்.`,`${x} is on only one of the lines. The meeting point is on both lines.`]}))],0))}
+  if(r<.92){const it=pick([[['தண்டவாளத்தின் இரண்டு இரும்புப் பாதைகள்','the two rails of a railway track'],1],[['ஆங்கில எழுத்து X இன் இரண்டு கோடுகள்','the two strokes of the letter X'],0],[['நோட்டுப் புத்தகத்தின் கோடுகள்','the ruled lines of a notebook page'],1],[['கரும்பலகையின் மேல், கீழ் விளிம்புகள்','the top and bottom edges of a blackboard'],1],[['திறந்த கத்தரிக்கோலின் இரண்டு அலகுகள்','the two blades of open scissors'],0],[['சாலைச் சந்திப்பில் குறுக்கே செல்லும் இரண்டு சாலைகள்','two roads that cross at a junction'],0]]),a=it[1];
+    return mcq({q:[`${it[0][0]}: இவை எவற்றைப் போன்றவை?`,`${it[0][1][0].toUpperCase()+it[0][1].slice(1)}: what are they like?`],h:['அவை ஒன்றையொன்று கடக்கின்றனவா, அல்லது எப்போதும் ஒரே இடைவெளியில் இருக்கின்றனவா?','Do they cross each other, or do they always stay the same distance apart?'],w:a?['எப்போதும் ஒரே இடைவெளி: இணைகோடுகள்.','Always the same distance apart: parallel lines.']:['ஒரு புள்ளியில் கடக்கின்றன: வெட்டும் கோடுகள்.','They cross at a point: intersecting lines.'],chk:{t:'life2',a}},
+      [{h:bi('வெட்டும் கோடுகள்','intersecting lines'),v:0,m:a?['இவை ஒருபோதும் சந்திப்பதில்லை, எப்போதும் ஒரே இடைவெளியில் உள்ளன.','These never meet; they stay the same distance apart.']:null},{h:bi('இணைகோடுகள்','parallel lines'),v:1,m:a?null:['இவை ஒரு புள்ளியில் ஒன்றையொன்று கடக்கின்றன.','These cross each other at a point.']}],a,1)}
+  if(Math.random()<.4)return{k:'int',ans:1,q:['இரண்டு புள்ளிகள் வழியாக எத்தனை கோடுகள் வரைய முடியும்?','How many lines can be drawn through two points?'],h:['இரண்டு புள்ளிகளை அளவுகோலால் இணைத்துப் பார். வேறு நேர்கோடு அவை இரண்டின் வழியாகவும் செல்லுமா?','Join two points with a ruler. Can another straight line pass through both of them?'],w:['ஒரே ஒரு கோடு. (ஒரு புள்ளி வழியாக மட்டும் என்றால் எண்ணற்ற கோடுகள்.)','Exactly one line. (Through just one point, there are endless lines.)'],
+    diag:v=>v>1?['ஒரு புள்ளி வழியாக எண்ணற்ற கோடுகள் செல்லலாம். ஆனால் இரண்டு புள்ளிகள் வழியாக ஒரே ஒரு கோடு மட்டுமே.','Endless lines can pass through one point. But only one line passes through two points.']:null,chk:{t:'k',v:1}};
+  return tfq(pick(TF3))},
+
+/* 4 angle: arms, vertex, naming */
+()=>{const r=Math.random(),N=lets(3),d=ri(35,145),rot=ri(-40,60);
+  if(r<.2)return retry(()=>mcq({q:['இந்தக் கோணத்தின் முனை எது?','Which point is the vertex of this angle?'],big:afig(d,{rot,names:N,rays:1}),h:H_ANG,w:[`${N[1]}: இரண்டு கரங்களும் இங்கே சந்திக்கின்றன.`,`${N[1]}: the two arms meet here.`],chk:{t:'vx',v:N[1]}},
+    [{h:`<b class="ang">${N[1]}</b>`,v:N[1]},{h:`<b class="ang">${N[0]}</b>`,v:N[0],m:[`${N[0]} ஒரு கரத்தின் மேல் உள்ளது. முனை என்பது கரங்கள் சந்திக்கும் மூலை.`,`${N[0]} is on an arm. The vertex is the corner where the arms meet.`]},{h:`<b class="ang">${N[2]}</b>`,v:N[2],m:[`${N[2]} ஒரு கரத்தின் மேல் உள்ளது. முனை என்பது கரங்கள் சந்திக்கும் மூலை.`,`${N[2]} is on an arm. The vertex is the corner where the arms meet.`]}],0));
+  if(r<.42){const good=Math.random()<.5?N[0]+N[1]+N[2]:N[2]+N[1]+N[0],bad=[N[1]+N[0]+N[2],N[0]+N[2]+N[1],N[1]+N[2]+N[0]];
+    return retry(()=>mcq({q:['இந்தக் கோணத்தின் சரியான பெயர் எது?','Which is a correct name for this angle?'],big:afig(d,{rot,names:N,rays:1}),h:H_ANG,
+      w:[`${'∠'+good}: முனை ${N[1]} நடுவில் உள்ளது. ∠${N[0]}${N[1]}${N[2]}, ∠${N[2]}${N[1]}${N[0]}, ∠${N[1]} மூன்றும் ஒரே கோணம்.`,`${'∠'+good}: the vertex ${N[1]} is in the middle. ∠${N[0]}${N[1]}${N[2]}, ∠${N[2]}${N[1]}${N[0]} and ∠${N[1]} are all the same angle.`],chk:{t:'aname',good,vx:N[1]}},
+      [{h:angN(good),v:good},...bad.map(b=>({h:angN(b),v:b,m:[`∠${b} இல் நடு எழுத்து ${b[1]}. ஆனால் முனை ${N[1]}; அது நடுவில் வர வேண்டும்.`,`In ∠${b} the middle letter is ${b[1]}. But the vertex is ${N[1]}, and it must be in the middle.`]}))],0))}
+  if(r<.58){const[A,V,C]=N;
+    return retry(()=>mcq({q:['இந்தக் கோணத்தின் கரங்கள் எவை?','What are the arms of this angle?'],big:afig(d,{rot,names:N,rays:1}),h:['கரங்கள் முனையிலிருந்து தொடங்கும் இரண்டு கதிர்கள். கதிரின் பெயரில் தொடக்கப் புள்ளி முதலில் வரும்.','The arms are the two rays that start at the vertex. A ray\'s name starts with its starting point.'],
+      w:[`கதிர் ${V}${A} உம் கதிர் ${V}${C} உம்: இரண்டும் முனை ${V} இல் தொடங்குகின்றன.`,`Ray ${V}${A} and ray ${V}${C}: both start at the vertex ${V}.`],chk:{t:'arms',V}},
+      [{h:`${nota('ray',V+A)} , ${nota('ray',V+C)}`,v:0},{h:`${nota('ray',A+V)} , ${nota('ray',C+V)}`,v:1,m:[`கரங்கள் முனை ${V} இல் தொடங்குகின்றன, எனவே ${V} முதலில் வர வேண்டும்.`,`The arms start at the vertex ${V}, so ${V} must come first.`]},{h:`${nota('seg',A+C)}`,v:2,m:[`${A}, ${C} ஐ இணைக்கும் கோடு வரையப்படவே இல்லை. கரங்கள் முனையிலிருந்து செல்கின்றன.`,`No line joins ${A} and ${C} here. The arms go out from the vertex.`]},{h:`${nota('ray',V+A)} , ${nota('ray',A+C)}`,v:3,m:[`இரண்டு கரங்களும் முனை ${V} இல் தொடங்க வேண்டும்.`,`Both arms must start at the vertex ${V}.`]}],0))}
+  if(r<.74){const n=Math.random()<.6?3:4,M=lets(n+1),a=n*(n-1)/2;
+    const all=[];for(let i=1;i<=n;i++)for(let j=i+1;j<=n;j++)all.push(`∠${M[i]}${M[0]}${M[j]}`);
+    return{k:'int',ans:a,q:['இந்தப் படத்தில் எத்தனை கோணங்கள் உள்ளன? (180° ஐ விடக் குறைவானவை மட்டும்.)','How many angles are in this figure? (Only those less than 180°.)'],big:raysFig(n,M),
+      h:['ஒவ்வோர் இணைக் கதிர்களும் ஒரு கோணத்தை உருவாக்கும். சிறிய கோணங்களுடன், அவை சேர்ந்து உருவாக்கும் பெரிய கோணங்களையும் எண்ணு.','Every pair of rays makes an angle. Count the small angles and also the bigger angles they make together.'],
+      w:[`${a} கோணங்கள்: ${all.join(', ')}.`,`${a} angles: ${all.join(', ')}.`],
+      diag:v=>v===n-1?[`நீ சிறிய கோணங்களை மட்டும் எண்ணினாய். ∠${M[1]}${M[0]}${M[3]?M[3]:M[n]} போன்ற பெரிய கோணங்களும் உள்ளன.`,`You counted only the small angles. Bigger ones such as ∠${M[1]}${M[0]}${M[3]?M[3]:M[n]} are angles too.`]:v>0&&v<a?['சில கோணங்களை விட்டுவிட்டாய். ஒவ்வோர் இணைக் கதிர்களையும் எடுத்துப் பார்.','You missed some angles. Take every pair of rays.']:null,chk:{t:'acount',n}}}
+  if(r<.88){const same=Math.random()<.3,a1=same?ri(4,12)*5:ri(4,9)*5,a2=same?a1:a1+ri(4,8)*5,long=Math.random()<.5;
+    /* the smaller angle gets the long arms */
+    const f1x=afig(a1,{rot:ri(-10,20),L:long?130:60,r:24}),f2x=afig(a2,{rot:ri(-10,20),L:long?60:130,r:24});
+    const L1=long,[sm,bg]=[a1,a2];const first=Math.random()<.5;const figs=first?[f1x,f2x]:[f2x,f1x];const bigIdx=same?2:first?1:0;
+    const longIdx=first?(L1?0:1):(L1?1:0);
+    return mcq({q:['எந்தக் கோணம் பெரியது?','Which angle is bigger?'],big:`<div class="figrow"><div style="flex:1 1 140px" class="cap">${figs[0]}(1)</div><div style="flex:1 1 140px" class="cap">${figs[1]}(2)</div></div>`,
+      h:['கரங்களின் நீளத்தைப் பார்க்காதே. கரங்கள் எவ்வளவு விரிந்துள்ளன (திருப்பம்) என்பதை மட்டும் பார்.','Do not look at how long the arms are. Look only at how wide the arms open (the turn).'],
+      w:same?[`இரண்டும் ${a1}°: ஒரே அளவு. கரங்களின் நீளம் கோணத்தை மாற்றாது.`,`Both are ${a1}°: the same size. The length of the arms does not change an angle.`]:[`கோணம் (${bigIdx+1}) அதிகம் விரிந்துள்ளது: ${bg}° > ${sm}°.`,`Angle (${bigIdx+1}) opens wider: ${bg}° > ${sm}°.`],chk:{t:'cmp',bigIdx}},
+      [{h:bi('கோணம் (1)','Angle (1)'),v:0,m:0===longIdx?['கோணம் (1) இன் கரங்கள் நீளமானவை, ஆனால் அது குறைவாகவே விரிந்துள்ளது. கரங்களின் நீளம் கோணத்தின் அளவை மாற்றாது.','Angle (1) has longer arms, but it opens less. Arm length does not change the size of an angle.']:['கோணம் (1) குறைவாக விரிந்துள்ளது.','Angle (1) opens less.']},
+       {h:bi('கோணம் (2)','Angle (2)'),v:1,m:1===longIdx?['கோணம் (2) இன் கரங்கள் நீளமானவை, ஆனால் அது குறைவாகவே விரிந்துள்ளது. கரங்களின் நீளம் கோணத்தின் அளவை மாற்றாது.','Angle (2) has longer arms, but it opens less. Arm length does not change the size of an angle.']:['கோணம் (2) குறைவாக விரிந்துள்ளது.','Angle (2) opens less.']},
+       {h:bi('இரண்டும் சம அளவு','Both are the same size'),v:2,m:['இவை ஒரே அளவில் விரியவில்லை. இரண்டு கோணங்களின் திறப்பையும் ஒப்பிடு.','They do not open by the same amount. Compare how wide each one opens.']}].map((x,i)=>i===bigIdx?Object.assign(x,{m:null}):same?Object.assign(x,{m:['ஒரு கோணத்தின் கரங்கள் நீளமாக இருந்தாலும், இரண்டு கோணங்களும் ஒரே அளவில் விரிந்துள்ளன: அவை சம அளவு.','One angle has longer arms, but both open by the same amount: they are the same size.']}):x),bigIdx,1)}
+  return tfq(pick(TF4))},
+
+/* 5 measuring with a protractor */
+()=>{const r=Math.random(),a=ri(3,33)*5,side=Math.random()<.55?'r':'l',N=pick([['A','O','B'],['P','Q','R'],['X','Y','Z'],['L','M','N']]),nm=`∠${N[0]}${N[1]}${N[2]}`,sc=side==='r'?['உள் அளவுகோல்','inner scale']:['வெளி அளவுகோல்','outer scale'];
+  const wR=[`${N[1]}${N[0]} ${sc[0]}யின் 0 இல் உள்ளது. அதே அளவுகோலில் ${N[1]}${N[2]} ${a} ஐக் காட்டுகிறது: ${nm} = ${a}°.`,`${N[1]}${N[0]} is on 0 of the ${sc[1]}. On that same scale, ${N[1]}${N[2]} shows ${a}: ${nm} = ${a}°.`];
+  const mW=[`நீ மற்ற அளவுகோலைப் படித்துவிட்டாய். ${N[1]}${N[0]} கரம் ${sc[0]}யின் 0 இல் உள்ளது, எனவே ${sc[0]}யையே படி. கோணம் ${a<90?'செங்கோணத்தை விடச் சிறியது':a>90?'செங்கோணத்தை விடப் பெரியது':'செங்கோணம்'} என்பதையும் பார்.`,`You read the other scale. Arm ${N[1]}${N[0]} is on 0 of the ${sc[1]}, so read the ${sc[1]}. Also see that the angle is ${a<90?'smaller than':a>90?'bigger than':'equal to'} a right angle.`];
+  if(r<.32){const ds=[];for(const x of a===90?[100,80,110,70]:[180-a,a+10,a-10,a+15,a-15,a+20])if(x>0&&x<180&&x!==a&&!ds.includes(x)&&ds.length<3)ds.push(x);
+    return retry(()=>mcq({q:[`${nm} இன் அளவு என்ன?`,`What is the measure of ${nm}?`],big:pfig(a,side,{names:N}),h:H_PRO,w:wR,chk:{t:'pro',a}},
+      [{h:deg(a),v:a},...ds.map(x=>({h:deg(x),v:x,m:x===180-a?mW:['சிறிய கோடுகளைக் கவனமாக எண்ணு: ஒவ்வொரு சிறு கோடும் 5°, எண் உள்ள நீண்ட கோடுகள் 10° இடைவெளியில் உள்ளன.','Count the small marks carefully: each small mark is 5°, and the long numbered marks are 10° apart.']}))],0))}
+  if(r<.52)return{k:'int',ans:a,suf:['பாகை','degrees'],q:[`பாகைமானியைப் படித்து ${nm} ஐக் கண்டுபிடி.`,`Read the protractor and find ${nm}.`],big:pfig(a,side,{names:N}),h:H_PRO,w:wR,
+    diag:v=>v===180-a&&a!==90?mW:Math.abs(v-a)===5||Math.abs(v-a)===10?['சிறிய கோடுகளைக் கவனமாக எண்ணு: ஒவ்வொரு சிறு கோடும் 5°.','Count the small marks carefully: each small mark is 5°.']:null,chk:{t:'pro',a}};
+  if(r<.7){const outer=Math.random()<.5,o0=outer?['வெளி','outer']:['உள்','inner'],o1=outer?['உள்','inner']:['வெளி','outer'],vo=a,vi=180-a;
+    return{k:'int',ans:a,suf:['பாகை','degrees'],q:[`கரம் OA, பாகைமானியின் ${o0[0]} அளவுகோலில் 0 இல் உள்ளது. கரம் OB, ${o0[0]} அளவுகோலில் ${vo} ஐயும் ${o1[0]} அளவுகோலில் ${vi} ஐயும் கடக்கிறது. ∠AOB எவ்வளவு?`,`Arm OA is on 0 of the protractor's ${o0[1]} scale. Arm OB crosses ${vo} on the ${o0[1]} scale and ${vi} on the ${o1[1]} scale. How big is ∠AOB?`],
+      h:['ஒரு கரம் எந்த அளவுகோலில் 0 இல் உள்ளதோ, அதே அளவுகோலைத்தான் மற்ற கரத்துக்கும் படிக்க வேண்டும்.','Read the other arm on the same scale whose 0 is on the first arm.'],
+      w:[`OA ${o0[0]} அளவுகோலின் 0 இல் உள்ளது, எனவே ${o0[0]} அளவுகோலைப் படி: ${a}°.`,`OA is on 0 of the ${o0[1]} scale, so read the ${o0[1]} scale: ${a}°.`],
+      diag:v=>v===vi&&vi!==a?[`${vi} ${o1[0]} அளவுகோலில் உள்ளது. ஆனால் OA ${o0[0]} அளவுகோலின் 0 இல் உள்ளது.`,`${vi} is on the ${o1[1]} scale. But OA is on 0 of the ${o0[1]} scale.`]:null,chk:{t:'scale',a}}}
+  if(r<.85){const d=ri(2,17)*10,ch=shuf([10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170].filter(x=>Math.abs(x-d)>=40)),ops=[];
+    for(const x of ch){if(ops.every(y=>Math.abs(y-x)>=40))ops.push(x);if(ops.length===3)break}
+    if(ops.length<3)return GEN[4]();
+    return mcq({q:['பாகைமானி இல்லாமல் மதிப்பிடு: இந்தக் கோணம் ஏறக்குறைய எவ்வளவு?','Estimate without a protractor: about how big is this angle?'],big:afig(d,{rot:ri(-20,40),r:30}),
+      h:['செங்கோணத்துடன் (90°, நோட்டுப் பக்கத்தின் மூலை) ஒப்பிடு. செங்கோணத்தின் பாதி 45°. நேர்கோடு 180°.','Compare with a right angle (90°, the corner of a page). Half a right angle is 45°. A straight line is 180°.'],
+      w:[`ஏறக்குறைய ${d}°: ${d<90?'செங்கோணத்தை விடச் சிறியது':d>90?'செங்கோணத்தை விடப் பெரியது, நேர்கோட்டை விடச் சிறியது':'செங்கோணம்'}.`,`About ${d}°: ${d<90?'smaller than a right angle':d>90?'bigger than a right angle and smaller than a straight line':'a right angle'}.`],chk:{t:'est',d}},
+      [{h:deg(d),v:d},...ops.map(x=>({h:deg(x),v:x,m:(x<90)!==(d<90)||d===90?[`${x}° ${x<90?'செங்கோணத்தை விடச் சிறியது':x>90?'செங்கோணத்தை விடப் பெரியது':'செங்கோணம்'}. படத்தில் உள்ள கோணத்தை நோட்டுப் பக்கத்தின் மூலையுடன் ஒப்பிடு.`,`${x}° is ${x<90?'smaller than':x>90?'bigger than':'exactly'} a right angle. Compare the angle in the picture with the corner of a page.`]:[`${x}° மிகவும் ${x>d?'அகலமானது':'குறுகலானது'}. செங்கோணத்தின் பாதி (45°) உடனும் ஒப்பிட்டுப் பார்.`,`${x}° is much ${x>d?'wider':'narrower'}. Compare with half a right angle (45°) too.`]}))],0)}
+  const it=pick([
+   {q:['பாகைமானியின் மையத்தை எங்கே வைக்க வேண்டும்?','Where should the centre of the protractor go?'],o:[[['கோணத்தின் முனையில்','on the vertex of the angle'],null],[['ஒரு கரத்தின் முனையில்','at the far end of an arm'],['கரத்தின் முனையில் வைத்தால் கோணத்தை அளக்க முடியாது. கரங்கள் சந்திக்கும் முனையில் மையம் வர வேண்டும்.','You cannot measure from the end of an arm. The centre goes where the arms meet.']],[['கரங்களுக்கு நடுவில் எங்காவது','anywhere between the arms'],['மையம் சரியாக முனையின் மேல் இருக்க வேண்டும்.','The centre must be exactly on the vertex.']]],w:['முனையில்: பிறகு அடிக்கோட்டை ஒரு கரத்தின் மேல் வை.','On the vertex: then put the base line along one arm.']},
+   {q:['கோணங்களை எந்த அலகில் அளக்கிறோம்?','In which unit do we measure angles?'],o:[[['பாகை (°)','degrees (°)'],null],[['சென்டிமீட்டர்','centimetres'],['சென்டிமீட்டர் நீளத்தின் அலகு. கோணம் திருப்பத்தின் அளவு: பாகையில் அளப்போம்.','Centimetres measure length. An angle is an amount of turn: we measure it in degrees.']],[['நிமிடம்','minutes'],['நிமிடம் நேரத்தின் அலகு. கோணங்களைப் பாகையில் அளப்போம்.','Minutes measure time. We measure angles in degrees.']]],w:['பாகை. ஒரு முழுச் சுற்று 360°.','Degrees. One full turn is 360°.']},
+   {q:['பாகைமானியின் அடிக்கோட்டை எங்கே வைக்க வேண்டும்?','Where should the base line of the protractor go?'],o:[[['கோணத்தின் ஒரு கரத்தின் மேல்','along one arm of the angle'],null],[['இரண்டு கரங்களுக்கும் நடுவில்','halfway between the two arms'],['அடிக்கோடு ஒரு கரத்தின் மேல் சரியாகப் படிய வேண்டும்; அப்போதுதான் அந்தக் கரம் 0 இல் இருக்கும்.','The base line must lie exactly on one arm; then that arm is at 0.']],[['பக்கத்தின் அடியோடு இணையாக','parallel to the bottom of the page'],['பக்கத்தைப் பார்க்காதே; கோணத்தின் ஒரு கரத்தின் மேல் வை.','Never mind the page; put it along one arm of the angle.']]],w:['ஒரு கரத்தின் மேல்: அந்தக் கரம் 0 இல் வரும்.','Along one arm: that arm is then at 0.']}]);
+  return mcq({q:it.q,h:H_PRO,w:it.w,one:1,chk:{t:'fact'}},it.o.map(([h,m],i)=>({h:B(h),v:i,m})),0)},
+
+/* 6 types of angles */
+()=>{const r=Math.random();
+  const val=()=>{const t=pick([0,1,1,1,2,2,3,3,3,4,4,5,5,5,6]);return[0,ri(1,17)*5,90,ri(19,35)*5,180,ri(37,71)*5,360][t]};
+  if(r<.3){const x=val();return mcq({q:[`${x}° எந்த வகைக் கோணம்?`,`What kind of angle is ${x}°?`],big:`<span class="dnum">${x}°</span>`,h:H_TY,w:tyLine(x,typeOf(x)),chk:{t:'type',x}},tyOpts(x),0)}
+  if(r<.55){const x=pick([ri(4,14)*5,90,90,ri(22,32)*5,180,ri(42,66)*5]),c=typeOf(x);
+    return mcq({q:['குறிக்கப்பட்ட கோணம் எந்த வகை?','What kind is the marked angle?'],big:afig(x,{rot:ri(-30,30),r:x>180?26:32}),h:['வளைவு எந்தப் பக்கத்தைக் குறிக்கிறதோ அந்தத் திருப்பத்தைப் பார். செங்கோணத்துக்குச் சதுரக் குறி இருக்கும்.','Look at the turn on the side the arc marks. A right angle has a small square mark.'],w:tyLine(x,c).map((s,i)=>i?`The marked angle is ${x}°. `+s.replace(`${x}° is`,'That is'):`குறிக்கப்பட்ட கோணம் ${x}°. `+s),chk:{t:'type',x},noDeg:1},
+      tyOpts(x,w=>x>180&&w<5?['வளைவு கரங்களுக்கு வெளியே, பெரிய பக்கத்தைக் குறிக்கிறது: அது நேர்கோட்டை (180°) விட அதிகமான திருப்பம்.','The arc marks the big side outside the arms: that is more turn than a straight line (180°).']:x===180&&w!==4?['இரண்டு கரங்களும் ஒரே நேர்கோட்டில் உள்ளன: அது 180°, நேர்கோணம்.','The two arms make one straight line: that is 180°, a straight angle.']:x===90?['சதுரக் குறி செங்கோணத்தைக் காட்டுகிறது: சரியாக 90°.','The small square shows a right angle: exactly 90°.']:[`இந்தக் கோணம் ${TY[c].rt} உள்ளது. ${TY[w].ta} என்பது ${TY[w].rt}.`,`This angle is ${TY[c].re}. ${an(TY[w].en)==='an'?'An':'A'} ${TY[w].en} is ${TY[w].re}.`]),0)}
+  if(r<.75){const t=pick([1,3,5]),pool=[ri(2,8)*5,ri(10,17)*5,90,ri(19,26)*5,ri(28,35)*5,180,ri(38,50)*5,ri(52,70)*5,360,0,ri(1,17)*5,ri(19,35)*5,ri(37,71)*5];
+    const vs=[...new Set(shuf(pool))].slice(0,8).sort((a,b)=>a-b),A=vs.filter(x=>typeOf(x)===t);
+    if(A.length<2||A.length>5)return GEN[5]();
+    return{k:'pick',o:vs,ol:vs.map(deg),ans:A.join(','),q:[`எல்லா ${TY[t].ta.replace(/ம்$/,'ங்களையும்')} தொட்டுத் தேர்ந்தெடு, பிறகு "சரிபார்" ஐ அழுத்து.`,`Tap all the ${TY[t].en}s, then press "Check".`],h:[`${TY[t].ta}: ${TY[t].rt}. எல்லைகளைக் கவனி: 90°, 180° இந்த வகையில் சேராது.`,`${TY[t].en[0].toUpperCase()+TY[t].en.slice(1)}: ${TY[t].re}. Watch the edges: 90° and 180° do not belong here.`],
+      w:[`${TY[t].ta.replace(/ம்$/,'ங்கள்')}: ${A.map(deg).join(', ')}.`,`The ${TY[t].en}s: ${A.map(deg).join(', ')}.`],
+      diag:v=>{const s=v.split(',').map(Number),bad=s.filter(x=>typeOf(x)!==t);if(bad.length){const b=bad[0];return tyMsg(b,typeOf(b),t)}
+        return['சிலவற்றை விட்டுவிட்டாய். ஒவ்வொரு எண்ணையும் எல்லைகளுடன் ஒப்பிடு.','You missed some. Compare each number with the edges of the range.']},chk:{t:'picktype',ty:t}}}
+  if(r<.88){const t=pick([1,2,3,4,5,6]);
+    return mcq({q:[`${TY[t].ta} என்பது எது?`,`Which describes ${an(TY[t].en)} ${TY[t].en}?`],h:H_TY,w:[`${TY[t].ta}: ${TY[t].rt}.`,`${an(TY[t].en)==='an'?'An':'A'} ${TY[t].en} is ${TY[t].re}.`],one:1,chk:{t:'range',ty:t}},
+      [t,...shuf([0,1,2,3,4,5,6].filter(i=>i!==t)).slice(0,3)].map(i=>({h:bi(TY[i].rt,TY[i].re),v:i,m:i===t?null:[`${TY[i].rt} என்பது ${TY[i].ta}.`,`${TY[i].re[0].toUpperCase()+TY[i].re.slice(1)} is ${an(TY[i].en)} ${TY[i].en}.`]})),0)}
+  return tfq(pick(TF6))},
+
+/* 7 angles around us */
+()=>{const r=Math.random();
+  if(r<.24){const h=ri(1,11),a=30*Math.min(h,12-h);
+    return{k:'int',ans:a,suf:['பாகை','degrees'],q:[`${h} மணிக்குக் கடிகாரத்தின் இரண்டு முட்களுக்கும் இடையிலான சிறிய கோணம் எவ்வளவு?`,`At ${h} o'clock, what is the smaller angle between the two hands of the clock?`],big:cfig(h),
+      h:['கடிகாரத்தில் 12 எண்கள் உள்ளன; முழுச் சுற்று 360°. எனவே அடுத்தடுத்த இரண்டு எண்களுக்கு இடையே 360° ÷ 12 = 30°. இரண்டு முட்களுக்கும் இடையே உள்ள இடைவெளிகளை (சிறிய பக்கம்) எண்ணு.','A clock has 12 numbers and a full turn is 360°. So two next numbers are 360° ÷ 12 = 30° apart. Count the gaps between the hands (the short way round).'],
+      w:[`${Math.min(h,12-h)} இடைவெளிகள் × 30° = ${a}°.`,`${Math.min(h,12-h)} gaps × 30° = ${a}°.`],
+      diag:v=>v===360-a&&a!==180?['அது நீண்ட பக்கம் சுற்றி வரும் பின்வளை கோணம். சிறிய கோணத்தைக் கேட்டுள்ளோம்.','That is the reflex angle the long way round. We asked for the smaller angle.']:v===5*Math.min(h,12-h)||v===Math.min(h,12-h)?['ஒவ்வோர் இடைவெளியும் 30°, 5 அல்லது 1 அல்ல: 360° ÷ 12 = 30°.','Each gap is 30°, not 5 or 1: 360° ÷ 12 = 30°.']:null,chk:{t:'clock',h}}}
+  if(r<.38){const h=ri(1,11),a=30*Math.min(h,12-h),c=typeOf(a);
+    return mcq({q:[`${h} மணிக்குக் கடிகார முட்களுக்கு இடையிலான சிறிய கோணம் எந்த வகை?`,`At ${h} o'clock, what kind is the smaller angle between the clock hands?`],big:cfig(h),h:['ஒவ்வோர் இடைவெளியும் 30°. 3 இடைவெளிகள் = 90°.','Each gap is 30°. 3 gaps = 90°.'],w:tyLine(a,c),chk:{t:'clocktype',h}},
+      [1,2,3,4].map(i=>({h:tyH(i),v:i,m:i===c?null:tyMsg(a,c,i)})),[1,2,3,4].indexOf(c),1)}
+  if(r<.56){if(Math.random()<.4){const[k,nm]=pick(TURN);return{k:'int',ans:90*k,suf:['பாகை','degrees'],q:[`${nm[0]} என்பது எத்தனை பாகை?`,`How many degrees is ${nm[1]}?`],h:['ஒரு முழுச் சுற்று 360°. கால் சுற்று அதில் நான்கில் ஒரு பங்கு.','One full turn is 360°. A quarter turn is one quarter of it.'],w:[`${k} × 90° = ${90*k}°.`,`${k} × 90° = ${90*k}°.`],diag:v=>v===k?['ஒவ்வொரு கால் சுற்றும் 90°.','Each quarter turn is 90°.']:v===k*25||v===k*45?['முழுச் சுற்று 360°, எனவே கால் சுற்று 90°.','A full turn is 360°, so a quarter turn is 90°.']:null,chk:{t:'turn',k}}}
+    const s=ri(0,3),k=ri(1,3),cw=Math.random()<.6,e=(s+(cw?k:-k)+4)%4,a=90*k;
+    return{k:'int',ans:a,suf:['பாகை','degrees'],q:[`நீ ${DIRS[s][0]} நோக்கி நிற்கிறாய். ${cw?'கடிகாரச் சுற்றில்':'கடிகார எதிர்ச் சுற்றில்'} திரும்பி ${DIRS[e][0]} நோக்கி நிற்கிறாய். எத்தனை பாகை திரும்பினாய்?`,`You face ${DIRS[s][1]}. You turn ${cw?'clockwise':'anticlockwise'} until you face ${DIRS[e][1]}. How many degrees did you turn?`],
+      h:['வடக்கு → கிழக்கு → தெற்கு → மேற்கு → வடக்கு: இது கடிகாரச் சுற்று. ஒவ்வொரு படியும் கால் சுற்று = 90°.','North → East → South → West → North is clockwise. Each step is a quarter turn = 90°.'],
+      w:[`${k} கால் சுற்று${k>1?'கள்':''} = ${k} × 90° = ${a}°.`,`${k} quarter turn${k>1?'s':''} = ${k} × 90° = ${a}°.`],
+      diag:v=>v===360-a&&a!==180?['நீ எதிர்த் திசையில் திரும்பினாய். கடிகாரச் சுற்று: வடக்கு → கிழக்கு → தெற்கு → மேற்கு.','You turned the other way. Clockwise is North → East → South → West.']:v===k?['ஒவ்வொரு படியும் 90°.','Each step is 90°.']:null,chk:{t:'dir',k}}}
+  if(r<.7){const right=Math.random()<.5,good=pick(right?['L','T','E','F','H']:['V','N','Z']),bad=shuf((right?['V','N','Z','A']:['L','T','E','F','H']).slice()).slice(0,3);
+    return mcq({q:[right?'இவற்றில் எந்த எழுத்தில் செங்கோணம் உள்ளது?':'இவற்றில் எந்த எழுத்தில் குறுங்கோணம் உள்ளது?',right?'Which of these letters has a right angle in it?':'Which of these letters has an acute angle in it?'],h:right?['நோட்டுப் பக்கத்தின் மூலை போன்ற சதுர மூலை உள்ள எழுத்தைத் தேடு.','Look for a letter with a square corner, like the corner of a page.']:['கூர்மையான, குறுகிய மூலை உள்ள எழுத்தைத் தேடு.','Look for a letter with a sharp, narrow corner.'],
+      w:right?[`${good}: அதன் கோடுகள் நேராகச் சதுர மூலையில் சந்திக்கின்றன (90°).`,`${good}: its strokes meet at a square corner (90°).`]:[`${good}: அதன் கோடுகள் கூர்மையான மூலையில் சந்திக்கின்றன (90° ஐ விடக் குறைவு).`,`${good}: its strokes meet at a sharp corner (less than 90°).`],fg:1,chk:{t:'letter',right,good}},
+      [{h:letFig(good),v:good},...bad.map(b=>({h:letFig(b),v:b,m:right?[`${b} இன் மூலைகள் கூர்மையானவை அல்லது சாய்வானவை; சதுர மூலை இல்லை.`,`${b} has sharp or slanting corners, not a square corner.`]:[`${b} இன் மூலைகள் சதுர மூலைகள் (90°). குறுங்கோணம் 90° ஐ விடக் குறைவு.`,`${b} has square corners (90°). An acute angle is less than 90°.`]}))],0)}
+  if(r<.86){const[o,c]=pick(OBJ),others=shuf([1,2,3,4,6].filter(i=>i!==c)).slice(0,3);
+    return mcq({q:[`${o[0]}: இது எந்த வகைக் கோணம்?`,`${o[1][0].toUpperCase()+o[1].slice(1)}: what kind of angle is this?`],h:H_TY,w:[`${TY[c].ta} (${TY[c].rt}).`,`${an(TY[c].en)==='an'?'An':'A'} ${TY[c].en} (${TY[c].re}).`],chk:{t:'obj',c}},
+      [c,...others].map(i=>({h:tyH(i),v:i,m:i===c?null:[`இது ${TY[c].rt}. ${TY[i].ta} என்பது ${TY[i].rt}.`,`This is ${TY[c].re}. ${an(TY[i].en)==='an'?'An':'A'} ${TY[i].en} is ${TY[i].re}.`]})),0)}
+  const[x,y]=retry(()=>{const p=shuf(SQ.slice()).slice(0,2);return p[0][0]+p[1][0]<=180?p:null});
+  return{k:'int',ans:x[0]+y[0],suf:['பாகை','degrees'],q:[`மூலைமட்டங்களின் ${x[1]} ஐயும் ${y[1]} ஐயும் அருகருகே ஒரே முனையில் வைத்தால் எத்தனை பாகைக் கோணம் கிடைக்கும்?`,`You put ${x[2]} and ${y[2]} of two set squares side by side at the same point. What angle do they make together?`],
+    h:['அருகருகே வைத்தால் இரண்டு கோணங்களும் சேர்ந்துவிடும்: கூட்டு.','Side by side, the two angles join up: add them.'],w:[`${x[0]}° + ${y[0]}° = ${x[0]+y[0]}°.`,`${x[0]}° + ${y[0]}° = ${x[0]+y[0]}°.`],
+    diag:v=>v===Math.abs(x[0]-y[0])&&v!==x[0]+y[0]?['அருகருகே வைத்தால் கோணங்கள் சேரும்: கழிக்காதே, கூட்டு.','Side by side, the angles join: add, do not subtract.']:null,chk:{t:'sq',a:x[0],b:y[0]}}},
+
+/* 8 angle pairs and missing angles */
+()=>{const r=Math.random();
+  if(r<.2){const x=ri(1,17)*5;return{k:'int',ans:90-x,suf:['பாகை','degrees'],q:[`${x}° இன் நிரப்புக் கோணம் எவ்வளவு?`,`What is the complement of ${x}°?`],h:['நிரப்புக் கோணங்களின் கூடுதல் 90°. 90° இலிருந்து கழி.','Complementary angles add up to 90°. Subtract from 90°.'],w:[`90° − ${x}° = ${90-x}°.`,`90° − ${x}° = ${90-x}°.`],
+    diag:v=>v===180-x?['அது மிகைநிரப்புக் கோணம் (180°). நிரப்புக் கோணங்களின் கூடுதல் 90°.','That is the supplement (180°). Complementary angles add up to 90°.']:v===360-x?['நிரப்புக் கோணங்களின் கூடுதல் 90°, 360° அல்ல.','Complementary angles add up to 90°, not 360°.']:null,chk:{t:'comp',x}}}
+  if(r<.38){const x=ri(2,34)*5;return{k:'int',ans:180-x,suf:['பாகை','degrees'],q:[`${x}° இன் மிகைநிரப்புக் கோணம் எவ்வளவு?`,`What is the supplement of ${x}°?`],h:['மிகைநிரப்புக் கோணங்களின் கூடுதல் 180°. 180° இலிருந்து கழி.','Supplementary angles add up to 180°. Subtract from 180°.'],w:[`180° − ${x}° = ${180-x}°.`,`180° − ${x}° = ${180-x}°.`],
+    diag:v=>x<90&&v===90-x?['அது நிரப்புக் கோணம் (90°). மிகைநிரப்புக் கோணங்களின் கூடுதல் 180°.','That is the complement (90°). Supplementary angles add up to 180°.']:v===360-x?['மிகைநிரப்புக் கோணங்களின் கூடுதல் 180°, 360° அல்ல.','Supplementary angles add up to 180°, not 360°.']:null,chk:{t:'supp',x}}}
+  if(r<.56){const x=ri(4,32)*5,rot=ri(-15,15);
+    const fig=(()=>{const h=130;let s=longLine([0,0],rot,h)+seg([0,0],at(0,0,110,rot+x),'ln2')+head(at(0,0,110,rot+x),rot+x,'ah2')+dot([0,0]);
+      s+=`<path class="arcl" d="M${P2(at(0,0,30,rot))} A30,30 0 0 0 ${P2(at(0,0,30,rot+x))}"/>`+`<path class="arcl" d="M${P2(at(0,0,44,rot+x))} A44,44 0 0 0 ${P2(at(0,0,44,rot+180))}"/>`;
+      s+=lab(at(0,0,52,rot+x/2),`${x}°`,'d')+lab(at(0,0,64,rot+x+(180-x)/2),'?','m');
+      return svgFit(s,[[-h,-h*.8],[h,24]],{aria:`straight line with angles ${x} degrees and unknown`,pad:6})})();
+    return{k:'int',ans:180-x,suf:['பாகை','degrees'],q:['ஒரு நேர்கோட்டின் மேல் இரண்டு கோணங்கள் உள்ளன. "?" எனக் குறித்த கோணம் எவ்வளவு?','Two angles sit on a straight line. How big is the angle marked "?"'],big:fig,
+      h:['நேர்கோட்டின் மேல் ஒரு புள்ளியில் உள்ள கோணங்களின் கூடுதல் 180° (நேர்கோணம்).','The angles at a point on a straight line add up to 180° (a straight angle).'],w:[`180° − ${x}° = ${180-x}°.`,`180° − ${x}° = ${180-x}°.`],
+      diag:v=>x<90&&v===90-x?['நேர்கோட்டின் மேல் கோணங்களின் கூடுதல் 180°, 90° அல்ல.','Angles on a straight line add up to 180°, not 90°.']:v===360-x?['நேர்கோடு அரைச் சுற்று: 180°. 360° முழுச் சுற்று.','A straight line is a half turn: 180°. 360° is a full turn.']:v===x?['இரண்டு கோணங்களும் சமம் அல்ல; படத்தில் ஒன்று மற்றதை விடப் பெரியது.','The two angles are not equal; one is clearly bigger in the picture.']:null,chk:{t:'line',x}}}
+  if(r<.72){const[a,b]=retry(()=>{const a=ri(14,30)*5,b=ri(14,30)*5,c=360-a-b;return c>=50&&c<=170?[a,b]:null}),c=360-a-b,rot=ri(-20,20);
+    const fig=(()=>{const D=[rot,rot+a,rot+a+b];let s='';D.forEach(d=>{const E=at(0,0,105,d);s+=seg([0,0],E)+head(E,d)});s+=dot([0,0]);
+      s+=lab(at(0,0,44,rot+a/2),`${a}°`,'d')+lab(at(0,0,44,rot+a+b/2),`${b}°`,'d')+lab(at(0,0,44,rot+a+b+c/2),'?','m');
+      return svgFit(s,[[-110,-110],[110,110]],{aria:`three angles around a point: ${a}, ${b} and unknown`,pad:6})})();
+    return{k:'int',ans:c,suf:['பாகை','degrees'],q:['ஒரு புள்ளியைச் சுற்றி மூன்று கோணங்கள் உள்ளன. "?" எனக் குறித்த கோணம் எவ்வளவு?','Three angles go round a point. How big is the angle marked "?"'],big:fig,
+      h:['ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்களின் கூடுதல் 360° (முழுச் சுற்று).','The angles round a point add up to 360° (a full turn).'],w:[`360° − ${a}° − ${b}° = ${c}°.`,`360° − ${a}° − ${b}° = ${c}°.`],
+      diag:v=>v===180-a-b&&v>0?['ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்களின் கூடுதல் 360°, 180° அல்ல.','The angles round a point add up to 360°, not 180°.']:v===a+b?['தெரிந்த கோணங்களைக் கூட்டி, 360° இலிருந்து கழிக்க வேண்டும்.','Add the known angles, then subtract from 360°.']:null,chk:{t:'round',a,b}}}
+  if(r<.86){const x=ri(4,34)*5;return{k:'int',ans:360-x,suf:['பாகை','degrees'],q:[`ஒரு கோணம் ${x}°. அதே கரங்களுக்கு வெளியே உள்ள பின்வளை கோணம் எவ்வளவு?`,`An angle is ${x}°. What is the reflex angle on the outside of the same arms?`],big:afig(360-x,{rot:ri(-20,20),show:'?',r:26}),
+    h:['இரண்டு கோணங்களும் சேர்ந்து ஒரு முழுச் சுற்று (360°).','The two angles together make one full turn (360°).'],w:[`360° − ${x}° = ${360-x}°.`,`360° − ${x}° = ${360-x}°.`],
+    diag:v=>v===180-x?['பின்வளை கோணம் 180° ஐ விட அதிகம். இரண்டு கோணங்களும் சேர்ந்து 360°.','A reflex angle is more than 180°. The two angles together make 360°.']:null,chk:{t:'reflex',x}}}
+  const[x,y,k]=retry(()=>{const k=pick([0,1,2]);if(k===0){const x=ri(2,16)*5;return[x,90-x,0]}if(k===1){const x=ri(2,34)*5;return 180-x===90-x?null:[x,180-x,1]}const x=ri(2,30)*5,y=ri(2,30)*5;return x+y===90||x+y===180?null:[x,y,2]});
+  const s=x+y;
+  return mcq({q:[`${x}° உம் ${y}° உம் எந்த வகைக் கோண இணை?`,`What kind of pair are ${x}° and ${y}°?`],h:['இரண்டையும் கூட்டு. 90° = நிரப்புக் கோணங்கள். 180° = மிகைநிரப்புக் கோணங்கள்.','Add the two. 90° = complementary. 180° = supplementary.'],w:[`${x}° + ${y}° = ${s}°: ${k===0?'நிரப்புக் கோணங்கள்':k===1?'மிகைநிரப்புக் கோணங்கள்':'இரண்டும் அல்ல'}.`,`${x}° + ${y}° = ${s}°: ${k===0?'complementary':k===1?'supplementary':'neither'}.`],one:1,chk:{t:'pair',x,y}},
+    [{h:bi('நிரப்புக் கோணங்கள் (கூடுதல் 90°)','complementary (add up to 90°)'),v:0},{h:bi('மிகைநிரப்புக் கோணங்கள் (கூடுதல் 180°)','supplementary (add up to 180°)'),v:1},{h:bi('இரண்டும் அல்ல','neither')}].map((o,i)=>Object.assign(o,{v:i,m:i===k?null:[`${x}° + ${y}° = ${s}°, ${i===0?'90°':i===1?'180°':'90° அல்லது 180°'} அல்ல.`,`${x}° + ${y}° = ${s}°, not ${i===0?'90°':i===1?'180°':'90° or 180°'}.`]})),k,1)}
+];
+const tyH0=k=>bi(KN[k][0],KN[k][1]);
+
+/* ---------- small helpers for the examples ---------- */
+const cap=(svg,ta,en,w)=>`<div class="cap" style="flex:1 1 ${w||170}px">${svg}${bi(ta,en)}</div>`;
+const tbl=(head,rows)=>`<table class="tbl">${head?`<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const ss=(a,b)=>{/* a set square: right angle at 0,0, legs along +x and up */const s=`<polygon points="0,0 ${a},0 0,${-b}" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:currentColor;stroke-width:2.2"/>`;return s};
+function sqFig(kind){const a=kind===45?110:150,b=kind===45?110:Math.round(150/Math.sqrt(3));
+  let s=ss(a,b)+`<polygon class="sq" points="0,0 16,0 16,-16 0,-16"/>`;
+  const A1=Math.atan2(b,a)*180/Math.PI,A2=90-A1;
+  s+=lab([a-34,-10],`${Math.round(A1)}°`,'d')+lab([12,-b+34],`${Math.round(A2)}°`,'d')+lab([28,-28],'90°','d');
+  return svgFit(s,[[0,0],[a,0],[0,-b]],{aria:`set square with angles ${Math.round(A1)}, ${Math.round(A2)} and 90 degrees`,pad:10})}
+
+const STEPS=[
+{t:['புள்ளியும் கோட்டுத்துண்டும்','Points and line segments'],chip:['புள்ளி, கோட்டுத்துண்டு','Point, segment'],
+ idea:['புள்ளி ஓர் இடத்தை மட்டுமே காட்டும்; அதற்கு நீளமோ அகலமோ இல்லை. புள்ளிகளுக்கு A, B, P போன்ற ஆங்கிலப் பெரிய எழுத்துகளால் பெயரிடுவோம். இரண்டு புள்ளிகளுக்கு இடையிலான நேரான பாதை கோட்டுத்துண்டு. அதற்கு இரண்டு முனைப்புள்ளிகள் உண்டு; அதன் நீளத்தை அளக்கலாம்.','A point shows only a position; it has no length or width. We name points with capital letters such as A, B and P. The straight path between two points is a line segment. It has two end points, and we can measure its length.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: புள்ளி, கோட்டுத்துண்டு','Example 1: a point and a line segment')}</h3>
+ <div class="figrow">${cap(svgFit(dot([0,0])+lab([0,-20],'P'),[[-30,-34],[30,12]],{aria:'point P',pad:4}),'புள்ளி P','point P',120)}${cap(lfig('seg','A','B',{dir:0}),'கோட்டுத்துண்டு AB','line segment AB',220)}</div>
+ <p>${bi(`கோட்டுத்துண்டு AB ஐ ${nota('seg','AB')} என்று எழுதுவோம்: எழுத்துகளுக்கு மேலே ஒரு சிறு கோடு. ${nota('seg','AB')} உம் ${nota('seg','BA')} உம் ஒன்றே: இரண்டும் A ஐயும் B ஐயும் இணைக்கின்றன.`,`We write line segment AB as ${nota('seg','AB')}: a small bar over the letters. ${nota('seg','AB')} and ${nota('seg','BA')} are the same: both join A and B.`)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: நீளத்தை அளத்தல்','Example 2: measuring a length')}</h3>
+ <div class="gw">${rfig(2,5,'P','Q')}</div>
+ <p>${bi('P அளவுகோலின் 2 இல், Q 7 இல் உள்ளது. நீளம் = 7 − 2 = 5 செ.மீ. அளவுகோல் 0 இல் தொடங்காவிட்டால், பெரிய எண்ணிலிருந்து சிறிய எண்ணைக் கழி.','P is at 2 on the ruler and Q is at 7. Length = 7 − 2 = 5 cm. When the segment does not start at 0, subtract the smaller number from the bigger one.')} ${link(MSL,'அளவைகள் பாடம்','Measurement lesson')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: கோட்டுத்துண்டுகளை எண்ணுதல்','Example 3: counting line segments')}</h3>
+ <div class="figrow"><div style="flex:1 1 220px">${segCountFig('3',['A','B','C'])}</div><p style="flex:1 1 220px">${bi(`சிறு துண்டுகள் ${nota('seg','AB')}, ${nota('seg','BC')}. நீண்ட துண்டு ${nota('seg','AC')}. மொத்தம் 3 கோட்டுத்துண்டுகள்.`,`The short pieces are ${nota('seg','AB')} and ${nota('seg','BC')}. The long one is ${nota('seg','AC')}. That makes 3 line segments.`)}</p></div>
+ <p>${bi('<span class="mk">நினைவில் கொள்:</span> இரண்டு புள்ளிகளை இணைக்க ஒரே ஒரு கோட்டுத்துண்டு மட்டுமே உண்டு.','<span class="mk">Remember:</span> only one line segment joins two given points.')}</p>`},
+
+{t:['கோடும் கதிரும்','Lines and rays'],chip:['கோடு, கதிர்','Line, ray'],
+ idea:['கோடு இரு பக்கமும் முடிவின்றி நீளும்: இரு முனைகளிலும் அம்புக்குறி, முனைப்புள்ளி இல்லை. கதிர் ஒரு புள்ளியில் தொடங்கி ஒரு பக்கம் மட்டும் முடிவின்றி நீளும்: ஒரே ஒரு முனைப்புள்ளி. கதிரின் பெயரில் தொடக்கப் புள்ளியை முதலில் எழுதுவோம். கோட்டின், கதிரின் நீளத்தை அளக்க முடியாது.','A line goes on without end both ways: arrows at both ends and no end points. A ray starts at one point and goes on without end one way only: it has just one end point. In a ray\'s name, we write the starting point first. We cannot measure the length of a line or a ray.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: மூன்றையும் ஒப்பிடு','Example 1: compare all three')}</h3>
+ ${tbl([bi('படம்','Picture',1),bi('பெயர்','Name',1),bi('குறியீடு','Symbol',1),bi('முனைப்புள்ளிகள்','End points',1),bi('அளக்கலாமா?','Measure it?',1)],[
+  [lfig('seg','A','B',{dir:0,z:.7}),bi('கோட்டுத்துண்டு AB','line segment AB',1),nota('seg','AB'),'2',bi('ஆம்','yes',1)],
+  [lfig('ray','A','B',{dir:0,z:.7}),bi('கதிர் AB','ray AB',1),nota('ray','AB'),'1 (A)',bi('இல்லை','no',1)],
+  [lfig('line','A','B',{dir:0,z:.7}),bi('கோடு AB','line AB',1),nota('line','AB'),'0',bi('இல்லை','no',1)]])}
+ <h3>${bi('எடுத்துக்காட்டு 2: கதிர் PQ உம் கதிர் QP உம்','Example 2: ray PQ and ray QP')}</h3>
+ <div class="figrow">${cap(lfig('ray','P','Q',{dir:0}),'கதிர் PQ: P இல் தொடங்கி Q வழியாக வலப்பக்கம் செல்கிறது.','Ray PQ: starts at P and goes right through Q.',220)}${cap(lfig('ray','Q','P',{dir:180}),'கதிர் QP: Q இல் தொடங்கி P வழியாக இடப்பக்கம் செல்கிறது.','Ray QP: starts at Q and goes left through P.',220)}</div>
+ <p>${bi('இவை இரண்டு வெவ்வேறு கதிர்கள். ஆனால் கோடு PQ உம் கோடு QP உம் ஒன்றே.','These are two different rays. But line PQ and line QP are the same line.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: நம்மைச் சுற்றி','Example 3: around us')}</h3>
+ ${tbl(null,[[bi('டார்ச் விளக்கின் ஒளிக்கற்றை, சூரிய ஒளிக்கதிர்','a torch beam, a ray of sunlight',1),bi('கதிர்','ray',1)],[bi('பென்சில், அளவுகோலின் விளிம்பு, இழுத்துக் கட்டிய கயிறு','a pencil, the edge of a ruler, a tight string',1),bi('கோட்டுத்துண்டு','line segment',1)],[bi('இரு பக்கமும் முடிவின்றி நீளும் நேரான பாதை (கற்பனையில் மட்டும்)','a straight path that never ends either way (only in our imagination)',1),bi('கோடு','line',1)]])}
+ <p>${bi('<span class="mk">நினைவில் கொள்:</span> ஒரு புள்ளி வழியாக எண்ணற்ற கோடுகள் வரையலாம். இரண்டு புள்ளிகள் வழியாக ஒரே ஒரு கோடு மட்டுமே.','<span class="mk">Remember:</span> endless lines can pass through one point. Through two points, there is exactly one line.')}</p>`},
+
+{t:['வெட்டும் கோடுகள், இணைகோடுகள்','Intersecting and parallel lines'],chip:['வெட்டும், இணை','Meet, parallel'],
+ idea:['ஒரு புள்ளியில் சந்திக்கும் இரண்டு கோடுகள் வெட்டும் கோடுகள்; அந்தப் புள்ளி வெட்டும் புள்ளி. எப்போதும் ஒரே இடைவெளியில் இருந்து ஒருபோதும் சந்திக்காத கோடுகள் இணைகோடுகள். ஒரே நேர்கோட்டில் அமையும் புள்ளிகள் ஒரு கோடமைப் புள்ளிகள்.','Two lines that meet at a point are intersecting lines; that point is the point of intersection. Lines that always stay the same distance apart and never meet are parallel lines. Points that lie on one straight line are collinear points.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: மூன்று படங்கள்','Example 1: three pictures')}</h3>
+ <div class="figrow">${cap(twoFig('cross',{rot:0,names:['O','A','B','C','D']}),'கோடு AB உம் கோடு CD உம் O இல் வெட்டுகின்றன.','Line AB and line CD intersect at O.',190)}${cap(twoFig('par',{rot:0}),'இணைகோடுகள்: எங்கும் ஒரே இடைவெளி.','Parallel lines: the same gap all along.',190)}${cap(twoFig('far',{rot:0}),'இடைவெளி குறைகிறது: நீட்டினால் சந்திக்கும். இவை இணைகோடுகள் அல்ல.','The gap shrinks: made longer, they meet. Not parallel.',190)}</div>
+ <p>${bi('மூன்றாவது படத்தைக் கவனி: கோடுகள் படத்தில் சந்திக்கவில்லை. ஆனால் கோடுகள் முடிவின்றி நீளும்; எனவே அவை எங்கோ சந்திக்கும். அவை வெட்டும் கோடுகள்.','Look at the third picture: the lines do not meet inside the picture. But lines go on forever, so they will meet somewhere. They are intersecting lines.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: ஒரு கோடமைப் புள்ளிகள்','Example 2: collinear points')}</h3>
+ <div class="figrow">${cap(colFig(true,['P','Q','R'],{rot:0}),'P, Q, R ஒரே கோட்டில்: ஒரு கோடமைப் புள்ளிகள்.','P, Q and R are on one line: collinear.',200)}${cap(colFig(false,['P','Q','R'],{rot:0}),'Q கோட்டுக்கு வெளியே: ஒரு கோடமையாப் புள்ளிகள்.','Q is off the line: non-collinear.',200)}</div>
+ <p>${bi('சரிபார்க்க: முதல் புள்ளியிலிருந்து கடைசிப் புள்ளி வரை அளவுகோலை வை. நடுப் புள்ளி விளிம்பின் மேல் இருந்தால் அவை ஒரு கோடமைப் புள்ளிகள். எந்த இரண்டு புள்ளிகளும் எப்போதும் ஒரு கோடமைப் புள்ளிகள்.','To check: lay a ruler from the first point to the last. If the middle point is on the edge, they are collinear. Any two points are always collinear.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: நம்மைச் சுற்றி','Example 3: around us')}</h3>
+ ${tbl(null,[[bi('தண்டவாளங்கள், நோட்டுப் புத்தகக் கோடுகள், கரும்பலகையின் மேல், கீழ் விளிம்புகள்','railway rails, the ruled lines of a notebook, the top and bottom edges of a blackboard',1),bi('இணைகோடுகள்','parallel lines',1)],[bi('X எழுத்து, திறந்த கத்தரிக்கோல், சாலைச் சந்திப்பு','the letter X, open scissors, a road junction',1),bi('வெட்டும் கோடுகள்','intersecting lines',1)]])}`},
+
+{t:['கோணம்: கரங்களும் முனையும்','An angle: arms and vertex'],chip:['கோணம்','Angle'],
+ idea:['ஒரே தொடக்கப் புள்ளியிலிருந்து செல்லும் இரண்டு கதிர்கள் ஒரு கோணத்தை உருவாக்கும். அந்தக் கதிர்கள் கரங்கள்; பொதுத் தொடக்கப் புள்ளி முனை. ∠ABC என்ற பெயரில் முனை B எப்போதும் நடுவில் வரும். கோணத்தின் அளவு என்பது கரங்களுக்கு இடையிலான திருப்பம்; கரங்களின் நீளம் அல்ல.','Two rays that start from the same point make an angle. The rays are its arms and their common starting point is its vertex. In the name ∠ABC, the vertex B is always in the middle. The size of an angle is the turn between its arms, not the length of the arms.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கோணத்தின் பகுதிகள்','Example 1: the parts of an angle')}</h3>
+ <div class="figrow"><div style="flex:1 1 220px">${afig(55,{rot:5,names:['A','B','C'],rays:1})}</div>
+ <div style="flex:1 1 220px">${tbl(null,[[bi('முனை','vertex',1),'B'],[bi('கரங்கள்','arms',1),`${nota('ray','BA')} , ${nota('ray','BC')}`],[bi('பெயர்கள்','names',1),`${angN('ABC')} = ${angN('CBA')} = ${angN('B')}`]])}</div></div>
+ <p>${bi(`${angN('BAC')} என்று எழுதுவது தவறு: அதில் நடுவில் A வருகிறது, ஆனால் முனை B.`,`Writing ${angN('BAC')} is wrong: it puts A in the middle, but the vertex is B.`)}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: நீண்ட கரங்கள், அதே கோணம்','Example 2: longer arms, the same angle')}</h3>
+ <div class="figrow">${cap(afig(40,{L:60,show:true}),'கரங்கள் குட்டை: 40°','Short arms: 40°',140)}${cap(afig(40,{L:140,show:true}),'கரங்கள் நீளம்: இன்னும் 40°','Long arms: still 40°',220)}</div>
+ <p>${bi('கரங்கள் கதிர்கள்; அவை முடிவின்றி நீளும். எனவே படத்தில் கரங்களின் நீளம் கோணத்தை மாற்றாது.','The arms are rays and go on forever. So the length drawn in a picture does not change the angle.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: கோணங்களை எண்ணுதல்','Example 3: counting angles')}</h3>
+ <div class="figrow"><div style="flex:1 1 220px">${raysFig(3,['O','P','Q','R'])}</div><p style="flex:1 1 220px">${bi(`சிறிய கோணங்கள் ${angN('POQ')}, ${angN('QOR')}. அவை சேர்ந்த பெரிய கோணம் ${angN('POR')}. மொத்தம் 3 கோணங்கள்.`,`The small angles are ${angN('POQ')} and ${angN('QOR')}. Together they make the bigger ${angN('POR')}. That is 3 angles.`)}</p></div>`},
+
+{t:['பாகைமானியால் கோணத்தை அளத்தல்','Measuring with a protractor'],chip:['பாகைமானி','Protractor'],
+ idea:['கோணத்தைப் பாகையில் (°) அளப்போம். முழுச் சுற்று 360°, அரைச் சுற்று 180°, கால் சுற்று 90°. பாகைமானியின் மையத்தை முனையில் வை, அடிக்கோட்டை ஒரு கரத்தின் மேல் வை. அந்தக் கரத்தில் 0 காட்டும் அளவுகோலிலேயே மற்ற கரத்தைப் படி.','We measure angles in degrees (°). A full turn is 360°, a half turn 180°, a quarter turn 90°. Put the protractor\'s centre on the vertex and its base line on one arm. Read the other arm on the scale that shows 0 on that arm.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: உள் அளவுகோல்','Example 1: the inner scale')}</h3>
+ <div class="gw">${pfig(50,'r')}</div>
+ <p>${bi('OA வலப்பக்கம், <span class="sc-in">உள் அளவுகோலின் (நீலம்)</span> 0 இல் உள்ளது. அதே நீல எண்களில் OB 50 ஐக் காட்டுகிறது: ∠AOB = 50°. சிவப்பு எண் 130 ஐப் படிக்காதே.','OA points right, on 0 of the <span class="sc-in">inner scale (blue)</span>. On those same blue numbers OB shows 50: ∠AOB = 50°. Do not read the red 130.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: வெளி அளவுகோல்','Example 2: the outer scale')}</h3>
+ <div class="gw">${pfig(120,'l',{names:['P','Q','R']})}</div>
+ <p>${bi('QP இடப்பக்கம், <span class="sc-out">வெளி அளவுகோலின் (சிவப்பு)</span> 0 இல் உள்ளது. சிவப்பு எண்களில் QR 120 ஐக் காட்டுகிறது: ∠PQR = 120°. சரிபார்: இது செங்கோணத்தை விடப் பெரியது, எனவே 60 அல்ல.','QP points left, on 0 of the <span class="sc-out">outer scale (red)</span>. On the red numbers QR shows 120: ∠PQR = 120°. Check: it is bigger than a right angle, so it cannot be 60.')}</p>
+ <h3>${bi('நீயே செய்: பாகைமானியை நகர்த்து','Try it: move the protractor')}</h3>
+ <p>${bi('பாகைமானியை இழுத்து அதன் மையத்தை முனை O மேல் வை. சுழற்றும் பொத்தான்களால் அடிக்கோட்டை ஒரு கரத்தின் மேல் கொண்டு வா. பிறகு அளவைப் படித்து எழுது.','Drag the protractor so its centre sits on the vertex O. Use the turn buttons to lay its base line on one arm. Then read the angle and type it.')}</p>
+ <div class="gw" id="pa"></div>
+ <div class="ctl"><button class="btn" id="pal" aria-label="Turn anticlockwise 5 degrees">⟲ 5°</button><input type="range" id="par" min="0" max="355" step="5" value="0" aria-label="Turn the protractor"><button class="btn" id="parr" aria-label="Turn clockwise 5 degrees">⟳ 5°</button></div>
+ <p class="msg" id="pam" aria-live="polite"></p>
+ <form class="ansrow" id="paf"><input class="num" id="pai" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Your reading in degrees" disabled><span class="u">°</span><button class="btn pri" id="pab" disabled>${bi('சரிபார்','Check',1)}</button></form>
+ <div class="pb"><button class="btn" id="pas">${bi('எப்படி என்று காட்டு','Show me how',1)}</button><button class="btn" id="pan">${bi('புதிய கோணம்','New angle',1)}</button></div>
+ <h3>${bi('180° ஐ விடப் பெரிய கோணம்','An angle bigger than 180°')}</h3>
+ <p>${bi('பாகைமானி 180° வரை மட்டுமே காட்டும். பின்வளை கோணத்தை அளக்க, உள்ளே உள்ள சிறிய கோணத்தை அளந்து 360° இலிருந்து கழி. எ.கா. சிறிய கோணம் 70° என்றால் பின்வளை கோணம் 360° − 70° = 290°.','A protractor shows only up to 180°. To measure a reflex angle, measure the small angle inside and subtract it from 360°. For example, if the small angle is 70°, the reflex angle is 360° − 70° = 290°.')}</p>`},
+
+{t:['கோணங்களின் வகைகள்','Types of angles'],chip:['வகைகள்','Types'],
+ idea:['கோணத்தின் அளவைக் கொண்டு அதன் வகையைச் சொல்லலாம். 90° செங்கோணம், 180° நேர்கோணம், 360° முழுக்கோணம். இவற்றுக்கு இடையில் உள்ளவை குறுங்கோணம், விரிகோணம், பின்வளை கோணம். எல்லைகளில் கவனம்: சரியாக 90° குறுங்கோணமும் அல்ல, விரிகோணமும் அல்ல.','The size of an angle tells its type. 90° is a right angle, 180° a straight angle, 360° a complete angle. Between them come acute, obtuse and reflex angles. Watch the edges: exactly 90° is neither acute nor obtuse.'],
+ ex:()=>`<div class="types">${[[0,0],[1,40],[2,90],[3,130],[4,180],[5,250],[6,360]].map(([t,x])=>`<figure>${afig(x,{rot:0,L:70,r:x>180||x===360?20:24,z:.8,aria:`${TY[t].en}, ${x} degrees`})}<figcaption><b>${x===0?'0°':t===1?'< 90°':t===3?'90° – 180°':t===5?'180° – 360°':x+'°'}</b>${bi(TY[t].ta,TY[t].en)}</figcaption></figure>`).join('')}</div>
+ ${tbl([bi('வகை','Type',1),bi('அளவு','Size',1),bi('எடுத்துக்காட்டு','Example',1)],[
+  [tyH(1),bi('0° க்கும் 90° க்கும் இடையில்','between 0° and 90°',1),'30°, 45°, 75°'],
+  [tyH(2),bi('சரியாக 90°','exactly 90°',1),bi('நோட்டுப் பக்கத்தின் மூலை','the corner of a page',1)],
+  [tyH(3),bi('90° க்கும் 180° க்கும் இடையில்','between 90° and 180°',1),'100°, 135°, 170°'],
+  [tyH(4),bi('சரியாக 180°','exactly 180°',1),bi('ஒரு நேர்கோடு','a straight line',1)],
+  [tyH(5),bi('180° க்கும் 360° க்கும் இடையில்','between 180° and 360°',1),'200°, 270°, 300°'],
+  [tyH(6),bi('சரியாக 360°','exactly 360°',1),bi('ஒரு முழுச் சுற்று','one full turn',1)]])}
+ <h3>${bi('நீயே செய்: கோணத்தைத் திற','Try it: open the angle')}</h3>
+ <p>${bi('நழுவியை நகர்த்திக் கோணத்தை 0° முதல் 360° வரை திற. அதன் வகை மாறுவதைப் பார்.','Move the slider to open the angle from 0° to 360°. Watch its type change.')}</p>
+ <div class="ctl"><button class="btn" id="tyl" aria-label="5 degrees less">− 5°</button><input type="range" id="tyr" min="0" max="360" step="5" value="45" aria-label="Size of the angle in degrees"><button class="btn" id="tyrr" aria-label="5 degrees more">+ 5°</button></div>
+ <div class="figrow"><div style="flex:1 1 200px;max-width:300px" id="tyf"></div><p style="flex:1 1 200px" class="msg" id="tym" aria-live="polite"></p></div>`},
+
+{t:['நம்மைச் சுற்றியுள்ள கோணங்கள்','Angles around us'],chip:['சுற்றிலும்','Around us'],
+ idea:['கடிகார முட்கள், திரும்புதல், எழுத்துகள், மூலைமட்டங்கள்: எங்கும் கோணங்கள். கடிகாரத்தில் 12 எண்கள்; முழுச் சுற்று 360°, எனவே அடுத்தடுத்த இரண்டு எண்களுக்கு இடையே 30°. கால் சுற்றுத் திருப்பம் 90°.','Clock hands, turns, letters and set squares: angles are everywhere. A clock has 12 numbers and a full turn is 360°, so two next numbers are 30° apart. A quarter turn is 90°.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கடிகாரம்','Example 1: the clock')}</h3>
+ <div class="figrow">${[[2,60,1],[3,90,2],[4,120,3],[6,180,4]].map(([h,a,t])=>cap(cfig(h,{z:1}),`${h} மணி: ${h} × 30° = ${a}°, ${TY[t].ta}`,`${h} o'clock: ${h} × 30° = ${a}°, ${an(TY[t].en)} ${TY[t].en}`,130)).join('')}</div>
+ <p>${bi('8 மணிக்கு: முட்களுக்கு இடையே சிறிய பக்கம் 4 இடைவெளிகள் (8 → 12), எனவே 4 × 30° = 120°. நீண்ட பக்கம் 360° − 120° = 240°, அது பின்வளை கோணம்.','At 8 o\'clock: the short way round there are 4 gaps (8 → 12), so 4 × 30° = 120°. The long way round is 360° − 120° = 240°, a reflex angle.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: திரும்புதல்','Example 2: turning')}</h3>
+ ${tbl([bi('திருப்பம்','Turn',1),bi('பாகை','Degrees',1),bi('எ.கா. வடக்கிலிருந்து கடிகாரச் சுற்றில்','e.g. clockwise from North',1)],[[bi('கால் சுற்று','quarter turn',1),'90°',bi('கிழக்கு','East',1)],[bi('அரைச் சுற்று','half turn',1),'180°',bi('தெற்கு','South',1)],[bi('முக்கால் சுற்று','three-quarter turn',1),'270°',bi('மேற்கு','West',1)],[bi('முழுச் சுற்று','full turn',1),'360°',bi('மீண்டும் வடக்கு','North again',1)]])}
+ <h3>${bi('எடுத்துக்காட்டு 3: எழுத்துகளில் கோணங்கள்','Example 3: angles in letters')}</h3>
+ <div class="figrow">${['L','T','V','Z','N'].map(c=>cap(letFig(c),c==='L'||c==='T'?'செங்கோணம்':'குறுங்கோணம்',c==='L'||c==='T'?'right angle':'acute angle',80)).join('')}</div>
+ <h3>${bi('எடுத்துக்காட்டு 4: மூலைமட்டங்கள்','Example 4: set squares')}</h3>
+ <div class="figrow">${cap(sqFig(45),'45°, 45°, 90°','45°, 45°, 90°',150)}${cap(sqFig(30),'30°, 60°, 90°','30°, 60°, 90°',190)}</div>
+ <p>${bi('இரண்டு மூலைமட்டங்களின் மூலைகளை அருகருகே வைத்தால் கோணங்கள் கூடும்: 45° + 30° = 75°, 60° + 45° = 105°. இப்படிப் புதிய கோணங்களை வரையலாம்.','Put two set-square corners side by side and the angles add: 45° + 30° = 75°, 60° + 45° = 105°. This is how we can draw new angles.')}</p>`},
+
+{t:['கோண இணைகள்','Pairs of angles'],chip:['இணைகள்','Pairs'],
+ idea:['கூடுதல் 90° ஆகும் இரண்டு கோணங்கள் நிரப்புக் கோணங்கள். கூடுதல் 180° ஆகும் இரண்டு கோணங்கள் மிகைநிரப்புக் கோணங்கள். ஒரு நேர்கோட்டின் மேல் ஒரு புள்ளியில் உள்ள கோணங்களின் கூடுதல் 180°. ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்களின் கூடுதல் 360°.','Two angles that add up to 90° are complementary. Two angles that add up to 180° are supplementary. Angles at a point on a straight line add up to 180°. Angles all the way round a point add up to 360°.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: நிரப்பு, மிகைநிரப்பு','Example 1: complement and supplement')}</h3>
+ ${tbl([bi('கோணம்','Angle',1),bi('நிரப்புக் கோணம் (90° −)','Complement (90° −)',1),bi('மிகைநிரப்புக் கோணம் (180° −)','Supplement (180° −)',1)],[['30°','90° − 30° = 60°','180° − 30° = 150°'],['65°','90° − 65° = 25°','180° − 65° = 115°'],['120°',bi('இல்லை (90° ஐ விடப் பெரியது)','none (bigger than 90°)',1),'180° − 120° = 60°']])}
+ <p>${bi('நினைவில் கொள்ள: "நிரப்பு" 90° இல் நிறைகிறது; "மிகைநிரப்பு" அதை விட அதிகம், 180°.','A way to remember: complementary fills a right angle (90°); supplementary goes further, to 180°.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: நேர்கோட்டின் மேல்','Example 2: on a straight line')}</h3>
+ <div class="figrow"><div style="flex:1 1 220px">${svgFit(longLine([0,0],0,130)+seg([0,0],at(0,0,110,50),'ln2')+head(at(0,0,110,50),50,'ah2')+dot([0,0])+`<path class="arcl" d="M30,0 A30,30 0 0 0 ${P2(at(0,0,30,50))}"/><path class="arcl" d="M${P2(at(0,0,44,50))} A44,44 0 0 0 -44,0"/>`+lab(at(0,0,52,25),'50°','d')+lab(at(0,0,64,115),'130°','d'),[[-130,-104],[130,20]],{aria:'50 and 130 degrees on a straight line',pad:6})}</div>
+ <p style="flex:1 1 220px">${bi('50° + 130° = 180°. ஒன்று தெரிந்தால் மற்றது 180° − 50° = 130°.','50° + 130° = 180°. Knowing one, the other is 180° − 50° = 130°.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 3: ஒரு புள்ளியைச் சுற்றி','Example 3: round a point')}</h3>
+ <p class="eq">120° + 100° + ? = 360° &nbsp;→&nbsp; ? = 360° − 220° = 140°</p>
+ <h3>${bi('எடுத்துக்காட்டு 4: பின்வளை கோணம்','Example 4: the reflex angle')}</h3>
+ <div class="figrow"><div style="flex:1 1 180px;max-width:240px">${afig(290,{rot:-35,show:true,r:26})}</div><p style="flex:1 1 220px">${bi('உள்ளே உள்ள கோணம் 70°. வெளியே உள்ள பின்வளை கோணம் 360° − 70° = 290°. 180° − 70° அல்ல!','The angle inside is 70°. The reflex angle outside is 360° − 70° = 290°. Not 180° − 70°!')}</p></div>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-angles-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-angles-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. இந்தப் பாடம் அளவைகள், எண்கள், பின்னங்கள் ஆகியவற்றுடன் இணைகிறது:','One step at a time. Get 5 practice questions right to finish a step. No login needed. This lesson links with measurement, numbers and fractions:')+' '+link(MSL,'அளவைகள்','measurement')+' · '+link(NSL,'எண்கள்','number system')+' · '+link(FRL,'பின்னங்கள்','fractions');
+
+/* ---------- checking an answer ---------- */
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(right(q,v))return null;
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  return null}
+/* read a typed whole number: digits only */
+const readInt=t=>{t=String(t).replace(/[\s,]/g,'');return /^\d{1,7}$/.test(t)?Number(t):null};
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.one?' one':''}${q.two?' two':''}${q.fg?' fg':''}">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='pick')h+=`<div class="opts pk" role="group" aria-label="Angles to choose from">${q.o.map((v,j)=>`<button class="op" data-v="${v}" aria-pressed="false">${q.ol?q.ol[j]:v}</button>`).join('')}</div><div class="pb"><button class="btn pri pkc">${bi('சரிபார்','Check',1)}</button></div>`;
+  if(q.k==='int')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}">${q.suf?`<span class="u">${bi(q.suf[0],q.suf[1],1)}</span>`:''}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='pick'){const bs=[...box.querySelectorAll('.op')];
+    bs.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));b.classList.remove('no');fb.textContent='';fb.className='fb'});
+    box.querySelector('.pkc').onclick=()=>{const s=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.v).sort((a,b)=>a-b);
+      if(!s.length){say(['குறைந்தது ஒன்றையாவது தொட்டுத் தேர்ந்தெடு.','Tap at least one first.']);return}
+      onAns(s.join(','),null)}}
+  if(q.k==='int'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    inp.addEventListener('input',()=>inp.classList.remove('no'));
+    f.onsubmit=e=>{e.preventDefault();const t=inp.value.replace(/[\s,]/g,'');
+      if(!t){say(['உன் விடையை எழுது.','Write your answer.']);inp.focus();return}
+      const v=readInt(t);if(v===null){say(['ஒரு முழு எண்ணை மட்டும் இலக்கங்களில் எழுது.','Type a whole number only, using digits.']);return}
+      onAns(v,inp)}}
+  return fb}
+const right=(q,v)=>v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):q.k==='pick'?`${bi('விடை','Answer',1)}: ${q.ans.split(',').map(x=>q.ol?x+'°':x).join(', ')}`:`${bi('விடை','Answer',1)}: ${q.ans}${q.suf?' '+bi(q.suf[0],q.suf[1],1):''}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button,.pkc').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok');
+  if(q.k==='pick'){const A=q.ans.split(',').map(Number);box.querySelectorAll('.op').forEach(b=>{const v=+b.dataset.v,on=b.getAttribute('aria-pressed')==='true';
+    if(A.includes(v))b.classList.add('ok');else if(on)b.classList.add('no')})}}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,4,5,5,6,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! கோடுகளும் கோணங்களும் உனக்கு நன்றாகத் தெரிகின்றன.','Excellent! You know lines and angles well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no')}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board: the angle maker ---------- */
+const SAMPLE=[60,90,135,180,30,240,120,360,45,300];
+let bv=60,bst=0,bi0=0;const BST=5;
+function bbody(v){const R=118,E1=at(0,0,R,0),E2=at(0,0,R,v);let s='';
+  if(bst>=3&&v<=180)s+=protractor({R:150});if(bst>=3&&v>180)s+=protractor({R:150,b:180});
+  if(bst>=1){if(v===90){s+=`<polygon class="sq" points="0,0 20,0 20,-20 0,-20"/>`}else if(v>=360)s+=`<circle class="arc" cx="0" cy="0" r="34"/>`;else if(v>0)s+=`<path class="arc" d="M0,0 L34,0 A34,34 0 ${v>180?1:0} 0 ${P2(at(0,0,34,v))} Z"/>`}
+  s+=seg([0,0],E1)+head(at(0,0,R+22,0),0)+seg(E1,at(0,0,R+22,0));
+  if(bst>=1)s+=seg([0,0],E2,'ln2')+head(at(0,0,R+22,v),v,'ah2')+seg(E2,at(0,0,R+22,v),'ln2');
+  s+=dot([0,0])+dot(E1);
+  if(bst>=2){const up=bst>=3&&v>180;s+=lab(up?[-14,-16]:[-6,22],'O')+lab([E1[0],up?-18:22],'A')}
+  if(bst>=1){s+=dot(E2);if(bst>=2)s+=lab(at(E2[0],E2[1],26,v+90),'B');if(v>0&&v<360)s+=lab(at(0,0,v>180?62:58,v/2),`${v}°`,'d')}
+  if(bst>=1)s+=`<circle class="grip drag" id="bgrip" cx="${E2[0]}" cy="${E2[1]}" r="11"><title>drag</title></circle>`;
+  return s}
+const bvb=v=>`-170 -170 340 ${v>180&&bst>=3?340:200}`;
+function bsvg(v){return`<svg class="g" id="bsv" viewBox="${bvb(v)}" style="width:100%;max-width:420px;margin:8px auto 0" role="img" aria-label="angle AOB of ${v} degrees"><g id="bin">${bbody(v)}</g></svg>`}
+
+function bsay(v){const t=typeOf(v);
+  return[
+   bi('இது கதிர் OA: கோணத்தின் முதல் கரம். "அடுத்த படி" ஐ அழுத்தி இரண்டாவது கரத்தைத் திருப்பு.','This is ray OA, the first arm of the angle. Press "Next step" to turn the second arm.'),
+   bi(`கதிர் OB, O ஐச் சுற்றி ${v}° திரும்பியுள்ளது. மஞ்சள் வட்டத்தை இழுத்துக் கோணத்தை மாற்றலாம்.`,`Ray OB has turned ${v}° about O. Drag the yellow circle to change the angle.`),
+   bi(`முனை O. கரங்கள் OA, OB. பெயர்: ∠AOB அல்லது ∠BOA, முனை O எப்போதும் நடுவில்.`,`Vertex O. Arms OA and OB. Name: ∠AOB or ∠BOA, with the vertex O always in the middle.`),
+   v<=180?bi(`பாகைமானி: மையம் O மேல், OA உள் அளவுகோலின் (நீலம்) 0 இல். OB நீல எண் ${v} ஐக் காட்டுகிறது: ∠AOB = ${v}°.`,`Protractor: centre on O, OA on 0 of the inner scale (blue). OB shows the blue number ${v}: ∠AOB = ${v}°.`)
+    :bi(`${v}° பாகைமானியின் 180° ஐ விடப் பெரியது. அதைக் கீழே திருப்பி வைத்தால் சிறிய கோணம் ${360-v}° கிடைக்கும். எனவே ∠AOB = 360° − ${360-v}° = ${v}°.`,`${v}° is more than the protractor's 180°. Turned upside down, it shows the small angle ${360-v}°. So ∠AOB = 360° − ${360-v}° = ${v}°.`),
+   bi(`${v}° என்பது ${TY[t].rt}: இது ${TY[t].ta}.`,`${v}° is ${TY[t].re}: it is ${an(TY[t].en)} ${TY[t].en}.`)][bst]}
+function bdraw(){g('bwork').innerHTML=bsvg(bv);g('bsay').innerHTML=bsay(bv);g('bnext').disabled=bst>=BST-1;bdrag()}
+function board(v){bv=v;bst=0;bdraw()}
+function svgPt(svg,e){const m=svg.getScreenCTM&&svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
+function bset(v){bv=v;const sv=g('bsv');sv.setAttribute('viewBox',bvb(v));sv.setAttribute('aria-label',`angle AOB of ${v} degrees`);g('bin').innerHTML=bbody(v);g('bsay').innerHTML=bsay(v)}
+function bdrag(){const sv=g('bsv');if(!sv)return;let on=false;
+  sv.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#bgrip'))return;on=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  sv.addEventListener('pointermove',e=>{if(!on)return;const p=svgPt(sv,e);if(!p)return;let a=Math.atan2(-p.y,p.x)*180/Math.PI;if(a<0)a+=360;
+    let v=Math.round(a/5)*5;if(v===360&&bv<180)v=0;if(v===0&&bv>=180)v=360;if(v!==bv){bset(v);g('bown').value=''}});
+  const end=()=>on=false;sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
+g('bnext').onclick=()=>{if(bst<BST-1)bst++;bdraw()};
+g('bagain').onclick=()=>{bst=0;bdraw()};
+g('bnew').onclick=()=>{bi0=(bi0+1)%SAMPLE.length;g('bown').value='';board(SAMPLE[bi0])};
+g('bown').addEventListener('input',()=>{const t=g('bown').value.trim();if(!t)return;const v=readInt(t);
+  if(v!==null&&v<=360){bv=v;if(bst<1)bst=1;bdraw()}else g('bsay').innerHTML=bi('0 முதல் 360 வரை ஓர் எண்ணை எழுது.','Type a number from 0 to 360.')});
+
+/* ---------- step 5: move the protractor ---------- */
+const PA={R:120,a:60,r0:0,px:-60,py:-120,pr:0,snap:false,done:false};
+function paNew(){PA.a=ri(4,32)*5;PA.r0=pick([0,5,10,15,20,25,-5,-10,-15,-20]);PA.px=pick([-110,110]);PA.py=190;PA.pr=pick([0,0,30,330,60]);PA.snap=false;PA.done=false;
+  g('par').value=PA.pr;g('pai').value='';g('pai').disabled=true;g('pab').disabled=true;g('pai').classList.remove('no');paDraw();
+  g('pam').className='msg';g('pam').innerHTML=bi('பாகைமானியின் மையத்தை முனை O மேல் இழுத்து வை.','Drag the centre of the protractor onto the vertex O.')}
+const nd=a=>((a%360)+360)%360,adiff=(a,b)=>{const d=Math.abs(nd(a)-nd(b));return Math.min(d,360-d)};
+function paWhich(){/* which placement: 'in' base on arm OA (inner scale), 'out' base on arm OB (outer scale) */
+  if(adiff(PA.pr,PA.r0)<=4)return'in';if(adiff(PA.pr,PA.r0+PA.a-180)<=4)return'out';return null}
+function paDraw(){const L=170,E1=at(0,0,L,PA.r0),E2=at(0,0,L,PA.r0+PA.a);
+  let s=seg([0,0],E1,'ln2')+seg([0,0],E2,'ln2')+dot([0,0])+dot(E1)+dot(E2)+lab(at(E1[0],E1[1],18,PA.r0-90),'A')+lab(at(E2[0],E2[1],18,PA.r0+PA.a+90),'B')+lab(at(0,0,20,PA.r0+PA.a/2+180),'O');
+  s+=`<g id="pag" class="drag" transform="translate(${PA.px} ${PA.py}) rotate(${-PA.pr})">${protractor({R:PA.R,on:PA.snap})}<circle cx="0" cy="0" r="${PA.R}" style="fill:transparent;stroke:none"/></g>`;
+  g('pa').innerHTML=`<svg class="g" id="pasv" viewBox="-240 -240 480 470" style="width:100%;max-width:520px;margin:0 auto" role="img" aria-label="an angle AOB and a protractor you can move">${s}</svg>`;paBind()}
+function paCheck(){const near=Math.hypot(PA.px,PA.py)<=16,w=paWhich();const m=g('pam');
+  if(near&&w){PA.px=0;PA.py=0;PA.pr=w==='in'?nd(PA.r0):nd(PA.r0+PA.a-180);g('par').value=Math.round(PA.pr/5)*5%360;PA.snap=true;paDraw();
+    m.className='msg ok';m.innerHTML=w==='in'?bi('சரியாக வைத்தாய்! OA உள் அளவுகோலின் (நீலம்) 0 இல் உள்ளது. இப்போது OB காட்டும் நீல எண்ணைப் படித்து எழுது.','Well placed! OA is on 0 of the inner scale (blue). Now read the blue number at OB and type it.'):bi('சரியாக வைத்தாய்! OB வெளி அளவுகோலின் (சிவப்பு) 0 இல் உள்ளது. இப்போது OA காட்டும் சிவப்பு எண்ணைப் படித்து எழுது.','Well placed! OB is on 0 of the outer scale (red). Now read the red number at OA and type it.');
+    if(!PA.done){g('pai').disabled=false;g('pab').disabled=false}return}
+  PA.snap=false;g('pai').disabled=true;g('pab').disabled=true;m.className='msg';
+  m.innerHTML=!near?bi('மையத்தை (அடிக்கோட்டின் நடுப்புள்ளி) முனை O மேல் இழுத்து வை.','Drag the centre (the middle of the base line) onto the vertex O.'):bi('மையம் சரி! இப்போது சுழற்றும் பொத்தான்களால் அடிக்கோட்டை ஒரு கரத்தின் மேல் கொண்டு வா.','The centre is right! Now use the turn buttons to lay the base line along one arm.')}
+function paBind(){const gp=g('pag'),sv=g('pasv');if(!gp)return;let st=null;
+  gp.addEventListener('pointerdown',e=>{const p=svgPt(sv,e);if(!p)return;st={x:p.x-PA.px,y:p.y-PA.py};try{gp.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  gp.addEventListener('pointermove',e=>{if(!st)return;const p=svgPt(sv,e);if(!p)return;PA.px=Math.max(-200,Math.min(200,p.x-st.x));PA.py=Math.max(-200,Math.min(220,p.y-st.y));gp.setAttribute('transform',`translate(${PA.px} ${PA.py}) rotate(${-PA.pr})`)});
+  const end=()=>{if(!st)return;st=null;paCheck()};gp.addEventListener('pointerup',end);gp.addEventListener('pointercancel',end)}
+function paTurn(d){PA.pr=nd(PA.pr+d);g('par').value=Math.round(PA.pr/5)*5%360;paDraw();paCheck()}
+g('pal').onclick=()=>paTurn(5);g('parr').onclick=()=>paTurn(-5);
+g('par').addEventListener('input',()=>{PA.pr=+g('par').value;paDraw();paCheck()});
+g('pas').onclick=()=>{PA.px=0;PA.py=0;PA.pr=nd(PA.r0);paCheck()};
+g('pan').onclick=paNew;
+g('paf').onsubmit=e=>{e.preventDefault();const m=g('pam'),inp=g('pai'),v=readInt(inp.value.trim());if(PA.done)return;
+  if(v===null){m.className='msg';m.innerHTML=bi('அளவை இலக்கங்களில் எழுது.','Type the reading using digits.');return}
+  if(v===PA.a){PA.done=true;inp.disabled=true;g('pab').disabled=true;m.className='msg ok';m.innerHTML=bi(`சரி! ∠AOB = ${PA.a}°, ${TY[typeOf(PA.a)].ta}. "புதிய கோணம்" ஐ அழுத்தி இன்னொன்றை அள.`,`Correct! ∠AOB = ${PA.a}°, ${an(TY[typeOf(PA.a)].en)} ${TY[typeOf(PA.a)].en}. Press "New angle" to measure another.`);return}
+  inp.classList.add('no');m.className='msg';
+  m.innerHTML=v===180-PA.a?bi(`${v} மற்ற அளவுகோலில் உள்ளது. 0 இல் தொடங்கும் அதே அளவுகோலைப் படி. இந்தக் கோணம் ${PA.a<90?'செங்கோணத்தை விடச் சிறியது':PA.a>90?'செங்கோணத்தை விடப் பெரியது':'செங்கோணம்'}.`,`${v} is on the other scale. Read the same scale that starts at 0. This angle is ${PA.a<90?'smaller than':PA.a>90?'bigger than':'equal to'} a right angle.`):bi('கரம் கடக்கும் இடத்தைக் கவனமாகப் பார். ஒவ்வொரு சிறு கோடும் 5°.','Look closely where the arm crosses the scale. Each small mark is 5°.')};
+g('pai').addEventListener('input',()=>g('pai').classList.remove('no'));
+
+/* ---------- step 6: open the angle ---------- */
+function tyDraw(){const x=+g('tyr').value,t=typeOf(x);g('tyf').innerHTML=afig(x,{rot:0,L:110,show:x>0&&x<360,r:x>180?26:32,aria:`angle of ${x} degrees`});
+  g('tym').innerHTML=bi(`${x}°: ${TY[t].ta} (${TY[t].rt})`,`${x}°: ${an(TY[t].en)} ${TY[t].en} (${TY[t].re})`)}
+g('tyr').addEventListener('input',tyDraw);
+g('tyl').onclick=()=>{g('tyr').value=Math.max(0,+g('tyr').value-5);tyDraw()};
+g('tyrr').onclick=()=>{g('tyr').value=Math.min(360,+g('tyr').value+5);tyDraw()};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(SAMPLE[0]);paNew();tyDraw();go(fromHash(),false);
+window.__la={GEN,STEPS,P,diag,right,readInt,TY,typeOf,PA,paCheck,paWhich,board,bset,afig,twoFig,lfig,nota};
+}
+</script>
+</body>
+</html>

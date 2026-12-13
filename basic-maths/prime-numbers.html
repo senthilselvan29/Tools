@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime numbers lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on prime numbers for upper primary students in classes 6 to 8 who are behind. Eight short steps: factors and multiples with dot arrays and factor pairs; prime and composite numbers and why 1 is neither; the Sieve of Eratosthenes on a 1 to 100 board with twin primes; divisibility tests for 2, 3, 5, 9, 10, 4, 6 and 11; testing whether a number is prime; prime factorisation by factor tree and repeated division; HCF, LCM and co-prime numbers; everyday HCF and LCM word problems. Each step has practice with hints and feedback on common slips, and a 10-question final check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where chalk dots are set out in equal rows to find factors, above ruled notebook pages
+   PICTURE chalk dots in rows and columns, leftover dots in red; a 1 to 100 sieve with primes circled; factor trees with primes in marigold circles
+   COLOUR blackboard green, chalk white, marigold accent, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, dot rows, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.fig .tip{fill:var(--mar)}
+.fig .gd{stroke:var(--mar);stroke-width:1.4;stroke-dasharray:3 3}
+.fig .hh{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.fig .mh{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.fig .sh2{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fig text.hl{fill:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+/* number system */
+.fig .tk{stroke:currentColor;stroke-width:2}
+.fig .neg{fill:var(--mar)}
+.board .fig .neg{fill:#ffb3a8}
+.fig .pos{fill:var(--ok)}
+.board .fig .pos{fill:#9ff0c4}
+.fig .mk2{fill:var(--acc);stroke:currentColor;stroke-width:2}
+.fig .ghost{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:4 3}
+.fig .mir{stroke:var(--acc);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fig .dist{stroke:var(--acc);stroke-width:4;stroke-linecap:round}
+.fig .set{fill:none;stroke:currentColor;stroke-width:2.2}
+.fig .set.on{fill:color-mix(in srgb,var(--acc) 20%,transparent);stroke:var(--acc);stroke-width:3}
+.fig text.big{font-size:22px}
+.fig text.hl{fill:var(--acc)}
+.fig text.ng{fill:var(--mar)}
+.board .fig text.ng{fill:#ffb3a8}
+.board .fig text.hl{fill:#ffd27a}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .nlw{flex:1 1 420px;max-width:640px}
+.bw .vw{flex:0 1 220px}
+.bw .facts{display:grid;gap:6px;font-size:15px;line-height:1.35;min-width:200px}
+.bw .facts b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .facts b{color:var(--mar)}
+.bw .facts>*{animation:drop .35s ease-out both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.bw svg.fig{width:100%}
+.nlw svg{width:100%}
+.dnum{font:800 clamp(26px,6vw,38px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.u{font:800 22px "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.ansrow input.num{width:8rem;text-align:center}
+.ansrow .pm{font:800 22px "Baloo Thambi 2",system-ui,sans-serif;min-width:52px;min-height:48px;border-radius:10px}
+input.num.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+input.num:disabled{opacity:1;color:var(--ink)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sets span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600}
+.sets span b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:18px}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.try{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.try input.num{width:5.5rem;text-align:center}
+.try select{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.bw .facts>*{animation:none}}
+/* primes */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--chalk2);font-size:15px}
+.bar input.num{width:5.5rem;text-align:center;min-height:44px}
+.bw .aw{flex:1 1 380px;max-width:620px}
+.fig .lo{fill:var(--mar)}
+.board .fig .lo{fill:#ffb3a8}
+.board .fig .sh{fill:#ffd27a}
+.tries{display:flex;flex-wrap:wrap;gap:6px}
+.tries span{border:1.5px solid #5f7d71;border-radius:999px;padding:0 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.tries .y{border-color:#9ff0c4;color:#9ff0c4}.tries .n{color:#ffb3a8;border-color:#ffb3a8}
+.minis{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end}
+.minis figure{margin:0;text-align:center;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.minis figure svg{margin:0 auto 4px}
+.sv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:520px;margin:10px 0}
+.sv button{font:700 clamp(13px,3vw,17px)/1 "Baloo Thambi 2",system-ui,sans-serif;aspect-ratio:1;min-height:30px;padding:0;border:1.5px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.sv .x{color:var(--mut);text-decoration:line-through;opacity:.45}
+.sv .x.new{opacity:1;background:color-mix(in srgb,var(--mar) 18%,var(--paper));color:var(--bad)}
+.sv .pr{border:2.5px solid var(--ok);border-radius:50%;color:var(--ok)}
+.sv .pr.tw{background:color-mix(in srgb,var(--acc) 30%,var(--paper));color:var(--ink)}
+.sv .on{outline:3px solid var(--acc);outline-offset:1px}
+.tree{display:block;height:auto;color:var(--ink);max-width:100%}
+.tree .ed{stroke:currentColor;stroke-width:2}
+.tree .pc{fill:color-mix(in srgb,var(--acc) 45%,var(--paper));stroke:var(--acc);stroke-width:2.5}
+.tree text{fill:currentColor;font:800 18px "Baloo Thambi 2",system-ui,sans-serif}
+table.lad{border-collapse:collapse;font:800 20px/1.2 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+table.lad td{padding:4px 12px}
+table.lad td.p{color:var(--mar);text-align:right}
+table.lad td.m{border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;text-align:right;min-width:4ch}
+table.lad tr:last-child td.m{border:0}
+.blank{display:inline-block;min-width:1.4em;border:2px dashed var(--mar);border-radius:6px;text-align:center;color:var(--mar)}
+.opts.pk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.pk .op{text-align:center;font:800 22px "Baloo Thambi 2",system-ui,sans-serif}
+.op[aria-pressed=true]{background:var(--sel);border-color:var(--acc);border-width:3px}
+.op.ok[aria-pressed=true],.op.ok{border-color:var(--ok)}
+.hlt td.n,.hlt th{text-align:center}
+.hlt tr.res td{font-weight:700;border-top:2px solid var(--ink)}
+.svs{font-weight:600;min-height:3em}
+@media(max-width:600px){.opts.pk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">பகா எண்கள்</span><small>Prime numbers · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னோர் எண்|Another number"></button>
+    <label><span data-t="உன் எண் (1–60)|Your number (1–60)" data-i="1"></span><input class="num" id="bown" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Your number from 1 to 60"></label></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',TBL='tables.html',MLL='multiplication.html',DVL='division.html',FRL='fractions.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const facs=n=>{const a=[];for(let d=1;d*d<=n;d++)if(n%d===0){a.push(d);if(d*d!==n)a.push(n/d)}return a.sort((x,y)=>x-y)};
+const pairs=n=>{const a=[];for(let d=1;d*d<=n;d++)if(n%d===0)a.push([d,n/d]);return a};
+/* smallest prime factor */
+const sp=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return d;return n};
+const pf=n=>{const a=[];let m=n;while(m>1){const p=sp(m);a.push(p);m/=p}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const PR=[];for(let n=2;n<=1000;n++)if(isP(n))PR.push(n);
+const prod=a=>a.join(' × ');
+const mul=a=>a.reduce((s,x)=>s*x,1);
+const cnt=(f,p)=>f.filter(x=>x===p).length;
+/* index form, e.g. 2<sup>2</sup> × 3 × 5 */
+const ixf=a=>[...new Set(a)].sort((x,y)=>x-y).map(p=>cnt(a,p)>1?`${p}<sup>${cnt(a,p)}</sup>`:String(p)).join(' × ');
+const pairTxt=n=>pairs(n).map(([a,b])=>`${a} × ${b}`).join(', ');
+const facTxt=n=>facs(n).join(', ');
+const dsum=n=>String(n).split('').reduce((s,c)=>s+ +c,0);
+const dplus=n=>String(n).split('').join(' + ');
+const twin=v=>isP(v)&&(isP(v-2)||isP(v+2));
+/* odd composite numbers that do not end in 5: they often look prime */
+const TRAP=[];for(let n=9;n<100;n+=2)if(!isP(n)&&n%5)TRAP.push(n);
+const ODDC=[];for(let n=9;n<100;n+=2)if(!isP(n))ODDC.push(n);
+/* odd composites 50-200, not ending in 5 */
+const BIG=[];for(let n=51;n<=199;n+=2)if(!isP(n)&&n%5)BIG.push(n);
+const BIG7=BIG.filter(n=>sp(n)>=7);
+/* numbers 12-360 with at least three prime factors, all 13 or less */
+const PFN=[];for(let n=12;n<=360;n++){const f=pf(n);if(f.length>=3&&f[f.length-1]<=13)PFN.push(n)}
+const common=(a,b)=>{const r=[],c=b.slice();for(const p of a){const i=c.indexOf(p);if(i>=0){r.push(p);c.splice(i,1)}}return r};
+const lcmF=(a,b)=>{const ps=[...new Set([...a,...b])].sort((x,y)=>x-y),r=[];for(const p of ps)for(let k=0;k<Math.max(cnt(a,p),cnt(b,p));k++)r.push(p);return r};
+const hm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return`${h}:${String(mm).padStart(2,'0')}`};
+
+/* ---------- pictures ---------- */
+/* n dots in d rows, filled column by column; dots in an unfinished last column are left over (red) */
+function arr(n,d,o={}){const cols=Math.ceil(n/d),s=o.s||22,r=o.r||7,W=cols*s+8,H=d*s+8;let h='';
+  for(let k=0;k<n;k++){const c=Math.floor(k/d),row=k%d,left=n%d&&c===cols-1;h+=`<circle cx="${4+s/2+c*s}" cy="${4+s/2+row*s}" r="${r}" class="${left?'lo':'sh'}"/>`}
+  return`<svg class="fig" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${Math.round(W*(o.z||1.2))}px" role="img" aria-label="${o.aria||`${n} dots in ${d} rows${n%d?`, ${n%d} left over`:''}`}">${h}</svg>`}
+const mini=(n,d)=>`<figure>${arr(n,d,{s:14,r:5,z:1})}<figcaption>${d} × ${n/d}</figcaption></figure>`;
+
+/* factor tree. A node is {v} (a leaf) or {v,k:[left,right]} */
+const chainTree=n=>n<4||isP(n)?{v:n}:{v:n,k:[{v:sp(n)},chainTree(n/sp(n))]};
+function tsvg(t,show,aria){let leaf=0,maxd=0;
+  (function lay(x,d){x.d=d;maxd=Math.max(maxd,d);if(!x.k){x.x=leaf++;return}x.k.forEach(c=>lay(c,d+1));x.x=(x.k[0].x+x.k[1].x)/2})(t,0);
+  const S=58,V=64,px=x=>34+x*S,py=d=>30+d*V,W=px(Math.max(leaf-1,0))+34,Hh=py(Math.min(show,maxd))+30;let e='',nd='';
+  (function walk(x){if(x.d>show)return;
+    if(x.k&&x.d+1<=show)for(const c of x.k){e+=`<line class="ed" x1="${px(x.x)}" y1="${py(x.d)+15}" x2="${px(c.x)}" y2="${py(c.d)-19}"/>`;walk(c)}
+    const pr=!x.k&&isP(x.v);
+    nd+=(pr?`<circle class="pc" cx="${px(x.x)}" cy="${py(x.d)}" r="19"/>`:'')+`<text x="${px(x.x)}" y="${py(x.d)+6}" text-anchor="middle">${x.v}</text>`})(t);
+  return`<svg class="tree" viewBox="0 0 ${W} ${Hh}" style="width:${Math.min(100,W/5.4)}%;min-width:${Math.min(W,200)}px" role="img" aria-label="${aria||'factor tree'}">${e}${nd}</svg>`}
+function ladder(n,rows){const f=pf(n);let m=n,h='';const R=[];for(const p of f){R.push([p,m]);m/=p}R.push(['',1]);
+  return`<table class="lad" aria-label="repeated division of ${n}">${R.slice(0,rows).map(([p,v])=>`<tr><td class="p">${p}</td><td class="m">${v}</td></tr>`).join('')}</table>`}
+
+/* ---------- blackboard: finding the factors of n with dot rows ---------- */
+function finder(box,say,n){let st=0;const D=Math.floor(Math.sqrt(n)),M=n>1?D+2:D+1,F=facs(n),c=F.length;
+  const kind=n===1?['பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல','neither prime nor composite']:c===2?['பகா எண்','prime number']:['பகு எண்','composite number'];
+  function draw(){const tried=[];for(let d=1;d<=Math.min(st,D);d++)tried.push(d);
+    const found=tried.filter(d=>n%d===0).map(d=>`${d} × ${n/d}`);
+    let pic='';
+    if(st===0)pic=arr(n,1,{aria:`${n} dots in a row`});
+    else if(st<=D)pic=arr(n,st);
+    else pic=`<div class="minis">${pairs(n).map(([a])=>mini(n,a)).join('')}</div>`;
+    let f=`<div class="facts"><div><b class="dnum">${n}</b></div>`;
+    if(st>=1)f+=`<div class="tries">${tried.map(d=>`<span class="${n%d?'n':'y'}">${d} ${n%d?'✗':'✓'}</span>`).join('')}</div>`;
+    if(found.length)f+=`<div>${bi('இணைகள்: ','Pairs: ',1)}<b>${found.join(', ')}</b></div>`;
+    if(st>D)f+=`<div>${bi(`காரணிகள் (${c}): `,`Factors (${c}): `,1)}<b>${F.join(', ')}</b></div><div>${bi(`<b>${kind[0]}</b>`,`<b>${kind[1]}</b>`)}</div>`;
+    if(st>D+1)f+=`<div>${bi('பகாக் காரணிகள்: ','Prime factors: ',1)}<b>${n} = ${ixf(pf(n))}</b></div>`;
+    f+='</div>';
+    box.innerHTML=`<div class="bw"><div class="aw">${pic}</div>${f}</div>`;
+    let m;
+    if(st===0)m=[`${n} சுண்ணக்கட்டுப் புள்ளிகளைச் சம வரிசைகளில் அடுக்கி, ${n} இன் காரணிகளைக் காண்போம். "அடுத்த படி" ஐ அழுத்து.`,`Let us find the factors of ${n} by setting out ${n} chalk dots in equal rows. Press "Next step".`];
+    else if(st<=D){const d=st,q=Math.floor(n/d),r=n%d;
+      m=d===1?[`1 வரிசையில் ${n} புள்ளிகள்: 1 × ${n} = ${n}. 1 உம் ${n} உம் எப்போதும் காரணிகள்.`,`1 row of ${n} dots: 1 × ${n} = ${n}. 1 and ${n} are always factors.`]
+      :r===0?(d*d===n?[`${d} வரிசைகள், ஒவ்வொன்றிலும் ${d} புள்ளிகள்: ${d} × ${d} = ${n}. ${d} தன்னுடனே இணை சேர்கிறது.`,`${d} rows of ${d} dots: ${d} × ${d} = ${n}. ${d} pairs with itself.`]
+        :[`${d} வரிசைகள், ஒவ்வொன்றிலும் ${q} புள்ளிகள், மீதி இல்லை: ${d} × ${q} = ${n}. எனவே ${d} உம் ${q} உம் காரணிகள்.`,`${d} rows of ${q} dots, none left over: ${d} × ${q} = ${n}. So ${d} and ${q} are both factors.`])
+      :[`${d} வரிசைகள்: ${n} ÷ ${d} = ${q}, மீதி ${r}. ${r} புள்ளி${r>1?'கள்':''} மிஞ்சுகிறது, எனவே ${d} காரணி அல்ல.`,`${d} rows: ${n} ÷ ${d} = ${q} remainder ${r}. ${r} dot${r>1?'s are':' is'} left over, so ${d} is not a factor.`]}
+    else if(st===D+1){const e=D+1;m=[`${e} × ${e} = ${e*e}, இது ${n} ஐ விடப் பெரியது, எனவே இங்கே நிறுத்தலாம்: பெரிய காரணிகள் ஏற்கெனவே இணைகளில் வந்துவிட்டன. ${c} காரணிகள்: ${n===1?'ஒரே ஒரு காரணி, எனவே':c===2?'1 உம் அதே எண்ணும் மட்டும், எனவே':'இரண்டுக்கு மேல், எனவே'} ${n} ${kind[0]}.`,`${e} × ${e} = ${e*e}, which is more than ${n}, so we can stop: bigger factors have already come in the pairs. ${c} factor${c>1?'s':''}: ${n===1?'only one factor, so':c===2?'just 1 and itself, so':'more than two, so'} ${n} is ${n===1?'':'a '}${kind[1]}.`]}
+    else m=c===2?[`${n} பகா எண், எனவே அதன் பகாக் காரணிப்படுத்தல் ${n} மட்டுமே.`,`${n} is prime, so its prime factorisation is just ${n}.`]:[`பகா எண்களாக உடைத்தால்: ${n} = ${prod(pf(n))}.`,`Broken into primes: ${n} = ${prod(pf(n))}.`];
+    say.innerHTML=B(m)}
+  draw();return{next(){if(st<M)st++;draw();return st>=M},reset(){st=0;draw()}}}
+
+/* ---------- sieve of Eratosthenes on 1-100 ---------- */
+const SP=[2,3,5,7];
+function sieveCls(v,st){
+  if(st>=7&&twin(v))return'pr tw';
+  if(st>=6&&isP(v))return'pr';
+  if(st>=1&&v===1)return st===1?'x new':'x';
+  for(let i=0;i<SP.length;i++){const p=SP[i],s=i+2;if(st<s)break;
+    if(v===p)return'pr';
+    if(v%p===0&&!SP.slice(0,i).some(q=>v%q===0))return st===s?'x new':'x'}
+  return''}
+function sieveSay(st){const nw=v=>sieveCls(v,st).includes('new');let L=[];for(let v=1;v<=100;v++)if(nw(v))L.push(v);
+  const first=L.slice(0,5).join(', ');
+  return[['இங்கே 1 முதல் 100 வரை எண்கள். பகா எண்கள் அல்லாதவற்றை அடித்துவிடுவோம். 2000 ஆண்டுகளுக்கு முன் கிரேக்க அறிஞர் எரட்டோஸ்தனீஸ் இந்த முறையைக் கண்டார். "அடுத்த படி" ஐ அழுத்து.','Here are the numbers 1 to 100. We will cross out the ones that are not prime. The Greek scholar Eratosthenes found this way over 2000 years ago. Press "Next step".'],
+  ['1 பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல: அதை அடி.','1 is neither prime nor composite: cross it out.'],
+  [`2 ஐ வட்டமிடு: அது பகா எண். 2 இன் மற்ற மடங்குகளை அடி: ${first}, ... (${L.length} எண்கள், 2 தவிர எல்லா இரட்டை எண்களும்).`,`Circle 2: it is prime. Cross out the other multiples of 2: ${first}, ... (${L.length} numbers, every even number except 2).`],
+  [`3 ஐ வட்டமிடு. இன்னும் அடிக்கப்படாத 3 இன் மடங்குகளை அடி: ${first}, ... (${L.length} எண்கள்).`,`Circle 3. Cross out the multiples of 3 not crossed out yet: ${first}, ... (${L.length} numbers).`],
+  [`5 ஐ வட்டமிடு (4 ஏற்கெனவே அடிக்கப்பட்டது). புதிதாக அடிக்க வேண்டியவை: ${L.join(', ')}.`,`Circle 5 (4 is already crossed out). The new ones to cross out: ${L.join(', ')}.`],
+  [`7 ஐ வட்டமிடு. புதிதாக அடிக்க வேண்டியவை: ${L.join(', ')}. இவை ஒற்றை எண்களாக இருந்தாலும் பகு எண்கள்.`,`Circle 7. The new ones to cross out: ${L.join(', ')}. They are odd, but they are composite.`],
+  ['அடுத்த பகா எண் 11. 11 × 11 = 121, இது 100 ஐத் தாண்டுகிறது, எனவே நிறுத்தலாம். அடிக்கப்படாத எல்லா எண்களும் பகா எண்கள்: 1 முதல் 100 வரை 25 பகா எண்கள்.','The next prime is 11. 11 × 11 = 121, which is past 100, so we can stop. Every number not crossed out is prime: 25 primes from 1 to 100.'],
+  ['2 வித்தியாசம் உள்ள பகா எண் இணைகள் இரட்டைப் பகா எண்கள்: (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73).','Pairs of primes that differ by 2 are twin primes: (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73).']][st]}
+function sieveInfo(v,st){const c=sieveCls(v,st);
+  if(v===1)return['1: ஒரே ஒரு காரணி. பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','1: just one factor. Neither prime nor composite.'];
+  if(isP(v))return[`${v}: காரணிகள் 1, ${v} மட்டுமே. பகா எண்.${twin(v)?' இரட்டைப் பகா எண்களில் ஒன்று.':''}`,`${v}: its only factors are 1 and ${v}. Prime.${twin(v)?' It is one of a twin-prime pair.':''}`];
+  const p=sp(v);return[`${v} = ${p} × ${v/p}. பகு எண்${c.includes('x')?`: ${p} இன் மடங்காக அடிக்கப்பட்டது.`:'.'}`,`${v} = ${p} × ${v/p}. Composite${c.includes('x')?`: crossed out as a multiple of ${p}.`:'.'}`]}
+let svSt=0,svSel=0;
+function sieveDraw(){const b=g('sv');if(!b)return;
+  b.innerHTML=Array.from({length:100},(_,i)=>{const v=i+1;return`<button class="${sieveCls(v,svSt)}${v===svSel?' on':''}" data-v="${v}" aria-label="${v}">${v}</button>`}).join('');
+  g('svs').innerHTML=B(sieveSay(svSt));
+  g('svi').innerHTML=svSel?B(sieveInfo(svSel,svSt)):bi('ஏதாவது ஓர் எண்ணைத் தொட்டு அதன் காரணிகளைப் பார்.','Tap any number to see its factors.');
+  g('svn').disabled=svSt>=7}
+
+/* ---------- messages ---------- */
+const M_ONE=['1 க்கு ஒரே ஒரு காரணி தான் உள்ளது: 1. பகா எண்ணுக்குச் சரியாக இரண்டு காரணிகள் (1, அதே எண்) வேண்டும். எனவே 1 பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','1 has only one factor: 1 itself. A prime needs exactly two factors (1 and itself). So 1 is neither prime nor composite.'];
+const M_ONEC=['1 பகு எண் அல்ல: பகு எண்ணுக்கு இரண்டுக்கு மேற்பட்ட காரணிகள் வேண்டும், 1 க்கோ ஒரே ஒரு காரணி. எனவே 1 இரண்டும் அல்ல.','1 is not composite: a composite number needs more than two factors, and 1 has just one. So 1 is neither.'];
+const M_TWO=['2 இரட்டை எண் தான், ஆனால் அதன் காரணிகள் 1, 2 மட்டுமே. எனவே 2 பகா எண். இரட்டைப் பகா எண் 2 ஒன்றே.','2 is even, but its only factors are 1 and 2. So 2 is prime. It is the only even prime.'];
+const M_ODD=n=>{const a=sp(n);return[`ஒற்றை எண் என்பதால் மட்டும் பகா எண் ஆகிவிடாது: ${n} = ${a} × ${n/a}. எனவே ${n} பகு எண்.`,`Odd does not mean prime: ${n} = ${a} × ${n/a}. So ${n} is composite.`]};
+const M_EVEN=n=>[`${n} இரட்டை எண், 2 ஆல் வகுபடும்: ${n} = 2 × ${n/2}. 2 ஐத் தவிர மற்ற இரட்டை எண்கள் எல்லாம் பகு எண்கள்.`,`${n} is even, so 2 divides it: ${n} = 2 × ${n/2}. Every even number except 2 is composite.`];
+const M_COMP=n=>n%2===0?M_EVEN(n):M_ODD(n);
+const M_PRIMEC=n=>n===2?M_TWO:[`${n} க்கு 1, ${n} ஆகிய இரண்டு காரணிகள் மட்டுமே உள்ளன. அதைச் சிறிய இரண்டு எண்களின் பெருக்கலாக எழுத முடியாது. எனவே ${n} பகா எண்.`,`${n} has only two factors, 1 and ${n}. It cannot be written as a product of two smaller numbers. So ${n} is prime.`];
+const M_NEITHER=['1 மட்டுமே "பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல". 1 ஐ விடப் பெரிய ஒவ்வோர் எண்ணும் பகா எண் அல்லது பகு எண்.','Only 1 is "neither prime nor composite". Every number bigger than 1 is either prime or composite.'];
+const M_NOTF=(x,n)=>[`${n} ÷ ${x} = ${Math.floor(n/x)}, மீதி ${n%x}. மீதி வருவதால் ${x} என்பது ${n} இன் காரணி அல்ல.`,`${n} ÷ ${x} = ${Math.floor(n/x)} remainder ${n%x}. There is a remainder, so ${x} is not a factor of ${n}.`];
+const M_FNOTM=(x,k)=>[`${x} என்பது ${k} இன் காரணி, மடங்கு அல்ல. ${k} இன் மடங்குகள் ${k}, ${2*k}, ${3*k}, ... (${k} இன் வாய்ப்பாடு).`,`${x} is a factor of ${k}, not a multiple. The multiples of ${k} are ${k}, ${2*k}, ${3*k}, ... (the ${k} times table).`];
+const M_MNOTF=(x,n)=>[`${x} என்பது ${n} இன் மடங்கு, காரணி அல்ல. ஒரு காரணி அந்த எண்ணை விடப் பெரிதாக இருக்காது.`,`${x} is a multiple of ${n}, not a factor. A factor is never bigger than the number.`];
+const M_NOTM=(x,k)=>[`${x} ÷ ${k} = ${Math.floor(x/k)}, மீதி ${x%k}. எனவே ${x} என்பது ${k} இன் மடங்கு அல்ல.`,`${x} ÷ ${k} = ${Math.floor(x/k)} remainder ${x%k}. So ${x} is not a multiple of ${k}.`];
+const H_PAIRS=['1 இலிருந்து தொடங்கி ஒவ்வோர் எண்ணாலும் வகுத்துப் பார். மீதி இல்லையென்றால் ஓர் இணை கிடைக்கும்: காரணி × காரணி = எண். இணைகள் திரும்ப வரத் தொடங்கும்போது நிறுத்து.','Start at 1 and divide by each number in turn. No remainder gives a pair: factor × factor = the number. Stop when the pairs start to repeat.'];
+const H_KIND=['காரணிகளை எண்ணு: சரியாக 2 காரணிகள் (1, அதே எண்) = பகா எண். 2 க்கு மேல் = பகு எண். 1 க்கு ஒரே காரணி = இரண்டும் அல்ல. ஒற்றை, இரட்டை என்பதைப் பார்த்து முடிவு செய்யாதே.','Count the factors: exactly 2 (1 and itself) = prime; more than 2 = composite; 1 has only one factor = neither. Do not decide by odd or even.'];
+const H_TEST=['2, 3, 5, 7, 11, ... என்ற பகா எண்களால் வரிசையாக வகுத்துப் பார். பகா எண் × அதே பகா எண் அந்த எண்ணை விடப் பெரியதானால் நிறுத்து.','Divide by the primes 2, 3, 5, 7, 11, ... in turn. Stop when the prime times itself is bigger than the number.'];
+const H_HCF=['இரண்டு எண்களையும் பகா எண்களாக உடை. இரண்டிலும் உள்ள பொதுவான பகா எண்களைப் பெருக்கு: அதுவே மீ.பொ.கா.','Break both numbers into primes. Multiply the primes they share: that is the HCF.'];
+const H_LCM=['பெரிய எண்ணின் மடங்குகளை எழுது: அவற்றில் சிறிய எண்ணாலும் வகுபடும் முதல் எண்ணே மீ.பொ.ம. அல்லது ஒவ்வொரு பகா எண்ணையும் அதிக முறை வரும் அளவுக்கு எடுத்துப் பெருக்கு.','Write the multiples of the bigger number: the first one the smaller number also divides is the LCM. Or take each prime as many times as it appears most, and multiply.'];
+const yes=bi('ஆம், வகுபடும்','Yes, it is divisible'),no=bi('இல்லை, வகுபடாது','No, it is not');
+const tf1=bi('சரி','True'),tf0=bi('தவறு','False');
+
+/* why a number is or is not divisible by d, using the test */
+function rule(n,d){const s=dsum(n),l=n%10,l2=n%100,L2=String(l2).padStart(2,'0'),ok=n%d===0;
+  if(d===2)return[`கடைசி இலக்கம் ${l}: ${l%2?'ஒற்றை, எனவே 2 ஆல் வகுபடாது.':'இரட்டை, எனவே 2 ஆல் வகுபடும்.'}`,`The last digit is ${l}: ${l%2?'odd, so it is not divisible by 2.':'even, so it is divisible by 2.'}`];
+  if(d===5)return[`கடைசி இலக்கம் ${l}: ${ok?'0 அல்லது 5, எனவே 5 ஆல் வகுபடும்.':'0 உம் அல்ல 5 உம் அல்ல, எனவே 5 ஆல் வகுபடாது.'}`,`The last digit is ${l}: ${ok?'0 or 5, so it is divisible by 5.':'not 0 or 5, so it is not divisible by 5.'}`];
+  if(d===10)return ok?['கடைசி இலக்கம் 0, எனவே 10 ஆல் வகுபடும்.','The last digit is 0, so it is divisible by 10.']:[`கடைசி இலக்கம் ${l}, 0 அல்ல. எனவே 10 ஆல் வகுபடாது.`,`The last digit is ${l}, not 0, so it is not divisible by 10.`];
+  if(d===3||d===9){const end=d===3&&[3,6,9].includes(l)&&!ok?[` கடைசி இலக்கம் ${l} என்பதைப் பார்க்க வேண்டாம்.`,` The last digit ${l} does not matter here.`]:['',''];
+    return[`இலக்கங்களின் கூடுதல்: ${dplus(n)} = ${s}. ${s} ${ok?`${d} ஆல் வகுபடும், எனவே ${n} உம் வகுபடும்.`:`${d} ஆல் வகுபடாது, எனவே ${n} உம் வகுபடாது.`}${end[0]}`,`Digit sum: ${dplus(n)} = ${s}. ${s} is ${ok?'':'not '}divisible by ${d}, so ${n} is ${ok?'':'not '}divisible by ${d} either.${end[1]}`.replace(' either.',ok?' too.':' either.')]}
+  if(d===4)return[`கடைசி இரண்டு இலக்கங்கள் ${L2}: ${l2} ${ok?'4 ஆல் வகுபடும், எனவே எண்ணும் வகுபடும்.':'4 ஆல் வகுபடாது, எனவே எண்ணும் வகுபடாது.'}`,`The last two digits are ${L2}: ${l2} is ${ok?'':'not '}divisible by 4, so the number is ${ok?'':'not '}divisible by 4.`];
+  if(d===6){const e=l%2===0,t=s%3===0;return[`6 க்கு 2, 3 இரண்டாலும் வகுபட வேண்டும். கடைசி இலக்கம் ${l} (${e?'இரட்டை':'ஒற்றை'}); இலக்கங்களின் கூடுதல் ${s} (${t?'3 ஆல் வகுபடும்':'3 ஆல் வகுபடாது'}). ${ok?'இரண்டும் சரி, எனவே 6 ஆல் வகுபடும்.':'எனவே 6 ஆல் வகுபடாது.'}`,`For 6 it must be divisible by both 2 and 3. Last digit ${l} (${e?'even':'odd'}); digit sum ${s} (${t?'divisible by 3':'not divisible by 3'}). ${ok?'Both work, so it is divisible by 6.':'So it is not divisible by 6.'}`]}
+  /* 11: digits in odd places from the right minus digits in even places */
+  const ds=String(n).split('').reverse().map(Number),A=ds.filter((_,i)=>i%2===0),Bv=ds.filter((_,i)=>i%2===1),sa=A.reduce((a,b)=>a+b,0),sb=Bv.reduce((a,b)=>a+b,0),df=Math.abs(sa-sb);
+  return[`வலப்புறத்திலிருந்து ஒற்றை இடங்கள்: ${A.join(' + ')} = ${sa}; இரட்டை இடங்கள்: ${Bv.join(' + ')} = ${sb}. வித்தியாசம் ${df}: ${ok?'0 அல்லது 11 இன் மடங்கு, எனவே 11 ஆல் வகுபடும்.':'0 உம் அல்ல, 11 இன் மடங்கும் அல்ல, எனவே 11 ஆல் வகுபடாது.'}`,`Odd places from the right: ${A.join(' + ')} = ${sa}; even places: ${Bv.join(' + ')} = ${sb}. The difference is ${df}: ${ok?'0 or a multiple of 11, so it is divisible by 11.':'not 0 and not a multiple of 11, so it is not divisible by 11.'}`]}
+const RULEH={2:['2: கடைசி இலக்கம் 0, 2, 4, 6, 8 இல் ஒன்றா?','2: is the last digit 0, 2, 4, 6 or 8?'],3:['3: இலக்கங்களைக் கூட்டு. கூடுதல் 3 ஆல் வகுபடுமா? கடைசி இலக்கத்தைப் பார்க்காதே.','3: add the digits. Is the sum divisible by 3? Do not look at the last digit.'],5:['5: கடைசி இலக்கம் 0 அல்லது 5 ஆ?','5: is the last digit 0 or 5?'],9:['9: இலக்கங்களைக் கூட்டு. கூடுதல் 9 ஆல் வகுபடுமா?','9: add the digits. Is the sum divisible by 9?'],10:['10: கடைசி இலக்கம் 0 ஆ?','10: is the last digit 0?'],4:['4: கடைசி இரண்டு இலக்கங்கள் சேர்ந்த எண் 4 ஆல் வகுபடுமா?','4: is the number made by the last two digits divisible by 4?'],6:['6: 2 ஆலும் வகுபட வேண்டும், 3 ஆலும் வகுபட வேண்டும்.','6: it must be divisible by 2 and also by 3.'],11:['11: வலப்புறத்திலிருந்து ஒற்றை இடங்களின் கூடுதலுக்கும் இரட்டை இடங்களின் கூடுதலுக்கும் உள்ள வித்தியாசம் 0 அல்லது 11 இன் மடங்கா?','11: is the difference between the sum of the digits in odd places (from the right) and in even places 0 or a multiple of 11?']};
+/* how a number is tested for prime, one prime at a time */
+function testTxt(n){const ta=[],en=[];for(const p of PR){if(p*p>n){ta.push(`${p} × ${p} = ${p*p} > ${n}: நிறுத்து. ${n} பகா எண்.`);en.push(`${p} × ${p} = ${p*p} > ${n}: stop. ${n} is prime.`);break}
+    if(n%p===0){ta.push(`${p} ✓: ${n} = ${p} × ${n/p}. ${n} பகு எண்.`);en.push(`${p} ✓: ${n} = ${p} × ${n/p}. ${n} is composite.`);break}
+    ta.push(`${p} ✗`);en.push(`${p} ✗`)}
+  return[ta.join(', '),en.join(', ')]}
+
+/* ---------- answers ---------- */
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const retry=f=>{let q=null;while(!q)q=f();return q};
+const FN=[12,16,18,20,24,28,30,32,36,40,42,44,45,48,50,52,54,56,60,63,64,66,70,72,75,78,80,84,88,90,96,98,100];
+const KOPTS=(n,kind)=>[{h:bi('பகா எண்','prime number'),v:'P',m:kind==='N'?M_ONE:kind==='C'?M_COMP(n):null},{h:bi('பகு எண்','composite number'),v:'C',m:kind==='N'?M_ONEC:kind==='P'?M_PRIMEC(n):null},{h:bi('இரண்டும் அல்ல','neither prime nor composite'),v:'N',m:kind==='N'?null:M_NEITHER}];
+function classify(n,h,w){const kind=n===1?'N':isP(n)?'P':'C';
+  const W=w||(kind==='N'?['1 க்கு ஒரே ஒரு காரணி: பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','1 has just one factor: neither prime nor composite.']:kind==='P'?[`${n} இன் காரணிகள் 1, ${n} மட்டுமே: பகா எண்.`,`The only factors of ${n} are 1 and ${n}: prime.`]:[`${n} = ${sp(n)} × ${n/sp(n)}. இரண்டுக்கு மேற்பட்ட காரணிகள்: பகு எண்.`,`${n} = ${sp(n)} × ${n/sp(n)}, so it has more than two factors: composite.`]);
+  return mcq({q:[`${n} எந்த வகை எண்?`,`What kind of number is ${n}?`],big:`<span class="dnum">${n}</span>`,h,w:W,one:1,chk:{t:'kind',n}},KOPTS(n,kind),['P','C','N'].indexOf(kind),1)}
+const TFB=[
+ [['ஒவ்வோர் ஒற்றை எண்ணும் பகா எண்.','Every odd number is prime.'],0,['தவறு: 9 = 3 × 3, 15 = 3 × 5 போன்ற ஒற்றை எண்கள் பகு எண்கள்.','False: odd numbers such as 9 = 3 × 3 and 15 = 3 × 5 are composite.']],
+ [['1 ஒரு பகா எண்.','1 is a prime number.'],0,M_ONE],
+ [['2 மட்டுமே இரட்டைப் பகா எண்.','2 is the only even prime number.'],1,['சரி: மற்ற இரட்டை எண்கள் எல்லாம் 2 ஆல் வகுபடுவதால் பகு எண்கள்.','True: every other even number is divisible by 2, so it is composite.']],
+ [['பகா எண்ணுக்குச் சரியாக இரண்டு காரணிகள் உண்டு.','A prime number has exactly two factors.'],1,['சரி: 1 உம் அதே எண்ணும்.','True: 1 and the number itself.']],
+ [['ஒவ்வோர் இரட்டை எண்ணும் பகு எண்.','Every even number is composite.'],0,['தவறு: 2 இரட்டை எண், ஆனால் பகா எண்.','False: 2 is even, but it is prime.']],
+ [['1 பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','1 is neither prime nor composite.'],1,M_ONE],
+ [['பகு எண்ணுக்கு இரண்டுக்கு மேற்பட்ட காரணிகள் உண்டு.','A composite number has more than two factors.'],1,['சரி: எ.கா. 6 இன் காரணிகள் 1, 2, 3, 6.','True: for example, the factors of 6 are 1, 2, 3 and 6.']],
+ [['மிகச் சிறிய பகு எண் 4.','The smallest composite number is 4.'],1,['சரி: 2, 3 பகா எண்கள்; 4 = 2 × 2.','True: 2 and 3 are prime; 4 = 2 × 2.']],
+ [['இரண்டு பகா எண்களின் கூடுதல் எப்போதும் பகா எண்.','The sum of two prime numbers is always prime.'],0,['தவறு: 3 + 5 = 8, இது பகு எண்.','False: 3 + 5 = 8, which is composite.']]];
+const TW=[[3,5],[5,7],[11,13],[17,19],[29,31],[41,43],[59,61],[71,73]];
+const NEAR=[[7,9],[13,15],[23,25],[31,33],[37,39],[47,49],[53,55],[61,63],[67,69],[73,75],[79,81],[83,85],[89,91]];
+const GAP=[[23,29],[31,37],[7,11],[13,17],[19,23],[2,3],[37,41],[89,97],[47,53]];
+const PT=(a,b)=>`(${a}, ${b})`;
+const FACTS=[
+ {q:['மிகச் சிறிய பகா எண் எது?','What is the smallest prime number?'],a:2,o:[[1,M_ONE],[3,['3 பகா எண் தான், ஆனால் 2 அதைவிடச் சிறியது, 2 உம் பகா எண்.','3 is prime, but 2 is smaller and 2 is prime too.']],[0,['0 க்கு எண்ணற்ற காரணிகள் உண்டு; அது பகா எண் அல்ல.','0 has endless factors; it is not prime.']]],w:['2: அதன் காரணிகள் 1, 2 மட்டுமே.','2: its only factors are 1 and 2.']},
+ {q:['ஒரே இரட்டைப் பகா எண் எது?','Which is the only even prime number?'],a:2,o:[[4,M_EVEN(4)],[6,M_EVEN(6)],[8,M_EVEN(8)]],w:['2. மற்ற இரட்டை எண்கள் 2 ஆல் வகுபடுவதால் பகு எண்கள்.','2. Every other even number is divisible by 2, so it is composite.']},
+ {q:['மிகச் சிறிய பகு எண் எது?','What is the smallest composite number?'],a:4,o:[[1,M_ONEC],[2,M_TWO],[9,['9 பகு எண் தான், ஆனால் 4 அதைவிடச் சிறியது: 4 = 2 × 2.','9 is composite, but 4 is smaller: 4 = 2 × 2.']]],w:['4 = 2 × 2. அதன் காரணிகள் 1, 2, 4.','4 = 2 × 2. Its factors are 1, 2 and 4.']},
+ {q:['மிகச் சிறிய ஒற்றைப் பகா எண் எது?','What is the smallest odd prime number?'],a:3,o:[[1,M_ONE],[9,M_ODD(9)],[5,['5 பகா எண் தான், ஆனால் 3 அதைவிடச் சிறியது.','5 is prime, but 3 is smaller.']]],w:['3: அதன் காரணிகள் 1, 3 மட்டுமே.','3: its only factors are 1 and 3.']},
+ {q:['1 முதல் 100 வரை எத்தனை பகா எண்கள் உள்ளன?','How many prime numbers are there from 1 to 100?'],a:25,o:[[26,['1 ஐ எண்ணாதே: அது பகா எண் அல்ல.','Do not count 1: it is not prime.']],[50,['ஒற்றை எண்கள் எல்லாம் பகா எண்கள் அல்ல: 9, 15, 21, ... பகு எண்கள்.','Not every odd number is prime: 9, 15, 21, ... are composite.']],[24,['2 ஐ மறக்காதே: அதுவும் பகா எண்.','Do not forget 2: it is prime too.']]],w:['சல்லடையில் 25 எண்கள் வட்டமிடப்பட்டன.','25 numbers were circled in the sieve.']},
+ {q:['100 க்குக் கீழ் உள்ள மிகப் பெரிய பகா எண் எது?','What is the largest prime number below 100?'],a:97,o:[[99,M_ODD(99)],[91,M_ODD(91)],[93,M_ODD(93)]],w:['97: 2, 3, 5, 7 எதுவும் அதை வகுக்காது.','97: none of 2, 3, 5 and 7 divides it.']}];
+const SIEVEQ=p=>({q:[`சல்லடையில் ${p} இன் மடங்குகளை அடிக்கும்போது, புதிதாக அடிக்கப்படும் முதல் எண் எது?`,`In the sieve, when you cross out the multiples of ${p}, which is the first number that is newly crossed out?`],a:p*p,
+  o:[[2*p,[`${2*p} இரட்டை எண்: 2 இன் மடங்காக ஏற்கெனவே அடிக்கப்பட்டது.`,`${2*p} is even: it was already crossed out as a multiple of 2.`]],[3*p,[`${3*p} = 3 × ${p}: 3 இன் மடங்காக ஏற்கெனவே அடிக்கப்பட்டது.`,`${3*p} = 3 × ${p}: it was already crossed out as a multiple of 3.`]],[p+2,isP(p+2)?[`${p+2} பகா எண்: அது அடிக்கப்படுவதில்லை.`,`${p+2} is prime: it is never crossed out.`]:[`${p+2} என்பது ${p} இன் மடங்கு அல்ல.`,`${p+2} is not a multiple of ${p}.`]]],
+  w:[`${p} × ${p} = ${p*p}. அதற்கு முந்தைய ${p} இன் மடங்குகள் எல்லாம் சிறிய பகா எண்களால் ஏற்கெனவே அடிக்கப்பட்டன.`,`${p} × ${p} = ${p*p}. All the smaller multiples of ${p} were already crossed out by smaller primes.`]});
+const RB={2:['கடைசி இலக்கம் 0, 2, 4, 6, 8 இல் ஒன்று','the last digit is 0, 2, 4, 6 or 8'],3:['இலக்கங்களின் கூடுதல் 3 ஆல் வகுபடும்','the sum of its digits is divisible by 3'],5:['கடைசி இலக்கம் 0 அல்லது 5','the last digit is 0 or 5'],9:['இலக்கங்களின் கூடுதல் 9 ஆல் வகுபடும்','the sum of its digits is divisible by 9'],10:['கடைசி இலக்கம் 0','the last digit is 0'],4:['கடைசி இரண்டு இலக்கங்கள் சேர்ந்த எண் 4 ஆல் வகுபடும்','the number made by its last two digits is divisible by 4'],6:['அது 2 ஆலும் 3 ஆலும் வகுபடும்','it is divisible by both 2 and 3']};
+
+const GEN=[
+/* 1 factors and multiples */
+()=>{const r=Math.random();
+  if(r<.3){const n=pick(FN),F=facs(n),non=shuf(Array.from({length:n-3},(_,i)=>i+2).filter(x=>n%x)).slice(0,Math.max(3,Math.min(5,15-F.length))),o=[...F,...non].sort((a,b)=>a-b);
+    return{k:'pick',o,ans:F.join(','),q:[`${n} இன் எல்லாக் காரணிகளையும் தொட்டுத் தேர்ந்தெடு, பிறகு "சரிபார்" ஐ அழுத்து.`,`Tap all the factors of ${n}, then press "Check".`],h:H_PAIRS,
+      w:[`${n} = ${pairTxt(n)}. காரணிகள்: ${facTxt(n)}.`,`${n} = ${pairTxt(n)}. Factors: ${facTxt(n)}.`],
+      diag:v=>{const s=v.split(',').map(Number),bad=s.filter(x=>n%x),miss=F.filter(x=>!s.includes(x));
+        if(bad.length)return M_NOTF(bad[0],n);
+        if(miss.includes(1)||miss.includes(n))return[`1 உம் ${n} உம் எப்போதும் ${n} இன் காரணிகள்: 1 × ${n} = ${n}.`,`1 and ${n} are always factors of ${n}: 1 × ${n} = ${n}.`];
+        const m=miss[0],p=n/m;if(s.includes(p))return[`நீ ${p} ஐத் தேர்ந்தெடுத்தாய். ${n} ÷ ${p} = ${m}, எனவே அதன் இணை ${m} உம் காரணி. காரணிகள் இணைகளாக வரும்.`,`You picked ${p}. ${n} ÷ ${p} = ${m}, so its partner ${m} is a factor too. Factors come in pairs.`];
+        return['ஓர் இணையை விட்டுவிட்டாய். 1, 2, 3, ... என ஒவ்வொன்றாலும் வகுத்துப் பார்.','You missed a pair. Try dividing by 1, 2, 3, ... one at a time.']},chk:{t:'facs',n}}}
+  if(r<.5){const n=Math.random()<.75?pick(FN):ri(6,99),F=facs(n),c=F.length,sq=Number.isInteger(Math.sqrt(n));
+    return{k:'int',ans:c,q:[`${n} க்கு எத்தனை காரணிகள் உள்ளன?`,`How many factors does ${n} have?`],h:H_PAIRS,
+      w:[`${n} = ${pairTxt(n)}. காரணிகள்: ${facTxt(n)}, மொத்தம் ${c}.`,`${n} = ${pairTxt(n)}. Factors: ${facTxt(n)}, ${c} in all.`],
+      diag:v=>v===c-2?[`1 உம் ${n} உம் கூடக் காரணிகள் தான். அவற்றையும் எண்ணு.`,`1 and ${n} are factors too. Count them as well.`]
+        :sq&&v===c+1?[`${Math.sqrt(n)} × ${Math.sqrt(n)} = ${n}: இங்கே ${Math.sqrt(n)} ஐ ஒரு முறை மட்டுமே எண்ண வேண்டும்.`,`${Math.sqrt(n)} × ${Math.sqrt(n)} = ${n}: count ${Math.sqrt(n)} only once.`]
+        :v===pairs(n).length?['நீ இணைகளை எண்ணினாய். ஒவ்வோர் இணையிலும் இரண்டு காரணிகள் உள்ளன.','You counted the pairs. Each pair has two factors in it.']
+        :v<c?['சில காரணிகளை விட்டுவிட்டாய். எல்லா இணைகளையும் எழுதிப் பார்.','You missed some factors. Write out all the pairs.']:null,chk:{t:'nf',n}}}
+  if(r<.65){const a=ri(2,9),b=ri(3,15),n=a*b;
+    return{k:'int',ans:b,q:['விடுபட்ட காரணி எது?','Which factor is missing?'],big:`<span class="dnum">${n} = ${a} × <span class="blank">?</span></span>`,
+      h:[`${n} ÷ ${a} = ? என்று வகு. ${a} இன் வாய்ப்பாட்டில் ${n} ஐத் தேடு.`,`Work out ${n} ÷ ${a}. Look for ${n} in the ${a} times table.`],w:[`${n} ÷ ${a} = ${b}, ஏனெனில் ${a} × ${b} = ${n}.`,`${n} ÷ ${a} = ${b}, because ${a} × ${b} = ${n}.`],
+      diag:v=>v>0&&v*a!==n?[`${a} × ${v} = ${a*v}, ${n} அல்ல.`,`${a} × ${v} = ${a*v}, not ${n}.`]:null,chk:{t:'pair',n,a}}}
+  if(r<.83)return retry(()=>{const k=ri(3,12),m=k*ri(3,12),f=pick(facs(k).filter(x=>x<k)),n1=m+ri(1,k-1),n2=k*ri(2,12)+ri(1,k-1);
+    return mcq({q:[`இவற்றில் ${k} இன் மடங்கு எது?`,`Which of these is a multiple of ${k}?`],h:[`${k} இன் மடங்குகள் ${k} இன் வாய்ப்பாட்டில் வரும்: ${k} × 1, ${k} × 2, ${k} × 3, ... ${k} ஆல் மீதியின்றி வகுபடும் எண்ணைத் தேடு.`,`The multiples of ${k} are in the ${k} times table: ${k} × 1, ${k} × 2, ${k} × 3, ... Look for a number that ${k} divides with no remainder.`],
+      w:[`${m} = ${k} × ${m/k}.`,`${m} = ${k} × ${m/k}.`],chk:{t:'mult',k}},[{h:String(m),v:m},{h:String(f),v:f,m:M_FNOTM(f,k)},{h:String(n1),v:n1,m:M_NOTM(n1,k)},{h:String(n2),v:n2,m:M_NOTM(n2,k)}],0)});
+  return retry(()=>{const n=pick(FN.filter(x=>x>=20)),f=pick(facs(n).filter(x=>x>1&&x<n)),big=n*ri(2,3),non=shuf(Array.from({length:n-3},(_,i)=>i+2).filter(x=>n%x)).slice(0,2);
+    return mcq({q:[`இவற்றில் ${n} இன் காரணி எது?`,`Which of these is a factor of ${n}?`],h:[`${n} ஐ மீதியின்றி வகுக்கும் எண்ணே காரணி. ஒவ்வொன்றாலும் ${n} ஐ வகுத்துப் பார்.`,`A factor divides ${n} with no remainder. Try dividing ${n} by each one.`],
+      w:[`${n} ÷ ${f} = ${n/f}, மீதி 0. ${f} × ${n/f} = ${n}.`,`${n} ÷ ${f} = ${n/f} with no remainder. ${f} × ${n/f} = ${n}.`],chk:{t:'fac',n}},[{h:String(f),v:f},{h:String(big),v:big,m:M_MNOTF(big,n)},...non.map(x=>({h:String(x),v:x,m:M_NOTF(x,n)}))],0)})},
+
+/* 2 prime, composite and 1 */
+()=>{const r=Math.random();
+  if(r<.55){const u=Math.random(),n=u<.1?1:u<.2?2:u<.5?pick(TRAP):u<.75?pick(PR.filter(x=>x>2&&x<100)):pick([ri(2,49)*2,pick([15,25,35,45,55,65,75,85,95])]);return classify(n,H_KIND)}
+  if(r<.72)return retry(()=>{const p=pick(PR.filter(x=>x>10&&x<100)),t=shuf(TRAP.slice()).slice(0,2),e=pick([1,ri(2,49)*2]);
+    return mcq({q:['இவற்றில் பகா எண் எது?','Which of these is a prime number?'],h:H_KIND,w:M_PRIMEC(p),chk:{t:'pp'}},[{h:String(p),v:p},...t.map(x=>({h:String(x),v:x,m:M_ODD(x)})),{h:String(e),v:e,m:e===1?M_ONE:M_EVEN(e)}],0)});
+  if(r<.86)return retry(()=>{const c=pick(TRAP),ps=shuf(PR.filter(x=>x>2&&x<100)).slice(0,2),o=pick([1,2]);
+    return mcq({q:['இவற்றில் பகு எண் எது?','Which of these is a composite number?'],h:H_KIND,w:M_ODD(c),chk:{t:'cc'}},[{h:String(c),v:c},...ps.map(x=>({h:String(x),v:x,m:M_PRIMEC(x)})),{h:String(o),v:o,m:o===1?M_ONEC:M_TWO}],0)});
+  const i=ri(0,TFB.length-1),[s,tv,ex]=TFB[i];
+  return mcq({q:[`சரியா தவறா? ${s[0]}`,`True or false? ${s[1]}`],h:H_KIND,w:ex,chk:{t:'tf',i}},[{h:tf1,v:1,m:tv?null:ex},{h:tf0,v:0,m:tv?ex:null}],tv?0:1,1)},
+
+/* 3 sieve, even and odd primes, twin primes */
+()=>{const r=Math.random();
+  if(r<.26){const a=pick([0,10,20,30,40,50,60,70,80]),b=Math.min(100,a+pick([10,20,30])),L=PR.filter(x=>x>a&&x<b),ans=L.length,tr=ODDC.filter(x=>x>a&&x<b);
+    return{k:'int',ans,q:a===0?[`1 முதல் ${b} வரை எத்தனை பகா எண்கள் உள்ளன?`,`How many prime numbers are there from 1 to ${b}?`]:[`${a} க்கும் ${b} க்கும் இடையே எத்தனை பகா எண்கள் உள்ளன?`,`How many prime numbers are there between ${a} and ${b}?`],
+      h:['மேலே உள்ள சல்லடையைப் பார், அல்லது ஒவ்வோர் ஒற்றை எண்ணையும் 3, 5, 7 ஆல் சோதி. 1 பகா எண் அல்ல; 2 பகா எண்.','Look at the sieve above, or test each odd number with 3, 5 and 7. 1 is not prime; 2 is prime.'],
+      w:[`${L.join(', ')}: ${ans} பகா எண்கள்.`,`${L.join(', ')}: ${ans} primes.`],
+      diag:v=>a===0&&v===ans+1?['1 பகா எண் அல்ல, அதை எண்ணாதே.','1 is not prime, so do not count it.']:a===0&&v===ans-1?['2 ஐ மறக்காதே: அது ஒன்றே இரட்டைப் பகா எண்.','Do not forget 2: it is the only even prime.']
+        :v>ans&&tr.length?[`சில ஒற்றை எண்களைப் பகா எண்கள் என்று எண்ணிவிட்டாய். எ.கா. ${tr[0]} = ${sp(tr[0])} × ${tr[0]/sp(tr[0])}.`,`You counted some odd numbers as prime. For example, ${tr[0]} = ${sp(tr[0])} × ${tr[0]/sp(tr[0])}.`]
+        :v<ans?['சில பகா எண்களை விட்டுவிட்டாய். ஒவ்வோர் ஒற்றை எண்ணையும் சோதி.','You missed some primes. Check each odd number.']:null,chk:{t:'cnt',a,b}}}
+  if(r<.46){const up=Math.random()<.5,n=up?ri(10,95):ri(12,100),ans=up?PR.find(p=>p>n):PR.filter(p=>p<n).pop();
+    return{k:'int',ans,q:up?[`${n} க்கு அடுத்து வரும் பகா எண் எது?`,`What is the next prime number after ${n}?`]:[`${n} க்குச் சற்று முன் வரும் பகா எண் எது?`,`What is the prime number just before ${n}?`],
+      h:[`${up?`${n+1}, ${n+2}, ...`:`${n-1}, ${n-2}, ...`} என ஒவ்வோர் எண்ணையும் சோதி: 2, 3, 5, 7 இல் எதுவாவது வகுக்கிறதா?`,`Test ${up?`${n+1}, ${n+2}, ...`:`${n-1}, ${n-2}, ...`} one at a time: does 2, 3, 5 or 7 divide it?`],
+      w:[`${ans}: அதன் காரணிகள் 1, ${ans} மட்டுமே.`,`${ans}: its only factors are 1 and ${ans}.`],
+      diag:v=>v===1?M_ONE:v>1&&!isP(v)?M_COMP(v):isP(v)&&v!==ans?[`${v} பகா எண் தான், ஆனால் ${n} க்கு இன்னும் அருகில் ஒரு பகா எண் உள்ளது.`,`${v} is prime, but there is a prime closer to ${n}.`]:null,chk:{t:'nx',n,up}}}
+  if(r<.62)return retry(()=>{const t=pick(TW),f=shuf(NEAR.slice()).slice(0,2),gp=pick(GAP);
+    return mcq({q:['இவற்றில் இரட்டைப் பகா எண்கள் எந்த இணை?','Which pair is a pair of twin primes?'],h:['இரட்டைப் பகா எண்கள்: இரண்டும் பகா எண்கள், வித்தியாசம் சரியாக 2.','Twin primes: both numbers are prime and they differ by exactly 2.'],
+      w:[`${t[0]}, ${t[1]} இரண்டும் பகா எண்கள், ${t[1]} − ${t[0]} = 2.`,`${t[0]} and ${t[1]} are both prime, and ${t[1]} − ${t[0]} = 2.`],one:1,chk:{t:'twin'}},
+      [{h:PT(...t),v:t},...f.map(([a,b])=>{const c=isP(a)?b:a;return{h:PT(a,b),v:[a,b],m:M_ODD(c)}}),{h:PT(...gp),v:gp,m:[`இரண்டும் பகா எண்கள், ஆனால் வித்தியாசம் ${gp[1]-gp[0]}, 2 அல்ல.`,`Both are prime, but they differ by ${gp[1]-gp[0]}, not 2.`]}],0)});
+  if(r<.84){const F=Math.random()<.75?pick(FACTS):SIEVEQ(pick([5,7]));
+    return retry(()=>mcq({q:F.q,h:['மேலே உள்ள சல்லடையையும் அதன் கீழே உள்ள அட்டவணையையும் பார்.','Look at the sieve above and the table under it.'],w:F.w,chk:{t:'fact',q:F.q[1],a:F.a}},[{h:String(F.a),v:F.a},...F.o.map(([v,m])=>({h:String(v),v,m}))],0))}
+  const p=pick([3,7,11,13,17,19,29,31,41,43,59,61,71,73]),ans=isP(p+2)?p+2:p-2;
+  return{k:'int',ans,q:[`${p} உடன் இரட்டைப் பகா இணையாக வரும் பகா எண் எது? (${p} உடன் வித்தியாசம் 2)`,`Which prime makes a twin-prime pair with ${p}? (It differs from ${p} by 2.)`],
+    h:[`${p} − 2 = ${p-2}, ${p} + 2 = ${p+2}. இவற்றில் பகா எண் எது?`,`${p} − 2 = ${p-2} and ${p} + 2 = ${p+2}. Which of these is prime?`],w:[`${ans} பகா எண், ${Math.abs(ans-p)} வித்தியாசம்: (${Math.min(p,ans)}, ${Math.max(p,ans)}).`,`${ans} is prime and differs by 2: (${Math.min(p,ans)}, ${Math.max(p,ans)}).`],
+    diag:v=>v===1?M_ONE:Math.abs(v-p)===2&&!isP(v)?M_COMP(v):Math.abs(v-p)!==2?[`வித்தியாசம் 2 ஆக இருக்க வேண்டும்: ${p} − 2 அல்லது ${p} + 2.`,`They must differ by 2: ${p} − 2 or ${p} + 2.`]:null,chk:{t:'tp',p}}},
+
+/* 4 divisibility tests */
+()=>{const r=Math.random();
+  if(r<.4){const d=pick([2,3,5,9,10,3,9,4,6,11]);let n=ri(100,99999);if(Math.random()<.5){n-=n%d;if(n<100)n+=d}
+    const ok=n%d===0,why=rule(n,d);
+    return mcq({q:[`${n} என்பது ${d} ஆல் வகுபடுமா?`,`Is ${n} divisible by ${d}?`],big:`<span class="dnum">${n}</span>`,h:RULEH[d],w:why,chk:{t:'div',n,d}},[{h:yes,v:1,m:ok?null:why},{h:no,v:0,m:ok?why:null}],ok?0:1,1)}
+  if(r<.65)return retry(()=>{const d=pick([2,3,5,9,10,4,6,3,9]),good=d*ri(Math.ceil(100/d),Math.floor(9999/d)),bad=[];
+    while(bad.length<3){let x=ri(100,9999);if(d===3||d===9)x=x-x%10+pick([3,6,9]);if(x%d===0||bad.includes(x)||x===good)continue;bad.push(x)}
+    return mcq({q:[`இவற்றில் ${d} ஆல் வகுபடும் எண் எது?`,`Which of these numbers is divisible by ${d}?`],h:RULEH[d],w:rule(good,d),chk:{t:'dv',d}},[{h:String(good),v:good},...bad.map(x=>({h:String(x),v:x,m:rule(x,d)}))],0)});
+  if(r<.85){const d=pick([3,9,3]),L=ri(3,4),ds=Array.from({length:L},(_,i)=>i===0?ri(1,9):ri(0,9)),pos=ri(0,L-1),s=ds.reduce((a,b,i)=>i===pos?a:a+b,0);
+    let ans=0;while((s+ans)%d||(pos===0&&ans===0))ans++;
+    const shown=ds.map((x,i)=>i===pos?'<span class="blank">?</span>':x).join('');
+    return{k:'int',ans,q:[`? இடத்தில் எந்த மிகச் சிறிய இலக்கத்தை வைத்தால் எண் ${d} ஆல் வகுபடும்?`,`Which smallest digit in the ? box makes the number divisible by ${d}?`],big:`<span class="dnum">${shown}</span>`,
+      h:[`மற்ற இலக்கங்களின் கூடுதல் ${s}. 0, 1, 2, ... எனச் சேர்த்துப் பார்: கூடுதல் ${d} ஆல் வகுபட வேண்டும்.`,`The other digits add up to ${s}. Try adding 0, 1, 2, ...: the total must be divisible by ${d}.`],
+      w:[`${s} + ${ans} = ${s+ans}, இது ${d} ஆல் வகுபடும்.`,`${s} + ${ans} = ${s+ans}, which is divisible by ${d}.`],
+      diag:v=>v>9?['ஓர் இலக்கம் மட்டும்: 0 முதல் 9 வரை.','One digit only: 0 to 9.']:(s+v)%d===0&&v>ans?[`${v} வேலை செய்யும், ஆனால் அதைவிடச் சிறிய இலக்கமும் வேலை செய்யும்.`,`${v} works, but a smaller digit works too.`]:(s+v)%d?[`${s} + ${v} = ${s+v}, இது ${d} ஆல் வகுபடாது.`,`${s} + ${v} = ${s+v}, which is not divisible by ${d}.`]:null,chk:{t:'md',ds,pos,d}}}
+  return retry(()=>{const d=pick([2,3,5,9,10,4,6]),others=shuf(Object.keys(RB).map(Number).filter(x=>x!==d)).slice(0,2),items=[{h:B(RB[d]),v:d},...others.map(x=>({h:B(RB[x]),v:x,m:[`அது ${x} க்கான விதி.`,`That is the test for ${x}.`]}))];
+    items.push(d===3||d===9?{h:bi(`கடைசி இலக்கம் ${d===3?'3, 6 அல்லது 9':'9'}`,`the last digit is ${d===3?'3, 6 or 9':'9'}`),v:-1,m:[`இல்லை: 13 கடைசியில் 3 இருந்தாலும் 3 ஆல் வகுபடாது; 27 கடைசியில் 7 இருந்தாலும் 3 ஆல் (9 ஆலும்) வகுபடும். இலக்கங்களைக் கூட்டு.`,`No: 13 ends in 3 but is not divisible by 3; 27 ends in 7 but is divisible by 3 (and by 9). Add the digits.`]}
+      :{h:bi(`இலக்கங்களின் கூடுதல் ${d} ஆல் வகுபடும்`,`the sum of its digits is divisible by ${d}`),v:-1,m:[`இல்லை: இலக்கங்களைக் கூட்டும் விதி 3, 9 க்கு மட்டுமே.`,`No: adding the digits works only for 3 and 9.`]});
+    return mcq({q:[`ஓர் எண் ${d} ஆல் வகுபடும் எப்போது என்றால் ...`,`A number is divisible by ${d} when ...`],h:RULEH[d],w:B(RB[d])?[`${d}: ${RB[d][0]}.`,`${d}: ${RB[d][1]}.`]:null,one:1,chk:{t:'rule',d}},items,0)})},
+
+/* 5 testing whether a number is prime */
+()=>{const r=Math.random();
+  if(r<.4){const n=Math.random()<.5?pick(PR.filter(x=>x>50&&x<200)):pick(Math.random()<.6?BIG7:BIG);return classify(n,H_TEST,testTxt(n))}
+  if(r<.6){const n=ri(30,200),P=PR.filter(p=>p*p<=n),p=P[P.length-1],q=PR[PR.indexOf(p)+1],pp=P[P.length-2],half=Math.floor(n/2);
+    const items=[{h:String(p),v:p},{h:String(q),v:q,m:[`${q} × ${q} = ${q*q}, இது ${n} ஐ விடப் பெரியது. ${q} வரை போக வேண்டியதில்லை.`,`${q} × ${q} = ${q*q}, which is more than ${n}. You need not go up to ${q}.`]},{h:String(pp),v:pp,m:[`${p} × ${p} = ${p*p}, இது ${n} ஐ விடப் பெரியதல்ல. எனவே ${p} ஆலும் சோதிக்க வேண்டும்.`,`${p} × ${p} = ${p*p}, which is not more than ${n}. So you must test ${p} too.`]}];
+    if(!isP(half))items.push({h:String(half),v:half,m:['அவ்வளவு தூரம் போக வேண்டியதில்லை: பகா எண் × அதே பகா எண் அந்த எண்ணைத் தாண்டும்போது நிறுத்து.','You need not go that far: stop when the prime times itself is past the number.']});
+    else items.push({h:String(PR[PR.indexOf(q)+1]),v:PR[PR.indexOf(q)+1],m:[`${q} வரை கூடப் போக வேண்டியதில்லை.`,`You need not even go up to ${q}.`]});
+    return retry(()=>mcq({q:[`${n} பகா எண்ணா என்று சோதிக்க, எந்தப் பகா எண் வரை வகுத்துப் பார்க்க வேண்டும்?`,`To test whether ${n} is prime, up to which prime must you try dividing?`],h:H_TEST,
+      w:[`${p} × ${p} = ${p*p} ≤ ${n}, ஆனால் ${q} × ${q} = ${q*q} > ${n}. எனவே ${P.join(', ')} ஆல் சோதித்தால் போதும்.`,`${p} × ${p} = ${p*p} ≤ ${n}, but ${q} × ${q} = ${q*q} > ${n}. So testing with ${P.join(', ')} is enough.`],chk:{t:'upto',n}},items,0))}
+  if(r<.8)return retry(()=>{const n=pick(BIG),s=sp(n),others=shuf([3,5,7,11,13].filter(p=>n%p)).slice(0,3);
+    return mcq({q:[`இவற்றில் ${n} ஐ மீதியின்றி வகுக்கும் எண் எது?`,`Which of these divides ${n} with no remainder?`],big:`<span class="dnum">${n}</span>`,h:H_TEST,w:[`${n} = ${s} × ${n/s}. எனவே ${n} பகு எண்.`,`${n} = ${s} × ${n/s}. So ${n} is composite.`],chk:{t:'dvs',n}},[{h:String(s),v:s},...others.map(p=>({h:String(p),v:p,m:M_NOTF(p,n)}))],0)});
+  return retry(()=>{const p=pick(PR.filter(x=>x>50&&x<200)),t=shuf(BIG.slice()).slice(0,3);
+    return mcq({q:['இவற்றில் பகா எண் எது?','Which of these is a prime number?'],h:H_TEST,w:testTxt(p),chk:{t:'pp'}},[{h:String(p),v:p},...t.map(x=>({h:String(x),v:x,m:M_ODD(x)}))],0)})},
+
+/* 6 prime factorisation */
+()=>{const r=Math.random();
+  if(r<.4)return retry(()=>{const n=pick(PFN),f=pf(n),C=prod(f),i=ri(0,f.length-2),mg=[...f.slice(0,i),f[i]*f[i+1],...f.slice(i+2)].sort((a,b)=>a-b),
+      j=ri(0,f.length-1),dr=f.filter((_,k)=>k!==j),ex=[...f,pick([2,3])].sort((a,b)=>a-b),k=ri(0,f.length-1),np=pick([2,3,5,7,11].filter(p=>p!==f[k])),sw=f.slice();sw[k]=np;sw.sort((a,b)=>a-b);
+    const back=x=>[`பெருக்கிச் சரிபார்: ${prod(x)} = ${mul(x)}, ${n} அல்ல.`,`Multiply back to check: ${prod(x)} = ${mul(x)}, not ${n}.`];
+    const ds=shuf([{h:prod(mg),v:mg,m:[`${f[i]*f[i+1]} பகா எண் அல்ல: ${f[i]*f[i+1]} = ${f[i]} × ${f[i+1]}. எல்லாக் காரணிகளும் பகா எண்களாக இருக்க வேண்டும்.`,`${f[i]*f[i+1]} is not prime: ${f[i]*f[i+1]} = ${f[i]} × ${f[i+1]}. Every factor must be prime.`]},{h:prod(dr),v:dr,m:back(dr)},{h:prod(ex),v:ex,m:back(ex)},{h:prod(sw),v:sw,m:back(sw)}]).slice(0,3);
+    return mcq({q:[`${n} இன் பகாக் காரணிப்படுத்தல் எது?`,`Which is the prime factorisation of ${n}?`],big:`<span class="dnum">${n}</span>`,h:['எல்லாக் காரணிகளும் பகா எண்களா என்று பார், பிறகு பெருக்கிச் சரிபார்.','Check that every factor is prime, then multiply back to check.'],
+      w:[`${n} = ${C} = ${ixf(f)}.`,`${n} = ${C} = ${ixf(f)}.`],one:1,chk:{t:'pf',n}},[{h:C,v:f},...ds],0)});
+  if(r<.6){const n=pick(PFN),f=pf(n),j=ri(0,f.length-1),ans=f[j],R=n/ans,shown=f.map((p,k)=>k===j?'<span class="blank">?</span>':p).join(' × ');
+    return{k:'int',ans,q:['விடுபட்ட பகா எண் எது?','Which prime is missing?'],big:`<span class="dnum">${shown} = ${n}</span>`,h:['மற்ற காரணிகளைப் பெருக்கு. பிறகு அந்த விடையால் எண்ணை வகு.','Multiply the other factors. Then divide the number by that answer.'],
+      w:[`மற்றவை: ${prod(f.filter((_,k)=>k!==j))} = ${R}. ${n} ÷ ${R} = ${ans}.`,`The others: ${prod(f.filter((_,k)=>k!==j))} = ${R}. ${n} ÷ ${R} = ${ans}.`],
+      diag:v=>v>0&&v*R!==n?[`${R} × ${v} = ${R*v}, ${n} அல்ல.`,`${R} × ${v} = ${R*v}, not ${n}.`]:null,chk:{t:'miss',n,j}}}
+  if(r<.8){const n=pick(PFN),f=pf(n),run=[];let m=f[0];for(let k=1;k<f.length;k++){run.push(`${m} × ${f[k]} = ${m*f[k]}`);m*=f[k]}
+    const sum=f.reduce((a,b)=>a+b,0);
+    return{k:'int',ans:n,q:['இந்தப் பகா எண்களைப் பெருக்கினால் கிடைக்கும் எண் எது?','Which number has this prime factorisation?'],big:`<span class="dnum">${prod(f)}</span>`,h:['இடமிருந்து வலமாக ஒவ்வொன்றாகப் பெருக்கு.','Multiply one at a time, from left to right.'],
+      w:[run.join(', ')+'.',run.join(', ')+'.'],diag:v=>v===sum?['நீ கூட்டினாய். பெருக்க வேண்டும்.','You added. You need to multiply.']:null,chk:{t:'num',f}}}
+  const p=pick([2,2,3]),n=pick(PFN.filter(x=>cnt(pf(x),p)>=2)),f=pf(n),c=cnt(f,p);
+  return{k:'int',ans:c,q:[`${n} இன் பகாக் காரணிப்படுத்தலில் ${p} எத்தனை முறை வருகிறது?`,`How many times does ${p} appear in the prime factorisation of ${n}?`],big:`<span class="dnum">${n}</span>`,
+    h:[`${n} ஐ ${p} ஆல் மீண்டும் மீண்டும் வகு, மீதி வரும் வரை.`,`Keep dividing ${n} by ${p} until it no longer divides.`],w:[`${n} = ${prod(f)} = ${ixf(f)}.`,`${n} = ${prod(f)} = ${ixf(f)}.`],
+    diag:v=>v===c-1?[`இன்னும் ஒரு முறை ${p} ஆல் வகுபடுகிறதா என்று பார்.`,`Check whether ${p} divides one more time.`]:null,chk:{t:'pow',n,p}}},
+
+/* 7 HCF, LCM, co-primes */
+()=>{const r=Math.random();
+  if(r<.33){let h,m,k;do{h=ri(2,12);m=ri(1,9);k=ri(2,9)}while(m===k||gcd(m,k)!==1||h*Math.max(m,k)>120);let a=h*m,b=h*k;if(Math.random()<.5)[a,b]=[b,a];const L=lcm(a,b),cm=common(pf(a),pf(b));
+    return{k:'int',ans:h,q:[`${a}, ${b} இன் மீ.பொ.கா (மீப்பெரு பொதுக் காரணி) என்ன?`,`What is the HCF (highest common factor) of ${a} and ${b}?`],h:H_HCF,
+      w:[`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. பொதுவானவை: ${cm.length?prod(cm):'எதுவும் இல்லை'}. மீ.பொ.கா = ${h}.`,`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. Shared: ${cm.length?prod(cm):'none'}. HCF = ${h}.`],
+      diag:v=>v===L&&L!==h?['அது மீ.பொ.ம (மீச்சிறு பொது மடங்கு). மீ.பொ.கா என்பது இரண்டையும் வகுக்கும் மிகப் பெரிய எண்.','That is the LCM. The HCF is the biggest number that divides both.']
+        :v===a*b?['இரண்டையும் பெருக்க வேண்டாம். மீ.பொ.கா இரண்டு எண்களையும் விடப் பெரிதாக இருக்காது.','Do not multiply them. The HCF is never bigger than the numbers.']
+        :v>0&&a%v===0&&b%v===0&&v<h?[`${v} ஒரு பொதுக் காரணி தான், ஆனால் இன்னும் பெரிய பொதுக் காரணி உள்ளது.`,`${v} is a common factor, but there is a bigger one.`]
+        :v>0&&a%v?M_NOTF(v,a):v>0&&b%v?M_NOTF(v,b):null,chk:{t:'hcf',a,b}}}
+  if(r<.63){let a,b;do{a=ri(4,30);b=ri(4,30)}while(a===b||lcm(a,b)>200||(gcd(a,b)===1&&Math.random()<.7));const L=lcm(a,b),G=gcd(a,b);
+    return{k:'int',ans:L,q:[`${a}, ${b} இன் மீ.பொ.ம (மீச்சிறு பொது மடங்கு) என்ன?`,`What is the LCM (least common multiple) of ${a} and ${b}?`],h:H_LCM,
+      w:[`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. ஒவ்வொரு பகா எண்ணையும் அதிக முறை வரும் அளவுக்கு எடு: ${prod(lcmF(pf(a),pf(b)))} = ${L}.`,`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. Take each prime as many times as it appears most: ${prod(lcmF(pf(a),pf(b)))} = ${L}.`],
+      diag:v=>v<=0?null:v===a*b&&G>1?[`${a} × ${b} = ${a*b} ஒரு பொது மடங்கு தான், ஆனால் மிகச் சிறியது அல்ல.`,`${a} × ${b} = ${a*b} is a common multiple, but not the least one.`]
+        :v===G&&G!==L?['அது மீ.பொ.கா. மீ.பொ.ம என்பது இரண்டாலும் வகுபடும் மிகச் சிறிய எண்.','That is the HCF. The LCM is the smallest number that both numbers divide into.']
+        :v%a===0&&v%b===0&&v>L?['இது பொது மடங்கு தான், ஆனால் இன்னும் சிறிய பொது மடங்கு உள்ளது.','This is a common multiple, but there is a smaller one.']
+        :v%a?M_NOTM(v,a):v%b?M_NOTM(v,b):null,chk:{t:'lcm',a,b}}}
+  if(r<.82)return retry(()=>{const c=pick([[8,15],[9,16],[14,25],[21,22],[8,9],[4,9],[15,16],[25,36],[27,28],[10,21],[12,35],[16,27],[20,27],[9,10],[14,15],[26,27],[33,35],[49,50]]),ds=[];
+    while(ds.length<3){const gg=pick([2,3,5,7]),a=gg*ri(2,9),b=gg*ri(2,9);if(a>=b||ds.some(x=>x[0]===a&&x[1]===b))continue;ds.push([a,b,gg])}
+    const both=!isP(c[0])&&!isP(c[1]);
+    return mcq({q:['இவற்றில் சார்பகா எண்கள் (பொதுக் காரணி 1 மட்டுமே) எந்த இணை?','Which pair is co-prime (their only common factor is 1)?'],h:['ஒவ்வோர் இணையையும் பார்: 2, 3, 5, 7 இல் ஏதாவது ஒன்று இரண்டையும் வகுக்கிறதா?','Look at each pair: does 2, 3, 5 or 7 divide both numbers?'],
+      w:[`${c[0]} = ${prod(pf(c[0]))}, ${c[1]} = ${prod(pf(c[1]))}: பொதுவான பகா எண் இல்லை, மீ.பொ.கா = 1.${both?' இரண்டும் பகா எண்கள் அல்ல, ஆனாலும் சார்பகா எண்கள்.':''}`,`${c[0]} = ${prod(pf(c[0]))}, ${c[1]} = ${prod(pf(c[1]))}: no shared prime, so the HCF is 1.${both?' Neither is prime, but they are co-prime.':''}`],one:1,chk:{t:'cop'}},
+      [{h:PT(...c),v:c},...ds.map(([a,b,gg])=>({h:PT(a,b),v:[a,b],m:[`${a}, ${b} இரண்டும் ${gg} ஆல் வகுபடும், எனவே மீ.பொ.கா 1 அல்ல.`,`Both ${a} and ${b} are divisible by ${gg}, so their HCF is not 1.`]}))],0)});
+  if(Math.random()<.5){const [a,b]=pick([[8,15],[9,16],[4,9],[5,8],[7,9],[3,10],[4,15],[6,7],[9,14],[10,11]]);
+    return{k:'int',ans:a*b,q:[`${a}, ${b} சார்பகா எண்கள். அவற்றின் மீ.பொ.ம என்ன?`,`${a} and ${b} are co-prime. What is their LCM?`],h:['சார்பகா எண்களுக்குப் பொதுவான பகா எண் இல்லை. எனவே மீ.பொ.ம = இரண்டின் பெருக்கல்.','Co-prime numbers share no prime. So their LCM is their product.'],
+      w:[`${a} × ${b} = ${a*b}.`,`${a} × ${b} = ${a*b}.`],diag:v=>v===1?['1 அவற்றின் மீ.பொ.கா. மீ.பொ.ம = பெருக்கல்.','1 is their HCF. The LCM is the product.']:v===a+b?['கூட்ட வேண்டாம், பெருக்கு.','Do not add; multiply.']:null,chk:{t:'cl',a,b}}}
+  let a,b;do{const gg=ri(2,6);a=gg*ri(2,8);b=gg*ri(2,8)}while(a===b||lcm(a,b)>150);const H=gcd(a,b),L=lcm(a,b);
+  return{k:'int',ans:b,q:[`இரண்டு எண்களின் மீ.பொ.கா ${H}, மீ.பொ.ம ${L}. ஓர் எண் ${a}. மற்ற எண் என்ன?`,`Two numbers have HCF ${H} and LCM ${L}. One number is ${a}. What is the other?`],h:['மீ.பொ.கா × மீ.பொ.ம = இரண்டு எண்களின் பெருக்கல்.','HCF × LCM = the product of the two numbers.'],
+    w:[`${H} × ${L} = ${H*L}; ${H*L} ÷ ${a} = ${b}.`,`${H} × ${L} = ${H*L}; ${H*L} ÷ ${a} = ${b}.`],diag:v=>v>0&&a*v!==H*L?[`${a} × ${v} = ${a*v}, ஆனால் ${H} × ${L} = ${H*L}.`,`${a} × ${v} = ${a*v}, but ${H} × ${L} = ${H*L}.`]:null,chk:{t:'hl',H,L,a}}},
+
+/* 8 word problems */
+()=>{const r=Math.random(),nm=pick(NM);
+  const hcfD=(a,b,h)=>v=>v===lcm(a,b)&&lcm(a,b)!==h?['"மிகப் பெரிய சம அளவு", "சமமாகப் பிரி" என்றால் மீ.பொ.கா, மீ.பொ.ம அல்ல.','"Largest equal size" or "share equally" means HCF, not LCM.']
+    :v===a*b?['பெருக்க வேண்டாம்: விடை இரண்டு எண்களையும் விடப் பெரிதாக இருக்காது.','Do not multiply: the answer cannot be bigger than the numbers.']
+    :v>0&&a%v===0&&b%v===0&&v<h?[`${v} இரண்டையும் வகுக்கும், ஆனால் இன்னும் பெரிய பொதுக் காரணி உள்ளது.`,`${v} divides both, but there is a bigger common factor.`]
+    :v>0&&a%v?M_NOTF(v,a):v>0&&b%v?M_NOTF(v,b):null;
+  const lcmD=(a,b,L)=>v=>v<=0?null:v===gcd(a,b)&&gcd(a,b)!==L?['"மீண்டும் ஒன்றாக", "இரண்டாலும் வகுபடும் மிகச் சிறிய எண்" என்றால் மீ.பொ.ம, மீ.பொ.கா அல்ல.','"Together again" or "smallest number both divide into" means LCM, not HCF.']
+    :v===a+b?['கூட்ட வேண்டாம்: இரண்டின் பொது மடங்கைத் தேடு.','Do not add: look for a common multiple.']
+    :v===a*b&&gcd(a,b)>1?[`${a} × ${b} = ${a*b} ஒரு பொது மடங்கு தான், ஆனால் மிகச் சிறியது அல்ல.`,`${a} × ${b} = ${a*b} is a common multiple, but not the least one.`]
+    :v%a===0&&v%b===0&&v>L?['இது பொது மடங்கு தான், ஆனால் இன்னும் சிறியது உள்ளது.','This is a common multiple, but there is a smaller one.']
+    :v%a?M_NOTM(v,a):v%b?M_NOTM(v,b):null;
+  const hw=(a,b,h,ta,en)=>[`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. மீ.பொ.கா = ${h}. ${ta}`,`${a} = ${prod(pf(a))}, ${b} = ${prod(pf(b))}. HCF = ${h}. ${en}`];
+  const lw=(a,b,L,ta,en)=>[`${a} இன் மடங்குகள்: ${a}, ${2*a}, ${3*a}, ...; ${b} இன் மடங்குகள்: ${b}, ${2*b}, ${3*b}, ... மீ.பொ.ம = ${L}. ${ta}`,`Multiples of ${a}: ${a}, ${2*a}, ${3*a}, ...; multiples of ${b}: ${b}, ${2*b}, ${3*b}, ... LCM = ${L}. ${en}`];
+  const hp=()=>{let h,m,k;do{h=ri(3,25);m=ri(2,9);k=ri(2,9)}while(m===k||gcd(m,k)!==1||h*Math.max(m,k)>200);return[h*m,h*k,h]};
+  const lp=(lo,hi,mx)=>{let a,b;do{a=ri(lo,hi);b=ri(lo,hi)}while(a===b||a%b===0||b%a===0||lcm(a,b)>mx||(gcd(a,b)===1&&Math.random()<.6));return[a,b,lcm(a,b)]};
+  if(r<.12){const [a,b,h]=hp();
+    if(Math.random()<.35)return{k:'int',ans:(a+b)/h,suf:['துண்டுகள்','pieces'],q:[`${a} செ.மீ, ${b} செ.மீ நீளமுள்ள இரண்டு ரிப்பன்களை, எதுவும் மிஞ்சாமல், முடிந்த அளவு நீளமான சம நீளத் துண்டுகளாக வெட்டினால் மொத்தம் எத்தனை துண்டுகள் கிடைக்கும்?`,`Two ribbons, ${a} cm and ${b} cm long, are cut into pieces of equal length, as long as possible, with nothing left over. How many pieces are there in all?`],
+      h:['முதலில் துண்டின் நீளம் = மீ.பொ.கா காண். பிறகு ஒவ்வொரு ரிப்பனையும் அதனால் வகுத்துக் கூட்டு.','First find the piece length = HCF. Then divide each ribbon by it and add.'],w:hw(a,b,h,`${a} ÷ ${h} = ${a/h}, ${b} ÷ ${h} = ${b/h}; ${a/h} + ${b/h} = ${(a+b)/h} துண்டுகள்.`,`${a} ÷ ${h} = ${a/h}, ${b} ÷ ${h} = ${b/h}; ${a/h} + ${b/h} = ${(a+b)/h} pieces.`),
+      diag:v=>v===h?['அது ஒரு துண்டின் நீளம். இப்போது துண்டுகளை எண்ணு.','That is the length of one piece. Now count the pieces.']:null,chk:{t:'pieces',a,b}};
+    return{k:'int',ans:h,suf:['செ.மீ','cm'],q:[`${a} செ.மீ, ${b} செ.மீ நீளமுள்ள இரண்டு ரிப்பன்களை, எதுவும் மிஞ்சாமல், சம நீளத் துண்டுகளாக வெட்ட வேண்டும். ஒவ்வொரு துண்டின் நீளம் அதிகபட்சம் எவ்வளவு?`,`Two ribbons, ${a} cm and ${b} cm long, must be cut into pieces of equal length with nothing left over. What is the longest each piece can be?`],
+      h:H_HCF,w:hw(a,b,h,`ஒவ்வொரு துண்டும் ${h} செ.மீ.`,`Each piece is ${h} cm.`),diag:hcfD(a,b,h),chk:{t:'hcf',a,b}}}
+  if(r<.24){const [a,b,h]=hp();return{k:'int',ans:h,suf:['குழந்தைகள்','children'],q:[`${nm[0]} இடம் ${a} பென்சில்களும் ${b} அழிப்பான்களும் உள்ளன. ஒவ்வொருவருக்கும் சம எண்ணிக்கையில் பென்சில்களும், சம எண்ணிக்கையில் அழிப்பான்களும், எதுவும் மிஞ்சாமல் கிடைக்கும்படி, அதிகபட்சம் எத்தனை குழந்தைகளுக்குப் பகிரலாம்?`,`${nm[1]} has ${a} pencils and ${b} erasers. What is the largest number of children they can be shared among, so that every child gets the same number of pencils and the same number of erasers, with none left over?`],
+    h:H_HCF,w:hw(a,b,h,`${h} குழந்தைகள்: ஒவ்வொருவருக்கும் ${a/h} பென்சில்கள், ${b/h} அழிப்பான்கள்.`,`${h} children: each gets ${a/h} pencils and ${b/h} erasers.`),diag:hcfD(a,b,h),chk:{t:'hcf',a,b}}}
+  if(r<.36){let h,m,k;do{h=ri(2,6)*10;m=ri(3,9);k=ri(3,9)}while(m===k||gcd(m,k)!==1);let a=h*m,b=h*k;if(a<b)[a,b]=[b,a];
+    return{k:'int',ans:h,suf:['செ.மீ','cm'],q:[`ஓர் அறையின் தரை ${a} செ.மீ நீளமும் ${b} செ.மீ அகலமும் கொண்டது. வெட்டாமல் ஒரே அளவுள்ள சதுர ஓடுகளைப் பதிக்க வேண்டும். ஓடுகளின் பக்க அளவு அதிகபட்சம் எவ்வளவு?`,`A room's floor is ${a} cm long and ${b} cm wide. It is to be covered with square tiles all of the same size, with no cutting. What is the biggest side the tiles can have?`],
+      h:H_HCF,w:hw(a,b,h,`${h} செ.மீ ஓடுகள்: ${a/h} × ${b/h} = ${a*b/h/h} ஓடுகள்.`,`${h} cm tiles: ${a/h} × ${b/h} = ${a*b/h/h} tiles.`),diag:hcfD(a,b,h),chk:{t:'hcf',a,b}}}
+  if(r<.48){const [a,b,h]=hp();
+    if(Math.random()<.5)return{k:'int',ans:h,suf:['இனிப்புகள்','sweets'],q:[`${nm[0]} இடம் ${a} லட்டுகளும் ${b} மைசூர்பாக்குகளும் உள்ளன. ஒவ்வொரு பெட்டியிலும் ஒரே வகை இனிப்பு, எல்லாப் பெட்டிகளிலும் சம எண்ணிக்கை, எதுவும் மிஞ்சக் கூடாது. ஒரு பெட்டியில் அதிகபட்சம் எத்தனை இனிப்புகள் வைக்கலாம்?`,`${nm[1]} has ${a} laddoos and ${b} Mysore paks. Each box holds one kind of sweet, every box holds the same number, and none may be left over. What is the most sweets each box can hold?`],
+      h:H_HCF,w:hw(a,b,h,`${a/h} பெட்டி லட்டு, ${b/h} பெட்டி மைசூர்பாக்கு.`,`${a/h} boxes of laddoos and ${b/h} boxes of Mysore pak.`),diag:hcfD(a,b,h),chk:{t:'hcf',a,b}};
+    return{k:'int',ans:h,suf:['மாணவர்கள்','students'],q:[`ஒரு பள்ளியில் ${a} மாணவர்களும் ${b} மாணவிகளும் வரிசைகளில் நிற்கிறார்கள். ஒவ்வொரு வரிசையிலும் சம எண்ணிக்கை, ஒரு வரிசையில் மாணவர்கள் மட்டும் அல்லது மாணவிகள் மட்டும். ஒரு வரிசையில் அதிகபட்சம் எத்தனை பேர்?`,`At a school assembly, ${a} boys and ${b} girls stand in rows. Every row has the same number, and a row is all boys or all girls. What is the most students a row can have?`],
+      h:H_HCF,w:hw(a,b,h,`${a/h} + ${b/h} = ${(a+b)/h} வரிசைகள்.`,`${a/h} + ${b/h} = ${(a+b)/h} rows.`),diag:hcfD(a,b,h),chk:{t:'hcf',a,b}}}
+  if(r<.62){const [a,b,L]=lp(4,30,180);return{k:'int',ans:L,suf:['நிமிடங்கள்','minutes'],q:[`ஒரு பள்ளியில் ஒரு மணி ${a} நிமிடங்களுக்கு ஒரு முறையும், மற்றொரு மணி ${b} நிமிடங்களுக்கு ஒரு முறையும் ஒலிக்கிறது. காலை 9:00 க்கு இரண்டும் சேர்ந்து ஒலித்தன. எத்தனை நிமிடங்கள் கழித்து மீண்டும் சேர்ந்து ஒலிக்கும்?`,`At a school, one bell rings every ${a} minutes and another every ${b} minutes. They ring together at 9:00 in the morning. After how many minutes will they ring together again?`],
+    h:H_LCM,w:lw(a,b,L,`அதாவது ${hm(540+L)} மணிக்கு.`,`That is at ${hm(540+L)}.`),diag:lcmD(a,b,L),chk:{t:'lcm',a,b}}}
+  if(r<.76){const [a,b,L]=lp(6,40,240);return{k:'int',ans:L,suf:['நிமிடங்கள்','minutes'],q:[`புதுக்கோட்டை பேருந்து நிலையத்திலிருந்து தஞ்சாவூருக்கு ${a} நிமிடங்களுக்கு ஒரு பேருந்தும், திருச்சிக்கு ${b} நிமிடங்களுக்கு ஒரு பேருந்தும் புறப்படுகின்றன. காலை 6:00 க்கு இரண்டும் சேர்ந்து புறப்பட்டன. எத்தனை நிமிடங்கள் கழித்து மீண்டும் சேர்ந்து புறப்படும்?`,`From Pudukkottai bus stand, a bus to Thanjavur leaves every ${a} minutes and a bus to Trichy every ${b} minutes. Both left together at 6:00 in the morning. After how many minutes will they next leave together?`],
+    h:H_LCM,w:lw(a,b,L,`அதாவது ${hm(360+L)} மணிக்கு.`,`That is at ${hm(360+L)}.`),diag:lcmD(a,b,L),chk:{t:'lcm',a,b}}}
+  if(r<.88){const [a,b,L]=lp(3,15,120);return{k:'int',ans:L,suf:['லட்டுகள்','laddoos'],q:[`ஒரு டப்பாவில் உள்ள லட்டுகளை ${a} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தாலும், ${b} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தாலும் ஒன்றும் மிஞ்சாது. டப்பாவில் குறைந்தபட்சம் எத்தனை லட்டுகள் இருக்கும்?`,`The laddoos in a tin can be shared equally among ${a} children, or equally among ${b} children, with none left over. What is the smallest number of laddoos the tin can hold?`],
+    h:H_LCM,w:lw(a,b,L,`${L} ÷ ${a} = ${L/a}, ${L} ÷ ${b} = ${L/b}.`,`${L} ÷ ${a} = ${L/a} and ${L} ÷ ${b} = ${L/b}.`),diag:lcmD(a,b,L),chk:{t:'lcm',a,b}}}
+  const [a,b,L]=lp(4,30,180);return{k:'int',ans:L,suf:['வினாடிகள்','seconds'],q:[`இரண்டு விளக்குகள் ${a} வினாடிகளுக்கு ஒரு முறையும் ${b} வினாடிகளுக்கு ஒரு முறையும் மின்னுகின்றன. இப்போது இரண்டும் சேர்ந்து மின்னின. எத்தனை வினாடிகள் கழித்து மீண்டும் சேர்ந்து மின்னும்?`,`Two lights flash every ${a} seconds and every ${b} seconds. They have just flashed together. After how many seconds will they flash together again?`],
+    h:H_LCM,w:lw(a,b,L,'',''),diag:lcmD(a,b,L),chk:{t:'lcm',a,b}}}
+];
+
+/* ---------- steps ---------- */
+const T60A={v:60,k:[{v:6,k:[{v:2},{v:3}]},{v:10,k:[{v:2},{v:5}]}]},T60B={v:60,k:[{v:2},{v:30,k:[{v:2},{v:15,k:[{v:3},{v:5}]}]}]};
+const kindOf=n=>n===1?['இரண்டும் அல்ல','neither']:isP(n)?['பகா','prime']:['பகு','composite'];
+const STEPS=[
+{t:['காரணிகளும் மடங்குகளும்','Factors and multiples'],chip:['காரணிகள்','Factors'],
+ idea:['ஓர் எண்ணை மீதியின்றி வகுக்கும் எண் அதன் காரணி. 12 ÷ 3 = 4, மீதி இல்லை, எனவே 3 என்பது 12 இன் காரணி. ஓர் எண்ணின் வாய்ப்பாட்டில் வரும் எண்கள் அதன் மடங்குகள்: 4, 8, 12, 16, ... இவை 4 இன் மடங்குகள்.','A factor of a number divides it with no remainder. 12 ÷ 3 = 4 with nothing left over, so 3 is a factor of 12. The numbers in a times table are multiples: 4, 8, 12, 16, ... are multiples of 4.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 12 புள்ளிகளைச் சம வரிசைகளில் அடுக்குதல்','Example 1: setting out 12 dots in equal rows')}</h3>
+ <div class="minis">${[1,2,3].map(d=>mini(12,d)).join('')}</div>
+ <p>${bi('12 = 1 × 12 = 2 × 6 = 3 × 4. ஒவ்வொரு பெருக்கலும் ஒரு காரணி இணை. எனவே 12 இன் காரணிகள்: 1, 2, 3, 4, 6, 12.','12 = 1 × 12 = 2 × 6 = 3 × 4. Each product is a factor pair. So the factors of 12 are 1, 2, 3, 4, 6 and 12.')}</p>
+ <div class="figrow"><div style="flex:0 1 120px">${arr(12,5,{aria:'12 dots in 5 rows, 2 left over'})}</div><p style="flex:1 1 220px">${bi('5 வரிசைகளில் அடுக்கினால் 2 புள்ளிகள் மிஞ்சுகின்றன (சிவப்பு): 12 ÷ 5 = 2, மீதி 2. எனவே 5 என்பது 12 இன் காரணி அல்ல.','In 5 rows, 2 dots are left over (red): 12 ÷ 5 = 2 remainder 2. So 5 is not a factor of 12.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: 36 இன் காரணி இணைகள்','Example 2: the factor pairs of 36')}</h3>
+ <table class="tbl"><tbody>${pairs(36).map(([a,b])=>`<tr><td class="n">${a} × ${b} = 36</td></tr>`).join('')}</tbody></table>
+ <p>${bi('7 × 7 = 49, இது 36 ஐ விடப் பெரியது, எனவே இங்கே நிறுத்தலாம். 6 × 6 இல் 6 ஐ ஒரு முறை மட்டும் எழுது. 36 இன் காரணிகள்: 1, 2, 3, 4, 6, 9, 12, 18, 36 (9 காரணிகள்).','7 × 7 = 49, which is more than 36, so we can stop. In 6 × 6, write 6 only once. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36 (9 factors).')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 4 இன் மடங்குகள்','Example 3: multiples of 4')}</h3>
+ <p class="eq">4, 8, 12, 16, 20, 24, 28, ...</p>
+ <table class="tbl"><thead><tr><th></th><th>${bi('காரணி','Factor',1)}</th><th>${bi('மடங்கு','Multiple',1)}</th></tr></thead><tbody>
+ <tr><td>${bi('அளவு','Size',1)}</td><td>${bi('அந்த எண்ணுக்குச் சமம் அல்லது சிறியது','the number itself or smaller')}</td><td>${bi('அந்த எண்ணுக்குச் சமம் அல்லது பெரியது','the number itself or bigger')}</td></tr>
+ <tr><td>${bi('எத்தனை','How many',1)}</td><td>${bi('குறிப்பிட்ட எண்ணிக்கை','a fixed number of them')}</td><td>${bi('முடிவே இல்லை','they never end')}</td></tr>
+ <tr><td>${bi('12 க்கு','For 12',1)}</td><td class="n">1, 2, 3, 4, 6, 12</td><td class="n">12, 24, 36, 48, ...</td></tr></tbody></table>
+ <p>${bi(`<span class="mk">நினைவில் கொள்:</span> 1 ஒவ்வோர் எண்ணின் காரணி. ஒவ்வோர் எண்ணும் தனக்குத் தானே காரணியும் மடங்கும். வாய்ப்பாடுகள் தேவையென்றால்: ${link(TBL,'வாய்ப்பாடுகள் பாடம்','tables lesson')} · ${link(DVL,'வகுத்தல் பாடம்','division lesson')}.`,`<span class="mk">Remember:</span> 1 is a factor of every number. Every number is a factor and a multiple of itself. For help with tables: ${link(TBL,'வாய்ப்பாடுகள் பாடம்','tables lesson')} · ${link(DVL,'வகுத்தல் பாடம்','division lesson')}.`)}</p>`},
+{t:['பகா எண்களும் பகு எண்களும்','Prime and composite numbers'],chip:['பகா, பகு','Prime, composite'],
+ idea:['சரியாக இரண்டு காரணிகள் (1 உம் அதே எண்ணும்) மட்டும் உள்ள எண் பகா எண். இரண்டுக்கு மேற்பட்ட காரணிகள் உள்ள எண் பகு எண். 1 க்கு ஒரே ஒரு காரணி: அது பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','A prime number has exactly two factors: 1 and itself. A composite number has more than two factors. 1 has just one factor, so it is neither prime nor composite.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 7 உம் 8 உம்','Example 1: 7 and 8')}</h3>
+ <div class="figrow"><div style="flex:1 1 200px">${mini(7,1)}<p>${bi('7 புள்ளிகளை 1 வரிசையில் மட்டுமே சமமாக அடுக்க முடியும்: 1 × 7. 7 பகா எண்.','7 dots make equal rows only one way: 1 × 7. 7 is prime.')}</p></div>
+ <div style="flex:1 1 200px"><div class="minis">${mini(8,1)}${mini(8,2)}</div><p>${bi('8 புள்ளிகள்: 1 × 8, 2 × 4. காரணிகள் 1, 2, 4, 8. 8 பகு எண்.','8 dots: 1 × 8 and 2 × 4. Factors 1, 2, 4, 8. 8 is composite.')}</p></div></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: 1 முதல் 12 வரை','Example 2: 1 to 12')}</h3>
+ <table class="tbl"><thead><tr><th>${bi('எண்','Number',1)}</th><th>${bi('காரணிகள்','Factors',1)}</th><th>${bi('எத்தனை','How many',1)}</th><th>${bi('வகை','Kind',1)}</th></tr></thead><tbody>
+ ${Array.from({length:12},(_,i)=>{const n=i+1,k=kindOf(n);return`<tr><td class="n">${n}</td><td class="n">${facTxt(n)}</td><td class="n">${facs(n).length}</td><td>${bi(k[0],k[1],1)}</td></tr>`}).join('')}</tbody></table>
+ <h3>${bi('கவனிக்க வேண்டியவை','Things to watch')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">1</td><td>${bi('பகா எண் அல்ல. பகு எண்ணும் அல்ல. அதற்கு ஒரே ஒரு காரணி.','Not prime, and not composite either. It has only one factor.')}</td></tr>
+ <tr><td class="n">2</td><td>${bi('இரட்டை எண், ஆனாலும் பகா எண். இரட்டைப் பகா எண் 2 ஒன்றே.','Even, but still prime. It is the only even prime.')}</td></tr>
+ <tr><td class="n">9</td><td>${bi('ஒற்றை எண், ஆனாலும் பகு எண்: 9 = 3 × 3. ஒற்றை என்றால் பகா என்று பொருள் அல்ல.','Odd, but composite: 9 = 3 × 3. Odd does not mean prime.')}</td></tr>
+ <tr><td class="n">51</td><td>${bi('பகா எண் போலத் தோன்றும், ஆனால் 51 = 3 × 17.','Looks prime, but 51 = 3 × 17.')}</td></tr></tbody></table>
+ <p class="note">${bi('மேலே உள்ள கரும்பலகையில் "உன் எண்" பெட்டியில் ஓர் எண்ணை எழுதி அதன் காரணிகளைப் படிப்படியாகப் பார்.','Type a number in the "Your number" box on the board at the top to see its factors step by step.')}</p>`},
+{t:['எரட்டோஸ்தனீஸின் சல்லடை','The sieve of Eratosthenes'],chip:['சல்லடை','Sieve'],
+ idea:['1 முதல் 100 வரை உள்ள பகா எண்களைக் கண்டுபிடிக்க எளிய வழி: 1 ஐ அடி. பிறகு 2, 3, 5, 7 ஒவ்வொன்றையும் வட்டமிட்டு அதன் மற்ற மடங்குகளை அடி. மிஞ்சுபவை பகா எண்கள்.','An easy way to find the primes from 1 to 100: cross out 1. Then circle 2, 3, 5 and 7 one at a time and cross out their other multiples. What is left are the primes.'],
+ ex:()=>`<div class="sv" id="sv" role="group" aria-label="Numbers 1 to 100"></div>
+ <p class="svs" id="svs" aria-live="polite"></p>
+ <div class="pb"><button class="btn pri" id="svn">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="svr">${bi('மீண்டும் தொடங்கு','Start again',1)}</button></div>
+ <p class="note" id="svi" aria-live="polite"></p>
+ <h3>${bi('நினைவில் கொள்ள வேண்டியவை','Facts to remember')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('1 முதல் 100 வரை பகா எண்கள்','Primes from 1 to 100',1)}</td><td class="n">25</td></tr>
+ <tr><td>${bi('மிகச் சிறிய பகா எண்','Smallest prime',1)}</td><td class="n">2</td></tr>
+ <tr><td>${bi('ஒரே இரட்டைப் பகா எண்','Only even prime',1)}</td><td class="n">2</td></tr>
+ <tr><td>${bi('மிகச் சிறிய ஒற்றைப் பகா எண்','Smallest odd prime',1)}</td><td class="n">3</td></tr>
+ <tr><td>${bi('மிகச் சிறிய பகு எண்','Smallest composite number',1)}</td><td class="n">4</td></tr>
+ <tr><td>${bi('100 க்குக் கீழ் மிகப் பெரிய பகா எண்','Largest prime below 100',1)}</td><td class="n">97</td></tr></tbody></table>
+ <p class="eq">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97</p>
+ <p>${bi('<span class="mk">இரட்டைப் பகா எண்கள்:</span> வித்தியாசம் 2 உள்ள பகா இணைகள், எ.கா. (11, 13), (17, 19). (7, 9) இரட்டைப் பகா இணை அல்ல: 9 பகு எண்.','<span class="mk">Twin primes:</span> pairs of primes that differ by 2, such as (11, 13) and (17, 19). (7, 9) is not a twin pair: 9 is composite.')}</p>`},
+{t:['வகுபடுந்தன்மை விதிகள்','Divisibility tests'],chip:['வகுபடுதல்','Divisibility'],
+ idea:['வகுக்காமலேயே ஓர் எண் 2, 3, 5, 9, 10 போன்றவற்றால் வகுபடுமா என்று இந்த விதிகள் சொல்லும். காரணிகளையும் பகா எண்களையும் விரைவாகக் காண இவை உதவும்.','These tests tell you whether a number is divisible by 2, 3, 5, 9, 10 and so on, without dividing. They help you find factors and primes quickly.'],
+ ex:()=>`<table class="tbl"><thead><tr><th>${bi('ஆல்','By',1)}</th><th>${bi('விதி','Test',1)}</th><th>${bi('எடுத்துக்காட்டு','Example',1)}</th></tr></thead><tbody>
+ <tr><td class="n">2</td><td>${B(RB[2])}</td><td class="n">3576 (6)</td></tr>
+ <tr><td class="n">3</td><td>${B(RB[3])}</td><td class="n">4152: 4 + 1 + 5 + 2 = 12</td></tr>
+ <tr><td class="n">5</td><td>${B(RB[5])}</td><td class="n">2345 (5)</td></tr>
+ <tr><td class="n">9</td><td>${B(RB[9])}</td><td class="n">7281: 7 + 2 + 8 + 1 = 18</td></tr>
+ <tr><td class="n">10</td><td>${B(RB[10])}</td><td class="n">4560 (0)</td></tr>
+ <tr><td class="n">4</td><td>${B(RB[4])}</td><td class="n">3716: 16 = 4 × 4</td></tr>
+ <tr><td class="n">6</td><td>${B(RB[6])}</td><td class="n">4152: ${bi('இரட்டை, கூடுதல் 12','even, digit sum 12',1)}</td></tr>
+ <tr><td class="n">11</td><td>${bi('வலப்புறத்திலிருந்து ஒற்றை இடங்களின் கூடுதலுக்கும் இரட்டை இடங்களின் கூடுதலுக்கும் வித்தியாசம் 0 அல்லது 11 இன் மடங்கு','the difference between the sums of the digits in odd and even places (from the right) is 0 or a multiple of 11')}</td><td class="n">2728: (8 + 7) − (2 + 2) = 11</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு: 2571','Example: 2571')}</h3>
+ <p>${bi('2 + 5 + 7 + 1 = 15. 15 என்பது 3 ஆல் வகுபடும், எனவே 2571 உம் 3 ஆல் வகுபடும்: 2571 = 3 × 857. ஆனால் 15 என்பது 9 ஆல் வகுபடாது, எனவே 2571 உம் 9 ஆல் வகுபடாது. 2571 பகு எண்.','2 + 5 + 7 + 1 = 15. 15 is divisible by 3, so 2571 is divisible by 3: 2571 = 3 × 857. But 15 is not divisible by 9, so 2571 is not divisible by 9. 2571 is composite.')}</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 3 க்கான விதி கடைசி இலக்கத்தைப் பற்றியது அல்ல. 13 இன் கடைசியில் 3 இருந்தாலும் அது 3 ஆல் வகுபடாது (1 + 3 = 4). 27 இன் கடைசியில் 7 இருந்தாலும் அது 3 ஆலும் 9 ஆலும் வகுபடும் (2 + 7 = 9).','<span class="mk">Careful:</span> the test for 3 is not about the last digit. 13 ends in 3 but is not divisible by 3 (1 + 3 = 4). 27 ends in 7 but is divisible by 3 and by 9 (2 + 7 = 9).')}</p>`},
+{t:['ஓர் எண் பகா எண்ணா என்று சோதித்தல்','Testing whether a number is prime'],chip:['பகா சோதனை','Prime test'],
+ idea:['2, 3, 5, 7, 11, ... என்ற பகா எண்களால் வரிசையாக வகுத்துப் பார். எதுவாவது மீதியின்றி வகுத்தால் பகு எண். பகா எண் × அதே பகா எண் அந்த எண்ணைத் தாண்டும் வரை எதுவும் வகுக்கவில்லையென்றால் பகா எண்.','Divide by the primes 2, 3, 5, 7, 11, ... in turn. If one divides with no remainder, the number is composite. If none divides before the prime times itself goes past the number, it is prime.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 91','Example 1: 91')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">2 ✗</td><td>${bi('91 ஒற்றை எண்','91 is odd')}</td></tr>
+ <tr><td class="n">3 ✗</td><td>${bi('9 + 1 = 10, 3 ஆல் வகுபடாது','9 + 1 = 10, not divisible by 3')}</td></tr>
+ <tr><td class="n">5 ✗</td><td>${bi('கடைசி இலக்கம் 1','the last digit is 1')}</td></tr>
+ <tr><td class="n">7 ✓</td><td class="n">91 = 7 × 13</td></tr></tbody></table>
+ <p>${bi('91 பகா எண் போலத் தோன்றும், ஆனால் அது பகு எண்.','91 looks prime, but it is composite.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 97','Example 2: 97')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">2 ✗</td><td>${bi('97 ஒற்றை எண்','97 is odd')}</td></tr>
+ <tr><td class="n">3 ✗</td><td>${bi('9 + 7 = 16, 3 ஆல் வகுபடாது','9 + 7 = 16, not divisible by 3')}</td></tr>
+ <tr><td class="n">5 ✗</td><td>${bi('கடைசி இலக்கம் 7','the last digit is 7')}</td></tr>
+ <tr><td class="n">7 ✗</td><td class="n">7 × 13 = 91, 7 × 14 = 98</td></tr>
+ <tr><td class="n">11</td><td>${bi('11 × 11 = 121, இது 97 ஐத் தாண்டுகிறது: நிறுத்து.','11 × 11 = 121, which is past 97: stop.')}</td></tr></tbody></table>
+ <p>${bi('97 பகா எண். ஏன் 11 இல் நிறுத்தலாம்? காரணிகள் இணைகளாக வரும்: ஒன்று சிறியது, மற்றொன்று பெரியது. 97 க்குக் காரணி இணை இருந்தால் அதன் சிறிய காரணி 11 ஐ விடச் சிறியதாக இருக்க வேண்டும். அவற்றை ஏற்கெனவே சோதித்துவிட்டோம்.','97 is prime. Why can we stop at 11? Factors come in pairs, one small and one big. If 97 had a factor pair, its smaller factor would be less than 11, and we have already tested those.')}</p>
+ <h3>${bi('எந்தப் பகா எண் வரை சோதிக்க வேண்டும்?','Up to which prime must you test?')}</h3>
+ <table class="tbl"><thead><tr><th>${bi('எண்','Number',1)}</th><th>${bi('இவற்றால் சோதி','Test with',1)}</th></tr></thead><tbody>
+ <tr><td>${bi('25 க்குக் கீழ் (5 × 5)','below 25 (5 × 5)',1)}</td><td class="n">2, 3</td></tr>
+ <tr><td>${bi('49 க்குக் கீழ் (7 × 7)','below 49 (7 × 7)',1)}</td><td class="n">2, 3, 5</td></tr>
+ <tr><td>${bi('121 க்குக் கீழ் (11 × 11)','below 121 (11 × 11)',1)}</td><td class="n">2, 3, 5, 7</td></tr>
+ <tr><td>${bi('169 க்குக் கீழ் (13 × 13)','below 169 (13 × 13)',1)}</td><td class="n">2, 3, 5, 7, 11</td></tr>
+ <tr><td>${bi('289 க்குக் கீழ் (17 × 17)','below 289 (17 × 17)',1)}</td><td class="n">2, 3, 5, 7, 11, 13</td></tr></tbody></table>`},
+{t:['பகாக் காரணிப்படுத்துதல்','Prime factorisation'],chip:['பகாக் காரணிகள்','Prime factors'],
+ idea:['பகு எண்ணை எப்போதும் பகா எண்களின் பெருக்கலாக எழுதலாம். எந்த வழியில் உடைத்தாலும் அதே பகா எண்களே கிடைக்கும். காரணி மரம் அல்லது தொடர் வகுத்தல் மூலம் காணலாம்.','Every composite number can be written as a product of primes. Whichever way you break it up, you get the same primes. Use a factor tree or repeated division.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 60 க்கு இரண்டு காரணி மரங்கள்','Example 1: two factor trees for 60')}</h3>
+ <div class="figrow"><div style="flex:1 1 220px;max-width:300px">${tsvg(T60A,9,'factor tree: 60 splits into 6 and 10, 6 into 2 and 3, 10 into 2 and 5')}</div><div style="flex:1 1 220px;max-width:300px">${tsvg(T60B,9,'factor tree: 60 splits into 2 and 30, 30 into 2 and 15, 15 into 3 and 5')}</div></div>
+ <p>${bi('இரண்டு மரங்களிலும் இலைகள் (வட்டமிட்ட பகா எண்கள்) ஒன்றே: 2, 2, 3, 5.','Both trees end in the same leaves (the circled primes): 2, 2, 3, 5.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: தொடர் வகுத்தல்','Example 2: repeated division')}</h3>
+ <div class="figrow">${ladder(60,9)}<p style="flex:1 1 220px">${bi('மிகச் சிறிய பகா எண்ணால் வகுத்துக்கொண்டே இரு: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. இடப்புறம் உள்ள எண்கள் பகாக் காரணிகள்.','Keep dividing by the smallest prime that works: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. The numbers on the left are the prime factors.')}</p></div>
+ <p class="eq">60 = 2 × 2 × 3 × 5 = 2<sup>2</sup> × 3 × 5</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 60 = 4 × 3 × 5 சரியான பெருக்கல் தான், ஆனால் பகாக் காரணிப்படுத்தல் அல்ல: 4 பகா எண் அல்ல (4 = 2 × 2).','<span class="mk">Careful:</span> 60 = 4 × 3 × 5 is a true product, but it is not the prime factorisation: 4 is not prime (4 = 2 × 2).')}</p>
+ <h3>${bi('நீயே முயன்று பார்','Try your own')}</h3>
+ <div class="try"><input class="num" id="tv" inputmode="numeric" autocomplete="off" maxlength="3" value="84" aria-label="A number from 2 to 999"><span class="note">${bi('2 முதல் 999 வரை ஓர் எண்','a number from 2 to 999',1)}</span></div>
+ <div id="tt" style="max-width:420px"></div><p id="ts" aria-live="polite"></p>
+ <div class="pb"><button class="btn pri" id="tn">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="tr">${bi('மீண்டும் தொடங்கு','Start again',1)}</button></div>`},
+{t:['மீ.பொ.கா, மீ.பொ.ம, சார்பகா எண்கள்','HCF, LCM and co-primes'],chip:['மீ.பொ.கா, மீ.பொ.ம','HCF, LCM'],
+ idea:['மீ.பொ.கா (மீப்பெரு பொதுக் காரணி): இரண்டு எண்களையும் வகுக்கும் மிகப் பெரிய எண். மீ.பொ.ம (மீச்சிறு பொது மடங்கு): இரண்டு எண்களாலும் வகுபடும் மிகச் சிறிய எண். மீ.பொ.கா 1 ஆக உள்ள இரண்டு எண்கள் சார்பகா எண்கள்.','HCF (highest common factor): the biggest number that divides both numbers. LCM (least common multiple): the smallest number that both numbers divide into. Two numbers whose HCF is 1 are co-prime.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 12, 18 (பட்டியல் முறை)','Example 1: 12 and 18 (listing)')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('12 இன் காரணிகள்','Factors of 12',1)}</td><td class="n"><b>1, 2, 3</b>, 4, <b>6</b>, 12</td></tr>
+ <tr><td>${bi('18 இன் காரணிகள்','Factors of 18',1)}</td><td class="n"><b>1, 2, 3, 6</b>, 9, 18</td></tr>
+ <tr><td>${bi('12 இன் மடங்குகள்','Multiples of 12',1)}</td><td class="n">12, 24, <b>36</b>, 48, ...</td></tr>
+ <tr><td>${bi('18 இன் மடங்குகள்','Multiples of 18',1)}</td><td class="n">18, <b>36</b>, 54, ...</td></tr></tbody></table>
+ <p>${bi('பொதுக் காரணிகள் 1, 2, 3, 6: மீ.பொ.கா = 6. முதல் பொது மடங்கு 36: மீ.பொ.ம = 36.','Common factors 1, 2, 3, 6: HCF = 6. The first common multiple is 36: LCM = 36.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 12, 18 (பகாக் காரணி முறை)','Example 2: 12 and 18 (prime factors)')}</h3>
+ <p class="eq">12 = 2 × 2 × 3 &nbsp; · &nbsp; 18 = 2 × 3 × 3</p>
+ <p>${bi('மீ.பொ.கா: பொதுவான பகா எண்களைப் பெருக்கு: 2 × 3 = 6. மீ.பொ.ம: ஒவ்வொரு பகா எண்ணையும் அதிக முறை வரும் அளவுக்கு எடு: 2 × 2 × 3 × 3 = 36.','HCF: multiply the primes they share: 2 × 3 = 6. LCM: take each prime as many times as it appears most: 2 × 2 × 3 × 3 = 36.')}</p>
+ <p class="eq">6 × 36 = 216 = 12 × 18</p>
+ <p>${bi('இது எப்போதும் உண்மை: மீ.பொ.கா × மீ.பொ.ம = இரண்டு எண்களின் பெருக்கல்.','This is always true: HCF × LCM = the product of the two numbers.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: சார்பகா எண்கள் 8, 15','Example 3: co-primes 8 and 15')}</h3>
+ <p>${bi('8 = 2 × 2 × 2, 15 = 3 × 5. பொதுவான பகா எண் இல்லை, எனவே மீ.பொ.கா = 1. இரண்டும் பகா எண்கள் அல்ல, ஆனாலும் சார்பகா எண்கள். மீ.பொ.ம = 8 × 15 = 120.','8 = 2 × 2 × 2 and 15 = 3 × 5. They share no prime, so the HCF is 1. Neither is prime, but they are co-prime. LCM = 8 × 15 = 120.')}</p>
+ <h3>${bi('நீயே முயன்று பார்','Try your own')}</h3>
+ <div class="try"><input class="num" id="la" inputmode="numeric" autocomplete="off" maxlength="3" value="24" aria-label="First number"><input class="num" id="lb" inputmode="numeric" autocomplete="off" maxlength="3" value="36" aria-label="Second number"><span class="note">${bi('2 முதல் 500 வரை இரண்டு எண்கள்','two numbers from 2 to 500',1)}</span></div>
+ <div id="lt" aria-live="polite"></div>`},
+{t:['சொற்கணக்குகள்','Word problems'],chip:['சொற்கணக்குகள்','Word problems'],
+ idea:['சம அளவு துண்டுகள், சமமாகப் பிரித்தல், "மிகப் பெரிய" என்று வந்தால் மீ.பொ.கா. மீண்டும் ஒன்றாக, ஒரே நேரத்தில், "மிகச் சிறிய" எண்ணிக்கை என்று வந்தால் மீ.பொ.ம.','Equal pieces, sharing equally or "the largest" usually means HCF. Together again, at the same time or "the smallest" number usually means LCM.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: ரிப்பன்கள்','Example 1: ribbons')}</h3>
+ <div class="wp">${bi('36 செ.மீ, 48 செ.மீ நீளமுள்ள இரண்டு ரிப்பன்களை, எதுவும் மிஞ்சாமல், முடிந்த அளவு நீளமான சம நீளத் துண்டுகளாக வெட்ட வேண்டும். ஒரு துண்டின் நீளம் என்ன? எத்தனை துண்டுகள்?','Two ribbons, 36 cm and 48 cm long, are cut into pieces of equal length, as long as possible, with nothing left over. How long is each piece? How many pieces are there?')}</div>
+ <p class="eq">36 = 2 × 2 × 3 × 3 · 48 = 2 × 2 × 2 × 2 × 3 → ${bi('மீ.பொ.கா','HCF',1)} = 2 × 2 × 3 = 12</p>
+ <p>${bi('ஒவ்வொரு துண்டும் 12 செ.மீ. 36 ÷ 12 = 3, 48 ÷ 12 = 4: மொத்தம் 7 துண்டுகள்.','Each piece is 12 cm. 36 ÷ 12 = 3 and 48 ÷ 12 = 4: 7 pieces in all.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: பள்ளி மணிகள்','Example 2: school bells')}</h3>
+ <div class="wp">${bi('ஒரு மணி 6 நிமிடங்களுக்கு ஒரு முறையும், மற்றொன்று 8 நிமிடங்களுக்கு ஒரு முறையும் ஒலிக்கிறது. காலை 9:00 க்குச் சேர்ந்து ஒலித்தன. மீண்டும் எப்போது சேர்ந்து ஒலிக்கும்?','One bell rings every 6 minutes and another every 8 minutes. They ring together at 9:00 in the morning. When will they next ring together?')}</div>
+ <p class="eq">6: 6, 12, 18, <b>24</b> · 8: 8, 16, <b>24</b> → ${bi('மீ.பொ.ம','LCM',1)} = 24</p>
+ <p>${bi('24 நிமிடங்கள் கழித்து: காலை 9:24 க்கு.','After 24 minutes: at 9:24 in the morning.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: சதுர ஓடுகள்','Example 3: square tiles')}</h3>
+ <div class="wp">${bi('360 செ.மீ நீளமும் 300 செ.மீ அகலமும் உள்ள தரையில், வெட்டாமல், மிகப் பெரிய சம அளவுச் சதுர ஓடுகளைப் பதிக்க வேண்டும். ஓட்டின் பக்க அளவு என்ன?','A floor 360 cm long and 300 cm wide is to be covered with the biggest equal square tiles, with no cutting. What is the side of each tile?')}</div>
+ <p class="eq">360 = 2<sup>3</sup> × 3<sup>2</sup> × 5 · 300 = 2<sup>2</sup> × 3 × 5<sup>2</sup> → ${bi('மீ.பொ.கா','HCF',1)} = 2<sup>2</sup> × 3 × 5 = 60</p>
+ <p>${bi('60 செ.மீ ஓடுகள்: 360 ÷ 60 = 6, 300 ÷ 60 = 5, எனவே 6 × 5 = 30 ஓடுகள்.','60 cm tiles: 360 ÷ 60 = 6 and 300 ÷ 60 = 5, so 6 × 5 = 30 tiles.')}</p>
+ <table class="tbl"><thead><tr><th>${bi('மீ.பொ.கா','HCF',1)}</th><th>${bi('மீ.பொ.ம','LCM',1)}</th></tr></thead><tbody>
+ <tr><td>${bi('மிகப் பெரிய, அதிகபட்ச அளவு','largest, greatest, the most',1)}</td><td>${bi('மிகச் சிறிய, குறைந்தபட்ச எண்ணிக்கை','smallest, least, the fewest',1)}</td></tr>
+ <tr><td>${bi('சம துண்டுகளாக வெட்டு','cut into equal pieces',1)}</td><td>${bi('மீண்டும் ஒன்றாக','together again',1)}</td></tr>
+ <tr><td>${bi('சமமாகப் பகிர்','share equally',1)}</td><td>${bi('ஒரே நேரத்தில்','at the same time',1)}</td></tr>
+ <tr><td>${bi('விடை எண்களை விடச் சிறியது','answer is smaller than the numbers',1)}</td><td>${bi('விடை எண்களை விடப் பெரியது','answer is bigger than the numbers',1)}</td></tr></tbody></table>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-prime-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-prime-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. இந்தப் பாடம் வாய்ப்பாடுகள், பெருக்கல், வகுத்தல், பின்னங்கள் ஆகியவற்றுடன் இணைகிறது:','One step at a time. Get 5 practice questions right to finish a step. No login needed. This lesson links with tables, multiplication, division and fractions:')+' '+link(TBL,'வாய்ப்பாடுகள்','tables')+' · '+link(MLL,'பெருக்கல்','multiplication')+' · '+link(DVL,'வகுத்தல்','division')+' · '+link(FRL,'பின்னங்கள்','fractions');
+
+/* ---------- checking an answer ---------- */
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(right(q,v))return null;
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  return null}
+/* read a typed whole number: digits only */
+const readInt=t=>{t=String(t).replace(/[\s,]/g,'');return /^\d{1,7}$/.test(t)?Number(t):null};
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.one?' one':''}">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='pick')h+=`<div class="opts pk" role="group" aria-label="Numbers to choose from">${q.o.map(v=>`<button class="op" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><div class="pb"><button class="btn pri pkc">${bi('சரிபார்','Check',1)}</button></div>`;
+  if(q.k==='int')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}">${q.suf?`<span class="u">${bi(q.suf[0],q.suf[1],1)}</span>`:''}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='pick'){const bs=[...box.querySelectorAll('.op')];
+    bs.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));b.classList.remove('no');fb.textContent='';fb.className='fb'});
+    box.querySelector('.pkc').onclick=()=>{const s=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.v).sort((a,b)=>a-b);
+      if(!s.length){say(['குறைந்தது ஓர் எண்ணையாவது தொட்டுத் தேர்ந்தெடு.','Tap at least one number first.']);return}
+      onAns(s.join(','),null)}}
+  if(q.k==='int'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    inp.addEventListener('input',()=>inp.classList.remove('no'));
+    f.onsubmit=e=>{e.preventDefault();const t=inp.value.replace(/[\s,]/g,'');
+      if(!t){say(['உன் விடையை எழுது.','Write your answer.']);inp.focus();return}
+      const v=readInt(t);if(v===null){say(['ஒரு முழு எண்ணை மட்டும் இலக்கங்களில் எழுது.','Type a whole number only, using digits.']);return}
+      onAns(v,inp)}}
+  return fb}
+const right=(q,v)=>v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):q.k==='pick'?`${bi('விடை','Answer',1)}: ${q.ans.split(',').join(', ')}`:`${bi('விடை','Answer',1)}: ${q.ans}${q.suf?' '+bi(q.suf[0],q.suf[1],1):''}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button,.pkc').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok');
+  if(q.k==='pick'){const A=q.ans.split(',').map(Number);box.querySelectorAll('.op').forEach(b=>{const v=+b.dataset.v,on=b.getAttribute('aria-pressed')==='true';
+    if(A.includes(v))b.classList.add('ok');else if(on)b.classList.add('no')})}}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,6,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! பகா எண்கள் உனக்கு நன்றாகத் தெரிகின்றன.','Excellent! You know prime numbers well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no')}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board ---------- */
+const SAMPLE=[12,7,18,1,24,13,36,15,2,29,30,9];
+let bw=null,bi0=0;
+function board(v){bw=finder(g('bwork'),g('bsay'),v);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{bi0=(bi0+1)%SAMPLE.length;g('bown').value='';board(Math.random()<.5?SAMPLE[bi0]:ri(2,48))};
+g('bown').addEventListener('input',()=>{const t=g('bown').value.trim();if(!t)return;const v=readInt(t);
+  if(v!==null&&v>=1&&v<=60)board(v);else g('bsay').innerHTML=bi('1 முதல் 60 வரை ஓர் எண்ணை எழுது.','Type a number from 1 to 60.')});
+
+/* ---------- sieve (step 3) ---------- */
+g('svn').onclick=()=>{if(svSt<7)svSt++;sieveDraw()};
+g('svr').onclick=()=>{svSt=0;svSel=0;sieveDraw()};
+g('sv').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;svSel=+b.dataset.v;sieveDraw();const n=g('sv').querySelector(`[data-v="${svSel}"]`);if(n)n.focus()});
+
+/* ---------- try your own: factor tree (step 6) ---------- */
+let tw=null;
+function treeOwn(){const v=readInt(g('tv').value.trim());
+  if(v===null||v<2||v>999){tw=null;g('tt').innerHTML='';g('ts').innerHTML=bi('2 முதல் 999 வரை ஓர் எண்ணை எழுது.','Type a number from 2 to 999.');g('tn').disabled=true;return}
+  const t=chainTree(v);let D=0;(function dp(x,d){D=Math.max(D,d);if(x.k)x.k.forEach(c=>dp(c,d+1))})(t,0);let st=0;
+  function draw(){g('tt').innerHTML=tsvg(t,st,`factor tree of ${v}`);
+    if(isP(v))g('ts').innerHTML=bi(`${v} பகா எண்: அதை மேலும் உடைக்க முடியாது.`,`${v} is prime: it cannot be broken up any further.`);
+    else if(st<D){let x=t;for(let k=0;k<st;k++)x=x.k[1];const a=x.k[0].v,b=x.k[1].v;
+      g('ts').innerHTML=bi(`${x.v} = ${a} × ${b}. ${a} பகா எண்: வட்டமிடு. ${isP(b)?`${b} உம் பகா எண்.`:`${b} ஐ மேலும் உடைக்கலாம்.`}`,`${x.v} = ${a} × ${b}. ${a} is prime: circle it. ${isP(b)?`${b} is prime too.`:`${b} can be broken up further.`}`)}
+    else g('ts').innerHTML=bi(`எல்லா இலைகளும் பகா எண்கள்: ${v} = ${prod(pf(v))} = ${ixf(pf(v))}.`,`All the leaves are prime: ${v} = ${prod(pf(v))} = ${ixf(pf(v))}.`);
+    g('tn').disabled=st>=D}
+  tw={next(){if(st<D)st++;draw()},reset(){st=0;draw()}};draw()}
+g('tv').addEventListener('input',treeOwn);
+g('tn').onclick=()=>{if(tw)tw.next()};g('tr').onclick=()=>{if(tw)tw.reset()};
+
+/* ---------- try your own: HCF and LCM (step 7) ---------- */
+function hlOwn(){const a=readInt(g('la').value.trim()),b=readInt(g('lb').value.trim());
+  if(a===null||b===null||a<2||b<2||a>500||b>500){g('lt').innerHTML=`<p>${bi('இரண்டு பெட்டிகளிலும் 2 முதல் 500 வரை ஓர் எண்ணை எழுது.','Type a number from 2 to 500 in each box.')}</p>`;return}
+  const fa=pf(a),fb=pf(b),ps=[...new Set([...fa,...fb])].sort((x,y)=>x-y),H=gcd(a,b),L=lcm(a,b);
+  const rows=ps.map(p=>{const ca=cnt(fa,p),cb=cnt(fb,p);return`<tr><td class="n">${p}</td><td class="n">${ca}</td><td class="n">${cb}</td><td class="n">${Math.min(ca,cb)}</td><td class="n">${Math.max(ca,cb)}</td></tr>`}).join('');
+  const hf=common(fa,fb),lf=lcmF(fa,fb);
+  g('lt').innerHTML=`<p class="eq">${a} = ${prod(fa)} &nbsp; · &nbsp; ${b} = ${prod(fb)}</p>
+  <table class="tbl hlt"><thead><tr><th>${bi('பகா எண்','Prime',1)}</th><th>${a}</th><th>${b}</th><th>${bi('மீ.பொ.கா: குறைவு','HCF: fewer',1)}</th><th>${bi('மீ.பொ.ம: அதிகம்','LCM: more',1)}</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="note">${bi('ஒவ்வொரு கட்டத்திலும்: அந்தப் பகா எண் எத்தனை முறை வருகிறது.','Each box shows how many times that prime appears.')}</p>
+  <p class="eq">${bi('மீ.பொ.கா','HCF',1)} = ${hf.length?`${prod(hf)} = `:''}${H} &nbsp; · &nbsp; ${bi('மீ.பொ.ம','LCM',1)} = ${prod(lf)} = ${L}</p>
+  <p>${H===1?bi(`${a}, ${b} சார்பகா எண்கள்: பொதுவான பகா எண் இல்லை.`,`${a} and ${b} are co-prime: they share no prime.`)+' ':''}${bi(`சரிபார்ப்பு: ${H} × ${L} = ${H*L} = ${a} × ${b}.`,`Check: ${H} × ${L} = ${H*L} = ${a} × ${b}.`)}</p>`}
+['la','lb'].forEach(id=>g(id).addEventListener('input',hlOwn));
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(SAMPLE[0]);sieveDraw();treeOwn();hlOwn();go(fromHash(),false);
+window.__pr={GEN,STEPS,P,diag,right,readInt,isP,facs,pf,gcd,lcm,PR,TRAP,BIG,PFN,finder,sieveCls,tsvg,chainTree,ansLine,rule};
+}
+</script>
+</body>
+</html>

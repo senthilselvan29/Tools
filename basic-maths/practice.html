@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic maths practice</title>
+<meta name="claude:search" content="A bilingual Tamil and English practice page for upper primary students in classes 6 to 8. A student picks one of 13 topics or a mix, chooses easy, medium or hard, and answers ten freshly made questions with instant feedback that names the common mistake, a second try, the worked answer and a score with stars. Topics are the number system, integer operations, place value, addition, subtraction, tables, multiplication, division, prime numbers, fractions, decimals, lines and angles, and measurement. It looks like a classroom blackboard showing the question in chalk above ruled notebook paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child, one question at a time
+   IDEA the classroom blackboard where the teacher writes a sum, answered in a ruled notebook
+   PICTURE the question in big chalk on the board, with a chalk figure when it needs one
+   COLOUR blackboard green, chalk white, marigold for the way forward, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (back link, title, language, topic + level, the question); notebook page for answering; topic index of 14 cards. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:16px 0 20px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true],.board .btn[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri,.board .btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* board question */
+.bar{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.tname{font:800 clamp(22px,4vw,28px)/1.1 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.tname .en{font:600 15px "Noto Sans Tamil",system-ui,sans-serif}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid #5f7d71;display:grid;place-items:center;font:700 12px/1 "Noto Sans",system-ui,sans-serif;font-style:normal;color:#1d3a31}
+.dots i.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.dots i.r1{background:#7fe0aa;border-color:#7fe0aa}.dots i.r2{background:#f6d27a;border-color:#f6d27a}.dots i.r0{background:#ff9d8f;border-color:#ff9d8f}
+.qbox{margin-top:14px;min-height:150px}
+.qno{color:var(--chalk2);font-size:15px;font-weight:600}
+.qt{font-size:clamp(18px,3.4vw,21px);font-weight:600;margin-top:4px}
+.qt .en{font-weight:400}
+.big{font:800 clamp(30px,7vw,52px)/1.2 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0 2px;overflow-wrap:anywhere;letter-spacing:.01em}
+.big .bl{display:inline-block;min-width:1.6em;border-bottom:4px solid var(--acc);text-align:center;color:var(--acc)}
+.figq{margin-top:10px;max-width:440px}
+.figq svg{width:100%;height:auto;display:block;overflow:visible}
+/* notebook */
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:20px 20px 20px 46px;margin-top:16px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.op{font:inherit;font-size:18px;font-weight:700;min-height:54px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.op .en{font-weight:500}
+.op:hover:not(:disabled){border-color:var(--acc);background:var(--sel)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper));color:var(--ok)}
+.op.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.op:disabled{cursor:default}
+.ans{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.fld{display:grid;gap:4px}
+.fld label{font-size:14px;font-weight:600;color:var(--mut)}
+.fld label .en{display:inline;font-size:inherit}.fld label .en::before{content:" · "}.only-en .fld label .en::before{content:none}
+.inw{display:flex;align-items:center;gap:6px}
+input.num{font:inherit;font-size:24px;font-weight:700;min-height:54px;width:min(100%,11ch);padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+input.num.sm{width:6ch}
+input.num.ok{border-color:var(--ok);color:var(--ok)}input.num.no{border-color:var(--bad);color:var(--bad)}
+.unit{font-size:18px;font-weight:700}
+.pm{font:inherit;font-size:22px;font-weight:800;min-width:54px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--sel);color:var(--ink);cursor:pointer}
+.frac{display:inline-grid;gap:4px;justify-items:center}
+.frac hr{width:100%;border:0;border-top:3px solid var(--ink);margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.fb{margin-top:14px;border-radius:10px;padding:12px 14px;display:none}
+.fb.show{display:block}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,var(--paper));border:2px solid var(--ok)}
+.fb.try{background:color-mix(in srgb,var(--acc) 15%,var(--paper));border:2px solid var(--acc)}
+.fb.miss{background:color-mix(in srgb,var(--bad) 10%,var(--paper));border:2px solid var(--bad)}
+.fb h3{font-size:21px;margin-bottom:4px}
+.fb h3 .en{display:inline;font-size:16px}.fb h3 .en::before{content:" · "}.only-en .fb h3 .en::before{content:none}
+.fb p{margin:6px 0}
+.how{font-variant-numeric:tabular-nums}
+.how .ln{display:block;font-weight:600}
+.score{display:flex;gap:16px 26px;align-items:center;flex-wrap:wrap}
+.score .n{font:800 clamp(48px,10vw,72px)/1 "Baloo Thambi 2",system-ui,sans-serif}
+.stars{font-size:38px;letter-spacing:4px;color:var(--acc)}
+.stars .off{color:var(--line)}
+.miss-list{margin:10px 0 0;padding-left:20px}
+.miss-list li{margin:6px 0}
+.fq{display:inline-grid;vertical-align:middle;justify-items:center;line-height:1.05;margin:0 .12em;font-size:.82em}
+.fq>span{padding:0 .15em}.fq>span+span{border-top:.08em solid currentColor}
+.big .fq .bl{min-width:1.2em}
+.how{margin-top:6px}
+/* picker */
+.sec{margin:26px auto 0}
+.sub{color:var(--mut);margin:6px 0 14px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:14px 14px 14px 42px;margin:0;text-decoration:none;cursor:pointer;min-height:88px}
+.card::before{left:24px}
+.card:hover{border-color:var(--acc)}
+.ic{width:52px;height:52px;border-radius:12px;background:var(--sel);display:grid;place-items:center}
+.ic svg{width:40px;height:40px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic svg .f{fill:var(--acc);stroke:var(--ink)}
+.ic svg text{fill:var(--ink);stroke:none;font:700 15px "Noto Sans",system-ui,sans-serif}
+.card h3{font-size:20px}
+.card h3 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:14px;margin-top:2px}
+.best{font-size:14px;color:var(--mut);margin-top:4px;font-weight:600}
+.best b{color:var(--acc);letter-spacing:1px}
+.card.mix{background:var(--sel) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px)}
+footer{margin:40px 0 0;padding:20px 0 30px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.paper{padding:16px 12px 16px 34px}.paper::before{left:18px}.card::before{left:18px}.lv{margin-left:0}.opts{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home"></a>
+    <div class="top">
+      <h1><span class="ta">பயிற்சி</span><small>Basic maths practice · வகுப்பு 6 முதல் 8 · Classes 6 to 8</small></h1>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="play" hidden>
+      <div class="bar">
+        <button class="btn" id="back" data-t="← பகுதிகள்|← Topics"></button>
+        <div class="tname" id="tname"></div>
+        <div class="lv" role="group" aria-label="Level" id="lv"></div>
+      </div>
+      <div class="dots" id="dots" aria-label="Progress"></div>
+      <div class="qbox" id="qbox" aria-live="polite"></div>
+    </div>
+    <div id="intro">
+      <p class="tname" style="margin-top:14px" data-t="ஒரு பகுதியைத் தேர்ந்தெடு. ஒவ்வொரு சுற்றிலும் 10 புதிய கணக்குகள்.|Pick a topic. Every round has 10 new questions."></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="pad" class="paper" hidden></section>
+  <section class="sec" id="pick">
+    <p class="sub" data-t="முதல் முயற்சியில் சரியானால் 1 மதிப்பெண். தவறினால் குறிப்பு கிடைக்கும், மீண்டும் முயலலாம். எளிது, நடுத்தரம், கடினம் என மூன்று நிலைகள் உண்டு.|Right the first time scores 1 point. If not, you get a hint and one more try. There are three levels: easy, medium and hard."></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <footer data-t="அரசுப் பள்ளி மேல்நிலை தொடக்க வகுப்பு மாணவர்களுக்கான அடிப்படைக் கணிதப் பயிற்சி. கணக்குகள் ஒவ்வொரு முறையும் புதிதாக உருவாகின்றன. உள்நுழைவு தேவையில்லை.|Basic maths practice for upper primary students in government schools. Questions are made fresh every time. No login needed."></footer>
+</main>
+<script>
+"use strict";{
+/* ---------- helpers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=(ta,en)=>[ta,en];
+const S=(x)=>L(x,x);
+const MINUS='−';
+const ind=n=>{const neg=n<0;let s=String(Math.abs(Math.round(n)));
+  if(s.length>3){const last=s.slice(-3);s=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+last}
+  return (neg?MINUS:'')+s};
+const intl=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const N=n=>Math.abs(n)>=10000?ind(n):(n<0?MINUS+(-n):String(n));
+const P=n=>n<0?'('+N(n)+')':N(n);
+const fd=x=>{x=Math.round(x*1e8)/1e8;const s=String(Math.abs(x));return (x<0?MINUS:'')+s};
+const rs=x=>'₹'+x.toFixed(2);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const factors=n=>{const f=[];for(let i=1;i<=n;i++)if(n%i===0)f.push(i);return f};
+const pfac=n=>{const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}if(n>1)f.push(n);return f};
+const BL='<span class="bl">?</span>';
+const PL=[['ஒன்றுகள்','ones'],['பத்துகள்','tens'],['நூறுகள்','hundreds'],['ஆயிரங்கள்','thousands'],['பத்தாயிரங்கள்','ten thousands'],['இலட்சங்கள்','lakhs'],['பத்து இலட்சங்கள்','ten lakhs'],['கோடிகள்','crores']];
+const digs=n=>String(n).split('').reverse().map(Number);
+/* question builders */
+function mcq(t,big,a,wrongs,w,h,x){
+  const seen=new Set([JSON.stringify(a)]);const o=[{v:0,l:a}];wrongs.forEach((y,i)=>{const k=JSON.stringify(y[0]);if(!seen.has(k)){seen.add(k);o.push({v:i+1,l:y[0],s:y[1]})}});
+  const q=Object.assign({k:'mc',t,big,a:0,w,h},x||{});
+  q.o=q.keep?o.sort((p,r)=>q.keep.indexOf(String(p.l))-q.keep.indexOf(String(r.l))):shuf(o);
+  return q}
+function numq(t,big,a,slips,w,h,x){
+  const seen=new Set([String(a)]);const sl=[];
+  for(const s of slips||[]){const k=String(Math.round(s[0]*1e8)/1e8);if(!seen.has(k)&&Number.isFinite(s[0])){seen.add(k);sl.push(s)}}
+  return Object.assign({k:'num',t,big,a,sl,w,h},x||{})}
+function multiq(t,big,f,slips,w,h,x){
+  const ak=f.map(z=>z.a).join('|');
+  return Object.assign({k:'multi',t,big,f,sl:(slips||[]).filter(s=>s[0].join('|')!==ak),w,h},x||{})}
+function fracq(t,big,a,slips,w,h,x){
+  const val=v=>(v.length===3?v[0]+v[1]/v[2]:v[0]/v[1]);
+  const av=a.length===3?a[0]+a[1]/a[2]:a[0]/a[1];
+  return Object.assign({k:'frac',t,big,a,sl:(slips||[]).filter(s=>!(Math.abs(val(s[0])-av)<1e-9)),w,h},x||{})}
+const fr=(n,d)=>`<span class="fq"><span>${n}</span><span>${d}</span></span>`;
+const mixh=(w,n,d)=>`${w}${fr(n,d)}`;
+/* colour-safe chalk svg bits */
+const CH='#f3f1e7',AC='#f2a20c',C2='#b9c9bf';
+const svgT=(x,y,s,sz,col,anc)=>`<text x="${x}" y="${y}" fill="${col||CH}" font-size="${sz||16}" font-weight="700" text-anchor="${anc||'middle'}" font-family="Noto Sans,system-ui,sans-serif">${s}</text>`;
+/* column working for addition / subtraction */
+function colAdd(nums){
+  const ds=nums.map(digs),len=Math.max(...ds.map(d=>d.length));let c=0;const ta=[],en=[];
+  for(let i=0;i<len;i++){const col=ds.map(d=>d[i]||0);const s=col.reduce((p,q)=>p+q,0)+c;
+    const ex=col.join(' + ')+(c?` + ${c}`:'');
+    const last=i===len-1;
+    ta.push(`${PL[i][0]}: ${ex} = ${s}`+(last||s<10?(last?` → ${s} எழுது`:` → ${s} எழுது`):` → ${s%10} எழுது, ${Math.floor(s/10)} கொண்டு செல்`));
+    en.push(`${cap(PL[i][1])}: ${ex} = ${s}`+(last||s<10?` → write ${s}`:` → write ${s%10}, carry ${Math.floor(s/10)}`));
+    c=Math.floor(s/10)}
+  const tot=nums.reduce((p,q)=>p+q,0);
+  ta.push(`விடை: ${N(tot)}`);en.push(`Answer: ${N(tot)}`);
+  return L(ta.join('\n'),en.join('\n'))}
+function colSub(a,b){
+  const da=digs(a),db=digs(b);let br=0;const ta=[],en=[];
+  for(let i=0;i<da.length;i++){let top=da[i]-br,bot=db[i]||0;br=0;
+    if(i===da.length-1&&top===0&&bot===0)break;
+    if(top<bot){ta.push(`${PL[i][0]}: ${top} − ${bot} முடியாது → கடன் வாங்கு: ${top+10} − ${bot} = ${top+10-bot}`);
+      en.push(`${cap(PL[i][1])}: ${top} − ${bot} won't go → borrow: ${top+10} − ${bot} = ${top+10-bot}`);br=1}
+    else{ta.push(`${PL[i][0]}: ${top} − ${bot} = ${top-bot}`);en.push(`${cap(PL[i][1])}: ${top} − ${bot} = ${top-bot}`)}}
+  ta.push(`விடை: ${N(a-b)}`);en.push(`Answer: ${N(a-b)}`);
+  return L(ta.join('\n'),en.join('\n'))}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const noCarry=nums=>{const ds=nums.map(digs),len=Math.max(...ds.map(d=>d.length));let r=0;for(let i=0;i<len;i++){r+=(ds.reduce((p,d)=>p+(d[i]||0),0)%10)*10**i}return r};
+const sfb=(a,b)=>{const da=digs(a),db=digs(b);let r=0;da.forEach((x,i)=>{r+=Math.abs(x-(db[i]||0))*10**i});return r};
+const noRed=(a,b)=>{const da=digs(a),db=digs(b);let r=0;da.forEach((x,i)=>{const y=db[i]||0;r+=(x<y?x+10-y:x-y)*10**i});return r};
+const MSG={
+ carry:L('கொண்டு செல்ல மறந்தாய். ஒரு நிரலில் 10 அல்லது அதிகம் வந்தால், 1 ஐ அடுத்த நிரலுக்குக் கொண்டு செல்.','You forgot to carry. When a column makes 10 or more, carry 1 to the next column.'),
+ tens:L('நிரல்களையும் கொண்டு செல்லுதலையும் மீண்டும் சரிபார்.','Check each column and the carry again.'),
+ addsub:L('இது கழித்தல் கணக்கு, கூட்டல் அல்ல.','This is subtraction, not addition.'),
+ sfb:L('ஒவ்வொரு நிரலிலும் மேல் இலக்கத்திலிருந்தே கீழ் இலக்கத்தைக் கழி. மேல் இலக்கம் சிறியது என்றால், அடுத்த நிரலிலிருந்து கடன் வாங்கு.','In each column take the bottom digit from the top digit. If the top digit is smaller, borrow from the next column.'),
+ nored:L('கடன் வாங்கிய பிறகு, கடன் கொடுத்த இலக்கத்தை 1 குறைக்க மறந்தாய்.','After borrowing, you forgot to make the lending digit 1 less.'),
+ addmul:L('இது பெருக்கல், கூட்டல் அல்ல.','This is multiplication, not addition.'),
+ group:L('ஒரு தொகுதி அதிகம் அல்லது குறைவு. வாய்ப்பாட்டு வரியை மீண்டும் எண்ணு.','One group too many or too few. Count along the table again.')
+};
+/* ---------- number system ---------- */
+function nlSVG(lo,hi,mark,col){ // chalk number line
+  const n=hi-lo,W=420,m=18,st=(W-2*m)/n,x=v=>m+(v-lo)*st;let h=`<svg viewBox="0 0 ${W} 70" role="img" aria-label="number line">`;
+  h+=`<line x1="4" y1="30" x2="${W-4}" y2="30" stroke="${CH}" stroke-width="2.5"/><path d="M${W-12} 23l8 7-8 7M12 23l-8 7 8 7" fill="none" stroke="${CH}" stroke-width="2.5"/>`;
+  for(let v=lo;v<=hi;v++){h+=`<line x1="${x(v)}" y1="24" x2="${x(v)}" y2="36" stroke="${CH}" stroke-width="2"/>`;
+    if(n<=16||v%2===0||v===mark)h+=svgT(x(v),58,v<0?MINUS+(-v):v,n>14?12:14,v===mark?AC:CH)}
+  if(mark!==undefined)h+=`<circle cx="${x(mark)}" cy="30" r="7" fill="${col||AC}"/>`;
+  return h+'</svg>'}
+const NS=[[
+()=>{const n=pick([R(1,99),R(100,9999),R(10000,99999)]);return numq(L(`${N(n)} இன் தொடரி என்ன?`,`What is the successor of ${N(n)}?`),`${N(n)}, ${BL}`,n+1,[[n-1,L('அது முன்னி. தொடரி என்பது ஒன்று அதிகம்.','That is the predecessor. The successor is one more.')]],L(`தொடரி = ${N(n)} + 1 = ${N(n+1)}`,`Successor = ${N(n)} + 1 = ${N(n+1)}`),L('தொடரி என்பது அடுத்து வரும் எண். 1 ஐக் கூட்டு.','The successor is the next number. Add 1.'))},
+()=>{const n=pick([R(2,99),R(100,9999),R(10000,99999)]);return numq(L(`${N(n)} இன் முன்னி என்ன?`,`What is the predecessor of ${N(n)}?`),`${BL}, ${N(n)}`,n-1,[[n+1,L('அது தொடரி. முன்னி என்பது ஒன்று குறைவு.','That is the successor. The predecessor is one less.')]],L(`முன்னி = ${N(n)} − 1 = ${N(n-1)}`,`Predecessor = ${N(n)} − 1 = ${N(n-1)}`),L('முன்னி என்பது முன்னால் வரும் எண். 1 ஐக் கழி.','The predecessor comes just before. Take away 1.'))},
+()=>{const v=R(0,3);
+ if(v===0)return mcq(L('மிகச் சிறிய இயல் எண் எது?','Which is the smallest natural number?'),'',1,[[0,L('0 முழு எண், ஆனால் இயல் எண் அல்ல.','0 is a whole number, but not a natural number.')],[MINUS+'1',L('குறை எண்கள் இயல் எண்கள் அல்ல.','Negative numbers are not natural numbers.')],[10]],L('இயல் எண்கள் 1, 2, 3, ... எனத் தொடங்கும்.','Natural numbers start 1, 2, 3, ...'),L('எண்ணும் எண்கள் எதில் தொடங்கும்?','Where does counting start?'));
+ if(v===1)return mcq(L('மிகச் சிறிய முழு எண் எது?','Which is the smallest whole number?'),'',0,[[1,L('1 மிகச் சிறிய இயல் எண். முழு எண்கள் 0 இல் தொடங்கும்.','1 is the smallest natural number. Whole numbers start at 0.')],[MINUS+'1',L('குறை எண்கள் முழு எண்கள் அல்ல.','Negative numbers are not whole numbers.')],[100]],L('முழு எண்கள் 0, 1, 2, 3, ...','Whole numbers are 0, 1, 2, 3, ...'),L('முழு எண்கள் = 0 உம் இயல் எண்களும்.','Whole numbers = 0 and the natural numbers.'));
+ if(v===2){const k=R(1,30),a=R(1,40),b=R(41,99);return mcq(L('இவற்றில் முழு எண் அல்லாதது எது?','Which of these is not a whole number?'),'',MINUS+k,[[0,L('0 ஒரு முழு எண்.','0 is a whole number.')],[a],[b]],L(`${MINUS}${k} ஒரு குறை எண். குறை எண்கள் முழுக்கள், ஆனால் முழு எண்கள் அல்ல.`,`${MINUS}${k} is negative. Negative numbers are integers, but not whole numbers.`),L('முழு எண்களில் குறை எண்கள் இல்லை.','Whole numbers have no negative numbers.'))}
+ return mcq(L('மிகப் பெரிய குறை முழு எது?','Which is the greatest negative integer?'),'',MINUS+'1',[[MINUS+'100',L(`எண்கோட்டில் ${MINUS}1, ${MINUS}100 இன் வலப்புறம் உள்ளது. எனவே ${MINUS}1 பெரியது.`,`${MINUS}1 is to the right of ${MINUS}100 on the number line, so ${MINUS}1 is bigger.`)],[0,L('0 குறை எண் அல்ல.','0 is not negative.')],[1,L('1 குறை எண் அல்ல.','1 is not negative.')]],L(`குறை எண்களில் 0 க்கு மிக அருகில் இருப்பது ${MINUS}1.`,`Of all negative integers, ${MINUS}1 is closest to 0.`),L('எண்கோட்டில் 0 க்கு இடப்புறம் உடனே வருவது எது?','Which number comes just left of 0?'))},
+()=>{const a=R(5,60),b=a+R(4,15);return numq(L(`${a} க்கும் ${b} க்கும் இடையே எத்தனை முழு எண்கள் உள்ளன?`,`How many whole numbers are there between ${a} and ${b}?`),`${a} … ${b}`,b-a-1,[[b-a,L('இடையே உள்ளவை மட்டும். ஒரு முனை எண்ணையும் எண்ணக்கூடாது.','Only the ones between. Do not count an end number.')],[b-a+1,L('இரு முனை எண்களையும் எண்ணிவிட்டாய். இடையே உள்ளவை மட்டும்.','You counted both end numbers. Count only the ones between.')]],L(`${a+1} முதல் ${b-1} வரை: ${b} − ${a} − 1 = ${b-a-1}`,`${a+1} to ${b-1}: ${b} − ${a} − 1 = ${b-a-1}`),L(`${a+1} இலிருந்து எண்ணத் தொடங்கு.`,`Start counting at ${a+1}.`))}
+],[
+()=>{let a,b;do{a=R(-20,20);b=R(-20,20)}while(a===b||(a>=0&&b>=0));const big=Math.max(a,b),sm=Math.min(a,b);
+ const why=L(`எண்கோட்டில் வலப்புறம் உள்ள எண் பெரியது. ${N(big)}, ${N(sm)} இன் வலப்புறம் உள்ளது.`,`On the number line the number further right is bigger. ${N(big)} is to the right of ${N(sm)}.`);
+ const c=a>b?'>':'<';return mcq(L('பெட்டிக்குச் சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign for the box.'),`${N(a)} ${BL} ${N(b)}`,c,[[c==='>'?'<':'>',why],['=',L('இரண்டும் வேறு எண்கள்.','They are different numbers.')]],L(`${N(a)} ${c} ${N(b)}`,`${N(a)} ${c} ${N(b)}`),L('இரண்டையும் எண்கோட்டில் கற்பனை செய்.','Picture both on the number line.'),{keep:['>','<','='],fig:nlSVG(Math.min(sm,-1)-1,Math.max(big,1)+1)})},
+()=>{const n=R(1,50)*pick([1,-1]);return numq(L(`${N(n)} இன் எதிர் எண் என்ன?`,`What is the opposite of ${N(n)}?`),`${N(n)} → ${BL}`,-n,[[n,L('எதிர் எண்ணில் குறி மாறும்.','The opposite has the other sign.')]],L(`${N(n)} உம் ${N(-n)} உம் 0 இலிருந்து சம தொலைவில், எதிர்ப் பக்கங்களில் உள்ளன.`,`${N(n)} and ${N(-n)} are the same distance from 0, on opposite sides.`),L('0 இன் மறுபக்கம், அதே தொலைவு.','Other side of 0, same distance.'),{neg:1})},
+()=>{const n=pick([-R(1,60),-R(1,60),R(1,60)]);return numq(L(`தனி மதிப்பைக் காண்.`,`Find the absolute value.`),`|${N(n)}| = ${BL}`,Math.abs(n),[[n,L('தனி மதிப்பு என்பது 0 இலிருந்து உள்ள தொலைவு. அது ஒருபோதும் குறை எண் ஆகாது.','Absolute value is the distance from 0. It is never negative.')]],L(`${N(n)} என்பது 0 இலிருந்து ${Math.abs(n)} படிகள் தொலைவு.`,`${N(n)} is ${Math.abs(n)} steps from 0.`),L('0 இலிருந்து எத்தனை படிகள்?','How many steps from 0?'),{neg:1})},
+()=>{const s=new Set();while(s.size<4){const v=R(-15,15);s.add(v)}let a=[...s];if(a.filter(v=>v<0).length<2){a[0]=-Math.abs(a[0])-1;a[1]=-Math.abs(a[1])-2;a=[...new Set(a)];while(a.length<4)a.push(R(16,20))}
+ const gr=Math.random()<.5,ans=gr?Math.max(...a):Math.min(...a);
+ const why=L(gr?'எண்கோட்டில் மிக வலப்புறம் உள்ள எண் மிகப் பெரியது.':'எண்கோட்டில் மிக இடப்புறம் உள்ள எண் மிகச் சிறியது.',gr?'The number furthest right on the number line is the greatest.':'The number furthest left on the number line is the smallest.');
+ return mcq(L(gr?'இவற்றில் மிகப் பெரிய எண் எது?':'இவற்றில் மிகச் சிறிய எண் எது?',gr?'Which of these is the greatest?':'Which of these is the smallest?'),a.map(N).join(', '),N(ans),a.filter(v=>v!==ans).map(v=>[N(v),why]),why,L('குறை எண்களில் அளவு பெரிதானால் மதிப்பு சிறியது.','For negative numbers, a bigger size means a smaller value.'))},
+()=>{const n=-R(2,40);if(Math.random()<.5)return numq(L(`${N(n)} இன் முன்னி என்ன?`,`What is the predecessor of ${N(n)}?`),`${BL}, ${N(n)}`,n-1,[[n+1,L(`குறை எண்ணில் ஒன்று குறைவு என்றால் இன்னும் இடப்புறம்: ${N(n)} − 1 = ${N(n-1)}.`,`One less than a negative number is further left: ${N(n)} − 1 = ${N(n-1)}.`)]],L(`${N(n)} − 1 = ${N(n-1)}`,`${N(n)} − 1 = ${N(n-1)}`),L('முன்னி எண்கோட்டில் இடப்புறம் ஒரு படி.','The predecessor is one step left on the number line.'),{neg:1});
+ return numq(L(`${N(n)} இன் தொடரி என்ன?`,`What is the successor of ${N(n)}?`),`${N(n)}, ${BL}`,n+1,[[n-1,L(`தொடரி என்பது வலப்புறம் ஒரு படி: ${N(n)} + 1 = ${N(n+1)}.`,`The successor is one step right: ${N(n)} + 1 = ${N(n+1)}.`)]],L(`${N(n)} + 1 = ${N(n+1)}`,`${N(n)} + 1 = ${N(n+1)}`),L('தொடரி எண்கோட்டில் வலப்புறம் ஒரு படி.','The successor is one step right on the number line.'),{neg:1})},
+()=>{const v=R(0,2),n=v===0?R(1,50):v===1?0:-R(1,50);
+ const o=[L('N, W, Z மூன்றிலும்','in N, W and Z'),L('W, Z இல் மட்டும்','only in W and Z'),L('Z இல் மட்டும்','only in Z'),L('எதிலும் இல்லை','in none of them')];
+ const sl=[L(`${n} ஓர் எண்ணும் எண், எனவே இயல் எண், முழு எண், முழு மூன்றும்.`,`${n} is a counting number, so it is natural, whole and an integer.`),L('0 முழு எண், முழுக்களிலும் உண்டு, ஆனால் இயல் எண் அல்ல.','0 is whole and an integer, but not natural.'),L('குறை எண்கள் முழுக்கள் மட்டுமே; அவை இயல் எண்களோ முழு எண்களோ அல்ல.','Negative numbers are only integers; they are not natural or whole.')][v];
+ return mcq(L(`${N(n)} எந்தக் கணங்களில் உள்ளது? (N இயல் எண்கள், W முழு எண்கள், Z முழுக்கள்)`,`Which sets is ${N(n)} in? (N natural numbers, W whole numbers, Z integers)`),`${N(n)}`,o[v],o.filter((x,i)=>i!==v).map(x=>[x,sl]),sl,L('N என்பது W இன் உள்ளே, W என்பது Z இன் உள்ளே.','N sits inside W, and W sits inside Z.'),{one:1})}
+],[
+()=>{const s=R(-8,8),m=R(2,9),rt=Math.random()<.5,a=rt?s+m:s-m;return numq(L(`எண்கோட்டில் ${N(s)} இல் தொடங்கி ${m} படிகள் ${rt?'வலப்புறம்':'இடப்புறம்'} செல். எங்கே நிற்பாய்?`,`Start at ${N(s)} on the number line and move ${m} steps to the ${rt?'right':'left'}. Where do you land?`),'',a,[[rt?s-m:s+m,L('திசை மாறிவிட்டது: வலம் என்றால் கூட்டு, இடம் என்றால் கழி.','Wrong way: right means add, left means subtract.')]],L(`${N(s)} ${rt?'+':'−'} ${m} = ${N(a)}`,`${N(s)} ${rt?'+':'−'} ${m} = ${N(a)}`),L('ஒவ்வொரு படியாக எண்ணு.','Count one step at a time.'),{neg:1,fig:nlSVG(Math.min(s,a)-1,Math.max(s,a)+1,s)})},
+()=>{const p=R(2,12),q=R(2,12);return numq(L(`${N(-p)} க்கும் ${q} க்கும் இடையே எத்தனை முழுக்கள் உள்ளன?`,`How many integers are there between ${N(-p)} and ${q}?`),`${N(-p)} … ${q}`,p+q-1,[[p+q-2,L('0 ஐ எண்ண மறந்தாயா? 0 உம் ஒரு முழு.','Did you forget 0? 0 is an integer too.')],[p+q+1,L('இரு முனை எண்களையும் எண்ணக்கூடாது.','Do not count the two end numbers.')],[p+q,L('ஒரு முனை எண்ணையும் எண்ணக்கூடாது.','Do not count an end number.')]],L(`${N(-p+1)} முதல் ${q-1} வரை: ${p-1} குறை எண்கள் + 0 + ${q-1} மிகை எண்கள் = ${p+q-1}`,`${N(-p+1)} to ${q-1}: ${p-1} negatives + 0 + ${q-1} positives = ${p+q-1}`),L('குறை எண்கள், 0, மிகை எண்கள் என மூன்றாகப் பிரித்து எண்ணு.','Count the negatives, 0 and the positives separately.'))},
+()=>{if(Math.random()<.5){const t0=R(-3,12),d=R(Math.max(4,t0+1),18),a=t0-d;return numq(L(`ஒரு மலை ஊரில் காலை வெப்பநிலை ${N(t0)}°C. இரவில் அது ${d}°C குறைந்தது. இரவு வெப்பநிலை என்ன?`,`A hill town is ${N(t0)}°C in the morning. At night it falls by ${d}°C. What is the night temperature?`),'',a,[[t0+d,L('குறைந்தது என்றால் கழிக்க வேண்டும்.','Falls means subtract.')],[-a,L('0 ஐத் தாண்டிக் கீழே சென்றால் விடை குறை எண்.','Going down past 0 gives a negative answer.')]],L(`${N(t0)} − ${d} = ${N(a)}`,`${N(t0)} − ${d} = ${N(a)}`),L('வெப்பமானியில் கீழே எண்ணு.','Count down on the thermometer.'),{neg:1,suf:'°C'})}
+ const t0=-R(3,15),d=R(2,20),a=t0+d;return numq(L(`இரவு வெப்பநிலை ${N(t0)}°C. பகலில் அது ${d}°C உயர்ந்தது. பகல் வெப்பநிலை என்ன?`,`At night it is ${N(t0)}°C. In the day it rises by ${d}°C. What is the day temperature?`),'',a,[[t0-d,L('உயர்ந்தது என்றால் கூட்டு.','Rises means add.')],[-(t0)+d,L(`${N(t0)} இலிருந்து தொடங்கு, ${-t0} இலிருந்து அல்ல.`,`Start from ${N(t0)}, not ${-t0}.`)]],L(`${N(t0)} + ${d} = ${N(a)}`,`${N(t0)} + ${d} = ${N(a)}`),L('வெப்பமானியில் மேலே எண்ணு.','Count up on the thermometer.'),{neg:1,suf:'°C'})},
+()=>{const f=R(-3,4),u=R(2,7),v=R(3,9),a=f+u-v;return numq(L(`ஒரு மின்தூக்கி ${N(f)} ஆம் தளத்தில் உள்ளது. அது ${u} தளங்கள் மேலே சென்று, பிறகு ${v} தளங்கள் கீழே வந்தது. இப்போது எந்தத் தளம்? (தரைத்தளம் 0, அடித்தளங்கள் குறை எண்கள்)`,`A lift is at floor ${N(f)}. It goes up ${u} floors, then down ${v} floors. Which floor is it on now? (Ground floor is 0, basements are negative.)`),'',a,[[f-u+v,L('மேலே என்றால் கூட்டு, கீழே என்றால் கழி.','Up means add, down means subtract.')],[u-v,L(`${N(f)} ஆம் தளத்திலிருந்து தொடங்க வேண்டும்.`,`Start from floor ${N(f)}.`)]],L(`${N(f)} + ${u} − ${v} = ${N(a)}`,`${N(f)} + ${u} − ${v} = ${N(a)}`),L('ஒவ்வொரு நகர்வாகச் செய்.','Do one move at a time.'),{neg:1})}
+]];
+/* ---------- integer operations ---------- */
+const sgnTxt=(same)=>same?L('ஒரே குறி → விடை +','same signs → answer +'):L('வேறு குறிகள் → விடை −','different signs → answer −');
+const SIGN=L('குறி விதி: ஒரே குறி என்றால் +, வேறு குறிகள் என்றால் −.','Sign rule: same signs give +, different signs give −.');
+const IO=[[
+()=>{let a,b;do{a=R(-15,15);b=R(-15,15)}while(!a||!b||(a>0&&b>0)||a+b===0);const s=a+b;const sl=[];
+ if(a<0&&b<0)sl.push([-s,L('இரண்டு குறை எண்களைக் கூட்டினால் விடையும் குறை.','Two negatives add to a negative.')]);
+ else{sl.push([-s,L('குறி தவறு. அளவில் பெரிய எண்ணின் குறியே விடைக்கு.','Wrong sign. The answer takes the sign of the number with the bigger size.')]);sl.push([Math.sign(s)*(Math.abs(a)+Math.abs(b)),L('குறிகள் வேறு என்றால் அளவுகளைக் கழிக்க வேண்டும், கூட்டக் கூடாது.','When the signs differ, subtract the sizes. Do not add them.')])}
+ const w=a<0&&b<0?L(`${Math.abs(a)} + ${Math.abs(b)} = ${-s}, இரண்டும் குறை → ${N(s)}`,`${Math.abs(a)} + ${Math.abs(b)} = ${-s}, both negative → ${N(s)}`):L(`${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(s)}, பெரிய அளவின் குறி → ${N(s)}`,`${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(s)}, sign of the bigger size → ${N(s)}`);
+ return numq(L('கூட்டு.','Add.'),`${N(a)} + ${P(b)} = ${BL}`,s,sl,w,L('எண்கோட்டில்: மிகை எண் வலப்புறம், குறை எண் இடப்புறம்.','On the number line: a positive moves right, a negative moves left.'),{neg:1})},
+()=>{if(Math.random()<.5){const a=R(1,12),b=a+R(1,12);return numq(L('கழி.','Subtract.'),`${a} − ${b} = ${BL}`,a-b,[[b-a,L('சிறிய எண்ணிலிருந்து பெரிய எண்ணைக் கழித்தால் விடை குறை எண்.','Smaller minus bigger gives a negative answer.')]],L(`${b} − ${a} = ${b-a}, எனவே ${a} − ${b} = ${N(a-b)}`,`${b} − ${a} = ${b-a}, so ${a} − ${b} = ${N(a-b)}`),L(`${a} இலிருந்து ${b} படிகள் இடப்புறம் செல்.`,`From ${a}, go ${b} steps left.`),{neg:1})}
+ const a=-R(1,12),b=R(1,12);return numq(L('கழி.','Subtract.'),`${N(a)} − ${b} = ${BL}`,a-b,[[a+b,L('கழித்தல் என்றால் இன்னும் இடப்புறம்: குறை எண் இன்னும் சிறியதாகும்.','Subtracting moves further left, so the answer is more negative.')],[-(a+b),L('அளவுகளைக் கூட்டு, குறியை − ஆக வை.','Add the sizes and keep the − sign.')]],L(`${N(a)} − ${b} = ${N(a-b)}`,`${N(a)} − ${b} = ${N(a-b)}`),L(`${N(a)} இலிருந்து ${b} படிகள் இடப்புறம் செல்.`,`From ${N(a)}, go ${b} steps left.`),{neg:1})}
+],[
+()=>{const a=R(-10,12),b=R(1,12);return numq(L('கழி.','Subtract.'),`${N(a)} − (${MINUS}${b}) = ${BL}`,a+b,[[a-b,L(`குறை எண்ணைக் கழித்தல் என்றால் அதன் எதிர் எண்ணைக் கூட்டுதல்: − (${MINUS}${b}) = + ${b}.`,`Subtracting a negative means adding its opposite: − (${MINUS}${b}) = + ${b}.`)]],L(`${N(a)} − (${MINUS}${b}) = ${N(a)} + ${b} = ${N(a+b)}`,`${N(a)} − (${MINUS}${b}) = ${N(a)} + ${b} = ${N(a+b)}`),L('கழிப்பதற்குப் பதில் எதிர் எண்ணைக் கூட்டு.','Instead of subtracting, add the opposite.'),{neg:1})},
+()=>{let a,b;do{a=R(2,12)*pick([1,-1]);b=R(2,12)*pick([1,-1])}while(a>0&&b>0);const s=a*b;return numq(L('பெருக்கு.','Multiply.'),`${P(a)} × ${P(b)} = ${BL}`,s,[[-s,SIGN],[a+b,MSG.addmul]],L(`${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(s)}; `+sgnTxt(a*b>0)[0]+` → ${N(s)}`,`${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(s)}; `+sgnTxt(a*b>0)[1]+` → ${N(s)}`),SIGN,{neg:1})},
+()=>{let b,q;do{b=R(2,12)*pick([1,-1]);q=R(2,12)*pick([1,-1])}while(b>0&&q>0);const a=b*q;return numq(L('வகு.','Divide.'),`${P(a)} ÷ ${P(b)} = ${BL}`,q,[[-q,SIGN]],L(`${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(q)}; `+sgnTxt(q>0)[0]+` → ${N(q)}`,`${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(q)}; `+sgnTxt(q>0)[1]+` → ${N(q)}`),L('வகுத்தலுக்கும் பெருக்கலின் குறி விதியே.','Division follows the same sign rule as multiplication.'),{neg:1})}
+],[
+()=>{const v=R(0,2);let a,b,c,ans,bad,big,w;
+ if(v===0){a=R(-9,9);b=R(-6,6)||2;c=R(-6,6)||-3;ans=a+b*c;bad=(a+b)*c;big=`${N(a)} + ${P(b)} × ${P(c)}`;w=L(`முதலில் பெருக்கல்: ${P(b)} × ${P(c)} = ${N(b*c)}; பிறகு ${N(a)} + ${P(b*c)} = ${N(ans)}`,`Multiply first: ${P(b)} × ${P(c)} = ${N(b*c)}; then ${N(a)} + ${P(b*c)} = ${N(ans)}`)}
+ else if(v===1){a=R(-9,9);b=R(2,6);c=R(-6,6)||-2;ans=a-b*c;bad=(a-b)*c;big=`${N(a)} − ${b} × ${P(c)}`;w=L(`முதலில் பெருக்கல்: ${b} × ${P(c)} = ${N(b*c)}; பிறகு ${N(a)} − ${P(b*c)} = ${N(ans)}`,`Multiply first: ${b} × ${P(c)} = ${N(b*c)}; then ${N(a)} − ${P(b*c)} = ${N(ans)}`)}
+ else{a=R(-9,9);b=R(-9,9)||4;c=R(-5,5)||-3;ans=(a+b)*c;bad=a+b*c;big=`(${N(a)} + ${P(b)}) × ${P(c)}`;w=L(`முதலில் அடைப்புக்குறி: ${N(a)} + ${P(b)} = ${N(a+b)}; பிறகு ${P(a+b)} × ${P(c)} = ${N(ans)}`,`Brackets first: ${N(a)} + ${P(b)} = ${N(a+b)}; then ${P(a+b)} × ${P(c)} = ${N(ans)}`)}
+ return numq(L('மதிப்பைக் காண். (BODMAS வரிசை)','Find the value. (Use the BODMAS order.)'),`${big} = ${BL}`,ans,[[bad,v===2?L('அடைப்புக்குறிக்குள் உள்ளதை முதலில் செய்.','Work out the brackets first.'):L('கூட்டல், கழித்தலுக்கு முன் பெருக்கல் செய்.','Multiply before you add or subtract.')],[-ans,SIGN]],w,L('வரிசை: அடைப்புக்குறி, வகுத்தல், பெருக்கல், கூட்டல், கழித்தல்.','Order: brackets, division, multiplication, addition, subtraction.'),{neg:1})},
+()=>{const n=[R(2,5),R(2,5),R(2,5)].map(v=>v*pick([1,-1]));if(n.filter(v=>v<0).length<2)n[0]=-Math.abs(n[0]),n[1]=-Math.abs(n[1]);const s=n[0]*n[1]*n[2],k=n.filter(v=>v<0).length;
+ return numq(L('பெருக்கு.','Multiply.'),`${n.map(P).join(' × ')} = ${BL}`,s,[[-s,L('குறை எண்களை எண்ணு: இரட்டை எண்ணிக்கை → +, ஒற்றை எண்ணிக்கை → −.','Count the negatives: an even count gives +, an odd count gives −.')]],L(`${n.map(v=>Math.abs(v)).join(' × ')} = ${Math.abs(s)}; ${k} குறை எண்கள் → ${N(s)}`,`${n.map(v=>Math.abs(v)).join(' × ')} = ${Math.abs(s)}; ${k} negatives → ${N(s)}`),L('முதலில் அளவுகளைப் பெருக்கு, பிறகு குறை எண்களை எண்ணு.','Multiply the sizes, then count the negatives.'),{neg:1})},
+()=>{const v=R(0,2);
+ if(v===0){const p=R(100,900),l=R(200,1200),p2=R(50,500),a=p-l+p2;return numq(L(`ஒரு கடையில் திங்கள் ₹${p} இலாபம், செவ்வாய் ₹${l} நட்டம், புதன் ₹${p2} இலாபம். மூன்று நாளின் மொத்தம் என்ன? (நட்டம் என்றால் குறை எண் எழுது)`,`A shop made a profit of ₹${p} on Monday, a loss of ₹${l} on Tuesday and a profit of ₹${p2} on Wednesday. What is the total for the three days? (Write a loss as a negative number.)`),'',a,[[p+l+p2,L('நட்டம் என்பது குறை எண். அதைக் கழிக்க வேண்டும்.','A loss is negative, so take it away.')]],L(`${p} + (${MINUS}${l}) + ${p2} = ${N(a)}`,`${p} + (${MINUS}${l}) + ${p2} = ${N(a)}`),L('இலாபம் +, நட்டம் −.','Profit is +, loss is −.'),{neg:1,pre:'₹'})}
+ if(v===1){const m=pick([2,3,4,5]),k=pick([1,2]),r=R(3,12),w=R(2,10),a=m*r-k*w;return numq(L(`ஒரு வினாடி வினாவில் சரியான விடைக்கு +${m}, தவறான விடைக்கு ${MINUS}${k} மதிப்பெண். மீனா ${r} சரி, ${w} தவறு செய்தாள். மொத்த மதிப்பெண் என்ன?`,`In a quiz a right answer gets +${m} and a wrong answer gets ${MINUS}${k}. Meena got ${r} right and ${w} wrong. What is her total score?`),'',a,[[m*r+k*w,L('தவறான விடைகளுக்கு மதிப்பெண் குறையும்.','Wrong answers take marks away.')]],L(`${r} × ${m} + ${w} × (${MINUS}${k}) = ${m*r} − ${k*w} = ${N(a)}`,`${r} × ${m} + ${w} × (${MINUS}${k}) = ${m*r} − ${k*w} = ${N(a)}`),L('சரியானவை × மதிப்பெண், தவறானவை × குறை மதிப்பெண், பிறகு கூட்டு.','Right × marks, wrong × minus marks, then add.'),{neg:1})}
+ const d=R(40,200),r=R(10,d-5),a=-d+r;return numq(L(`ஒரு நீர்மூழ்கிக் கப்பல் கடல் மட்டத்திலிருந்து ${d} மீ கீழே (${MINUS}${d} மீ) உள்ளது. அது ${r} மீ மேலே வந்தது. இப்போது எங்கே உள்ளது?`,`A submarine is ${d} m below sea level (${MINUS}${d} m). It rises ${r} m. Where is it now?`),'',a,[[-d-r,L('மேலே வந்தது என்றால் கூட்டு.','Rising means add.')],[d-r,L('அது இன்னும் கடல் மட்டத்திற்குக் கீழே உள்ளது, எனவே விடை குறை எண்.','It is still below sea level, so the answer is negative.')]],L(`${MINUS}${d} + ${r} = ${N(a)}`,`${MINUS}${d} + ${r} = ${N(a)}`),L('கடல் மட்டம் 0. கீழே குறை, மேலே மிகை.','Sea level is 0. Below is negative, above is positive.'),{neg:1,suf:L(' மீ',' m')})},
+()=>{let b,c;do{b=R(-12,12);c=R(-15,15)}while(!b);return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${BL} + ${P(b)} = ${N(c)}`,c-b,[[c+b,L('விடுபட்ட எண் = மொத்தம் − தெரிந்த எண்.','Missing number = total − the known number.')],[b-c,SIGN]],L(`${N(c)} − ${P(b)} = ${N(c-b)}; சரிபார்: ${N(c-b)} + ${P(b)} = ${N(c)}`,`${N(c)} − ${P(b)} = ${N(c-b)}; check: ${N(c-b)} + ${P(b)} = ${N(c)}`),L('மொத்தத்திலிருந்து தெரிந்த எண்ணைக் கழி.','Take the known number from the total.'),{neg:1})}
+]];
+/* ---------- place value ---------- */
+function pvPick(lo,hi){let n,k,d;for(;;){n=R(10**(lo-1),10**hi-1);const s=String(n),ds=digs(n);k=R(1,ds.length-1);d=ds[k];if(d&&s.split('').filter(c=>+c===d).length===1)return{n,k,d}}}
+function hiDigit(n,k){const s=ind(n);let c=-1,out='';for(let i=s.length-1;i>=0;i--){const ch=s[i];if(/\d/.test(ch)){c++;out=(c===k?`<span style="color:var(--acc)">${ch}</span>`:ch)+out}else out=ch+out}return out}
+const PV=[[
+()=>{const{n,k,d}=pvPick(5,6),pv=d*10**k;if(Math.random()<.65)return numq(L(`${ind(n)} இல் ${d} இன் இடமதிப்பு என்ன?`,`What is the place value of ${d} in ${ind(n)}?`),hiDigit(n,k),pv,[[d,L(`${d} என்பது முகமதிப்பு. இடமதிப்பு = ${d} × ${N(10**k)}.`,`${d} is the face value. Place value = ${d} × ${N(10**k)}.`)],[d*10**(k-1),L('இடங்களை வலமிருந்து மீண்டும் எண்ணு: ஒன்றுகள், பத்துகள், நூறுகள், ...','Count the places again from the right: ones, tens, hundreds, ...')],[d*10**(k+1),L('இடங்களை வலமிருந்து மீண்டும் எண்ணு: ஒன்றுகள், பத்துகள், நூறுகள், ...','Count the places again from the right: ones, tens, hundreds, ...')]],L(`${d} ${PL[k][0]} இடத்தில் உள்ளது: ${d} × ${N(10**k)} = ${N(pv)}`,`${d} is in the ${PL[k][1]} place: ${d} × ${N(10**k)} = ${N(pv)}`),L('இடமதிப்பு = இலக்கம் × அதன் இடத்தின் மதிப்பு.','Place value = digit × the value of its place.'));
+ return numq(L(`${ind(n)} இல் ${d} இன் முகமதிப்பு என்ன?`,`What is the face value of ${d} in ${ind(n)}?`),hiDigit(n,k),d,[[pv,L('அது இடமதிப்பு. முகமதிப்பு என்பது இலக்கம் மட்டுமே.','That is the place value. The face value is just the digit.')]],L(`முகமதிப்பு = ${d}`,`Face value = ${d}`),L('முகமதிப்பு இடத்தைப் பொறுத்து மாறாது.','The face value does not depend on the place.'))},
+()=>{const{n,k,d}=pvPick(5,7);const w=[k-1,k+1,k+2<=7?k+2:k-2].filter(i=>i>=0&&i!==k&&i<=7);const why=L('இடங்களை வலமிருந்து எண்ணு: ஒன்றுகள், பத்துகள், நூறுகள், ஆயிரங்கள், பத்தாயிரங்கள், இலட்சங்கள்.','Count from the right: ones, tens, hundreds, thousands, ten thousands, lakhs.');
+ return mcq(L(`${ind(n)} இல் ${d} எந்த இடத்தில் உள்ளது?`,`In ${ind(n)}, which place is ${d} in?`),hiDigit(n,k),PL[k],[...new Set(w)].slice(0,3).map(i=>[PL[i],why]),L(`${d} ${PL[k][0]} இடத்தில் உள்ளது.`,`${d} is in the ${PL[k][1]} place.`),why)},
+()=>{let n,ds;do{n=R(1000,999999);ds=digs(n)}while(!ds.slice(1,-1).includes(0)||ds.filter(x=>x).length<3);const terms=ds.map((x,i)=>x*10**i).filter(x=>x).reverse();const skip=Number(String(n).replace(/0/g,''));
+ return numq(L('இதை எண்ணாக எழுது.','Write this as a number.'),terms.map(N).join(' + '),n,[[skip,L('எதுவும் இல்லாத இடத்திற்கு 0 எழுத வேண்டும்.','Write 0 for a place that has nothing.')]],L(`${terms.map(N).join(' + ')} = ${N(n)}`,`${terms.map(N).join(' + ')} = ${N(n)}`),L('ஒவ்வொரு இடத்திற்கும் ஓர் இலக்கம்; காலியான இடத்திற்கு 0.','One digit for every place; 0 for an empty place.'))}
+],[
+()=>{const n=R(100000,99999999);const two=String(n).replace(/\B(?=(\d{2})+(?!\d))/g,',');const cands=[[intl(n),L('அது பன்னாட்டு முறை. இந்திய முறையில் வலமிருந்து முதல் காற்புள்ளி 3 இலக்கங்களுக்குப் பிறகு, அடுத்தவை 2 இலக்கங்களுக்கு ஒருமுறை.','That is the international system. In the Indian system the first comma comes after 3 digits from the right, then after every 2.')],[two,L('வலமிருந்து முதல் குழுவில் 3 இலக்கங்கள் வேண்டும்.','The first group from the right must have 3 digits.')]];
+ return mcq(L('இந்திய முறைப்படி சரியாக எழுதியது எது?','Which is written correctly in the Indian system?'),'',ind(n),cands.filter(c=>c[0]!==ind(n)),L(`இந்திய முறை: ${ind(n)} (ஆயிரம், இலட்சம், கோடி)`,`Indian system: ${ind(n)} (thousands, lakhs, crores)`),L('வலமிருந்து 3, பிறகு 2, 2.','From the right: 3, then 2, 2.'),{one:1})},
+()=>{const l=R(1,99),t=Math.random()<.5?R(1,9):R(10,99),h=Math.random()<.5?R(1,99):R(100,999),n=l*1e5+t*1e3+h,bad=Number(`${l}${t}${h}`);
+ return numq(L(`${l} இலட்சம் ${t} ஆயிரம் ${h} ஐ எண்ணாக எழுது.`,`Write ${l} lakh ${t} thousand ${h} as a number.`),'',n,[[bad,L('ஒவ்வொரு பகுதிக்கும் முழு இடம் வேண்டும்: ஆயிரங்களுக்கு 2 இலக்கங்கள், கடைசிப் பகுதிக்கு 3 இலக்கங்கள்.','Each part needs its full places: 2 digits for the thousands, 3 digits for the last part.')]],L(`${l} இலட்சம் = ${ind(l*1e5)}, ${t} ஆயிரம் = ${ind(t*1e3)}; மொத்தம் ${ind(n)}`,`${l} lakh = ${ind(l*1e5)}, ${t} thousand = ${ind(t*1e3)}; total ${ind(n)}`),L('காலியான இடங்களில் 0 போடு.','Put 0 in the empty places.'))},
+()=>{let a,b;if(Math.random()<.5){const k=R(4,6);a=R(9*10**(k-1),10**k-1);b=R(10**k,1.3*10**k)}else{const k=R(5,7);a=R(10**(k-1),10**k-1);const s=String(a).split('');const i=R(1,k-2);s[i]=String((+s[i]+R(1,9))%10);b=Number(s.join(''));if(b===a)b=a+10}
+ if(Math.random()<.5)[a,b]=[b,a];const c=a>b?'>':'<';const why=L('முதலில் இலக்கங்களை எண்ணு. சமம் என்றால் இடமிருந்து ஒவ்வொரு இலக்கமாக ஒப்பிடு.','Count the digits first. If they are equal, compare digit by digit from the left.');
+ return mcq(L('பெட்டிக்குச் சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign for the box.'),`${ind(a)} ${BL} ${ind(b)}`,c,[[c==='>'?'<':'>',why],['=',L('இரண்டும் வேறு எண்கள்.','They are different numbers.')]],L(`${ind(a)} ${c} ${ind(b)}`,`${ind(a)} ${c} ${ind(b)}`),why,{keep:['>','<','=']})},
+()=>{const s=new Set([0]);while(s.size<5)s.add(R(1,9));const d=[...s];const desc=d.slice().sort((x,y)=>y-x),asc=d.slice().sort((x,y)=>x-y);const gr=Math.random()<.5;
+ if(gr)return numq(L(`${d.join(', ')} இலக்கங்களை ஒருமுறை மட்டும் பயன்படுத்தி மிகப் பெரிய 5 இலக்க எண்ணை எழுது.`,`Use the digits ${d.join(', ')} once each to write the greatest 5-digit number.`),'',Number(desc.join('')),[[Number(asc.slice(1,2).concat(asc.slice(0,1),asc.slice(2)).join('')),L('அது மிகச் சிறிய எண். பெரிய இலக்கத்தை முதலில் வை.','That is the smallest one. Put the biggest digit first.')]],L(`இறங்கு வரிசை: ${desc.join(' ')} → ${N(Number(desc.join('')))}`,`Biggest to smallest: ${desc.join(' ')} → ${N(Number(desc.join('')))}`),L('பெரிய இலக்கத்திலிருந்து சிறியதற்கு.','From the biggest digit to the smallest.'));
+ const sm=[asc[1],asc[0],...asc.slice(2)].join('');
+ return numq(L(`${d.join(', ')} இலக்கங்களை ஒருமுறை மட்டும் பயன்படுத்தி மிகச் சிறிய 5 இலக்க எண்ணை எழுது.`,`Use the digits ${d.join(', ')} once each to write the smallest 5-digit number.`),'',Number(sm),[[Number(asc.join('')),L('5 இலக்க எண் 0 இல் தொடங்காது. 0 அல்லாத சிறிய இலக்கத்தை முதலில் வை, அடுத்து 0.','A 5-digit number cannot start with 0. Put the smallest non-zero digit first, then 0.')]],L(`${asc[1]} முதலில், பிறகு 0: ${N(Number(sm))}`,`${asc[1]} first, then 0: ${N(Number(sm))}`),L('0 முதல் இடத்தில் வரக்கூடாது.','0 cannot go first.'))}
+],[
+()=>{const p=pick([10,100,1000]),nm={10:['பத்துக்கு','ten'],100:['நூறுக்கு','hundred'],1000:['ஆயிரத்துக்கு','thousand']}[p];let n;do{n=R(1000,999999)}while(n%p===0);const a=Math.round(n/p)*p,o=a>n?Math.floor(n/p)*p:Math.ceil(n/p)*p;const nx=Math.floor(n/(p/10))%10;
+ return numq(L(`${ind(n)} ஐ அருகிலுள்ள ${nm[0]} முழுமையாக்கு.`,`Round ${ind(n)} to the nearest ${nm[1]}.`),ind(n),a,[[o,L(`பார்க்க வேண்டிய இலக்கம் ${nx}. அது 5 அல்லது அதிகம் என்றால் மேலே, 5 க்குக் குறைவு என்றால் கீழே.`,`The digit to look at is ${nx}. If it is 5 or more round up; if less than 5 round down.`)],[Math.floor(n/p),L('விடையில் பூஜ்ஜியங்களை எழுத மறக்காதே.','Remember to write the zeros in the answer.')]],L(`${ind(n)} என்பது ${ind(Math.floor(n/p)*p)} க்கும் ${ind(Math.ceil(n/p)*p)} க்கும் இடையே; அடுத்த இலக்கம் ${nx} → ${ind(a)}`,`${ind(n)} is between ${ind(Math.floor(n/p)*p)} and ${ind(Math.ceil(n/p)*p)}; next digit ${nx} → ${ind(a)}`),L('அடுத்த வலது இலக்கத்தைப் பார்.','Look at the next digit to the right.'))},
+()=>{const v=R(0,3),k=R(2,9);
+ const T=[[`${k} இலட்சம் = எத்தனை ஆயிரம்?`,`${k} lakh = how many thousand?`,k*100,[[k*10,L('1 இலட்சம் = 100 ஆயிரம்.','1 lakh = 100 thousand.')],[k*1000,L('1 இலட்சம் = 100 ஆயிரம்.','1 lakh = 100 thousand.')]],L(`1 இலட்சம் = 1,00,000 = 100 ஆயிரம்; ${k} × 100 = ${k*100}`,`1 lakh = 1,00,000 = 100 thousand; ${k} × 100 = ${k*100}`)],
+ [`${k*10} இலட்சம் = எத்தனை மில்லியன்?`,`${k*10} lakh = how many million?`,k,[[k*10,L('10 இலட்சம் = 1 மில்லியன்.','10 lakh = 1 million.')],[k*100,L('10 இலட்சம் = 1 மில்லியன்.','10 lakh = 1 million.')]],L(`10 இலட்சம் = 1 மில்லியன்; ${k*10} ÷ 10 = ${k}`,`10 lakh = 1 million; ${k*10} ÷ 10 = ${k}`)],
+ [`${k} கோடி = எத்தனை மில்லியன்?`,`${k} crore = how many million?`,k*10,[[k*100,L('1 கோடி = 10 மில்லியன்.','1 crore = 10 million.')],[k,L('1 கோடி = 10 மில்லியன்.','1 crore = 10 million.')]],L(`1 கோடி = 1,00,00,000 = 10 மில்லியன்; ${k} × 10 = ${k*10}`,`1 crore = 1,00,00,000 = 10 million; ${k} × 10 = ${k*10}`)],
+ [`${k} கோடி = எத்தனை இலட்சம்?`,`${k} crore = how many lakh?`,k*100,[[k*10,L('1 கோடி = 100 இலட்சம்.','1 crore = 100 lakh.')],[k*1000,L('1 கோடி = 100 இலட்சம்.','1 crore = 100 lakh.')]],L(`1 கோடி = 100 இலட்சம்; ${k} × 100 = ${k*100}`,`1 crore = 100 lakh; ${k} × 100 = ${k*100}`)]][v];
+ return numq(L(T[0],T[1]),'',T[2],T[3],T[4],L('காற்புள்ளிகளுடன் எழுதிப் பூஜ்ஜியங்களை எண்ணு.','Write them with commas and count the zeros.'))},
+()=>{let n,i,j,d;for(;;){const s=String(R(100000,999999)).split('');i=R(2,5);j=R(0,i-1);d=R(1,9);s[5-i]=String(d);s[5-j]=String(d);n=Number(s.join(''));if(n>=100000&&String(n).split('').filter(c=>+c===d).length===2)break}const a=d*10**i-d*10**j;
+ return numq(L(`${ind(n)} இல் உள்ள இரண்டு ${d} களின் இடமதிப்புகளுக்கு இடையே உள்ள வேறுபாடு என்ன?`,`What is the difference between the place values of the two ${d}s in ${ind(n)}?`),ind(n),a,[[0,L('இலக்கம் ஒன்றே, ஆனால் இடங்கள் வேறு. இடமதிப்புகளைக் கழி.','Same digit, different places. Subtract the place values.')],[d*10**i+d*10**j,L('வேறுபாடு என்றால் கழிக்க வேண்டும்.','Difference means subtract.')]],L(`${N(d*10**i)} − ${N(d*10**j)} = ${N(a)}`,`${N(d*10**i)} − ${N(d*10**j)} = ${N(a)}`),L('ஒவ்வொரு இலக்கத்தின் இடமதிப்பையும் தனியாக எழுது.','Write the place value of each digit first.'))}
+]];
+/* ---------- addition ---------- */
+function addQ(nums,t,big,x){const s=nums.reduce((p,q)=>p+q,0);return numq(t||L('கூட்டு.','Add.'),big===undefined?`${nums.map(N).join(' + ')} = ${BL}`:big,s,[[noCarry(nums),MSG.carry],[s+10,MSG.tens],[s-10,MSG.tens]],colAdd(nums),L('ஒன்றுகள் நிரலிலிருந்து தொடங்கு.','Start with the ones column.'),x)}
+const carryPair=(lo,hi)=>{let a,b;do{a=R(lo,hi);b=R(lo,hi)}while(noCarry([a,b])===a+b);return[a,b]};
+const AD=[[
+()=>addQ(carryPair(15,99)),
+()=>addQ(carryPair(105,899)),
+()=>{const[a,b]=carryPair(100,999),c=R(11,99);return addQ([a,c])}
+],[
+()=>addQ(carryPair(1000,9999)),
+()=>addQ(carryPair(10000,89999)),
+()=>{let n;do{n=[R(100,999),R(100,999),R(100,999)]}while(noCarry(n)===n[0]+n[1]+n[2]);return addQ(n)}
+],[
+()=>addQ(carryPair(100000,4999999)),
+()=>{const[a,b]=carryPair(1000,49999),v=R(0,3);const T=[L(`ஒரு ஊரில் ${N(a)} ஆண்களும் ${N(b)} பெண்களும் வாக்களித்தனர். மொத்தம் எத்தனை பேர் வாக்களித்தனர்?`,`In a town ${N(a)} men and ${N(b)} women voted. How many people voted in all?`),L(`பள்ளி நூலகத்தில் ${N(a)} தமிழ் நூல்களும் ${N(b)} ஆங்கில நூல்களும் உள்ளன. மொத்தம் எத்தனை நூல்கள்?`,`A school library has ${N(a)} Tamil books and ${N(b)} English books. How many books are there in all?`),L(`ஒரு தொடர்வண்டியில் ${N(a)} பேர் இருந்தனர். அடுத்த நிலையத்தில் ${N(b)} பேர் ஏறினர். இப்போது எத்தனை பேர்?`,`A train had ${N(a)} people. ${N(b)} more got on at the next station. How many people are there now?`),L(`ஒரு விவசாயி நெல் விற்று ₹${N(a)}, கரும்பு விற்று ₹${N(b)} பெற்றார். மொத்தம் எவ்வளவு?`,`A farmer got ₹${N(a)} for paddy and ₹${N(b)} for sugarcane. How much in all?`)][v];return addQ([a,b],T,'',v===3?{pre:'₹'}:{})},
+()=>{const b=R(100,9999),c=b+R(100,9999),a=c-b;return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${BL} + ${N(b)} = ${N(c)}`,a,[[c+b,L('விடுபட்ட எண்ணைக் காண மொத்தத்திலிருந்து கழி.','To find the missing number, subtract from the total.')]],L(`${N(c)} − ${N(b)} = ${N(a)}; சரிபார்: ${N(a)} + ${N(b)} = ${N(c)}`,`${N(c)} − ${N(b)} = ${N(a)}; check: ${N(a)} + ${N(b)} = ${N(c)}`),L('மொத்தம் − தெரிந்த எண் = விடுபட்ட எண்.','Total − known number = missing number.'))}
+]];
+/* ---------- subtraction ---------- */
+function subQ(a,b,t,big,x){return numq(t||L('கழி.','Subtract.'),big===undefined?`${N(a)} − ${N(b)} = ${BL}`:big,a-b,[[sfb(a,b),MSG.sfb],[noRed(a,b),MSG.nored],[a+b,MSG.addsub]],colSub(a,b),L('ஒன்றுகள் நிரலிலிருந்து தொடங்கு. மேல் இலக்கம் சிறியது என்றால் கடன் வாங்கு.','Start with the ones. If the top digit is smaller, borrow.'),x)}
+const borrowPair=(lo,hi)=>{let a,b;do{a=R(lo,hi);b=R(Math.floor(lo/2),a-1)}while(sfb(a,b)===a-b);return[a,b]};
+const SB=[[
+()=>subQ(...borrowPair(30,99)),
+()=>subQ(...borrowPair(200,999))
+],[
+()=>{const d=R(2,9),a=pick([d*1000,d*1000+R(1,9),d*1000+R(1,9)*10,d*100]),b=R(Math.floor(a/5),a-11);return subQ(a,sfb(a,b)===a-b?b-1:b)},
+()=>subQ(...borrowPair(1000,9999)),
+()=>subQ(...borrowPair(10000,99999))
+],[
+()=>subQ(...borrowPair(100000,9999999)),
+()=>{const v=R(0,2);if(v===0){const p=pick([500,1000,2000]),c=R(Math.floor(p/4),p-11);return subQ(p,c,L(`₹${c} மதிப்புள்ள பொருளுக்கு ₹${p} கொடுத்தாய். மீதி எவ்வளவு கிடைக்கும்?`,`You pay ₹${p} for something that costs ₹${c}. How much change do you get?`),'',{pre:'₹'})}
+ const[a,b]=borrowPair(10000,99999);if(v===1)return subQ(a,b,L(`ஓர் ஊரின் மக்கள் தொகை ${N(a)}. பக்கத்து ஊரின் மக்கள் தொகை ${N(b)}. முதல் ஊரில் எத்தனை பேர் அதிகம்?`,`One town has ${N(a)} people. The next town has ${N(b)} people. How many more people live in the first town?`),'');
+ return subQ(a,b,L(`ஒரு பள்ளி ${N(a)} மரக்கன்றுகள் நட இலக்கு வைத்தது. இதுவரை ${N(b)} நட்டுள்ளது. இன்னும் எத்தனை நட வேண்டும்?`,`A school wants to plant ${N(a)} saplings. It has planted ${N(b)} so far. How many more must it plant?`),'')},
+()=>{const[a,b]=borrowPair(1000,9999),c=a-b;const why=L('சரிபார்க்க: விடை + கழித்த எண் = முதல் எண்.','To check: answer + the number taken away = the first number.');return mcq(L(`ராணி ${N(a)} − ${N(b)} = ${N(c)} என்கிறாள். எந்தக் கணக்கு இதைச் சரிபார்க்கும்?`,`Rani says ${N(a)} − ${N(b)} = ${N(c)}. Which sum checks it?`),'',`${N(c)} + ${N(b)} = ${N(a)}`,[[`${N(c)} − ${N(b)} = ${N(c-b)}`,why],[`${N(a)} + ${N(b)} = ${N(a+b)}`,why],[`${N(c)} + ${N(a)} = ${N(c+a)}`,why]],why,why,{one:1})},
+()=>{const a=R(1000,9999),c=R(100,a-100),b=a-c;return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${N(a)} − ${BL} = ${N(c)}`,b,[[a+c,L('கழித்த எண் = முதல் எண் − விடை.','The number taken away = first number − answer.')]],L(`${N(a)} − ${N(c)} = ${N(b)}; சரிபார்: ${N(a)} − ${N(b)} = ${N(c)}`,`${N(a)} − ${N(c)} = ${N(b)}; check: ${N(a)} − ${N(b)} = ${N(c)}`),L('முதல் எண்ணிலிருந்து விடையைக் கழி.','Take the answer away from the first number.'))}
+]];
+/* ---------- tables ---------- */
+function tbQ(a,b,x){const s=a*b,sl=[[a*(b+1),MSG.group],[a*(b-1),MSG.group],[a+b,MSG.addmul]];let w=L(`${a} × ${b} = ${s}. ${b} × ${a} உம் அதே விடை.`,`${a} × ${b} = ${s}. ${b} × ${a} gives the same.`);
+ if(a>10){sl.unshift([10*b+(a-10),L(`ஒன்றுகள் பகுதியையும் பெருக்கு: ${a} × ${b} = 10 × ${b} + ${a-10} × ${b}.`,`Multiply the ones part too: ${a} × ${b} = 10 × ${b} + ${a-10} × ${b}.`)]);w=L(`${a} × ${b} = 10 × ${b} + ${a-10} × ${b} = ${10*b} + ${(a-10)*b} = ${s}`,`${a} × ${b} = 10 × ${b} + ${a-10} × ${b} = ${10*b} + ${(a-10)*b} = ${s}`)}
+ const sw=Math.random()<.3;return numq(L('பெருக்கு.','Multiply.'),sw?`${b} × ${a} = ${BL}`:`${a} × ${b} = ${BL}`,s,sl,w,a>10?L(`${a} = 10 + ${a-10}. இரண்டு பகுதிகளையும் ${b} ஆல் பெருக்கிக் கூட்டு.`,`${a} = 10 + ${a-10}. Multiply both parts by ${b} and add.`):L(`${a} இன் வாய்ப்பாட்டை ${b} வரை சொல்.`,`Say the ${a} table up to ${b}.`),x)}
+const TB=[[
+()=>tbQ(R(2,10),R(2,10)),
+()=>tbQ(pick([6,7,8,9]),R(3,10))
+],[
+()=>tbQ(R(11,20),R(2,10)),
+()=>tbQ(R(2,20),R(2,10))
+],[
+()=>{const a=R(2,20),b=R(2,10);return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${a} × ${BL} = ${a*b}`,b,[[a*b-a,L('கழிக்கக் கூடாது. எந்த எண்ணால் பெருக்கினால் இந்த விடை வரும் எனத் தேடு.','Do not subtract. Find the number that multiplies to give this answer.')],[b+1,MSG.group],[b-1,MSG.group]],L(`${a} × ${b} = ${a*b}, எனவே விடை ${b}.`,`${a} × ${b} = ${a*b}, so the answer is ${b}.`),L(`${a} இன் வாய்ப்பாட்டில் ${a*b} ஐத் தேடு.`,`Find ${a*b} in the ${a} table.`))},
+()=>{const a=R(2,20),b=R(2,10);return numq(L('வகு.','Divide.'),`${a*b} ÷ ${a} = ${BL}`,b,[[b+1,L(`சரிபார்: ${a} × ${b+1} = ${a*(b+1)}, ${a*b} அல்ல.`,`Check: ${a} × ${b+1} = ${a*(b+1)}, not ${a*b}.`)],[b-1,L(`சரிபார்: ${a} × ${b-1} = ${a*(b-1)}, ${a*b} அல்ல.`,`Check: ${a} × ${b-1} = ${a*(b-1)}, not ${a*b}.`)]],L(`${a} × ${b} = ${a*b}, எனவே ${a*b} ÷ ${a} = ${b}`,`${a} × ${b} = ${a*b}, so ${a*b} ÷ ${a} = ${b}`),L('வகுத்தல் என்பது பெருக்கலின் தலைகீழ்.','Division is multiplication backwards.'))},
+()=>{const a=R(3,19),k=R(3,12),c=a*k;const nm=new Set();while(nm.size<3){const x=c+pick([-2,-1,1,2,3,-3]);if(x>0&&x%a)nm.add(x)}
+ return mcq(L(`இவற்றில் ${a} இன் வாய்ப்பாட்டில் வரும் எண் எது?`,`Which of these is in the ${a} table?`),'',c,[...nm].map(x=>[x,L(`${x} ÷ ${a} க்கு மீதி வரும், எனவே அது ${a} இன் வாய்ப்பாட்டில் இல்லை.`,`${x} ÷ ${a} leaves a remainder, so it is not in the ${a} table.`)]),L(`${a} × ${k} = ${c}`,`${a} × ${k} = ${c}`),L(`${a}, ${2*a}, ${3*a}, ... என எண்ணு.`,`Count ${a}, ${2*a}, ${3*a}, ...`))},
+()=>{let a,b,c,d;do{a=R(2,12);b=R(2,12);c=pick([2,3,4,6,8,12].filter(x=>x!==a))}while((a*b)%c||(d=a*b/c)>20||d===b);return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${a} × ${b} = ${c} × ${BL}`,d,[[a*b,L(`இடப்பக்கம் ${a*b}. அதற்குச் சமமாக ${c} × ? = ${a*b} ஆக வேண்டும்.`,`The left side is ${a*b}. You need ${c} × ? = ${a*b}.`)]],L(`${a} × ${b} = ${a*b}; ${a*b} ÷ ${c} = ${d}`,`${a} × ${b} = ${a*b}; ${a*b} ÷ ${c} = ${d}`),L('முதலில் இடப்பக்கத்தைக் கணக்கிடு.','Work out the left side first.'))}
+]];
+/* ---------- multiplication ---------- */
+const fCarry=(a,b)=>{const da=digs(a);let r=0;da.forEach((x,i)=>{r+=(i===da.length-1?x*b:(x*b)%10)*10**i});return r};
+function mul1(a,b,t,x){const s=a*b,da=digs(a);let c=0;const ta=[],en=[];da.forEach((d,i)=>{const p=d*b+c,last=i===da.length-1;ta.push(`${d} × ${b}${c?` + ${c}`:''} = ${p}`+(last?` → ${p} எழுது`:` → ${p%10} எழுது, ${Math.floor(p/10)} கொண்டு செல்`));en.push(`${d} × ${b}${c?` + ${c}`:''} = ${p}`+(last?` → write ${p}`:` → write ${p%10}, carry ${Math.floor(p/10)}`));c=Math.floor(p/10)});
+ ta.push(`விடை: ${N(s)}`);en.push(`Answer: ${N(s)}`);
+ return numq(t||L('பெருக்கு.','Multiply.'),t?'':`${N(a)} × ${b} = ${BL}`,s,[[fCarry(a,b),L('கொண்டு சென்ற எண்ணை அடுத்த பெருக்கலோடு கூட்ட மறந்தாய்.','You forgot to add the carried number to the next product.')],[a+b,MSG.addmul]],L(ta.join('\n'),en.join('\n')),L('ஒன்றுகள் இலக்கத்திலிருந்து தொடங்கு.','Start with the ones digit.'),x)}
+function mul2(a,b,t,x){const bo=b%10,bt=Math.floor(b/10),s=a*b;const r1=a*bo,r2=a*bt*10;
+ return numq(t||L('பெருக்கு.','Multiply.'),t?'':`${N(a)} × ${b} = ${BL}`,s,[[r1+a*bt,L('இடம் பிடிக்கும் பூஜ்ஜியம் விடுபட்டது. பத்துகள் இலக்கத்தால் பெருக்கும்போது முதலில் 0 எழுது.','You missed the placeholder zero. When you multiply by the tens digit, write 0 first.')],[digs(a).reduce((p,d,i)=>p+d*(digs(b)[i]||0)*10**(2*i),0),L('ஒன்றுகளை ஒன்றுகளோடும் பத்துகளைப் பத்துகளோடும் மட்டும் பெருக்கினாய். ஒவ்வொரு இலக்கமும் மற்ற எண்ணின் எல்லா இலக்கங்களாலும் பெருக்கப்பட வேண்டும்.','You multiplied only ones by ones and tens by tens. Each digit must multiply every digit of the other number.')],[r1,L('பத்துகள் இலக்கத்தால் பெருக்கும் இரண்டாவது வரியும் வேண்டும்.','You also need the second row, for the tens digit.')]],L(`${N(a)} × ${bo} = ${N(r1)}\n${N(a)} × ${bt*10} = ${N(r2)}\n${N(r1)} + ${N(r2)} = ${N(s)}`,`${N(a)} × ${bo} = ${N(r1)}\n${N(a)} × ${bt*10} = ${N(r2)}\n${N(r1)} + ${N(r2)} = ${N(s)}`),L(`${b} = ${bt*10} + ${bo}. இரண்டாலும் தனியாகப் பெருக்கிக் கூட்டு.`,`${b} = ${bt*10} + ${bo}. Multiply by each part, then add.`),x)}
+const ML=[[
+()=>{const m=pick([10,100,1000]),z=String(m).length-1,n=pick([R(2,99),R(100,999),R(2,99)*10]),s=n*m;return numq(L('பெருக்கு.','Multiply.'),`${N(n)} × ${N(m)} = ${BL}`,s,[[s/10,L(`${N(m)} இல் ${z} பூஜ்ஜியங்கள் உள்ளன. எண்ணுக்குப் பின்னால் அத்தனை பூஜ்ஜியங்களைச் சேர்.`,`${N(m)} has ${z} zeros. Put that many zeros after the number.`)],[s*10,L(`${N(m)} இல் ${z} பூஜ்ஜியங்கள் மட்டுமே உள்ளன.`,`${N(m)} has only ${z} zeros.`)]],L(`${N(n)} க்குப் பின்னால் ${z} பூஜ்ஜியங்கள்: ${N(s)}`,`${N(n)} followed by ${z} zeros: ${N(s)}`),L('பூஜ்ஜியங்களை எண்ணு.','Count the zeros.'))},
+()=>{let a,b;do{a=R(12,99);b=R(3,9)}while(fCarry(a,b)===a*b);return mul1(a,b)}
+],[
+()=>{let a,b;do{a=R(102,999);b=R(3,9)}while(fCarry(a,b)===a*b);return mul1(a,b)},
+()=>{let a,b;do{a=R(12,99);b=R(12,99)}while(b%10===0);return mul2(a,b)}
+],[
+()=>{let a,b;do{a=R(102,999);b=R(12,99)}while(b%10===0);return mul2(a,b)},
+()=>{const v=R(0,3);let a,b,t,x={};
+ if(v===0){a=R(12,250);b=R(12,60);t=L(`ஒரு நோட்டுப் புத்தகம் ₹${a}. ${b} நோட்டுப் புத்தகங்களின் விலை என்ன?`,`A notebook costs ₹${a}. What do ${b} notebooks cost?`);x={pre:'₹'}}
+ else if(v===1){a=R(12,48);b=R(12,40);t=L(`ஒரு மண்டபத்தில் ${b} வரிசைகள், ஒவ்வொரு வரிசையிலும் ${a} நாற்காலிகள். மொத்தம் எத்தனை நாற்காலிகள்?`,`A hall has ${b} rows with ${a} chairs in each row. How many chairs are there?`)}
+ else if(v===2){a=R(12,35);b=R(12,31);t=L(`கவின் ஒரு நாளைக்கு ${a} பக்கங்கள் படிக்கிறான். ${b} நாட்களில் எத்தனை பக்கங்கள் படிப்பான்?`,`Kavin reads ${a} pages a day. How many pages will he read in ${b} days?`)}
+ else{a=R(25,75);b=R(12,48);t=L(`ஒரு அரிசி மூட்டை ${a} கி.கி. ${b} மூட்டைகளின் எடை என்ன?`,`A bag of rice weighs ${a} kg. How much do ${b} bags weigh?`);x={suf:L(' கி.கி',' kg')}}
+ if(b%10===0)b++;return mul2(a,b,t,x)},
+()=>{let a,b;do{a=R(21,98);b=R(21,98)}while(a%10===0||b%10===0||a%10===5||b%10===5);const ra=Math.round(a/10)*10,rb=Math.round(b/10)*10,e=ra*rb;const why=L(`${a} ≈ ${ra}, ${b} ≈ ${rb}; ${ra} × ${rb} = ${N(e)}.`,`${a} ≈ ${ra}, ${b} ≈ ${rb}; ${ra} × ${rb} = ${N(e)}.`);
+ return mcq(L(`${a} × ${b} இன் சிறந்த மதிப்பீடு எது? (ஒவ்வொன்றையும் அருகிலுள்ள பத்துக்கு முழுமையாக்கு)`,`Which is the best estimate of ${a} × ${b}? (Round each to the nearest ten.)`),'',N(e),[[N(e*10),L('பூஜ்ஜியங்களை மீண்டும் எண்ணு.','Count the zeros again.')],[N(e/10),L('பூஜ்ஜியங்களை மீண்டும் எண்ணு.','Count the zeros again.')],[N(ra+rb),MSG.addmul]],why,L('முழுமையாக்கிய எண்களைப் பெருக்கு.','Multiply the rounded numbers.'))}
+]];
+/* ---------- division ---------- */
+const QR=[L('ஈவு','Quotient'),L('மீதி','Remainder')];
+const remBig=L('மீதி வகுத்தியை விடச் சிறியதாக இருக்க வேண்டும். இன்னொரு முறை பகிர முடியும்.','The remainder must be smaller than the divisor. You can share once more.');
+function divQR(a,d,t,x){const q=Math.floor(a/d),r=a%d;const w=L(`${d} × ${q} = ${N(d*q)}, ${N(a)} − ${N(d*q)} = ${r}. ஈவு ${q}, மீதி ${r}.`,`${d} × ${q} = ${N(d*q)}, ${N(a)} − ${N(d*q)} = ${r}. Quotient ${q}, remainder ${r}.`);
+ const sl=[[[q-1,r+d],remBig],[[q+1,r],L(`சரிபார்: ${d} × ${q+1} = ${N(d*(q+1))}, அது ${N(a)} ஐ விடப் பெரியது.`,`Check: ${d} × ${q+1} = ${N(d*(q+1))}, which is more than ${N(a)}.`)]];
+ return multiq(t||L('வகுத்து ஈவு, மீதி காண்.','Divide. Find the quotient and the remainder.'),t?'':`${N(a)} ÷ ${d}`,[{l:QR[0],a:q},{l:QR[1],a:r}],sl,w,L(`${d} இன் வாய்ப்பாட்டைப் பயன்படுத்து, இடமிருந்து ஒவ்வொரு இலக்கமாக.`,`Use the ${d} table, one digit at a time from the left.`),x)}
+const DV=[[
+()=>{const b=R(2,10),q=R(2,12);return numq(L('வகு.','Divide.'),`${b*q} ÷ ${b} = ${BL}`,q,[[q+1,L(`சரிபார்: ${b} × ${q+1} = ${b*(q+1)}, ${b*q} அல்ல.`,`Check: ${b} × ${q+1} = ${b*(q+1)}, not ${b*q}.`)],[q-1,L(`சரிபார்: ${b} × ${q-1} = ${b*(q-1)}, ${b*q} அல்ல.`,`Check: ${b} × ${q-1} = ${b*(q-1)}, not ${b*q}.`)]],L(`${b} × ${q} = ${b*q}`,`${b} × ${q} = ${b*q}`),L(`${b} இன் வாய்ப்பாட்டில் ${b*q} ஐத் தேடு.`,`Find ${b*q} in the ${b} table.`))},
+()=>{const m=pick([10,100]),k=R(2,999),n=k*m,z=String(m).length-1;return numq(L('வகு.','Divide.'),`${N(n)} ÷ ${m} = ${BL}`,k,[[k*10,L(`${m} ஆல் வகுக்கும்போது ${z} பூஜ்ஜியங்களை நீக்கு.`,`Dividing by ${m} takes away ${z} zeros.`)],[n*m,L('வகுத்தால் எண் சிறியதாகும், பெரியதாகாது.','Dividing makes the number smaller, not bigger.')]],L(`${N(n)} இலிருந்து ${z} பூஜ்ஜியங்களை நீக்கு: ${N(k)}`,`Take ${z} zeros off ${N(n)}: ${N(k)}`),L('பூஜ்ஜியங்களை எண்ணு.','Count the zeros.'))}
+],[
+()=>{const d=R(3,9),q=R(21,199),r=R(1,d-1);return divQR(d*q+r,d)},
+()=>{const d=R(2,9),q=100*R(1,9)+R(1,9),a=d*q;return numq(L('வகு.','Divide.'),`${N(a)} ÷ ${d} = ${BL}`,q,[[Number(String(q).replace('0','')),L('ஈவில் ஒரு 0 விடுபட்டது. கீழே இறக்கிய எண் வகுத்தியை விடச் சிறியது என்றால் ஈவில் 0 எழுது.','You missed a 0 in the quotient. When the number brought down is smaller than the divisor, write 0 in the quotient.')]],L(`${d} × ${q} = ${N(a)}. பத்துகள் இடத்தில் ${Math.floor(a/10)%10} ÷ ${d} போகாது → ஈவில் 0.`,`${d} × ${q} = ${N(a)}. In the tens place ${Math.floor(a/10)%10} ÷ ${d} won't go → 0 in the quotient.`),L('ஒவ்வொரு படியிலும் ஈவில் ஓர் இலக்கம் எழுது, 0 ஆக இருந்தாலும்.','Write a quotient digit at every step, even when it is 0.'))},
+()=>{const d=R(3,9),q=R(101,999),r=R(0,d-1);return r?divQR(d*q+r,d):numq(L('வகு.','Divide.'),`${N(d*q)} ÷ ${d} = ${BL}`,q,[[q+1,L(`சரிபார்: ${d} × ${q+1} = ${N(d*(q+1))}.`,`Check: ${d} × ${q+1} = ${N(d*(q+1))}.`)],[q-1,L(`சரிபார்: ${d} × ${q-1} = ${N(d*(q-1))}.`,`Check: ${d} × ${q-1} = ${N(d*(q-1))}.`)]],L(`${d} × ${q} = ${N(d*q)}`,`${d} × ${q} = ${N(d*q)}`),L('இடமிருந்து ஒவ்வொரு இலக்கமாக வகு.','Divide one digit at a time from the left.'))}
+],[
+()=>{const d=R(11,25),q=R(12,60),r=Math.random()<.5?0:R(1,d-1);return r?divQR(d*q+r,d):numq(L('வகு.','Divide.'),`${N(d*q)} ÷ ${d} = ${BL}`,q,[[q+1,L(`சரிபார்: ${d} × ${q+1} = ${N(d*(q+1))}.`,`Check: ${d} × ${q+1} = ${N(d*(q+1))}.`)],[q-1,L(`சரிபார்: ${d} × ${q-1} = ${N(d*(q-1))}.`,`Check: ${d} × ${q-1} = ${N(d*(q-1))}.`)]],L(`${d} × ${q} = ${N(d*q)}`,`${d} × ${q} = ${N(d*q)}`),L(`${d} இன் மடங்குகளை எழுதிவைத்துக் கொள்: ${d}, ${2*d}, ${3*d}, ...`,`Write the multiples of ${d} first: ${d}, ${2*d}, ${3*d}, ...`))},
+()=>{const v=R(0,3);
+ if(v===0){const s=pick([40,45,50,52,56,60]),n=s*R(2,8)+R(1,s-1),a=Math.ceil(n/s);return numq(L(`${n} குழந்தைகள் சுற்றுலா செல்கின்றனர். ஒரு பேருந்தில் ${s} இருக்கைகள். குறைந்தது எத்தனை பேருந்துகள் வேண்டும்?`,`${n} children are going on a trip. A bus has ${s} seats. How many buses are needed at least?`),'',a,[[a-1,L('மீதமுள்ள குழந்தைகளுக்கும் ஒரு பேருந்து வேண்டும்.','The children left over still need a bus.')]],L(`${n} ÷ ${s} = ${a-1}, மீதி ${n%s}. மீதமுள்ளவர்களுக்கு இன்னொரு பேருந்து: ${a}`,`${n} ÷ ${s} = ${a-1}, remainder ${n%s}. One more bus for the rest: ${a}`),L('மீதியைப் பற்றி யோசி.','Think about the remainder.'))}
+ if(v===1){const k=pick([6,8,10,12,15]),n=k*R(10,40)+R(1,k-1),a=Math.floor(n/k);return numq(L(`${n} இனிப்புகளை ஒரு பொட்டலத்திற்கு ${k} வீதம் அடைக்கிறோம். எத்தனை முழுப் பொட்டலங்கள் கிடைக்கும்?`,`${n} sweets are packed ${k} to a packet. How many full packets can be made?`),'',a,[[a+1,L('நிரம்பாத பொட்டலம் கணக்கில் வராது.','A packet that is not full does not count.')]],L(`${n} ÷ ${k} = ${a}, மீதி ${n%k}`,`${n} ÷ ${k} = ${a}, remainder ${n%k}`),L('ஈவுதான் முழுப் பொட்டலங்கள்.','The quotient is the number of full packets.'))}
+ if(v===2){const k=R(4,9),n=k*R(12,40)+R(1,k-1),r=n%k;return numq(L(`${n} மாம்பழங்களை ${k} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தால், எத்தனை மாம்பழங்கள் மீதம் இருக்கும்?`,`${n} mangoes are shared equally among ${k} children. How many mangoes are left over?`),'',r,[[Math.floor(n/k),L('அது ஒவ்வொருவருக்கும் கிடைப்பது. கேள்வி மீதியைக் கேட்கிறது.','That is how many each child gets. The question asks what is left over.')]],L(`${n} ÷ ${k} = ${Math.floor(n/k)}, மீதி ${r}`,`${n} ÷ ${k} = ${Math.floor(n/k)}, remainder ${r}`),L('மீதி என்ன?','What is the remainder?'))}
+ const k=R(4,25),q=R(50,900),n=k*q;return numq(L(`₹${N(n)} ஐ ${k} பேர் சமமாகப் பகிர்ந்தனர். ஒவ்வொருவருக்கும் எவ்வளவு?`,`₹${N(n)} is shared equally by ${k} people. How much does each get?`),'',q,[[q*10,L('ஈவில் ஒவ்வோர் இலக்கமும் சரியான இடத்தில் உள்ளதா எனப் பார்.','Check that each quotient digit is in the right place.')],[n-k,L('இது வகுத்தல், கழித்தல் அல்ல.','This is division, not subtraction.')]],L(`${N(n)} ÷ ${k} = ${q}`,`${N(n)} ÷ ${k} = ${q}`),L('சமமாகப் பகிர்தல் = வகுத்தல்.','Sharing equally means dividing.'),{pre:'₹'})},
+()=>{const d=R(3,15),q=R(12,99),r=R(1,d-1),a=d*q+r;return numq(L(`ஒரு வகுத்தலில் வகுத்தி ${d}, ஈவு ${q}, மீதி ${r}. வகுபடும் எண் என்ன?`,`In a division the divisor is ${d}, the quotient is ${q} and the remainder is ${r}. What is the dividend?`),'',a,[[d*q,L('மீதியையும் கூட்ட வேண்டும்.','Add the remainder too.')],[d*q-r,L('மீதியைக் கூட்டு, கழிக்காதே.','Add the remainder, do not subtract it.')]],L(`${d} × ${q} + ${r} = ${N(d*q)} + ${r} = ${N(a)}`,`${d} × ${q} + ${r} = ${N(d*q)} + ${r} = ${N(a)}`),L('வகுபடும் எண் = வகுத்தி × ஈவு + மீதி.','Dividend = divisor × quotient + remainder.'))}
+]];
+/* ---------- primes ---------- */
+const PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const ODDC=[9,15,21,25,27,33,35,39,45,49,51,55,57,63,65,69,77,81,85,87,91,93,95];
+const compWhy=n=>{const p=pfac(n)[0];return L(`${n} = ${p} × ${n/p}. அதற்கு 2 க்கும் அதிகமான காரணிகள் உள்ளன.`,`${n} = ${p} × ${n/p}, so it has more than 2 factors.`)};
+const ONE=L('1 க்கு ஒரே ஒரு காரணி. அது பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல.','1 has only one factor. It is neither prime nor composite.');
+const PR=[[
+()=>{if(Math.random()<.6){const p=pick(PRIMES);const w=shuf([1,...ODDC]).slice(0,3);return mcq(L('இவற்றில் பகா எண் எது?','Which of these is a prime number?'),'',p,w.map(n=>[n,n===1?ONE:compWhy(n)]),L(`${p} க்கு 1, ${p} என இரண்டு காரணிகள் மட்டுமே.`,`${p} has only two factors: 1 and ${p}.`),L('பகா எண்ணுக்குச் சரியாக இரண்டு காரணிகள்.','A prime number has exactly two factors.'))}
+ const c=pick(ODDC.concat([12,18,24,26,34,38]));const w=shuf(PRIMES.filter(p=>p>2)).slice(0,3);return mcq(L('இவற்றில் பகு எண் எது?','Which of these is a composite number?'),'',c,w.map(p=>[p,L(`${p} க்கு 1, ${p} மட்டுமே காரணிகள். அது பகா எண்.`,`${p} has only 1 and ${p} as factors. It is prime.`)]),compWhy(c),L('2, 3, 5, 7 ஆல் வகுபடுகிறதா எனப் பார்.','Test dividing by 2, 3, 5 and 7.'))},
+()=>{const n=pick([12,18,20,24,28,30,36,40,42,45,48,56,60,72,84,90]);const fs=factors(n).filter(f=>f>1&&f<n);const f=pick(fs);const nf=new Set();while(nf.size<2){const x=R(2,n-1);if(n%x)nf.add(x)}
+ return mcq(L(`இவற்றில் ${n} இன் காரணி எது?`,`Which of these is a factor of ${n}?`),'',f,[...[...nf].map(x=>[x,L(`${n} ÷ ${x} க்கு மீதி வரும்.`,`${n} ÷ ${x} leaves a remainder.`)]),[2*n,L('அது மடங்கு, காரணி அல்ல. காரணி அந்த எண்ணை மீதியின்றி வகுக்கும்.','That is a multiple, not a factor. A factor divides the number with no remainder.')]],L(`${n} ÷ ${f} = ${n/f}, மீதி இல்லை.`,`${n} ÷ ${f} = ${n/f}, no remainder.`),L('மீதியின்றி வகுக்கும் எண்ணைத் தேடு.','Look for the number that divides with no remainder.'))},
+()=>{const n=pick([6,8,10,12,14,15,16,18,20,21,24,28,30,32,36,40,42,48]);const fs=factors(n);return numq(L(`${n} க்கு எத்தனை காரணிகள் உள்ளன?`,`How many factors does ${n} have?`),'',fs.length,[[fs.length-2,L('1 உம் அந்த எண்ணும் காரணிகளே. அவற்றையும் எண்ணு.','1 and the number itself are factors too. Count them.')],[fs.length-1,L('ஒரு காரணி விடுபட்டது. ஜோடிகளாகத் தேடு.','One factor is missing. Search in pairs.')]],L(`காரணிகள்: ${fs.join(', ')} → ${fs.length}`,`Factors: ${fs.join(', ')} → ${fs.length}`),L(`ஜோடிகளாக எழுது: 1 × ${n}, 2 × ..., ...`,`Write them in pairs: 1 × ${n}, 2 × ..., ...`))},
+()=>{const n=R(3,15),k=R(3,12);return numq(L(`${n} இன் ${k} ஆவது மடங்கு என்ன?`,`What is multiple number ${k} of ${n}?`),'',n*k,[[n*(k-1),L(`முதல் மடங்கு ${n} தானே. ${k} ஆவது மடங்கு = ${n} × ${k}.`,`The first multiple is ${n} itself. Multiple number ${k} = ${n} × ${k}.`)],[n+k,MSG.addmul]],L(`${n} × ${k} = ${n*k}`,`${n} × ${k} = ${n*k}`),L(`${n} × ${k}`,`${n} × ${k}`))}
+],[
+()=>{const d=pick([3,4,6,9,11]),yes=Math.random()<.5;let n;do{n=R(100,99999)}while((n%d===0)!==yes);const s=digs(n).reduce((p,q)=>p+q,0);
+ const why={3:L(`இலக்கங்களின் கூடுதல் ${s}. அது 3 ஆல் ${s%3?'வகுபடாது':'வகுபடும்'}.`,`The digits add to ${s}, which ${s%3?'is not':'is'} divisible by 3.`),9:L(`இலக்கங்களின் கூடுதல் ${s}. அது 9 ஆல் ${s%9?'வகுபடாது':'வகுபடும்'}.`,`The digits add to ${s}, which ${s%9?'is not':'is'} divisible by 9.`),4:L(`கடைசி இரண்டு இலக்கங்கள் ${String(n%100).padStart(2,'0')}. அது 4 ஆல் ${(n%100)%4?'வகுபடாது':'வகுபடும்'}.`,`The last two digits make ${String(n%100).padStart(2,'0')}, which ${(n%100)%4?'is not':'is'} divisible by 4.`),6:L(`6 ஆல் வகுபட 2 ஆலும் 3 ஆலும் வகுபட வேண்டும். இரட்டை எண்ணா: ${n%2?'இல்லை':'ஆம்'}; இலக்கக் கூடுதல் ${s}: 3 ஆல் ${s%3?'வகுபடாது':'வகுபடும்'}.`,`For 6 it must be even and divisible by 3. Even: ${n%2?'no':'yes'}; digit sum ${s}: ${s%3?'not ':''}divisible by 3.`)};
+ if(d===11){const ds=digs(n);const o=ds.filter((x,i)=>i%2===0).reduce((p,q)=>p+q,0),e=ds.filter((x,i)=>i%2).reduce((p,q)=>p+q,0);why[11]=L(`ஒன்றுவிட்ட இலக்கங்களின் கூடுதல்கள் ${o}, ${e}; வேறுபாடு ${Math.abs(o-e)}. அது 0 அல்லது 11 இன் மடங்கு என்றால் வகுபடும்.`,`Alternate digits add to ${o} and ${e}; the difference is ${Math.abs(o-e)}. It must be 0 or a multiple of 11.`)}
+ const Y=L('ஆம்','Yes'),No=L('இல்லை','No');return mcq(L(`${ind(n)} என்பது ${d} ஆல் வகுபடுமா?`,`Is ${ind(n)} divisible by ${d}?`),ind(n)+` ÷ ${d}`,yes?Y:No,[[yes?No:Y,why[d]]],why[d],L(`${d} க்கான வகுபடுதன்மை விதியைப் பயன்படுத்து.`,`Use the divisibility rule for ${d}.`),{keep:[String(Y),String(No)]})},
+()=>{let h,x,y;do{h=R(2,12);x=R(1,9);y=R(2,9)}while(gcd(x,y)!==1||x===y);const a=h*x,b=h*y,H=gcd(a,b),Lc=lcm(a,b);return numq(L(`${a}, ${b} இன் மீ.பொ.கா (HCF) காண்.`,`Find the HCF of ${a} and ${b}.`),`(${a}, ${b})`,H,[[Lc,L('அது மீ.பொ.ம. மீ.பொ.கா என்பது இரண்டையும் வகுக்கும் மிகப் பெரிய எண்.','That is the LCM. The HCF is the biggest number that divides both.')],[a*b,L('மீ.பொ.கா இரண்டு எண்களையும் விடப் பெரியதாக இருக்காது.','The HCF cannot be bigger than the numbers.')]],L(`${a} = ${pfac(a).join(' × ')}, ${b} = ${pfac(b).join(' × ')}; பொதுக் காரணிகளின் பெருக்கற்பலன் = ${H}`,`${a} = ${pfac(a).join(' × ')}, ${b} = ${pfac(b).join(' × ')}; product of the common factors = ${H}`),L('இரண்டையும் வகுக்கும் மிகப் பெரிய எண்.','The biggest number that divides both.'))},
+()=>{let a,b;do{a=R(4,30);b=R(4,30)}while(a===b||a%b===0||b%a===0||lcm(a,b)>300);const H=gcd(a,b),Lc=lcm(a,b);return numq(L(`${a}, ${b} இன் மீ.பொ.ம (LCM) காண்.`,`Find the LCM of ${a} and ${b}.`),`(${a}, ${b})`,Lc,[[H,L('அது மீ.பொ.கா. மீ.பொ.ம என்பது இரண்டாலும் வகுபடும் மிகச் சிறிய எண்.','That is the HCF. The LCM is the smallest number both divide into.')],[a*b,L('பெருக்கற்பலன் ஒரு பொது மடங்குதான், ஆனால் மிகச் சிறியது அல்ல.','The product is a common multiple, but not the smallest one.')]],L(`${a} இன் மடங்குகள்: ${[1,2,3,4].map(k=>a*k).join(', ')}, ... ; ${b} இன் மடங்குகள்: ${[1,2,3,4].map(k=>b*k).join(', ')}, ... ; முதல் பொது மடங்கு ${Lc}`,`Multiples of ${a}: ${[1,2,3,4].map(k=>a*k).join(', ')}, ... ; multiples of ${b}: ${[1,2,3,4].map(k=>b*k).join(', ')}, ... ; first common one ${Lc}`),L('பெரிய எண்ணின் மடங்குகளை எழுதி, சிறிய எண்ணால் வகுபடுவதைத் தேடு.','List multiples of the bigger number until the smaller one divides it.'))}
+],[
+()=>{let n,f;do{n=R(24,240);f=pfac(n)}while(f.length<3||isPrime(n));const right=f.join(' × ');const c=f[0]*f[1],combo=[c,...f.slice(2)].join(' × ');const miss=f.slice(1).join(' × ');const ch=f.slice();ch[ch.length-1]=ch[ch.length-1]===2?3:2;const chg=ch.sort((x,y)=>x-y).join(' × ');
+ const ws=[[combo,L(`${c} பகா எண் அல்ல. ${c} = ${f[0]} × ${f[1]} என உடை.`,`${c} is not prime. Break it: ${c} = ${f[0]} × ${f[1]}.`)],[miss,L(`இவற்றின் பெருக்கற்பலன் ${n/f[0]}, ${n} அல்ல.`,`These multiply to ${n/f[0]}, not ${n}.`)],[chg,L(`இவற்றின் பெருக்கற்பலன் ${ch.reduce((p,q)=>p*q,1)}, ${n} அல்ல.`,`These multiply to ${ch.reduce((p,q)=>p*q,1)}, not ${n}.`)]].filter((w,i,arr)=>w[0]!==right&&arr.findIndex(z=>z[0]===w[0])===i);
+ return mcq(L(`${n} இன் பகாக் காரணிப்படுத்தல் எது?`,`Which is the prime factorisation of ${n}?`),'',right,ws,L(`${n} = ${right}. எல்லாக் காரணிகளும் பகா எண்கள்.`,`${n} = ${right}. Every factor is prime.`),L('காரணி மரம் வரை. ஒவ்வொரு கிளையும் பகா எண்ணில் முடிய வேண்டும்.','Draw a factor tree. Every branch must end in a prime.'),{one:1})},
+()=>{const v=R(0,1);let a,b;do{a=R(4,20);b=R(4,20)}while(a===b||gcd(a,b)===1||a%b===0||b%a===0);
+ if(v===0){const Lc=lcm(a,b);return numq(L(`ஒரு மணி ${a} நிமிடங்களுக்கு ஒருமுறையும், இன்னொரு மணி ${b} நிமிடங்களுக்கு ஒருமுறையும் அடிக்கும். இரண்டும் இப்போது சேர்ந்து அடித்தன. மீண்டும் எத்தனை நிமிடங்களில் சேர்ந்து அடிக்கும்?`,`One bell rings every ${a} minutes and another every ${b} minutes. They have just rung together. After how many minutes will they ring together again?`),'',Lc,[[gcd(a,b),L('சேர்ந்து வருவது மடங்குகளில். மீ.பொ.ம காண வேண்டும்.','Meeting again is about multiples: find the LCM.')],[a*b,L('பெருக்கற்பலன் ஒரு பொது மடங்கு, ஆனால் முதலாவது அல்ல.','The product is a common multiple, but not the first one.')]],L(`மீ.பொ.ம (${a}, ${b}) = ${Lc}`,`LCM of ${a} and ${b} = ${Lc}`),L('இரண்டின் முதல் பொது மடங்கு.','The first common multiple of both.'),{suf:L(' நிமிடம்',' min')})}
+ const A=a*R(5,12),B=b*R(5,12),H=gcd(A,B);return numq(L(`${A} செ.மீ, ${B} செ.மீ நீளமுள்ள இரண்டு நாடாக்களை, மீதமின்றி, சம நீளமுள்ள துண்டுகளாக வெட்ட வேண்டும். ஒரு துண்டின் அதிகபட்ச நீளம் என்ன?`,`Two ribbons ${A} cm and ${B} cm long are cut into pieces of equal length with nothing left over. What is the longest a piece can be?`),'',H,[[lcm(A,B),L('துண்டு நாடாவை விட நீளமாக இருக்க முடியாது. இரண்டையும் வகுக்கும் மிகப் பெரிய எண் = மீ.பொ.கா.','A piece cannot be longer than the ribbon. The biggest number that divides both is the HCF.')]],L(`மீ.பொ.கா (${A}, ${B}) = ${H}`,`HCF of ${A} and ${B} = ${H}`),L('இரண்டையும் வகுக்கும் மிகப் பெரிய எண்.','The biggest number that divides both.'),{suf:L(' செ.மீ',' cm')})},
+()=>{let a,b;do{a=R(4,30);b=R(4,30)}while(gcd(a,b)!==1||isPrime(a)||isPrime(b)||a===b);const bad=[];while(bad.length<3){const g=pick([2,3,5]),x=g*R(2,9),y=g*R(2,9);if(x!==y&&!bad.some(z=>z[0]===`${x}, ${y}`))bad.push([`${x}, ${y}`,L(`${g} இரண்டையும் வகுக்கும், எனவே அவை சார்பகா எண்கள் அல்ல.`,`${g} divides both, so they are not co-prime.`)])}
+ return mcq(L('இவற்றில் சார்பகா எண்கள் (co-prime) எந்த ஜோடி?','Which pair is co-prime?'),'',`${a}, ${b}`,bad,L(`${a}, ${b} க்கு 1 மட்டுமே பொதுக் காரணி.`,`${a} and ${b} have only 1 as a common factor.`),L('சார்பகா எண்கள்: மீ.பொ.கா = 1. அவை பகா எண்களாக இருக்க வேண்டியதில்லை.','Co-prime means the HCF is 1. They need not be prime.'))},
+()=>{let h,x,y;do{h=R(2,9);x=R(2,9);y=R(2,9)}while(gcd(x,y)!==1||x===y);const a=h*x,b=h*y,Lc=lcm(a,b);return numq(L(`இரண்டு எண்களின் மீ.பொ.கா ${h}, மீ.பொ.ம ${Lc}. ஒரு எண் ${a}. மற்ற எண் என்ன?`,`The HCF of two numbers is ${h} and their LCM is ${Lc}. One number is ${a}. What is the other number?`),'',b,[[Lc/a,L('மீ.பொ.கா × மீ.பொ.ம = இரண்டு எண்களின் பெருக்கற்பலன்.','HCF × LCM = product of the two numbers.')],[h*Lc,L('பெருக்கற்பலனை முதல் எண்ணால் வகுக்க வேண்டும்.','Divide the product by the number you know.')]],L(`${h} × ${Lc} = ${h*Lc}; ${h*Lc} ÷ ${a} = ${b}`,`${h} × ${Lc} = ${h*Lc}; ${h*Lc} ÷ ${a} = ${b}`),L('மீ.பொ.கா × மீ.பொ.ம = முதல் எண் × இரண்டாம் எண்.','HCF × LCM = first number × second number.'))}
+]];
+/* ---------- fractions ---------- */
+function stripSVG(n,d){const W=400,w=W/d;let h=`<svg viewBox="-4 -4 408 68" role="img" aria-label="${n} of ${d} parts shaded">`;for(let i=0;i<d;i++)h+=`<rect x="${i*w}" y="0" width="${w}" height="60" fill="${i<n?AC:'none'}" stroke="${CH}" stroke-width="3"/>`;return h+'</svg>'}
+const FDEN=L('கீழே (பகுதி) மொத்தச் சம பாகங்கள், மேலே (தொகுதி) எடுத்த பாகங்கள்.','The bottom number (denominator) is all the equal parts; the top (numerator) is the parts taken.');
+const FR=[[
+()=>{const d=R(3,10),n=R(1,d-1);return fracq(L('நிழலிட்ட பகுதி எந்தப் பின்னம்?','What fraction is shaded?'),'',[n,d],[[[d-n,d],L('நிழலிடாத பாகங்களை எண்ணினாய். நிழலிட்ட பாகங்கள் மேலே வர வேண்டும்.','You counted the unshaded parts. The shaded parts go on top.')],[[n,d-n],L('கீழே மொத்தப் பாகங்கள் வர வேண்டும், நிழலிடாதவை மட்டும் அல்ல.','The bottom number is all the parts, not just the unshaded ones.')],[[d,n],L('மேலும் கீழும் மாறிவிட்டன.','Top and bottom are swapped.')]],L(`${d} சம பாகங்களில் ${n} நிழலிடப்பட்டுள்ளது: ${n}/${d}`,`${n} of ${d} equal parts are shaded: ${n}/${d}`),FDEN,{fig:stripSVG(n,d)})},
+()=>{let d,n;do{d=R(2,9);n=R(1,d-1)}while(gcd(n,d)!==1);const k=R(2,12),x=d*k;const it=pick([['மாம்பழங்கள்','mangoes'],['மாணவர்கள்','students'],['ரூபாய்','rupees'],['பென்சில்கள்','pencils']]);
+ return numq(L(`${x} ${it[0]} இல் ${n}/${d} பங்கு எத்தனை?`,`What is ${n}/${d} of ${x} ${it[1]}?`),`${fr(n,d)} × ${x} = ${BL}`,n*k,[[k,L(`${d} சம பங்குகளில் ஒரு பங்கு ${k}. உனக்கு ${n} பங்குகள் வேண்டும்.`,`One of the ${d} equal parts is ${k}. You need ${n} parts.`)],[x-n*k,L('அது மீதமுள்ள பகுதி.','That is the part left over.')],[x*n,L(`முதலில் ${d} ஆல் வகு.`,`Divide by ${d} first.`)]],L(`${x} ÷ ${d} = ${k}, ${k} × ${n} = ${n*k}`,`${x} ÷ ${d} = ${k}, ${k} × ${n} = ${n*k}`),L(`${d} சம பங்குகளாகப் பிரி, ${n} பங்குகளை எடு.`,`Split into ${d} equal parts and take ${n} of them.`))},
+()=>{const d=R(3,12),n=R(1,d-1);const den=Math.random()<.5;const why=L('தொகுதி மேலே, பகுதி கீழே.','The numerator is on top, the denominator is below.');
+ return mcq(L(`${n}/${d} இல் ${den?'பகுதி':'தொகுதி'} எது?`,`In ${n}/${d}, which number is the ${den?'denominator':'numerator'}?`),fr(n,d),den?d:n,[[den?n:d,why],[n+d,why]],why,why)}
+],[
+()=>{let a,b,k;do{b=R(2,9);a=R(1,b-1);k=R(2,6)}while(gcd(a,b)!==1);if(Math.random()<.6)return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${fr(a,b)} = ${fr(BL,b*k)}`,a*k,[[a+b*k-b,L('மேலும் கீழும் ஒரே எண்ணைக் கூட்டக் கூடாது; ஒரே எண்ணால் பெருக்க வேண்டும்.','Do not add the same number to top and bottom; multiply both by the same number.')],[a,L(`கீழே ${k} ஆல் பெருக்கினால், மேலேயும் ${k} ஆல் பெருக்கு.`,`If the bottom is multiplied by ${k}, multiply the top by ${k} too.`)]],L(`${b} × ${k} = ${b*k}, எனவே ${a} × ${k} = ${a*k}`,`${b} × ${k} = ${b*k}, so ${a} × ${k} = ${a*k}`),L(`${b} ஐ எந்த எண்ணால் பெருக்கினால் ${b*k}?`,`${b} times what gives ${b*k}?`));
+ return numq(L('விடுபட்ட எண்ணைக் காண்.','Find the missing number.'),`${fr(a,b)} = ${fr(a*k,BL)}`,b*k,[[b+a*k-a,L('மேலும் கீழும் ஒரே எண்ணைக் கூட்டக் கூடாது; ஒரே எண்ணால் பெருக்க வேண்டும்.','Do not add the same number to top and bottom; multiply both by the same number.')],[b,L(`மேலே ${k} ஆல் பெருக்கினால், கீழேயும் ${k} ஆல் பெருக்கு.`,`If the top is multiplied by ${k}, multiply the bottom by ${k} too.`)]],L(`${a} × ${k} = ${a*k}, எனவே ${b} × ${k} = ${b*k}`,`${a} × ${k} = ${a*k}, so ${b} × ${k} = ${b*k}`),L(`${a} ஐ எந்த எண்ணால் பெருக்கினால் ${a*k}?`,`${a} times what gives ${a*k}?`))},
+()=>{let a,b,g;do{b=R(2,12);a=R(1,b-1);g=R(2,8)}while(gcd(a,b)!==1);return fracq(L('எளிய வடிவில் எழுது.','Write in simplest form.'),fr(a*g,b*g),[a,b],[[[b,a],L('மேலும் கீழும் மாறிவிட்டன.','Top and bottom are swapped.')]],L(`மீ.பொ.கா (${a*g}, ${b*g}) = ${g}. ${a*g} ÷ ${g} = ${a}, ${b*g} ÷ ${g} = ${b}`,`HCF of ${a*g} and ${b*g} is ${g}. ${a*g} ÷ ${g} = ${a}, ${b*g} ÷ ${g} = ${b}`),L('மேலையும் கீழையும் ஒரே எண்ணால் வகு, இனி வகுக்க முடியாத வரை.','Divide top and bottom by the same number until you cannot any more.'),{simp:1})},
+()=>{const v=R(0,2);let a,b,c,d,why;
+ if(v===0){a=R(1,5);b=R(a+1,12);do{d=R(a+1,12)}while(d===b);c=a;why=L('தொகுதி ஒன்றே. பகுதி பெரியது என்றால் ஒவ்வொரு பாகமும் சிறியது, எனவே பின்னம் சிறியது.','Same numerator. A bigger denominator means smaller parts, so a smaller fraction.')}
+ else if(v===1){b=d=R(5,12);a=R(1,b-1);do{c=R(1,b-1)}while(c===a);why=L('பகுதி ஒன்றே. தொகுதி பெரியதே பெரிய பின்னம்.','Same denominator. The bigger numerator is the bigger fraction.')}
+ else{do{b=R(2,10);d=R(2,10);a=R(1,b-1);c=R(1,d-1)}while(b===d);why=L(`குறுக்காகப் பெருக்கு: ${a} × ${d} = ${a*d}, ${c} × ${b} = ${c*b}.`,`Cross-multiply: ${a} × ${d} = ${a*d}, ${c} × ${b} = ${c*b}.`)}
+ const s=a*d>c*b?'>':a*d<c*b?'<':'=';return mcq(L('பெட்டிக்குச் சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign for the box.'),`${fr(a,b)} ${BL} ${fr(c,d)}`,s,['>','<','='].filter(x=>x!==s).map(x=>[x,why]),why,L('இரண்டையும் ஒரே பகுதிக்கு மாற்றிப் பார்.','Try making both denominators the same.'),{keep:['>','<','=']})},
+()=>{let w,n,d;do{d=R(2,9);n=R(1,d-1);w=R(1,6)}while(gcd(n,d)!==1);const top=w*d+n;if(Math.random()<.5)return fracq(L('கலப்புப் பின்னமாக எழுது.','Write as a mixed fraction.'),fr(top,d),[w,n,d],[[[n,w,d],L('முழு எண் = ஈவு, தொகுதி = மீதி.','Whole number = quotient, numerator = remainder.')],[[w-1,n+d,d],L('பின்னப் பகுதி 1 ஐ விடக் குறைவாக இருக்க வேண்டும்.','The fraction part must be less than 1.')]],L(`${top} ÷ ${d} = ${w}, மீதி ${n} → ${w} ${n}/${d}`,`${top} ÷ ${d} = ${w}, remainder ${n} → ${w} ${n}/${d}`),L(`${top} ஐ ${d} ஆல் வகு.`,`Divide ${top} by ${d}.`));
+ return numq(L('தகா பின்னமாக மாற்று: விடுபட்ட தொகுதியைக் காண்.','Change to an improper fraction: find the missing numerator.'),`${mixh(w,n,d)} = ${fr(BL,d)}`,top,[[w+n,L('முழுவைப் பகுதியால் பெருக்கி, பிறகு தொகுதியைக் கூட்டு.','Multiply the whole by the denominator, then add the numerator.')],[w*d,L('தொகுதியையும் கூட்ட வேண்டும்.','Add the numerator too.')],[w*n+d,L('முழுவைப் பகுதியால் பெருக்க வேண்டும், தொகுதியால் அல்ல.','Multiply the whole by the denominator, not the numerator.')]],L(`${w} × ${d} + ${n} = ${top}`,`${w} × ${d} + ${n} = ${top}`),L('முழு × பகுதி + தொகுதி.','Whole × denominator + numerator.'))}
+],[
+()=>{const d=R(3,12),a=R(1,d-1),b=R(1,d-1),s=a+b;return fracq(L('கூட்டு.','Add.'),`${fr(a,d)} + ${fr(b,d)} = ?`,[s,d],[[[s,2*d],L('பகுதிகளைக் கூட்டக் கூடாது. ஒத்த பின்னங்களில் தொகுதிகளை மட்டும் கூட்டு; பகுதி மாறாது.','Do not add the denominators. With like fractions add only the numerators; the denominator stays.')]],L(`${a} + ${b} = ${s}, பகுதி ${d} → ${s}/${d}`+(gcd(s,d)>1?` = ${s/gcd(s,d)}/${d/gcd(s,d)}`:''),`${a} + ${b} = ${s}, denominator ${d} → ${s}/${d}`+(gcd(s,d)>1?` = ${s/gcd(s,d)}/${d/gcd(s,d)}`:'')),L('பகுதி ஒன்றே. தொகுதிகளைக் கூட்டு.','The denominator stays. Add the numerators.'))},
+()=>{const d=R(3,12),a=R(2,d),b=R(1,a-1),s=a-b;return fracq(L('கழி.','Subtract.'),`${fr(a,d)} − ${fr(b,d)} = ?`,[s,d],[[[s,0],L('பகுதிகளைக் கழிக்கக் கூடாது. தொகுதிகளை மட்டும் கழி; பகுதி மாறாது.','Do not subtract the denominators. Subtract only the numerators; the denominator stays.')]],L(`${a} − ${b} = ${s}, பகுதி ${d} → ${s}/${d}`,`${a} − ${b} = ${s}, denominator ${d} → ${s}/${d}`),L('பகுதி ஒன்றே. தொகுதிகளைக் கழி.','The denominator stays. Subtract the numerators.'))},
+()=>{const v=R(0,2);
+ if(v===0){let d,n,k;do{d=pick([3,4,5,8,10]);n=R(1,d-1);k=R(4,9)}while(gcd(n,d)!==1);const x=d*k,g=n*k;return numq(L(`ஒரு வகுப்பில் ${x} மாணவர்கள். அவர்களில் ${n}/${d} பங்கு பெண்கள். ஆண்கள் எத்தனை பேர்?`,`A class has ${x} students. ${n}/${d} of them are girls. How many are boys?`),'',x-g,[[g,L('அது பெண்களின் எண்ணிக்கை. மீதமுள்ளவர் ஆண்கள்.','That is the number of girls. The rest are boys.')]],L(`பெண்கள் = ${x} ÷ ${d} × ${n} = ${g}; ஆண்கள் = ${x} − ${g} = ${x-g}`,`Girls = ${x} ÷ ${d} × ${n} = ${g}; boys = ${x} − ${g} = ${x-g}`),L('முதலில் பெண்களைக் கண்டுபிடி.','Find the girls first.'))}
+ if(v===1){const d=pick([6,8,10,12]),a=R(1,d-3),b=R(1,d-1-a);return fracq(L(`அம்மா ஒரு கேக்கை ${d} சம துண்டுகளாக வெட்டினார். ரவி ${a}/${d} பங்கும், தங்கை ${b}/${d} பங்கும் சாப்பிட்டனர். இருவரும் சேர்ந்து எவ்வளவு சாப்பிட்டனர்?`,`Amma cut a cake into ${d} equal pieces. Ravi ate ${a}/${d} and his sister ate ${b}/${d}. What fraction did they eat together?`),'',[a+b,d],[[[a+b,2*d],L('பகுதிகளைக் கூட்டக் கூடாது. துண்டுகள் அதே அளவு.','Do not add the denominators. The pieces are the same size.')]],L(`${a}/${d} + ${b}/${d} = ${a+b}/${d}`,`${a}/${d} + ${b}/${d} = ${a+b}/${d}`),L('ஒத்த பின்னங்கள்: தொகுதிகளைக் கூட்டு.','Like fractions: add the numerators.'))}
+ let d,n,k;do{d=pick([2,4,5,10]);n=R(1,d-1);k=R(10,60)}while(gcd(n,d)!==1);const x=d*k,sp=n*k;return numq(L(`கயல் வைத்திருந்த ₹${x} இல் ${n}/${d} பங்கைச் செலவு செய்தாள். மீதம் எவ்வளவு?`,`Kayal had ₹${x}. She spent ${n}/${d} of it. How much is left?`),'',x-sp,[[sp,L('அது செலவு செய்த தொகை. கேள்வி மீதத்தைக் கேட்கிறது.','That is the amount spent. The question asks what is left.')]],L(`செலவு = ${x} ÷ ${d} × ${n} = ${sp}; மீதம் = ${x} − ${sp} = ${x-sp}`,`Spent = ${x} ÷ ${d} × ${n} = ${sp}; left = ${x} − ${sp} = ${x-sp}`),L('முதலில் செலவைக் கண்டுபிடி.','Find the amount spent first.'),{pre:'₹'})}
+]];
+/* ---------- decimals ---------- */
+function gridSVG(k){let h=`<svg viewBox="-2 -2 204 204" role="img" aria-label="${k} of 100 squares shaded" style="max-width:220px">`;for(let i=0;i<100;i++){const c=Math.floor(i/10),r=i%10;h+=`<rect x="${c*20}" y="${r*20}" width="20" height="20" fill="${i<k?AC:'none'}" stroke="${C2}" stroke-width="1"/>`}return h+`<rect x="0" y="0" width="200" height="200" fill="none" stroke="${CH}" stroke-width="3"/></svg>`}
+const DPL=[['பத்துகள்','tens'],['ஒன்றுகள்','ones'],['பத்தில் ஒன்றுகள்','tenths'],['நூறில் ஒன்றுகள்','hundredths']];
+const DC=[[
+()=>{if(Math.random()<.5){const k=R(1,99);return numq(L('முழுமை 100 சம சதுரங்கள். நிழலிட்ட பகுதியைத் தசம எண்ணாக எழுது.','The whole is 100 equal squares. Write the shaded part as a decimal.'),'',k/100,[[k,L('ஒவ்வொரு சிறு சதுரமும் 0.01. நிழலிட்டவற்றை எண்ணி 100 ஆல் வகு.','Each small square is 0.01 of the whole. Count the shaded squares and divide by 100.')],[k/10,L('நூறில் ஒன்றுகளுக்குப் புள்ளிக்குப் பிறகு இரண்டு இடங்கள் வேண்டும்.','Hundredths need two places after the point.')]],L(`${k} / 100 = ${fd(k/100)}`,`${k} / 100 = ${fd(k/100)}`),L('ஒரு முழு நிரல் = 0.1, ஒரு சிறு சதுரம் = 0.01.','A full column is 0.1; one small square is 0.01.'),{fig:gridSVG(k)})}
+ const k=R(1,9);return numq(L('முழுமை 10 சம பாகங்கள். நிழலிட்ட பகுதியைத் தசம எண்ணாக எழுது.','The whole is 10 equal parts. Write the shaded part as a decimal.'),'',k/10,[[k,L('ஒவ்வொரு பாகமும் 0.1. நிழலிட்டவற்றை எண்ணி 10 ஆல் வகு.','Each part is 0.1. Count the shaded parts and divide by 10.')],[k/100,L('பத்தில் ஒன்றுகளுக்குப் புள்ளிக்குப் பிறகு ஒரே இடம்.','Tenths need just one place after the point.')]],L(`${k} / 10 = ${fd(k/10)}`,`${k} / 10 = ${fd(k/10)}`),L('ஒவ்வொரு பாகமும் 0.1.','Each part is 0.1.'),{fig:stripSVG(k,10)})},
+()=>{if(Math.random()<.5){const k=R(1,9);return numq(L('தசம எண்ணாக எழுது.','Write as a decimal.'),`${fr(k,100)} = ${BL}`,k/100,[[k/10,L(`நூறில் ஒன்றுகளுக்குப் புள்ளிக்குப் பிறகு இரண்டு இடங்கள்: ${k}/100 = 0.0${k}.`,`Hundredths need two places after the point: ${k}/100 = 0.0${k}.`)],[k,L('100 ஆல் வகுக்க வேண்டும்.','Divide by 100.')]],L(`${k}/100 = 0.0${k}`,`${k}/100 = 0.0${k}`),L('புள்ளிக்குப் பிறகு இரண்டு இலக்கங்கள்.','Two digits after the point.'))}
+ const d=pick([10,100]),k=d===10?R(1,99):R(11,999);return numq(L('தசம எண்ணாக எழுது.','Write as a decimal.'),`${fr(k,d)} = ${BL}`,k/d,[[d===10?k/100:k/10,L(`${d} ஆல் வகுத்தால் புள்ளி ${d===10?1:2} இடம் இடப்புறம் நகரும்.`,`Dividing by ${d} moves the point ${d===10?1:2} place${d===10?'':'s'} left.`)]],L(`${k} ÷ ${d} = ${fd(k/d)}`,`${k} ÷ ${d} = ${fd(k/d)}`),L(`${d} இல் உள்ள பூஜ்ஜியங்களை எண்ணு.`,`Count the zeros in ${d}.`))},
+()=>{let s,ds;do{ds=[R(1,9),R(0,9),R(1,9),R(1,9)];s=`${ds[0]}${ds[1]}.${ds[2]}${ds[3]}`}while(new Set(ds).size<4);const i=R(0,3);const why=L('புள்ளிக்கு இடப்புறம்: ஒன்றுகள், பத்துகள். வலப்புறம்: பத்தில் ஒன்றுகள், நூறில் ஒன்றுகள்.','Left of the point: ones, tens. Right of the point: tenths, hundredths.');
+ return mcq(L(`${s} இல் ${ds[i]} எந்த இடத்தில் உள்ளது?`,`In ${s}, which place is ${ds[i]} in?`),s,DPL[i],DPL.filter((x,j)=>j!==i).map(x=>[x,why]),why,why)},
+()=>{const a=R(1,9),b=R(0,9),c=R(1,9);if(b===c)return DC[0][3]();return numq(L(`${a} ஒன்றுகள், ${b} பத்தில் ஒன்றுகள், ${c} நூறில் ஒன்றுகள் = ?`,`${a} ones, ${b} tenths and ${c} hundredths = ?`),'',(a*100+b*10+c)/100,[[(a*100+c*10+b)/100,L('பத்தில் ஒன்றுகள் புள்ளிக்கு அடுத்த இடம்; நூறில் ஒன்றுகள் அதற்கு அடுத்தது.','Tenths come right after the point; hundredths come next.')]],L(`${a} + 0.${b} + 0.0${c} = ${fd((a*100+b*10+c)/100)}`,`${a} + 0.${b} + 0.0${c} = ${fd((a*100+b*10+c)/100)}`),L('இடமதிப்பு அட்டவணையில் எழுது.','Put it in a place value chart.'))}
+],[
+()=>{let a,b;const w=R(0,9);if(Math.random()<.2){const t=R(1,9);a=w+t/10;b=w+t*10/100;return mcq(L('பெட்டிக்குச் சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign for the box.'),`${w}.${t} ${BL} ${w}.${t}0`,'=',[['>',L(`${w}.${t} = ${w}.${t}0. இறுதியில் உள்ள 0 மதிப்பை மாற்றாது.`,`${w}.${t} = ${w}.${t}0. A 0 at the end does not change the value.`)],['<',L(`${w}.${t} = ${w}.${t}0. இறுதியில் உள்ள 0 மதிப்பை மாற்றாது.`,`${w}.${t} = ${w}.${t}0. A 0 at the end does not change the value.`)]],L(`${w}.${t} = ${w}.${t}0`,`${w}.${t} = ${w}.${t}0`),L('சம இடங்களாக்கு.','Make the places equal.'),{keep:['>','<','=']})}
+ let t1,h1,t2;do{t1=R(1,8);h1=R(1,9);t2=R(1,9)}while(t2===t1);const A=w*100+t1*10+h1,B=w*100+t2*10;let as=`${w}.${t1}${h1}`,bs=`${w}.${t2}`;let sw=Math.random()<.5;const s=(sw?B>A:A>B)?'>':'<';
+ const why=L(`இலக்கங்கள் அதிகம் என்பதால் பெரியது அல்ல. சம இடங்களாக்கு: ${bs}0 உம் ${as} உம்.`,`More digits does not mean bigger. Make the places equal: ${bs}0 and ${as}.`);
+ return mcq(L('பெட்டிக்குச் சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign for the box.'),sw?`${bs} ${BL} ${as}`:`${as} ${BL} ${bs}`,s,[[s==='>'?'<':'>',why],['=',why]],L(`${bs} = ${bs}0; ${sw?`${bs}0 ${s} ${as}`:`${as} ${s} ${bs}0`}`,`${bs} = ${bs}0; ${sw?`${bs}0 ${s} ${as}`:`${as} ${s} ${bs}0`}`),L('புள்ளிக்குப் பின் சம இலக்கங்கள் வருமாறு 0 சேர்.','Add zeros so both have the same number of decimal places.'),{keep:['>','<','=']})},
+()=>{const a10=R(11,99),b100=R(101,999);if(Math.random()<.6){const ans=(a10*10+b100)/100,bad=(a10+b100)/100;return numq(L('கூட்டு.','Add.'),`${fd(a10/10)} + ${fd(b100/100)} = ${BL}`,ans,[[bad,L(`தசமப் புள்ளிகளை நேராக வை. ${fd(a10/10)} = ${(a10/10).toFixed(2)}.`,`Line up the decimal points. ${fd(a10/10)} = ${(a10/10).toFixed(2)}.`)]],L(`${(a10/10).toFixed(2)} + ${(b100/100).toFixed(2)} = ${fd(ans)}`,`${(a10/10).toFixed(2)} + ${(b100/100).toFixed(2)} = ${fd(ans)}`),L('புள்ளிகள் ஒன்றன் கீழ் ஒன்று வருமாறு எழுது.','Write them with the points one under the other.'))}
+ let x10,y100;do{x10=R(21,99);y100=R(101,x10*10-11)}while(y100%10===0);const ans=(x10*10-y100)/100,bad=Math.abs(x10-y100)/100;return numq(L('கழி.','Subtract.'),`${fd(x10/10)} − ${fd(y100/100)} = ${BL}`,ans,[[bad,L(`தசமப் புள்ளிகளை நேராக வை. ${fd(x10/10)} = ${(x10/10).toFixed(2)}.`,`Line up the decimal points. ${fd(x10/10)} = ${(x10/10).toFixed(2)}.`)]],L(`${(x10/10).toFixed(2)} − ${(y100/100).toFixed(2)} = ${fd(ans)}`,`${(x10/10).toFixed(2)} − ${(y100/100).toFixed(2)} = ${fd(ans)}`),L(`${fd(x10/10)} ஐ ${(x10/10).toFixed(2)} என எழுதிக் கழி.`,`Write ${fd(x10/10)} as ${(x10/10).toFixed(2)}, then subtract.`))},
+()=>{const T=pick([[1,2,.5],[1,4,.25],[3,4,.75],[1,5,.2],[2,5,.4],[3,5,.6],[4,5,.8],[1,20,.05],[3,20,.15],[1,25,.04],[7,20,.35]]);const[n,d,v]=T;const bad=Number(`${n}.${d}`);
+ return numq(L('தசம எண்ணாக எழுது.','Write as a decimal.'),`${fr(n,d)} = ${BL}`,v,[[bad,L('பின்னக் கோடு தசமப் புள்ளி அல்ல. பகுதி 10 அல்லது 100 ஆகுமாறு மாற்று.','The fraction bar is not a decimal point. Change the fraction so the denominator is 10 or 100.')]],L(`${n}/${d} = ${n*(d<=10?10/d:100/d)}/${d<=10&&10%d===0?10:100} = ${fd(v)}`,`${n}/${d} = ${n*(d<=10&&10%d===0?10/d:100/d)}/${d<=10&&10%d===0?10:100} = ${fd(v)}`),L('பகுதியை 10 அல்லது 100 ஆக்க எந்த எண்ணால் பெருக்க வேண்டும்?','What do you multiply the denominator by to make 10 or 100?'))}
+],[
+()=>{const x=R(101,9999)/100,m=pick([10,100,1000]),mul=Math.random()<.5,a=Math.round((mul?x*m:x/m)*1e8)/1e8,o=Math.round((mul?x/m:x*m)*1e8)/1e8;const z=String(m).length-1;
+ return numq(L(mul?'பெருக்கு.':'வகு.',mul?'Multiply.':'Divide.'),`${fd(x)} ${mul?'×':'÷'} ${N(m)} = ${BL}`,a,[[o,L('பெருக்கினால் புள்ளி வலப்புறம் நகரும்; வகுத்தால் இடப்புறம்.','Multiplying moves the point right; dividing moves it left.')],[Math.round((mul?x*m/10:x/m*10)*1e8)/1e8,L(`${N(m)} இல் ${z} பூஜ்ஜியங்கள், எனவே புள்ளி ${z} இடங்கள் நகரும்.`,`${N(m)} has ${z} zeros, so the point moves ${z} place${z>1?'s':''}.`)]],L(`புள்ளி ${z} இடம் ${mul?'வலப்புறம்':'இடப்புறம்'}: ${fd(a)}`,`Move the point ${z} place${z>1?'s':''} ${mul?'right':'left'}: ${fd(a)}`),L('பூஜ்ஜியங்களை எண்ணு.','Count the zeros.'))},
+()=>{const v=R(0,3);
+ if(v===0){const x=R(11,99)/10;return numq(L('கிராமாக மாற்று.','Change to grams.'),`${fd(x)} கி.கி = ${BL} கி`.replace(/கி\.கி/,'kg').replace(/ கி$/,' g'),Math.round(x*1000),[[Math.round(x*100),L('1 கி.கி = 1000 கி. 1000 ஆல் பெருக்கு.','1 kg = 1000 g. Multiply by 1000.')],[Math.round(x*10),L('1 கி.கி = 1000 கி. 1000 ஆல் பெருக்கு.','1 kg = 1000 g. Multiply by 1000.')]],L(`${fd(x)} × 1000 = ${Math.round(x*1000)} கி`,`${fd(x)} × 1000 = ${Math.round(x*1000)} g`),L('1 கி.கி = 1000 கி','1 kg = 1000 g'),{suf:L(' கி',' g')})}
+ if(v===1){const c=R(101,999);return numq(L('மீட்டராக மாற்று.','Change to metres.'),`${c} cm = ${BL} m`,c/100,[[c/10,L('100 செ.மீ = 1 மீ. 100 ஆல் வகு.','100 cm = 1 m. Divide by 100.')],[c/1000,L('100 செ.மீ = 1 மீ. 100 ஆல் வகு, 1000 ஆல் அல்ல.','100 cm = 1 m. Divide by 100, not 1000.')]],L(`${c} ÷ 100 = ${fd(c/100)} மீ`,`${c} ÷ 100 = ${fd(c/100)} m`),L('100 செ.மீ = 1 மீ','100 cm = 1 m'),{suf:L(' மீ',' m')})}
+ if(v===2){const g=R(1,19)*50;return numq(L('கிலோகிராமாக மாற்று.','Change to kilograms.'),`${g} g = ${BL} kg`,g/1000,[[g/100,L('1000 கி = 1 கி.கி. 1000 ஆல் வகு.','1000 g = 1 kg. Divide by 1000.')],[g/10,L('1000 கி = 1 கி.கி. 1000 ஆல் வகு.','1000 g = 1 kg. Divide by 1000.')]],L(`${g} ÷ 1000 = ${fd(g/1000)} கி.கி`,`${g} ÷ 1000 = ${fd(g/1000)} kg`),L('1000 கி = 1 கி.கி','1000 g = 1 kg'),{suf:L(' கி.கி',' kg')})}
+ const x=R(11,99)/10;return numq(L('மில்லிலிட்டராக மாற்று.','Change to millilitres.'),`${fd(x)} L = ${BL} mL`,Math.round(x*1000),[[Math.round(x*100),L('1 லி = 1000 மி.லி. 1000 ஆல் பெருக்கு.','1 L = 1000 mL. Multiply by 1000.')]],L(`${fd(x)} × 1000 = ${Math.round(x*1000)} மி.லி`,`${fd(x)} × 1000 = ${Math.round(x*1000)} mL`),L('1 லி = 1000 மி.லி','1 L = 1000 mL'),{suf:L(' மி.லி',' mL')})},
+()=>{if(Math.random()<.5){const a=R(1050,9999)/100,b=R(1050,9999)/100,s=Math.round((a+b)*100)/100;return numq(L(`ஒரு பேனா ${rs(a)}, ஒரு நோட்டுப் புத்தகம் ${rs(b)}. இரண்டும் சேர்த்து எவ்வளவு?`,`A pen costs ${rs(a)} and a notebook costs ${rs(b)}. How much for both?`),'',s,[[Math.round((a+b)*100)/100+1,MSG.carry],[Math.round((a+b)*100)/100-1,MSG.carry]],L(`${a.toFixed(2)} + ${b.toFixed(2)} = ${s.toFixed(2)}`,`${a.toFixed(2)} + ${b.toFixed(2)} = ${s.toFixed(2)}`),L('புள்ளிகளை நேராக வைத்துக் கூட்டு.','Line up the points and add.'),{pre:'₹'})}
+ const p=pick([50,100,200,500]),c=R(Math.round(p*20),p*100-101)/100,ch=Math.round((p-c)*100)/100;return numq(L(`₹${p} கொடுத்து ${rs(c)} மதிப்புள்ள பொருள் வாங்கினாய். மீதி எவ்வளவு?`,`You pay ₹${p} for something that costs ${rs(c)}. How much change do you get?`),'',ch,[[Math.round((p+c)*100)/100,MSG.addsub]],L(`${p}.00 − ${c.toFixed(2)} = ${ch.toFixed(2)}`,`${p}.00 − ${c.toFixed(2)} = ${ch.toFixed(2)}`),L(`₹${p} ஐ ${p}.00 என எழுதிக் கழி.`,`Write ₹${p} as ${p}.00, then subtract.`),{pre:'₹'})}
+]];
+/* ---------- lines and angles ---------- */
+const ATYPE=[['குறுங்கோணம்','acute angle'],['செங்கோணம்','right angle'],['விரிகோணம்','obtuse angle'],['நேர்கோணம்','straight angle'],['பின்வளை கோணம்','reflex angle']];
+const ARULE=L('குறுங்கோணம் 90° க்குக் குறைவு; செங்கோணம் = 90°; விரிகோணம் 90° க்கும் 180° க்கும் இடையே; நேர்கோணம் = 180°; பின்வளை கோணம் 180° க்கும் 360° க்கும் இடையே.','Acute is less than 90°; right = 90°; obtuse is between 90° and 180°; straight = 180°; reflex is between 180° and 360°.');
+const ty=d=>d<90?0:d===90?1:d<180?2:d===180?3:4;
+function angSVG(deg,lab){const cx=160,cy=110,r=95,rad=deg*Math.PI/180,x2=cx+r*Math.cos(rad),y2=cy-r*Math.sin(rad),ar=32,ax=cx+ar*Math.cos(rad),ay=cy-ar*Math.sin(rad);
+ let h=`<svg viewBox="40 0 240 ${deg>180?220:140}" role="img" aria-label="angle">`;h+=`<line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="${CH}" stroke-width="3" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${CH}" stroke-width="3" stroke-linecap="round"/>`;
+ if(deg===90)h+=`<path d="M${cx+18} ${cy}V${cy-18}H${cx}" fill="none" stroke="${AC}" stroke-width="2.5"/>`;else h+=`<path d="M${cx+ar} ${cy}A${ar} ${ar} 0 ${deg>180?1:0} 0 ${ax} ${ay}" fill="none" stroke="${AC}" stroke-width="2.5"/>`;
+ const mid=deg/2*Math.PI/180;h+=svgT(cx+58*Math.cos(mid),cy-58*Math.sin(mid)+6,lab,17,AC);h+=`<circle cx="${cx}" cy="${cy}" r="4" fill="${CH}"/>`;return h+'</svg>'}
+function lineSVG(kind){let h=`<svg viewBox="0 0 320 60" role="img" aria-label="figure">`;const ar=(x,dir)=>`<path d="M${x-dir*12} 22l${dir*12} 8-${dir*12} 8" fill="none" stroke="${CH}" stroke-width="3"/>`;
+ h+=`<line x1="40" y1="30" x2="280" y2="30" stroke="${CH}" stroke-width="3"/>`;if(kind===0)h+=ar(290,1)+ar(30,-1);if(kind===1)h+=`<circle cx="40" cy="30" r="6" fill="${AC}"/>`+ar(290,1);if(kind===2)h+=`<circle cx="40" cy="30" r="6" fill="${AC}"/><circle cx="280" cy="30" r="6" fill="${AC}"/>`;
+ h+=svgT(40,56,'A',15)+svgT(280,56,'B',15);return h+'</svg>'}
+function fanSVG(angs,lab){/* rays from O over a straight line (sum 180) or around a point */const cx=160,cy=110,r=90;let h=`<svg viewBox="40 0 240 ${angs.reduce((p,q)=>p+q,0)>180?220:130}" role="img" aria-label="angles">`;let a0=0;
+ const tot=angs.reduce((p,q)=>p+q,0);if(tot===180)h+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="${CH}" stroke-width="3"/>`;else h+=`<line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="${CH}" stroke-width="3"/>`;
+ angs.forEach((a,i)=>{const a1=a0+a,rad=a1*Math.PI/180;if(a1<tot||tot===360&&a1<360)h+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(rad)}" y2="${cy-r*Math.sin(rad)}" stroke="${CH}" stroke-width="3"/>`;const m=(a0+a/2)*Math.PI/180,rr=a<35?70:52;h+=svgT(cx+rr*Math.cos(m),cy-rr*Math.sin(m)+6,lab[i],15,lab[i]==='x'?AC:CH);a0=a1});
+ return h+`<circle cx="${cx}" cy="${cy}" r="4" fill="${CH}"/></svg>`}
+const LA=[[
+()=>{const t=R(0,4),d=[R(15,85),90,R(95,170),180,R(200,340)][t];return mcq(L('இந்தக் கோணம் எந்த வகை?','What type of angle is this?'),'',ATYPE[t],ATYPE.filter((x,i)=>i!==t).map(x=>[x,ARULE]),L(`${d}° → ${ATYPE[t][0]}`,`${d}° → ${ATYPE[t][1]}`),ARULE,{fig:angSVG(d,d+'°')})},
+()=>{const k=R(0,2),NM=[['கோடு','line'],['கதிர்','ray'],['கோட்டுத்துண்டு','line segment'],['புள்ளி','point']];const why=L('கோடு: இரு பக்கமும் அம்பு, முனைப்புள்ளி இல்லை. கதிர்: ஒரு முனைப்புள்ளி, ஒரு அம்பு. கோட்டுத்துண்டு: இரு முனைப்புள்ளிகள்.','A line has arrows both ways and no endpoint. A ray has one endpoint and one arrow. A segment has two endpoints.');
+ if(Math.random()<.6)return mcq(L('இந்த உருவத்தின் பெயர் என்ன?','What is this figure called?'),'',NM[k],NM.filter((x,i)=>i!==k).map(x=>[x,why]),why,why,{fig:lineSVG(k)});
+ return numq(L(`ஒரு ${NM[k][0]} க்கு எத்தனை முனைப்புள்ளிகள்?`,`How many endpoints does a ${NM[k][1]} have?`),'',k,[[[1,2,0][k],why],[[2,0,1][k],why]],why,why)},
+()=>{const v=R(0,2),A=[90,180,360],nm=[['செங்கோணம்','a right angle'],['நேர்கோணம்','a straight angle'],['முழுக்கோணம்','a complete turn']][v];return numq(L(`${nm[0]} எத்தனை பாகை?`,`How many degrees make ${nm[1]}?`),'',A[v],A.filter((x,i)=>i!==v).map(x=>[x,L('செங்கோணம் 90°, நேர்கோணம் 180°, முழுக்கோணம் 360°.','Right angle 90°, straight angle 180°, complete turn 360°.')]),L(`${nm[0]} = ${A[v]}°`,`${nm[1]} = ${A[v]}°`),L('ஒரு முழுச் சுற்று 360°.','One full turn is 360°.'),{suf:'°'})}
+],[
+()=>{const x=R(5,85);return numq(L(`${x}° இன் நிரப்புக் கோணம் என்ன?`,`What is the complement of ${x}°?`),'',90-x,[[180-x,L('நிரப்புக் கோணங்களின் கூடுதல் 90°. 180° என்பது மிகைநிரப்புக் கோணங்களுக்கு.','Complementary angles add to 90°. 180° is for supplementary angles.')]],L(`90° − ${x}° = ${90-x}°`,`90° − ${x}° = ${90-x}°`),L('நிரப்பு → 90°','Complement → 90°'),{suf:'°'})},
+()=>{const x=R(10,170);return numq(L(`${x}° இன் மிகைநிரப்புக் கோணம் என்ன?`,`What is the supplement of ${x}°?`),'',180-x,[[90-x,L('மிகைநிரப்புக் கோணங்களின் கூடுதல் 180°. 90° என்பது நிரப்புக் கோணங்களுக்கு.','Supplementary angles add to 180°. 90° is for complementary angles.')]],L(`180° − ${x}° = ${180-x}°`,`180° − ${x}° = ${180-x}°`),L('மிகைநிரப்பு → 180°','Supplement → 180°'),{suf:'°'})},
+()=>{const h=R(1,11),a=30*Math.min(h,12-h);return numq(L(`${h} மணிக்குக் கடிகார முட்களுக்கு இடையிலான சிறிய கோணம் என்ன?`,`At ${h} o'clock, what is the smaller angle between the clock hands?`),'',a,[[30*h,L('சிறிய கோணத்தைக் கேட்கிறோம். மறுபக்கமாக எண்ணு.','We want the smaller angle. Count the other way round.')],[30*(12-h),L('சிறிய கோணத்தைக் கேட்கிறோம்.','We want the smaller angle.')],[5*Math.min(h,12-h),L('அடுத்தடுத்த இரண்டு மணி எண்களுக்கு இடையே 30°.','Each gap between two hour numbers is 30°.')]],L(`${Math.min(h,12-h)} இடைவெளிகள் × 30° = ${a}°`,`${Math.min(h,12-h)} gaps × 30° = ${a}°`),L('360° ÷ 12 = 30° ஒவ்வொரு இடைவெளிக்கும்.','360° ÷ 12 = 30° for each gap.'),{suf:'°'})},
+()=>{const D=[['வடக்கு','north'],['கிழக்கு','east'],['தெற்கு','south'],['மேற்கு','west']];const s=R(0,3),k=R(1,3),cw=Math.random()<.5,e=(s+(cw?k:-k)+8)%4;const tn=[null,['ஒரு செங்கோணம்','a right angle'],['இரண்டு செங்கோணங்கள் (அரைச் சுற்று)','two right angles (half a turn)'],['மூன்று செங்கோணங்கள்','three right angles']][k];const why=L('கடிகாரச் சுற்று: வடக்கு → கிழக்கு → தெற்கு → மேற்கு.','Clockwise goes north → east → south → west.');
+ return mcq(L(`நீ ${D[s][0]} நோக்கி நிற்கிறாய். ${cw?'கடிகாரச் சுற்றில்':'கடிகார எதிர்ச் சுற்றில்'} ${tn[0]} திரும்பினால் எந்தத் திசையை நோக்குவாய்?`,`You face ${D[s][1]}. You turn ${tn[1]} ${cw?'clockwise':'anticlockwise'}. Which way do you face now?`),'',D[e],D.filter((x,i)=>i!==e).map(x=>[x,why]),L(`${D[s][0]} இலிருந்து ${k} படி${cw?'':' எதிர்'} → ${D[e][0]}`,`From ${D[s][1]}, ${k} quarter turn${k>1?'s':''} ${cw?'clockwise':'anticlockwise'} → ${D[e][1]}`),why)}
+],[
+()=>{let a,b;do{a=R(20,80);b=R(20,80)}while(a+b>160);const x=180-a-b;return numq(L('நேர்கோட்டில் உள்ள கோணங்கள். x காண்.','The angles are on a straight line. Find x.'),'',x,[[360-a-b,L('நேர்கோட்டில் உள்ள கோணங்களின் கூடுதல் 180°, 360° அல்ல.','Angles on a straight line add to 180°, not 360°.')],[90-a-b,L('நேர்கோட்டில் உள்ள கோணங்களின் கூடுதல் 180°.','Angles on a straight line add to 180°.')]],L(`180° − ${a}° − ${b}° = ${x}°`,`180° − ${a}° − ${b}° = ${x}°`),L('நேர்கோடு = 180°','A straight line = 180°'),{suf:'°',fig:fanSVG([a,b,x],[a+'°',b+'°','x'])})},
+()=>{let a,b,c;do{a=R(50,120);b=R(50,120);c=R(40,110)}while(a+b+c>320);const x=360-a-b-c;return numq(L('ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்கள். x காண்.','The angles go round a point. Find x.'),'',x,[[180-a-b-c,L('ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்களின் கூடுதல் 360°.','Angles round a point add to 360°.')]],L(`360° − ${a}° − ${b}° − ${c}° = ${x}°`,`360° − ${a}° − ${b}° − ${c}° = ${x}°`),L('முழுச் சுற்று = 360°','A full turn = 360°'),{suf:'°',fig:fanSVG([a,b,c,x],[a+'°',b+'°',c+'°','x'])})},
+()=>{const x=R(20,170);return numq(L(`ஒரு கோணம் ${x}°. அதனுடன் சேர்ந்த பின்வளை கோணம் என்ன?`,`An angle is ${x}°. What is the reflex angle that goes with it?`),'',360-x,[[180-x,L('பின்வளை கோணம் = 360° − கோணம். 180° அல்ல.','Reflex angle = 360° − the angle, not 180°.')]],L(`360° − ${x}° = ${360-x}°`,`360° − ${x}° = ${360-x}°`),L('இரண்டும் சேர்ந்து முழுச் சுற்று.','Together they make a full turn.'),{suf:'°',fig:angSVG(360-x,'?')})},
+()=>{const k=R(3,6),seg=k*(k-1)/2;const P='ABCDEF'.slice(0,k).split('');let h=`<svg viewBox="0 0 320 60" role="img" aria-label="points on a line"><line x1="20" y1="28" x2="300" y2="28" stroke="${CH}" stroke-width="3"/>`;P.forEach((p,i)=>{const x=40+i*240/(k-1);h+=`<circle cx="${x}" cy="28" r="6" fill="${AC}"/>`+svgT(x,54,p,15)});h+='</svg>';
+ return numq(L(`ஒரு கோட்டில் ${k} புள்ளிகள் (${P.join(', ')}) உள்ளன. எத்தனை கோட்டுத்துண்டுகள் உள்ளன?`,`There are ${k} points (${P.join(', ')}) on a line. How many line segments are there?`),'',seg,[[k-1,L('அடுத்தடுத்த புள்ளிகள் மட்டும் அல்ல. ஒவ்வொரு ஜோடிப் புள்ளியும் ஒரு கோட்டுத்துண்டு.','Not just neighbouring points. Every pair of points makes a segment.')],[k,L('ஒவ்வொரு ஜோடிப் புள்ளியும் ஒரு கோட்டுத்துண்டு. ஜோடிகளை வரிசையாக எழுது.','Every pair of points makes a segment. List the pairs in order.')]],L(`${P[0]} இலிருந்து ${k-1}, அடுத்து ${k-2}, ... : ${Array.from({length:k-1},(_,i)=>k-1-i).join(' + ')} = ${seg}`,`From ${P[0]}: ${k-1}, then ${k-2}, ... : ${Array.from({length:k-1},(_,i)=>k-1-i).join(' + ')} = ${seg}`),L(`${P[0]}${P[1]}, ${P[0]}${P[2]}, ... என வரிசையாக எழுது.`,`List them: ${P[0]}${P[1]}, ${P[0]}${P[2]}, ...`),{fig:h})}
+]];
+/* ---------- measurement ---------- */
+const U={km:['கி.மீ','km'],m:['மீ','m'],cm:['செ.மீ','cm'],mm:['மி.மீ','mm'],kg:['கி.கி','kg'],g:['கி','g'],L:['லி','L'],mL:['மி.லி','mL']};
+const CONV=[['km','m',1000],['m','cm',100],['kg','g',1000],['L','mL',1000],['cm','mm',10]];
+const ul=(u)=>L(' '+U[u][0],' '+U[u][1]);
+const MS=[[
+()=>{const[b,s,f]=pick(CONV),k=R(2,25);const wr=[10,100,1000].filter(x=>x!==f);return numq(L(`${k} ${U[b][0]} = எத்தனை ${U[s][0]}?`,`${k} ${b} = how many ${s}?`),'',k*f,wr.map(x=>[k*x,L(`1 ${U[b][0]} = ${f} ${U[s][0]}. ${f} ஆல் பெருக்கு.`,`1 ${b} = ${f} ${s}. Multiply by ${f}.`)]),L(`${k} × ${f} = ${N(k*f)} ${U[s][0]}`,`${k} × ${f} = ${N(k*f)} ${s}`),L(`1 ${U[b][0]} = ${f} ${U[s][0]}`,`1 ${b} = ${f} ${s}`),{suf:ul(s)})},
+()=>{const[b,s,f]=pick(CONV),k=R(2,25);const wr=[10,100,1000].filter(x=>x!==f);return numq(L(`${N(k*f)} ${U[s][0]} = எத்தனை ${U[b][0]}?`,`${N(k*f)} ${s} = how many ${b}?`),'',k,wr.map(x=>[k*f/x,L(`${f} ${U[s][0]} = 1 ${U[b][0]}. ${f} ஆல் வகு.`,`${f} ${s} = 1 ${b}. Divide by ${f}.`)]),L(`${N(k*f)} ÷ ${f} = ${k} ${U[b][0]}`,`${N(k*f)} ÷ ${f} = ${k} ${b}`),L(`${f} ${U[s][0]} = 1 ${U[b][0]}`,`${f} ${s} = 1 ${b}`),{suf:ul(b)})},
+()=>{const IT=[[['ஒரு பென்சிலின் நீளம்','the length of a pencil'],'cm'],[['சென்னைக்கும் மதுரைக்கும் இடையிலான தொலைவு','the distance from Chennai to Madurai'],'km'],[['ஒரு அரிசி மூட்டையின் எடை','the weight of a bag of rice'],'kg'],[['ஒரு வாளியில் உள்ள நீர்','the water in a bucket'],'L'],[['ஒரு கரண்டி மருந்து','a spoon of medicine'],'mL'],[['வகுப்பறைக் கதவின் உயரம்','the height of a classroom door'],'m'],[['ஒரு அழிப்பானின் எடை','the weight of an eraser'],'g']];const[it,u]=pick(IT);const others=shuf(Object.keys(U).filter(x=>x!==u&&x!=='mm')).slice(0,3);const why=L('அளவுக்குப் பொருத்தமான அலகு: சிறியவற்றுக்குச் சிறிய அலகு, பெரியவற்றுக்குப் பெரிய அலகு.','Choose a unit that fits the size: small units for small things, big units for big things.');
+ return mcq(L(`${it[0]} அளக்க ஏற்ற அலகு எது?`,`Which unit is best for ${it[1]}?`),'',L(U[u][0],U[u][1]),others.map(x=>[L(U[x][0],U[x][1]),why]),L(`${it[0]}: ${U[u][0]}`,`${it[1]}: ${u}`),why)}
+],[
+()=>{const v=R(0,2);if(v===0){const m=R(1,9),c=Math.random()<.5?R(1,9):R(10,99);return numq(L(`${m} மீ ${c} செ.மீ = எத்தனை செ.மீ?`,`${m} m ${c} cm = how many cm?`),'',m*100+c,[[Number(`${m}${c}`),L(`${c} செ.மீ ஐ இரண்டு இடங்களில் எழுது: ${m} மீ = ${m*100} செ.மீ, ${m*100} + ${c}.`,`Write ${c} cm in two places: ${m} m = ${m*100} cm, then ${m*100} + ${c}.`)],[m+c,L('மீட்டரை முதலில் செ.மீ ஆக மாற்று.','Change the metres to centimetres first.')]],L(`${m} × 100 + ${c} = ${m*100+c}`,`${m} × 100 + ${c} = ${m*100+c}`),L('1 மீ = 100 செ.மீ','1 m = 100 cm'),{suf:ul('cm')})}
+ const big=v===1?'kg':'km',sm=v===1?'g':'m';const k=R(1,9),g=Math.random()<.5?R(5,95):R(105,995);return numq(L(`${k} ${U[big][0]} ${g} ${U[sm][0]} = எத்தனை ${U[sm][0]}?`,`${k} ${big} ${g} ${sm} = how many ${sm}?`),'',k*1000+g,[[Number(`${k}${g}`),L(`${g} ஐ மூன்று இடங்களில் எழுது: ${k} ${U[big][0]} = ${k*1000} ${U[sm][0]}, ${k*1000} + ${g}.`,`Write ${g} in three places: ${k} ${big} = ${k*1000} ${sm}, then ${k*1000} + ${g}.`)],[k*100+g,L(`1 ${U[big][0]} = 1000 ${U[sm][0]}, 100 அல்ல.`,`1 ${big} = 1000 ${sm}, not 100.`)]],L(`${k} × 1000 + ${g} = ${N(k*1000+g)}`,`${k} × 1000 + ${g} = ${N(k*1000+g)}`),L(`1 ${U[big][0]} = 1000 ${U[sm][0]}`,`1 ${big} = 1000 ${sm}`),{suf:ul(sm)})},
+()=>{if(Math.random()<.5){const k=R(1,9),m=R(5,995),t=k*1000+m;return multiq(L(`${N(t)} மீ ஐக் கி.மீ, மீ ஆக எழுது.`,`Write ${N(t)} m in km and m.`),'',[{l:L('கி.மீ','km'),a:k},{l:L('மீ','m'),a:m}],[[[Math.floor(t/100),t%100],L('1 கி.மீ = 1000 மீ, 100 அல்ல.','1 km = 1000 m, not 100.')]],L(`${N(t)} ÷ 1000 = ${k}, மீதி ${m} → ${k} கி.மீ ${m} மீ`,`${N(t)} ÷ 1000 = ${k}, remainder ${m} → ${k} km ${m} m`),L('1000 மீ = 1 கி.மீ','1000 m = 1 km'))}
+ const k=R(1,9),c=R(1,99),t=k*100+c;return multiq(L(`${t} செ.மீ ஐ மீ, செ.மீ ஆக எழுது.`,`Write ${t} cm in m and cm.`),'',[{l:L('மீ','m'),a:k},{l:L('செ.மீ','cm'),a:c}],[[[Math.floor(t/10),t%10],L('1 மீ = 100 செ.மீ, 10 அல்ல.','1 m = 100 cm, not 10.')]],L(`${t} ÷ 100 = ${k}, மீதி ${c} → ${k} மீ ${c} செ.மீ`,`${t} ÷ 100 = ${k}, remainder ${c} → ${k} m ${c} cm`),L('100 செ.மீ = 1 மீ','100 cm = 1 m'))},
+()=>{const h=R(1,11),m=R(0,11)*5,pm=Math.random()<.65;const mm=String(m).padStart(2,'0');return multiq(L(`${pm?'மாலை':'காலை'} ${h}:${mm} ஐ 24 மணி நேர முறையில் எழுது.`,`Write ${h}:${mm} ${pm?'pm':'am'} in 24-hour time.`),'',[{l:L('மணி','hours'),a:pm?h+12:h},{l:L('நிமிடம்','minutes'),a:m}],pm?[[[h,m],L('மதியம் 12 க்குப் பிறகு மணியுடன் 12 ஐக் கூட்டு.','After 12 noon, add 12 to the hour.')]]:[[[h+12,m],L('காலை நேரத்தில் மணி மாறாது.','Morning times keep the same hour.')]],L(pm?`${h} + 12 = ${h+12} → ${h+12}:${mm}`:`காலை: ${String(h).padStart(2,'0')}:${mm}`,pm?`${h} + 12 = ${h+12} → ${h+12}:${mm}`:`Morning: ${String(h).padStart(2,'0')}:${mm}`),L('மாலை நேரத்திற்கு 12 ஐக் கூட்டு.','For pm times, add 12.'))},
+()=>{const a=R(1,6),b=R(30,95),c=R(1,6),d=R(110-b,99),s=b+d;return multiq(L('கூட்டு.','Add.'),`${a} m ${b} cm + ${c} m ${d} cm`,[{l:L('மீ','m'),a:a+c+1},{l:L('செ.மீ','cm'),a:s-100}],[[[a+c,s],L('100 செ.மீ = 1 மீ. 100 செ.மீ ஐ மீட்டராக மாற்று.','100 cm make 1 m. Change 100 cm into a metre.')]],L(`${b} + ${d} = ${s} செ.மீ = 1 மீ ${s-100} செ.மீ; ${a} + ${c} + 1 = ${a+c+1} மீ`,`${b} + ${d} = ${s} cm = 1 m ${s-100} cm; ${a} + ${c} + 1 = ${a+c+1} m`),L('செ.மீ நிரலை முதலில் கூட்டு.','Add the cm first.'))}
+],[
+()=>{const h1=R(6,14),m1=R(1,11)*5,dur=R(25,300),t2=h1*60+m1+dur,h2=Math.floor(t2/60),m2=t2%60;const f=x=>String(x).padStart(2,'0');const dd=(h2*100+m2)-(h1*100+m1);
+ const sl=[];if(m2<m1)sl.push([[Math.floor(dd/100),dd%100],L('ஒரு மணிக்கு 60 நிமிடங்கள், 100 அல்ல.','An hour has 60 minutes, not 100.')]);
+ return multiq(L(`ஒரு பேருந்து ${f(h1)}:${f(m1)} க்குப் புறப்பட்டு ${f(h2)}:${f(m2)} க்குச் சேர்ந்தது. பயண நேரம் எவ்வளவு?`,`A bus leaves at ${f(h1)}:${f(m1)} and arrives at ${f(h2)}:${f(m2)}. How long is the journey?`),'',[{l:L('மணி','hours'),a:Math.floor(dur/60)},{l:L('நிமிடம்','minutes'),a:dur%60}],sl,L(`${f(h1)}:${f(m1)} இலிருந்து ${f(h2)}:${f(m2)} வரை = ${dur} நிமிடம் = ${Math.floor(dur/60)} மணி ${dur%60} நிமிடம்`,`From ${f(h1)}:${f(m1)} to ${f(h2)}:${f(m2)} = ${dur} minutes = ${Math.floor(dur/60)} h ${dur%60} min`),L('அடுத்த முழு மணி வரை எண்ணி, பிறகு மீதியைச் சேர்.','Count up to the next full hour, then add the rest.'))},
+()=>{const sq=Math.random()<.3,l=R(4,25),b=sq?l:R(3,l-1),per=Math.random()<.5;const P=2*(l+b),A=l*b;const sh=sq?L(`பக்கம் ${l} செ.மீ உள்ள ஒரு சதுரத்தின்`,`a square of side ${l} cm`):L(`நீளம் ${l} செ.மீ, அகலம் ${b} செ.மீ உள்ள ஒரு செவ்வகத்தின்`,`a rectangle ${l} cm long and ${b} cm wide`);
+ if(per)return numq(L(`${sh[0]} சுற்றளவு என்ன?`,`What is the perimeter of ${sh[1]}?`),'',P,[[A,L(`அது பரப்பளவு. சுற்றளவு = 2 × (நீளம் + அகலம்).`,`That is the area. Perimeter = 2 × (length + breadth).`)],[l+b,L('நான்கு பக்கங்களையும் கூட்டு.','Add all four sides.')]],L(`2 × (${l} + ${b}) = ${P} செ.மீ`,`2 × (${l} + ${b}) = ${P} cm`),L('சுற்றளவு = சுற்றி உள்ள தொலைவு.','Perimeter is the distance all the way round.'),{suf:ul('cm')});
+ return numq(L(`${sh[0]} பரப்பளவு என்ன?`,`What is the area of ${sh[1]}?`),'',A,[[P,L('அது சுற்றளவு. பரப்பளவு = நீளம் × அகலம்.','That is the perimeter. Area = length × breadth.')],[l+b,L('பரப்பளவுக்குப் பெருக்க வேண்டும்.','For area, multiply.')]],L(`${l} × ${b} = ${A} ச.செ.மீ`,`${l} × ${b} = ${A} sq cm`),L('பரப்பளவு = நீளம் × அகலம்.','Area = length × breadth.'),{suf:L(' ச.செ.மீ',' sq cm')})},
+()=>{const v=R(0,2);
+ if(v===0){const p=pick([10,20,25,50]),m=R(2,9),n=m*100/p;return numq(L(`${m} மீ நீளமுள்ள நாடாவை ${p} செ.மீ துண்டுகளாக வெட்டினால் எத்தனை துண்டுகள் கிடைக்கும்?`,`A ${m} m ribbon is cut into pieces ${p} cm long. How many pieces are there?`),'',n,[[m/p,L('முதலில் மீட்டரைச் செ.மீ ஆக மாற்று.','Change metres to centimetres first.')],[m*10/p,L('1 மீ = 100 செ.மீ.','1 m = 100 cm.')]],L(`${m} மீ = ${m*100} செ.மீ; ${m*100} ÷ ${p} = ${n}`,`${m} m = ${m*100} cm; ${m*100} ÷ ${p} = ${n}`),L('ஒரே அலகுக்கு மாற்றி வகு.','Use the same unit, then divide.'))}
+ if(v===1){const q=pick([250,500,750]),d=pick(q===750?[4,8,12]:[2,4,6,8,10]),t=q*d/1000;return numq(L(`ஒரு குடும்பம் தினமும் ${q} மி.லி பால் வாங்குகிறது. ${d} நாட்களில் எத்தனை லிட்டர்?`,`A family buys ${q} mL of milk every day. How many litres is that in ${d} days?`),'',t,[[q*d,L('விடை லிட்டரில் வேண்டும். 1000 ஆல் வகு.','The answer should be in litres. Divide by 1000.')],[q*d/100,L('1 லி = 1000 மி.லி.','1 L = 1000 mL.')]],L(`${q} × ${d} = ${q*d} மி.லி = ${fd(t)} லி`,`${q} × ${d} = ${q*d} mL = ${fd(t)} L`),L('முதலில் மொத்த மி.லி காண், பிறகு லிட்டராக மாற்று.','Find the total mL first, then change to litres.'),{suf:ul('L')})}
+ const a=R(1,5),b=R(100,900),c=R(1,5),d=R(1100-b,950),t=(a+c)*1000+b+d;return numq(L(`வேலன் காலையில் ${a} கி.மீ ${b} மீ, மாலையில் ${c} கி.மீ ${d} மீ நடந்தான். மொத்தம் எத்தனை மீட்டர்?`,`Velan walked ${a} km ${b} m in the morning and ${c} km ${d} m in the evening. How many metres in all?`),'',t,[[(a+c)*100+b+d,L('1 கி.மீ = 1000 மீ.','1 km = 1000 m.')],[a+c+b+d,L('கி.மீ ஐ முதலில் மீட்டராக மாற்று.','Change km to metres first.')]],L(`${a*1000+b} + ${c*1000+d} = ${N(t)} மீ`,`${a*1000+b} + ${c*1000+d} = ${N(t)} m`),L('ஒவ்வொன்றையும் மீட்டராக மாற்றிக் கூட்டு.','Change each to metres, then add.'),{suf:ul('m')})}
+]];
+/* ---------- engine ---------- */
+const HOME='index.html';
+const A='';
+const ICONS={
+ns:'<path d="M3 26h38"/><path d="M8 22v8M15 22v8M22 20v12M29 22v8M36 22v8"/><circle cx="15" cy="26" r="4" class="f"/><path d="M15 16Q25 6 34 16"/>',
+io:'<path d="M7 13h12M13 7v12"/><path d="M25 31h12"/><path d="M33 7L11 37"/><circle cx="31" cy="13" r="3" class="f"/>',
+pv:'<rect x="3" y="12" width="9" height="20"/><rect x="12" y="12" width="9" height="20"/><rect x="21" y="12" width="9" height="20" class="f"/><rect x="30" y="12" width="9" height="20"/>',
+ad:'<path d="M22 8v28M8 22h28"/>',
+sb:'<path d="M8 22h28"/><circle cx="22" cy="12" r="2.5" class="f"/><circle cx="22" cy="32" r="2.5" class="f"/>',
+tb:'<rect x="6" y="6" width="32" height="32" rx="3"/><path d="M6 17h32M6 28h32M17 6v32M28 6v32"/><rect x="28" y="28" width="10" height="10" class="f"/>',
+ml:'<path d="M10 10l24 24M34 10L10 34"/>',
+dv:'<path d="M8 22h28"/><circle cx="22" cy="11" r="3" class="f"/><circle cx="22" cy="33" r="3" class="f"/>',
+pr:'<circle cx="10" cy="10" r="3"/><circle cx="22" cy="10" r="4.5" class="f"/><circle cx="34" cy="10" r="4.5" class="f"/><circle cx="10" cy="22" r="3"/><circle cx="22" cy="22" r="4.5" class="f"/><circle cx="34" cy="22" r="3"/><circle cx="10" cy="34" r="4.5" class="f"/><circle cx="22" cy="34" r="3"/><circle cx="34" cy="34" r="3"/>',
+fr:'<circle cx="22" cy="22" r="16"/><path d="M22 22V6A16 16 0 0 1 38 22z" class="f"/><path d="M22 6v32M6 22h32"/>',
+dc:'<text x="3" y="29" style="font-size:20px">0.5</text><circle cx="13" cy="27" r="2" class="f"/>',
+la:'<path d="M6 36H40M6 36L32 8"/><path d="M18 36A12 12 0 0 0 14.2 27.2"/><circle cx="6" cy="36" r="3" class="f"/>',
+ms:'<rect x="3" y="15" width="38" height="14" rx="2" class="f"/><path d="M9 15v6M15 15v4M21 15v6M27 15v4M33 15v6"/>',
+mix:'<rect x="6" y="6" width="14" height="14" rx="3" class="f"/><rect x="24" y="6" width="14" height="14" rx="3"/><rect x="6" y="24" width="14" height="14" rx="3"/><rect x="24" y="24" width="14" height="14" rx="3" class="f"/>'
+};
+const TOPICS=[
+{id:'ns',ta:'எண் அமைப்பு',en:'Number system',ls:'number-system.html',g:NS},
+{id:'io',ta:'முழுக்களின் செயல்பாடுகள்',en:'Integers operations',ls:'integers.html',g:IO},
+{id:'pv',ta:'எண் அறிவும் இடமதிப்பும்',en:'Number sense & place value',ls:'place-value.html',g:PV},
+{id:'ad',ta:'கூட்டல்',en:'Addition',ls:'addition.html',g:AD},
+{id:'sb',ta:'கழித்தல்',en:'Subtraction',ls:'subtraction.html',g:SB},
+{id:'tb',ta:'வாய்ப்பாடு',en:'Multiplication tables',ls:'tables.html',g:TB},
+{id:'ml',ta:'பெருக்கல்',en:'Multiplication',ls:'multiplication.html',g:ML},
+{id:'dv',ta:'வகுத்தல்',en:'Division',ls:'division.html',g:DV},
+{id:'pr',ta:'பகா எண்கள்',en:'Prime numbers',ls:'prime-numbers.html',g:PR},
+{id:'fr',ta:'பின்னங்கள்',en:'Fractions',ls:'fractions.html',g:FR},
+{id:'dc',ta:'தசம எண்கள்',en:'Decimals',ls:'decimals.html',g:DC},
+{id:'la',ta:'கோடுகளும் கோணங்களும்',en:'Lines and angles',ls:'lines-angles.html',g:LA},
+{id:'ms',ta:'அளவைகள்',en:'Measurement',ls:'measurement.html',g:MS}];
+const MIX={id:'mix',ta:'எல்லாம் கலந்து',en:'Mixed practice',ls:''};
+const LV=[L('எளிது','Easy'),L('நடுத்தரம்','Medium'),L('கடினம்','Hard')];
+const NEGT=['ns','io'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* text: pair -> two spans; inline uses .in */
+function tx(p,inl){if(p==null)return'';if(typeof p==='number')return esc(Number.isInteger(p)?N(p):fd(p));if(!Array.isArray(p))return esc(p);
+  if(p[0]===p[1])return esc(p[0]);const c=inl?'in ':'';return `<span class="${c}ta">${esc(p[0])}</span><span class="${c}en">${esc(p[1])}</span>`}
+function lines(p){if(!p)return'';const one=s=>String(s).split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  if(!Array.isArray(p))return one(p);if(p[0]===p[1])return one(p[0]);return `<span class="ta">${one(p[0])}</span><span class="en">${one(p[1])}</span>`}
+const numFmt=v=>Number.isInteger(v)?N(v):fd(v);
+const T=(ta,en)=>tx([ta,en]),TI=(ta,en)=>tx([ta,en],1);
+/* language */
+function setLang(l){document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));st.set('bm-lang',l)}
+function fill(root){(root||document).querySelectorAll('[data-t]').forEach(e=>{const[a,b]=e.dataset.t.split('|');e.innerHTML=tx([a,b],e.tagName==='BUTTON'||e.tagName==='A')})}
+/* best scores */
+let BEST={};try{BEST=JSON.parse(st.get('bm-prac-best')||'{}')||{}}catch(e){BEST={}}
+function saveBest(id,lv,s){const k=id+'-'+lv;if(!(BEST[k]>=s)){BEST[k]=s;st.set('bm-prac-best',JSON.stringify(BEST))}}
+/* picker */
+function drawPicker(){const all=[...TOPICS,MIX];
+  $('grid').innerHTML=all.map(t=>{const b=LV.map((l,i)=>{const v=BEST[t.id+'-'+i];return `${TI(l[0],l[1])} <b>${v==null?'–':v+'/10'}</b>`}).join(' &nbsp; ');
+   return `<a class="paper card${t.id==='mix'?' mix':''}" href="#${t.id}"><div class="ic"><svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[t.id]}</svg></div><div><h3>${T(t.ta,t.en)}</h3><div class="best">${b}</div></div></a>`}).join('')}
+/* round state */
+let S0=null;
+const topicOf=id=>TOPICS.find(t=>t.id===id)||(id==='mix'?MIX:null);
+function makeRound(id,lv){const qs=[],seen=new Set();let tries=0;
+  while(qs.length<10&&tries<200){tries++;const t=id==='mix'?pick(TOPICS):topicOf(id);const g=pick(t.g[lv]);let q;try{q=g()}catch(e){continue}
+    const key=JSON.stringify([q.t,q.big,q.fig&&q.fig.length,q.a,q.f&&q.f.map(z=>z.a)]);if(seen.has(key))continue;seen.add(key);q.tid=t.id;qs.push(q)}
+  return qs}
+function start(id,lv){const t=topicOf(id);if(!t)return;if(lv==null){const s=Number(st.get('bm-prac-lv-'+id));lv=s>=0&&s<=2?s:0}
+  st.set('bm-prac-lv-'+id,String(lv));S0={id,lv,qs:makeRound(id,lv),i:0,res:[],tries:0,done:false};
+  $('intro').hidden=true;$('pick').hidden=true;$('play').hidden=false;$('pad').hidden=false;
+  $('tname').innerHTML=T(t.ta,t.en);
+  $('lv').innerHTML=LV.map((l,i)=>`<button class="btn" data-lv="${i}" aria-pressed="${i===lv}">${TI(l[0],l[1])}</button>`).join('');
+  show()}
+function dots(){$('dots').innerHTML=S0.qs.map((q,i)=>{const r=S0.res[i];return `<i class="${r==null?'':'r'+r}${i===S0.i&&!S0.end?' now':''}">${i+1}</i>`}).join('')}
+function show(){S0.end=false;const q=S0.qs[S0.i];S0.tries=0;S0.done=false;dots();
+  $('qbox').innerHTML=`<div class="qno">${TI('கணக்கு '+(S0.i+1)+' / 10','Question '+(S0.i+1)+' of 10')}</div><p class="qt">${tx(q.t)}</p>${q.big?`<div class="big">${q.big}</div>`:''}${q.fig?`<div class="figq">${q.fig}</div>`:''}`;
+  $('pad').innerHTML=`<div id="ansx">${ansHTML(q)}</div><div class="fb" id="fb" role="status"></div><div class="acts" id="acts"></div>`;
+  acts();const f=$('pad').querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})}
+const sufH=s=>s?`<span class="unit">${tx(s,1)}</span>`:'';
+function ansHTML(q){
+  if(q.k==='mc')return `<div class="opts${q.o.some(o=>String(Array.isArray(o.l)?o.l[1]:o.l).length>22)?' one':''}">${q.o.map((o,j)=>`<button class="op" data-o="${j}">${tx(o.l)}</button>`).join('')}</div>`;
+  const neg=q.neg||NEGT.includes(q.tid)||(q.k==='num'&&q.a<0);
+  const inp=(nm,lab,cls)=>`<input class="num${cls?' '+cls:''}" data-n="${nm}" inputmode="${neg?'text':'decimal'}" autocomplete="off" enterkeyhint="done" aria-label="${esc(lab||'answer')}">`;
+  if(q.k==='num')return `<div class="ans"><div class="fld"><label>${T('உன் விடை','Your answer')}</label><div class="inw">${neg?'<button class="pm" type="button" aria-label="plus or minus">±</button>':''}${q.pre?`<span class="unit">${esc(q.pre)}</span>`:''}${inp('a','answer')}${sufH(q.suf)}</div></div></div>`;
+  if(q.k==='multi')return `<div class="ans">${q.f.map((f,j)=>`<div class="fld"><label>${tx(f.l,1)}</label><div class="inw">${inp('m'+j,Array.isArray(f.l)?f.l[1]:f.l,'sm')}${sufH(f.suf)}</div></div>`).join('')}</div>`;
+  const mixd=q.a.length===3;
+  return `<div class="ans"><div class="fld"><label>${T(mixd?'கலப்புப் பின்னம்':'பின்னம்',mixd?'Mixed fraction':'Fraction')}</label><div class="inw">${mixd?inp('w','whole number','sm'):''}<span class="frac">${inp('n','numerator','sm')}<hr>${inp('d','denominator','sm')}</span></div></div></div>`}
+function acts(){const a=$('acts');if(!S0.done)a.innerHTML=S0.qs[S0.i].k==='mc'?'':`<button class="btn pri" id="chk">${TI('சரிபார்','Check')}</button>`;
+  else a.innerHTML=`<button class="btn pri" id="nxt">${S0.i<9?TI('அடுத்த கணக்கு →','Next question →'):TI('மதிப்பெண் பார் →','See my score →')}</button>`;
+  const n=$('nxt');if(n)n.focus({preventScroll:true})}
+const pnum=s=>{s=String(s||'').trim().replace(/[,\s]/g,'').replace(/[−–]/g,'-');if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return Number(s)};
+const same=(x,y)=>Math.abs(x-y)<1e-9;
+function grab(){const o={};$('pad').querySelectorAll('input.num').forEach(i=>o[i.dataset.n]=pnum(i.value));return o}
+function ansText(q){if(q.k==='mc')return tx(q.o.find(o=>o.v===0).l);
+  if(q.k==='num')return (q.pre?esc(q.pre):'')+esc(numFmt(q.a))+(q.suf?tx(q.suf,1):'');
+  if(q.k==='multi')return q.f.map(f=>esc(numFmt(f.a))+' '+tx(f.l,1)).join(', ');
+  return q.a.length===3?`${q.a[0]} ${q.a[1]}/${q.a[2]}`:`${q.a[0]}/${q.a[1]}`}
+/* returns {ok, msg, free} free=true means the try is not used */
+function judge(q,v){
+  if(q.k==='num'){const x=v.a;if(Number.isNaN(x))return{free:1,msg:L('ஒரு எண்ணை எழுது.','Type a number.')};if(same(x,q.a))return{ok:1};
+    const s=q.sl.find(z=>same(z[0],x));return{msg:s?s[1]:null}}
+  if(q.k==='multi'){const xs=q.f.map((f,j)=>v['m'+j]);if(xs.some(Number.isNaN))return{free:1,msg:L('எல்லாப் பெட்டிகளிலும் எண் எழுது.','Fill in every box with a number.')};
+    if(xs.every((x,j)=>same(x,q.f[j].a)))return{ok:1};const s=q.sl.find(z=>z[0].every((y,j)=>same(y,xs[j])));return{msg:s?s[1]:null,bad:xs.map((x,j)=>!same(x,q.f[j].a))}}
+  const mixd=q.a.length===3;let w=mixd?v.w:0;const n=v.n,d=v.d;
+  if(mixd&&Number.isNaN(w)&&!Number.isNaN(n))w=0;
+  if([n,d,w].some(Number.isNaN))return{free:1,msg:L('எல்லாப் பெட்டிகளிலும் எண் எழுது.','Fill in every box with a number.')};
+  const ex=mixd?[w,n,d]:[n,d];const s=q.sl.find(z=>z[0].length===ex.length&&z[0].every((y,j)=>same(y,ex[j])));if(s)return{msg:s[1]};
+  if(d===0)return{msg:L('பகுதி 0 ஆக இருக்க முடியாது.','The denominator cannot be 0.')};
+  const val=w+n/d,av=mixd?q.a[0]+q.a[1]/q.a[2]:q.a[0]/q.a[1];
+  if(!same(val,av))return{};
+  if(mixd&&(n>=d||n<=0))return{free:1,msg:L('மதிப்பு சரி, ஆனால் பின்னப் பகுதி 1 ஐ விடக் குறைவாக இருக்க வேண்டும்.','The value is right, but the fraction part must be less than 1.')};
+  if(q.simp&&gcd(n,d)>1)return{free:1,msg:L(`மதிப்பு சரி, ஆனால் இன்னும் சுருக்கலாம்: ${n} உம் ${d} உம் ${gcd(n,d)} ஆல் வகுபடும்.`,`The value is right, but it can be simpler: ${n} and ${d} are both divisible by ${gcd(n,d)}.`)};
+  return{ok:1}}
+function feedback(kind,head,body){const f=$('fb');f.className='fb show '+kind;f.innerHTML=`<h3>${tx(head,1)}</h3>${body||''}`}
+function finishQ(r){const q=S0.qs[S0.i];S0.res[S0.i]=r;S0.done=true;$('pad').querySelectorAll('input,.pm').forEach(e=>e.disabled=true);
+  if(q.k==='mc')$('pad').querySelectorAll('.op').forEach(b=>{b.disabled=true;if(q.o[b.dataset.o].v===0)b.classList.add('ok')});
+  dots();acts()}
+const howH=q=>q.w?`<div class="how">${lines(q.w)}</div>`:'';
+function onWrong(q,msg){S0.tries++;
+  if(S0.tries<2){feedback('try',L('இன்னும் ஒரு முறை முயல்','Not quite, try once more'),`<p>${tx(msg||q.h||L('மீண்டும் கவனமாகச் செய்.','Work it through again carefully.'))}</p>`);return}
+  feedback('miss',L('சரியான விடை','The right answer'),`<p>${msg?tx(msg)+'</p><p>':''}<b>${ansText(q)}</b></p>${howH(q)}`);finishQ(0)}
+function onRight(q){const r=S0.tries===0?1:2;feedback('good',r===1?L('சரி! அருமை','Correct! Well done'):L('சரி! இரண்டாம் முயற்சியில் சரி','Correct on the second try'),howH(q));finishQ(r)}
+function check(){if(S0.done)return;const q=S0.qs[S0.i];const v=grab();const j=judge(q,v);
+  const ins=[...$('pad').querySelectorAll('input.num')];ins.forEach(i=>i.classList.remove('ok','no'));
+  if(j.free){feedback('try',L('கவனி','Look again'),`<p>${tx(j.msg)}</p>`);return}
+  if(j.ok){ins.forEach(i=>i.classList.add('ok'));onRight(q)}else{if(j.bad)ins.forEach((i,k)=>j.bad[k]&&i.classList.add('no'));else ins.forEach(i=>i.classList.add('no'));onWrong(q,j.msg)}}
+function pickOpt(b){if(S0.done||b.disabled)return;const q=S0.qs[S0.i],o=q.o[b.dataset.o];
+  if(o.v===0){b.classList.add('ok');onRight(q)}else{b.classList.add('no');b.disabled=true;onWrong(q,o.s)}}
+function next(){if(S0.i<9){S0.i++;show();$('play').scrollIntoView({behavior:'smooth',block:'start'})}else end()}
+function end(){S0.end=true;const pts=S0.res.filter(r=>r===1).length;saveBest(S0.id,S0.lv,pts);dots();const t=topicOf(S0.id);
+  const stars=pts>=9?3:pts>=7?2:pts>=5?1:0;const say=pts>=9?L('மிகச் சிறப்பு!','Excellent!'):pts>=7?L('நன்று! இன்னும் கொஞ்சம்.','Good work! Nearly there.'):pts>=5?L('பரவாயில்லை. மீண்டும் பயிற்சி செய்.','Not bad. Practise again.'):L('பாடத்தை மீண்டும் பார்த்துவிட்டு முயல்.','Look at the lesson again, then try.');
+  const miss=S0.qs.map((q,i)=>[q,S0.res[i]]).filter(x=>x[1]!==1);
+  $('qbox').innerHTML=`<div class="score"><div class="n">${pts}/10</div><div><div class="stars" aria-label="${stars} stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div><p class="qt">${tx(say)}</p></div></div>`;
+  const lessonUrl=S0.id==='mix'?'':A+t.ls;
+  $('pad').innerHTML=(miss.length?`<h3>${TI('மீண்டும் பார்க்க வேண்டியவை','Worth another look')}</h3><ol class="miss-list">${miss.map(([q])=>`<li>${tx(q.t)}${q.big?` <b>${q.big}</b>`:''}<br>${TI('விடை','Answer')}: <b>${ansText(q)}</b></li>`).join('')}</ol>`:`<p>${T('பத்துக் கணக்குகளும் முதல் முயற்சியிலேயே சரி!','All ten right the first time!')}</p>`)+
+   `<div class="acts"><button class="btn pri" id="again">${TI('புதிய 10 கணக்குகள்','10 new questions')}</button>${S0.lv<2?`<button class="btn" id="up">${TI('அடுத்த நிலை: '+LV[S0.lv+1][0],'Next level: '+LV[S0.lv+1][1])}</button>`:''}${lessonUrl?`<a class="btn" href="${lessonUrl}" target="_self">${TI('பாடத்தைப் பார்','Open the lesson')}</a>`:''}<button class="btn" id="topics">${TI('வேறு பகுதி','Another topic')}</button></div>`;
+  $('play').scrollIntoView({behavior:'smooth',block:'start'})}
+function showPicker(){S0=null;$('play').hidden=true;$('pad').hidden=true;$('intro').hidden=false;$('pick').hidden=false;drawPicker()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(topicOf(h))start(h);else showPicker()}
+function clearHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+/* events */
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.l){setLang(b.dataset.l);return}
+  if(b.id==='back'||b.id==='topics'){clearHash();showPicker();window.scrollTo({top:0});return}
+  if(b.dataset.lv!=null){start(S0.id,Number(b.dataset.lv));return}
+  if(b.classList.contains('op')){pickOpt(b);return}
+  if(b.classList.contains('pm')){const i=$('pad').querySelector('input.num');if(i){i.value=i.value.trim().replace(/^[−–]/,'-');i.value=i.value.startsWith('-')?i.value.slice(1):'-'+i.value;i.focus()}return}
+  if(b.id==='chk'){check();return}
+  if(b.id==='nxt'){next();return}
+  if(b.id==='again'){start(S0.id,S0.lv);return}
+  if(b.id==='up'){start(S0.id,S0.lv+1);return}
+  const a=b.getAttribute('href');if(b.classList.contains('card')&&a&&a[0]==='#'&&location.hash===a){e.preventDefault();route()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!S0)return;if(e.target.matches('input.num')){e.preventDefault();if(!S0.done)check();else next()}});
+window.addEventListener('hashchange',route);
+fill();setLang(st.get('bm-lang')||'both');route();
+}
+</script>
+</body>
+</html>

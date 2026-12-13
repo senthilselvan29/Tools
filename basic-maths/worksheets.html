@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worksheets · Basic maths corner</title>
+<meta name="claude:search" content="Printable bilingual Tamil and English maths worksheets for upper primary classes 6 to 8, one for each topic of a basic maths portal: number system, integers, place value, addition, subtraction, tables, multiplication, division, prime numbers, fractions, decimals, lines and angles and measurement. A teacher picks a topic and a numbered set, sees an A4 worksheet with name and class lines and graded sections, and can show an answer key on a separate page and download the sheet to print. Blackboard green header over a white paper sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain and quick for a teacher with a printer waiting
+   IDEA the blackboard band of the portal above a white A4 sheet lying on the desk
+   PICTURE the worksheet itself, live, filling the screen under the controls
+   COLOUR blackboard green, chalk white, marigold for the main action; the sheet stays white paper in both themes
+   TYPE Baloo Thambi 2 for titles + Noto Sans Tamil for text, Courier for column sums
+   LAYOUT board band (back link, title, language); topic chips; set + answer key + download bar; the sheet; answer key page. Phone: one column, sheet 2 columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#efece2,#0f1328);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--line:light-dark(#c9d3ea,#343d66);--acc:light-dark(#f2a20c,#f6b93b);--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--sel:light-dark(#fff1cf,#3b3319);--ok:light-dark(#1d7a50,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.08;margin:0;font-weight:800;font-size:clamp(32px,6vw,48px)}
+h1 small{display:block;font-size:clamp(16px,2.6vw,20px);color:var(--chalk2);font-weight:600;margin-top:6px;font-family:"Noto Sans Tamil",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 22px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 24px;flex-wrap:wrap}
+.back{color:var(--chalk2);font-size:15px;text-decoration:none;display:inline-block;margin-bottom:10px;min-height:32px}
+.back:hover{color:var(--chalk);text-decoration:underline}
+.lead{margin:10px 0 0;max-width:42em}
+.lead .en{color:var(--chalk2)}
+.en{display:block;color:var(--mut);font-size:.88em}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{margin-top:22px}
+.panel h2{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:22px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.panel h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:15px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.chips button{border-radius:10px;text-align:start;display:flex;gap:10px;align-items:center;padding:8px 12px;line-height:1.25}
+.chips button b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;font-size:14px}
+.chips button .en{font-size:13px}
+.chips button[aria-pressed=true]{background:var(--sel);border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 6px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp label{font-weight:600;font-size:15px}
+.grp input{font:inherit;font-size:16px;width:5.5em;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--ink);text-align:center}
+.sq{width:44px;padding:0;border-radius:10px;font-weight:700}
+.tog[aria-pressed=true]{background:var(--sel);border-color:var(--acc)}
+.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.bar .sp{flex:1}
+.hint{color:var(--mut);font-size:14px;margin:4px 2px 0}
+#say{font-size:14px;color:var(--ok);margin:4px 2px 0;min-height:1.4em}
+.desk{margin:14px 0 40px;display:grid;gap:22px}
+.desk .pg{box-shadow:0 2px 0 var(--line),0 10px 30px #0002;border-radius:4px;width:100%}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:0 0 30px}
+@media(max-width:640px){.bar .sp{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body{background:#fff}.board,.panel,.bar,.hint,#say,footer{display:none!important}.desk{margin:0;display:block}.wrap{max-width:none;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="shcss">
+.pg{background:#fff;color:#111;font:15px/1.5 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;padding:30px 36px;max-width:820px;margin:0 auto}
+.pg b{font-weight:700}
+.sh-top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:#222}
+.setno{border:1.5px solid #111;border-radius:4px;padding:0 8px;font-weight:700;white-space:nowrap}
+.sh-t{font-family:"Baloo Thambi 2","Noto Sans Tamil",sans-serif;font-size:26px;line-height:1.15;margin:12px 0 4px;text-align:center;font-weight:800;color:#111}
+.sh-t small{display:block;font:600 14px/1.4 "Noto Sans Tamil",sans-serif;color:#444;margin-top:2px}
+.fields{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:2px solid #111;border-bottom:2px solid #111;padding:9px 0;margin:10px 0 4px;font-size:14px}
+.fd{white-space:nowrap}
+.bl{display:inline-block;width:7em;border-bottom:1.3px solid #111;height:1.15em;vertical-align:baseline}
+.bl.s{width:4.2em}.bl.w{display:block;width:100%;max-width:32em;height:1.6em}
+.bx{display:inline-block;width:1.7em;height:1.5em;border:1.3px solid #111;vertical-align:middle;border-radius:3px}
+.sec{margin-top:16px}
+.sec h3{font-size:15px;margin:0 0 9px;font-weight:700;line-height:1.4;color:#111;break-after:avoid}
+.g{display:grid;gap:14px 20px}.c1{grid-template-columns:minmax(0,1fr)}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.it{display:flex;gap:6px;align-items:flex-start;break-inside:avoid}
+.n{min-width:1.9em;font-weight:700}
+.q{flex:1}
+.tl{display:block}.el{display:block;font-size:.9em;color:#444}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px;font-size:.95em;text-align:center}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.fr .bx{width:1.4em;height:1.2em;margin:1px 0}
+.mx{white-space:nowrap}
+.col{display:inline-block;min-width:6.5em}
+.col pre{margin:0;font:700 17px/1.5 "Courier New",ui-monospace,monospace;letter-spacing:.14em;color:#111}
+.col .cl{border-top:1.6px solid #111;margin:2px 0}
+.col .cw{height:1.7em}
+.ld{display:inline-flex;font:700 17px/1.4 "Courier New",ui-monospace,monospace;letter-spacing:.14em;margin-top:1.5em;color:#111}
+.ld>span:first-child{padding-right:4px}
+.ld .dd{border-top:1.6px solid #111;border-left:1.6px solid #111;border-top-left-radius:10px;padding:0 8px}
+.space{height:7.5em}
+.wp .wk{height:4.2em}
+.an{font-weight:600}
+.an .bl.w{display:inline-block;max-width:20em;width:60%}
+.tt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border:1.2px solid #111;padding:5px 8px;text-align:center;height:2.1em}
+.tbl th{font-weight:700;background:#f1f1f1}
+.tbl td:first-child,.tbl th:first-child{width:2.6em}
+.drw{height:8em;border:1px dashed #888;margin-top:6px;border-radius:4px}
+.fig .q svg{display:block;max-width:100%;height:auto;margin-bottom:6px}
+.key .ks{display:flex;gap:8px;margin:10px 0;break-inside:avoid}
+.key .ks>b{min-width:1.4em}
+.key ol{margin:0;padding-left:2.4em;columns:2;column-gap:30px;flex:1}
+.key li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:640px){.pg{padding:18px 14px}.c3,.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.key ol{columns:1}.sh-t{font-size:22px}}
+@media print{@page{size:A4;margin:11mm}.pg{padding:0;max-width:none;margin:0;box-shadow:none!important;border-radius:0}.key{break-before:page}.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap top">
+    <div>
+      <a class="back" href="index.html" target="_self">← அடிப்படைக் கணிதம் · Basic maths corner</a>
+      <h1><span>பணித்தாள்கள்</span><small>Printable worksheets · வகுப்பு 6 முதல் 8 · Classes 6 to 8</small></h1>
+      <p class="lead" data-t="ஒரு பகுதியைத் தேர்ந்தெடு. ஒவ்வொரு தொகுப்பிலும் புதிய கணக்குகள். விடைகள் தனிப் பக்கத்தில் அச்சாகும்.|Pick a topic. Each set has new sums. The answer key prints on its own page."></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="pt">
+    <h2 id="pt"><span class="ta">பகுதியைத் தேர்ந்தெடு</span><span class="en">Choose a topic</span></h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="bar" role="group" aria-label="Worksheet options">
+    <div class="grp">
+      <label for="setn" data-t="தொகுப்பு|Set"></label>
+      <button class="sq" id="prev" aria-label="Previous set">−</button>
+      <input id="setn" type="number" inputmode="numeric" min="1" max="9999" value="1">
+      <button class="sq" id="next" aria-label="Next set">+</button>
+      <button id="fresh" data-t="புதிய தொகுப்பு|New set"></button>
+    </div>
+    <button class="tog" id="keyb" aria-pressed="false" data-t="விடைகள் காட்டு|Show answer key"></button>
+    <span class="sp"></span>
+    <button class="pri" id="dl" hidden data-t="அச்சிடப் பதிவிறக்கு|Download to print"></button>
+    <button id="pr" data-t="அச்சிடு|Print"></button>
+  </div>
+  <p class="hint" data-t="அச்சிட: பதிவிறக்கிய கோப்பைத் திறந்து அச்சிடு அல்லது PDF ஆகச் சேமி. அதே தொகுப்பு எண் எப்போதும் அதே பணித்தாளைத் தரும்.|To print: open the downloaded file and print it, or save it as a PDF. The same set number always gives the same worksheet."></p>
+  <p id="say" aria-live="polite"></p>
+
+  <div class="desk" id="out"></div>
+</main>
+<footer data-t="அரசுப் பள்ளி மேல்நிலை தொடக்க வகுப்புகளுக்கான அடிப்படைக் கணிதப் பணித்தாள்கள்.|Basic maths worksheets for upper primary classes in government schools."></footer>
+
+<script>
+/* ===== worksheet engine: generators + render (no DOM) ===== */
+const WS=(()=>{
+const MI='−';
+const TOPICS=[
+{id:'ns',h:'number-system',ta:'எண் அமைப்பு',en:'Number system'},
+{id:'io',h:'integers',ta:'முழுக்களின் செயல்பாடுகள்',en:'Integers operations'},
+{id:'pv',h:'place-value',ta:'எண் அறிவும் இடமதிப்பும்',en:'Number sense & place value'},
+{id:'ad',h:'addition',ta:'கூட்டல்',en:'Addition'},
+{id:'sb',h:'subtraction',ta:'கழித்தல்',en:'Subtraction'},
+{id:'tb',h:'tables',ta:'வாய்ப்பாடு',en:'Multiplication tables'},
+{id:'ml',h:'multiplication',ta:'பெருக்கல்',en:'Multiplication'},
+{id:'dv',h:'division',ta:'வகுத்தல்',en:'Division'},
+{id:'pr',h:'primes',ta:'பகா எண்கள்',en:'Prime numbers'},
+{id:'fr',h:'fractions',ta:'பின்னங்கள்',en:'Fractions'},
+{id:'dc',h:'decimals',ta:'தசம எண்கள்',en:'Decimals'},
+{id:'la',h:'angles',ta:'கோடுகளும் கோணங்களும்',en:'Lines and angles'},
+{id:'ms',h:'measurement',ta:'அளவைகள்',en:'Measurement'}
+];
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const inr=n=>{const s=String(Math.abs(n));let o=s.length<=3?s:s.slice(-3);let r=s.length>3?s.slice(0,-3):'';while(r.length>2){o=r.slice(-2)+','+o;r=r.slice(0,-2)}if(r)o=r+','+o;return(n<0?MI:'')+o};
+const intl=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const sg=x=>x<0?MI+inr(-x):inr(x);            /* −7 */
+const sp=x=>x>0?'+'+inr(x):sg(x);               /* +7 / −7 */
+const pi=x=>x<0?'('+MI+(-x)+')':''+x;           /* (−7) in sums */
+const BL='<span class="bl"></span>',BS='<span class="bl s"></span>',BX='<span class="bx"></span>',BW='<span class="bl w"></span>';
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+/* decimals: v is an integer scaled by 10^p */
+const dfmt=(v,p,keep)=>{const neg=v<0;v=Math.abs(v);let s=String(v).padStart(p+1,'0');let i=s.slice(0,s.length-p),f=p?s.slice(-p):'';if(!keep)f=f.replace(/0+$/,'');return(neg?MI:'')+i+(f?'.'+f:'')};
+
+function ctx(seed,lang){
+  const r=rng(seed);
+  const ri=(a,b)=>a+Math.floor(r()*(b-a+1));
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const L=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' / '+en;
+  const Q=(ta,en)=>lang==='ta'?ta:lang==='en'?en:`<span class="tl">${ta}</span><span class="el">${en}</span>`;
+  const U=(ta,en)=>lang==='ta'?ta:en;
+  const nm=()=>pick([['கவின்','Kavin'],['மீனா','Meena'],['அருள்','Arul'],['திவ்யா','Divya'],['சரவணன்','Saravanan'],['பிரியா','Priya']]);
+  /* distinct values from a maker */
+  const many=(k,f,key)=>{const out=[],seen=new Set();let g=0;while(out.length<k&&g++<500){const v=f();const s=key?key(v):JSON.stringify(v);if(!seen.has(s)){seen.add(s);out.push(v)}}return out};
+  return{r,ri,pick,shuf,L,Q,U,nm,many,lang};
+}
+const ln=(q,a,m)=>({k:'ln',q,a,m});
+const wp=(q,a)=>({k:'wp',q,a});
+const col=(op,nums,a,ex)=>({k:'col',op,nums,a,ex:ex||0});
+
+/* ---------- generators ---------- */
+const G={};
+
+G.ns=c=>{const{ri,pick,shuf,L,Q,many}=c;
+  const vals=shuf([ri(11,999),pick([ri(2,99)*1000,ri(2,99)*1000-1]),ri(1000,99999),pick([0,-1,1]),-ri(2,9),-ri(10,60)]);
+  const A={t:L('ஒவ்வொரு எண்ணுக்கும் முன்னியையும் தொடரியையும் எழுதுக.','Write the predecessor and successor of each number.'),
+    head:[L('எண்','Number'),L('முன்னி','Predecessor'),L('தொடரி','Successor')],
+    items:vals.map(v=>({k:'row',cells:[sg(v),'',''],a:`${sg(v-1)} ; ${sg(v+1)}`}))};
+  const pats=shuf(['nn','nn','np','pn','n0','0n','pp','nn']);
+  const pairs=pats.map(p=>{let a,b;do{const f=ch=>ch==='n'?-ri(1,20):ch==='p'?ri(1,20):0;a=f(p[0]);b=f(p[1])}while(a===b);return[a,b]});
+  const B={t:L('கட்டத்தில் &lt;, &gt; அல்லது = இடுக.','Fill in &lt;, &gt; or =.'),cols:4,
+    items:pairs.map(([a,b])=>ln(`${sg(a)} ${BX} ${sg(b)}`,a<b?'&lt;':'&gt;'))};
+  const lists=[0,1,2].map(()=>many(5,()=>ri(-20,20)));
+  const C={t:L('கேட்டபடி வரிசைப்படுத்துக.','Arrange as asked.'),cols:1,
+    items:lists.map((l,i)=>{const asc=i<2,s=l.slice().sort((x,y)=>asc?x-y:y-x);
+      return ln(`${asc?L('ஏறு வரிசை','Ascending order'):L('இறங்கு வரிசை','Descending order')}: ${l.map(sg).join(', ')}<br>${BW}`,s.map(sg).join(', '))})};
+  const dv=shuf([-ri(2,30),-ri(31,90),ri(2,40),-ri(2,15)]);
+  const D={t:L('எதிர் எண்ணையும் தனி மதிப்பையும் எழுதுக.','Write the opposite and the absolute value.'),cols:2,
+    items:dv.map(v=>ln(`${sg(v)} → ${L('எதிர் எண்','Opposite')} ${BS} , ${L('தனி மதிப்பு','Absolute value')} ${BS}`,`${sg(-v)} ; ${Math.abs(v)}`))};
+  const sit=[(n,k,t)=>[`கடல் மட்டத்திற்குக் கீழே ${n} மீ`,`${n} m below sea level`,-n],(n,k,t)=>[`கடல் மட்டத்திற்கு மேலே ${n} மீ`,`${n} m above sea level`,n],
+    (n,k,t)=>[`₹${n} இலாபம்`,`a profit of ₹${n}`,n],(n,k,t)=>[`₹${n} நட்டம்`,`a loss of ₹${n}`,-n],(n,k,t)=>[`தரைத்தளத்திற்குக் கீழே ${k} தளங்கள்`,`${k} floors below the ground`,-k],
+    (n,k,t)=>[`பூஜ்ஜியத்திற்கு மேல் ${t}°C`,`${t}°C above zero`,t],(n,k,t)=>[`பூஜ்ஜியத்திற்குக் கீழ் ${t}°C`,`${t}°C below zero`,-t],
+    (n,k,t)=>[`வங்கியில் ₹${n} செலுத்துதல்`,`depositing ₹${n} in a bank`,n],(n,k,t)=>[`வங்கியிலிருந்து ₹${n} எடுத்தல்`,`withdrawing ₹${n} from a bank`,-n]];
+  const E={t:L('ஒவ்வொரு சூழலையும் ஒரு முழுவாக எழுதுக.','Write each situation as an integer.'),cols:2,
+    items:shuf(sit).slice(0,4).map(f=>{const[t,e,v]=f(ri(2,9)*pick([10,50,100]),ri(2,5),ri(2,15));return ln(`${Q(t,e)} → ${BS}`,sp(v))})};
+  const a1=-ri(2,9),b1=ri(1,9),a2=-ri(1,4),b2=a2+ri(4,6),w=pick([-ri(1,9),0,ri(1,99)]),nn=pick([0,ri(1,99),-ri(1,9)]);
+  const yes=L('ஆம்','Yes'),no=L('இல்லை','No');
+  const F={t:L('விடை எழுதுக.','Answer these.'),cols:1,items:[
+    ln(Q(`${sg(a1)} க்கும் ${sg(b1)} க்கும் இடையே எத்தனை முழுக்கள் உள்ளன?`,`How many integers are there between ${sg(a1)} and ${sg(b1)}?`)+' '+BS,String(b1-a1-1)),
+    ln(Q(`${sg(a2)} க்கும் ${sg(b2)} க்கும் இடையே உள்ள முழுக்களை எழுதுக.`,`Write the integers between ${sg(a2)} and ${sg(b2)}.`)+' '+BL,Array.from({length:b2-a2-1},(_,i)=>sg(a2+1+i)).join(', ')),
+    ln(Q(`${sg(w)} ஒரு முழு எண்ணா? (ஆம் / இல்லை)`,`Is ${sg(w)} a whole number? (Yes / No)`)+' '+BS,w>=0?yes:no),
+    ln(Q(`${sg(nn)} ஓர் இயல் எண்ணா? (ஆம் / இல்லை)`,`Is ${sg(nn)} a natural number? (Yes / No)`)+' '+BS,nn>=1?yes:no)]};
+  return[A,B,C,D,E,F]};
+
+G.io=c=>{const{ri,pick,shuf,L,Q,nm}=c;
+  const nz=(a,b)=>{let v;do v=ri(a,b);while(v===0);return v};
+  const sgn=(p,lo,hi)=>p==='n'?-ri(lo,hi):ri(lo,hi);
+  const mk=(n,lo,hi)=>shuf(['pp','nn','pn','np','pn','np','nn','pp']).slice(0,n).map(p=>[sgn(p[0],lo,hi),sgn(p[1],lo,hi)]);
+  const A={t:L('கூட்டுக.','Add.'),cols:4,items:mk(8,1,20).map(([a,b])=>ln(`${pi(a)} + ${pi(b)} = ${BS}`,sg(a+b)))};
+  const B={t:L('கழிக்க.','Subtract.'),cols:3,items:mk(6,1,20).map(([a,b])=>ln(`${pi(a)} ${MI} ${pi(b)} = ${BS}`,sg(a-b)))};
+  const mm=mk(6,2,12);mm[ri(0,5)][1]=0;
+  const C={t:L('பெருக்குக.','Multiply.'),cols:3,items:mm.map(([a,b])=>ln(`${pi(a)} × ${pi(b)} = ${BS}`,sg(a*b)))};
+  const dd=mk(6,2,9).map(([d,q])=>[d*q,d]);
+  dd[ri(0,5)][0]=0;
+  const D={t:L('வகுக்க.','Divide.'),cols:3,items:dd.map(([p,d])=>ln(`${pi(p)} ÷ ${pi(d)} = ${BS}`,sg(p/d)))};
+  const v=()=>nz(-9,9);
+  const ex=[()=>{const a=v(),b=v(),c2=v();return[`${pi(a)} + ${pi(b)} × ${pi(c2)}`,a+b*c2]},
+    ()=>{const a=v(),b=v(),c2=v();return[`(${pi(a)} ${MI} ${pi(b)}) × ${pi(c2)}`,(a-b)*c2]},
+    ()=>{const a=v(),b=v(),d=nz(-5,5),k=nz(-6,6);return[`${pi(a)} × ${pi(b)} ${MI} ${pi(d*k)} ÷ ${pi(d)}`,a*b-k]},
+    ()=>{const a=v(),b=v(),c2=v();return[`${pi(a)} ${MI} (${pi(b)} + ${pi(c2)})`,a-(b+c2)]}];
+  const E={t:L('BODMAS விதிப்படி மதிப்பு காண்க.','Find the value using BODMAS.'),cols:2,items:ex.map(f=>{const[e,a]=f();return ln(`${e} = ${BS}`,sg(a))})};
+  const W=[()=>{const t=pick([-ri(1,5),ri(0,4)]),u=ri(3,15);return wp(Q(`காலை 6 மணிக்கு ஊட்டியில் வெப்பநிலை ${sg(t)}°C. நண்பகலுக்குள் அது ${u}°C உயர்ந்தது. நண்பகல் வெப்பநிலை என்ன?`,`At 6 a.m. the temperature in Ooty was ${sg(t)}°C. By noon it rose by ${u}°C. What was the temperature at noon?`),`${sg(t+u)}°C`)},
+    ()=>{const f=ri(2,8),d=f+ri(1,3);return wp(Q(`ஒரு மின்தூக்கி ${f} ஆவது தளத்தில் உள்ளது. அது ${d} தளங்கள் கீழே இறங்குகிறது. இப்போது எந்தத் தளத்தில் உள்ளது? (தரைத்தளம் = 0)`,`A lift is on floor ${f}. It goes down ${d} floors. Which floor is it on now? (ground floor = 0)`),sg(f-d))},
+    ()=>{const d=ri(30,90),u=ri(5,d-5);return wp(Q(`ஒரு முக்குளிப்பவர் கடல் மட்டத்திற்குக் கீழே ${d} மீ ஆழத்தில் இருக்கிறார். அவர் ${u} மீ மேலே வருகிறார். இப்போது எங்கே இருக்கிறார்?`,`A diver is ${d} m below sea level and comes up ${u} m. Where is the diver now?`),L(`${sg(u-d)} மீ (கடல் மட்டத்திற்குக் கீழே ${d-u} மீ)`,`${sg(u-d)} m (${d-u} m below sea level)`))},
+    ()=>{let p,l;do{p=ri(2,30)*10;l=ri(2,30)*10}while(p===l);const x=p-l;return wp(Q(`ஒரு கடைக்காரருக்குத் திங்கள் அன்று ₹${p} இலாபமும் செவ்வாய் அன்று ₹${l} நட்டமும் ஏற்பட்டது. இரண்டு நாளில் மொத்த இலாபம் அல்லது நட்டம் என்ன?`,`A shopkeeper made a profit of ₹${p} on Monday and a loss of ₹${l} on Tuesday. What was the total profit or loss?`),
+      x>0?L(`₹${x} இலாபம் (+${x})`,`a profit of ₹${x} (+${x})`):L(`₹${-x} நட்டம் (${sg(x)})`,`a loss of ₹${-x} (${sg(x)})`))},
+    ()=>{const[nt,ne]=nm(),r=ri(3,12),w=ri(2,12);return wp(Q(`ஒரு வினாடி வினாவில் சரியான விடைக்கு +4, தவறான விடைக்கு ${MI}2 மதிப்பெண். ${nt} ${r} சரியான விடைகளும் ${w} தவறான விடைகளும் எழுதினார். மதிப்பெண் எவ்வளவு?`,`In a quiz, a right answer gets +4 and a wrong answer gets ${MI}2. ${ne} got ${r} right and ${w} wrong. What is the score?`),`4 × ${r} + (${MI}2) × ${w} = ${sg(4*r-2*w)}`)}];
+  const F={t:L('தீர்வு காண்க.','Solve.'),cols:1,items:shuf(W).slice(0,3).map(f=>f())};
+  return[A,B,C,D,E,F]};
+
+const PT=['ஒன்றுகள்','பத்துகள்','நூறுகள்','ஆயிரங்கள்','பத்தாயிரங்கள்','இலட்சங்கள்','பத்து இலட்சங்கள்','கோடிகள்'];
+const PE=['ones','tens','hundreds','thousands','ten thousands','lakhs','ten lakhs','crores'];
+function inrU(n,p){const s=String(n),L=s.length;let o='';for(let i=0;i<L;i++){const pos=L-1-i;let d=s[i];if(pos===p)d=`<u>${d}</u>`;o+=d;if(pos>0&&(pos===3||(pos>3&&(pos-3)%2===0)))o+=','}return o}
+G.pv=c=>{const{ri,pick,shuf,L,Q,many}=c;
+  const A={t:L('அடிக்கோடிட்ட இலக்கத்தின் இடமதிப்பையும் முகமதிப்பையும் எழுதுக.','Write the place value and face value of the underlined digit.'),cols:2,
+    items:many(6,()=>{const n=ri(1e5,99999999),s=String(n);let p;do p=ri(0,s.length-1);while(s[s.length-1-p]==='0');return[n,p]}).map(([n,p])=>{const d=+String(n)[String(n).length-1-p];
+      return ln(`${inrU(n,p)}<br>${L('இடமதிப்பு','Place value')} ${BS} ${L('முகமதிப்பு','Face value')} ${BS}`,`${inr(d*10**p)} ; ${d}`)})};
+  const terms=n=>{const s=String(n),o=[];for(let i=0;i<s.length;i++)if(s[i]!=='0')o.push(inr(+s[i]*10**(s.length-1-i)));return o.join(' + ')};
+  const withZero=(len)=>{let n;do n=ri(10**(len-1),10**len-1);while(!/0/.test(String(n).slice(1)));return n};
+  const B={t:L('விரிவாக்க வடிவில் எழுதுக.','Write in expanded form.'),cols:1,items:[4,5,6].map(len=>{const n=withZero(len);return ln(`${inr(n)} = ${BW}`,terms(n))})};
+  const C={t:L('எண்ணாக எழுதுக.','Write as a number.'),cols:1,items:[5,6,6].map(len=>{const n=withZero(len);return ln(`${terms(n)} = ${BL}`,inr(n))})};
+  const D={t:L('காற்புள்ளி இடுக.','Put in the commas.'),cols:2,items:[0,1,2,3].map(i=>{const n=ri(1e6,999999999),ind=i<2;
+    return ln(`${ind?L('இந்திய முறை','Indian system'):L('பன்னாட்டு முறை','International system')}: ${n}<br>${BL}`,ind?inr(n):intl(n))})};
+  const E={t:L('&lt; அல்லது &gt; இடுக.','Fill in &lt; or &gt;.'),cols:2,items:many(4,()=>{const len=ri(5,7),a=ri(10**(len-1),10**len-1);let b;
+    if(c.r()<.35)b=ri(10**(len-2),10**(len-1)-1);else{const s2=String(a).split('');const p=ri(1,len-1);let d;do d=ri(0,9);while(d===+s2[p]);s2[p]=String(d);b=+s2.join('')}
+    return c.r()<.5?[a,b]:[b,a]}).map(([a,b])=>ln(`${inr(a)} ${BX} ${inr(b)}`,a<b?'&lt;':'&gt;'))};
+  const F={t:L('ஏறு வரிசையில் எழுதுக.','Write in ascending order.'),cols:1,items:[0,1].map(()=>{const base=ri(10,99)*1000;const l=many(4,()=>base+ri(0,9)*100+ri(0,99));
+    return ln(`${l.map(inr).join(' ; ')}<br>${BW}`,l.slice().sort((x,y)=>x-y).map(inr).join(' ; '))})};
+  const rd=(n,u)=>Math.round(n/u)*u;
+  const R=[10,10,100,100,1000,1000].map(u=>{let n;do n=ri(u===1000?1001:101,u===1000?99999:9999);while(n%u===0||n%u*2===u);return[n,u]});
+  const H={t:L('முழுமையாக்குக.','Round off.'),cols:2,items:R.map(([n,u])=>ln(`${inr(n)} → ${L(`அருகிலுள்ள ${u} க்கு`,`nearest ${u}`)} ${BS}`,inr(rd(n,u))))};
+  return[A,B,C,D,E,F,H]};
+
+/* column sums need carry / borrow */
+const carries=(a,b)=>{let k=0,c=0;while(a||b){const s=a%10+b%10+c;c=s>9?1:0;k+=c;a=Math.floor(a/10);b=Math.floor(b/10)}return k};
+const borrows=(a,b)=>{let k=0,br=0;while(a||b){const d=a%10-br-b%10;br=d<0?1:0;k+=br;a=Math.floor(a/10);b=Math.floor(b/10)}return k};
+G.ad=c=>{const{ri,pick,shuf,L,Q}=c;
+  const pair=(la,lb,minC)=>{let a,b;do{a=ri(10**(la-1),10**la-1);b=ri(10**(lb-1),10**lb-1)}while(carries(a,b)<minC);return[a,b]};
+  const A={t:L('கூட்டுக.','Add.'),cols:3,items:[0,1,2,3,4,5].map(()=>{const[a,b]=pair(3,3,1);return col('+',[a,b],String(a+b))})};
+  const B={t:L('பெரிய எண்களைக் கூட்டுக.','Add the bigger numbers.'),cols:4,items:[[4,4],[4,4],[5,4],[5,5]].map(([x,y])=>{const[a,b]=pair(x,y,2);return col('+',[a,b],String(a+b))})};
+  const C={t:L('மூன்று எண்களைக் கூட்டுக.','Add the three numbers.'),cols:3,items:[0,1].map(()=>{const n=[ri(1000,9999),ri(100,999),ri(10,99)];return col('+',n,String(n[0]+n[1]+n[2]))})};
+  const h=n=>Math.round(n/100)*100;
+  const D={t:L('அருகிலுள்ள நூறுக்கு முழுமையாக்கி மதிப்பிடுக; பிறகு சரியான விடை காண்க.','Round to the nearest hundred and estimate. Then find the exact answer.'),cols:1,
+    items:[0,1,2].map(()=>{let a,b;do{a=ri(101,899);b=ri(101,899)}while(a%100===50||b%100===50||a%100===0||b%100===0);
+      return ln(`${a} + ${b} → ${L('மதிப்பீடு','Estimate')} ${BS} ${L('சரியான விடை','Exact answer')} ${BS}`,`${h(a)} + ${h(b)} = ${h(a)+h(b)} ; ${a+b}`)})};
+  const T=[(a,b)=>[`ஒரு பள்ளி நூலகத்தில் ${inr(a)} தமிழ் நூல்களும் ${inr(b)} ஆங்கில நூல்களும் உள்ளன. மொத்தம் எத்தனை நூல்கள்?`,`A school library has ${inr(a)} Tamil books and ${inr(b)} English books. How many books are there in all?`,['நூல்கள்','books']],
+    (a,b)=>[`ஓர் உழவர் முதல் போகத்தில் ${inr(a)} கி.கி நெல்லும் இரண்டாம் போகத்தில் ${inr(b)} கி.கி நெல்லும் அறுவடை செய்தார். மொத்தம் எவ்வளவு நெல்?`,`A farmer harvested ${inr(a)} kg of paddy in the first season and ${inr(b)} kg in the second. How much paddy in all?`,['கி.கி','kg']],
+    (a,b)=>[`சனிக்கிழமை ${inr(a)} பேரும் ஞாயிற்றுக்கிழமை ${inr(b)} பேரும் பொருட்காட்சியைப் பார்த்தனர். இரண்டு நாள்களில் மொத்தம் எத்தனை பேர்?`,`${inr(a)} people visited the exhibition on Saturday and ${inr(b)} on Sunday. How many people in the two days?`,['பேர்','people']],
+    (a,b)=>[`ஒரு கடையில் காலையில் ₹${inr(a)} க்கும் மாலையில் ₹${inr(b)} க்கும் விற்பனை ஆனது. மொத்த விற்பனை எவ்வளவு?`,`A shop sold goods worth ₹${inr(a)} in the morning and ₹${inr(b)} in the evening. What were the total sales?`,['₹','₹']],
+    (a,b)=>[`ஒரு தொடர்வண்டியில் மதுரையில் ${inr(a)} பயணிகளும் திருச்சியில் ${inr(b)} பயணிகளும் ஏறினர். மொத்தம் எத்தனை பயணிகள் ஏறினர்?`,`${inr(a)} passengers got on a train at Madurai and ${inr(b)} at Tiruchy. How many passengers got on in all?`,['பயணிகள்','passengers']]];
+  const E={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(T).slice(0,3).map(f=>{const a=ri(1000,9999),b=ri(1000,9999);const[t,e,u]=f(a,b);
+    return wp(Q(t,e),u[0]==='₹'?'₹'+inr(a+b):`${inr(a+b)} ${L(u[0],u[1])}`)})};
+  return[A,B,C,D,E]};
+
+G.sb=c=>{const{ri,pick,shuf,L,Q}=c;
+  const pair=(la,lb,minB)=>{let a,b;do{a=ri(10**(la-1),10**la-1);b=ri(10**(lb-1),10**lb-1)}while(b>=a||borrows(a,b)<minB);return[a,b]};
+  const A={t:L('கழிக்க.','Subtract.'),cols:3,items:[0,1,2,3,4,5].map(()=>{const[a,b]=pair(3,3,1);return col(MI,[a,b],String(a-b))})};
+  const zs=()=>{const D=ri(3,9);const a=pick([D*1000,D*1000+ri(1,9),D*1000+ri(1,9)*10,D*100+ri(1,9)*(1)]);let b;do b=ri(a<1000?100:1000,a-1);while(b%100<=a%100||b%10===0);return[a,b]};
+  const B={t:L('பூஜ்ஜியங்களைத் தாண்டிக் கழிக்க.','Subtract across zeros.'),cols:4,items:[0,1,2,3].map(()=>{const[a,b]=zs();return col(MI,[a,b],String(a-b))})};
+  const C={t:L('பெரிய எண்களைக் கழிக்க.','Subtract the bigger numbers.'),cols:2,items:[[5,5],[6,5]].map(([x,y])=>{const[a,b]=pair(x,y,2);return col(MI,[a,b],String(a-b))})};
+  const D={t:L('கழித்து, கூட்டிச் சரிபார்க்க.','Subtract, then check by adding.'),cols:2,items:[0,1].map(()=>{const[a,b]=pair(4,4,2);return{...col(MI,[a,b],`${a-b} (${L('சரிபார்ப்பு','check')}: ${a-b} + ${b} = ${a})`),chk:1}})};
+  const T=[(a,b)=>[`ஒரு தொட்டியில் ${inr(a)} லிட்டர் நீர் இருந்தது. ${inr(b)} லிட்டர் பயன்படுத்தப்பட்டது. மீதி எவ்வளவு?`,`A tank had ${inr(a)} litres of water. ${inr(b)} litres were used. How much is left?`,['லிட்டர்','litres']],
+    (a,b)=>[`ஒரு குடும்பத்திடம் ₹${inr(a)} இருந்தது. ₹${inr(b)} செலவானது. மீதி எவ்வளவு?`,`A family had ₹${inr(a)}. They spent ₹${inr(b)}. How much is left?`,['₹','₹']],
+    (a,b)=>[`ஒரு மலையின் உயரம் ${inr(a)} மீ, மற்றொரு மலையின் உயரம் ${inr(b)} மீ. முதல் மலை எவ்வளவு உயரம் அதிகம்?`,`One hill is ${inr(a)} m high and another is ${inr(b)} m high. How much higher is the first hill?`,['மீ','m']],
+    (a,b)=>[`ஒரு பள்ளியில் ${inr(a)} மாணவர்கள் உள்ளனர். இன்று ${inr(b)} பேர் வந்துள்ளனர். எத்தனை பேர் வரவில்லை?`,`A school has ${inr(a)} students. ${inr(b)} came today. How many were absent?`,['பேர்','students']]];
+  const W=shuf(T).slice(0,2).map(f=>{const[a,b]=pair(4,4,1);const[t,e,u]=f(a,b);return wp(Q(t,e),u[0]==='₹'?'₹'+inr(a-b):`${inr(a-b)} ${L(u[0],u[1])}`)});
+  const y=ri(1900,2010);W.push(wp(Q(`ஒரு மரம் ${y} ஆம் ஆண்டு நடப்பட்டது. 2026 இல் அதன் வயது என்ன?`,`A tree was planted in ${y}. How old is it in 2026?`),`2026 ${MI} ${y} = ${2026-y} ${L('ஆண்டுகள்','years')}`));
+  const E={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(W)};
+  return[A,B,C,D,E]};
+
+G.tb=c=>{const{ri,pick,shuf,L,Q,many}=c;
+  const tt=many(2,()=>ri(6,20));
+  const A={t:L('வாய்ப்பாட்டை நிரப்புக.','Complete the table.'),cols:2,items:tt.map(n=>({k:'tt',n,m:10,a:Array.from({length:10},(_,i)=>n*(i+1)).join(', ')}))};
+  const B={t:L('பெருக்குக.','Multiply.'),cols:4,items:many(12,()=>[ri(2,15),ri(2,10)]).map(([a,b])=>ln(`${a} × ${b} = ${BS}`,String(a*b)))};
+  const C={t:L('விடுபட்ட எண்ணை எழுதுக.','Write the missing number.'),cols:4,items:many(8,()=>[ri(2,12),ri(2,12),ri(0,1)]).map(([a,b,f])=>f?ln(`${a} × ${BS} = ${a*b}`,String(b)):ln(`${BS} × ${b} = ${a*b}`,String(a)))};
+  const D={t:L('வகுக்க.','Divide.'),cols:4,items:many(4,()=>[ri(2,12),ri(2,12)]).map(([a,b])=>ln(`${a*b} ÷ ${a} = ${BS}`,String(b)))};
+  const T=[(a,b)=>[`ஒரு பெட்டியில் ${a} பென்சில்கள் உள்ளன. ${b} பெட்டிகளில் எத்தனை பென்சில்கள்?`,`A box has ${a} pencils. How many pencils are there in ${b} boxes?`,`${a} × ${b} = ${a*b}`],
+    (a,b)=>[`ஒரு கூடத்தில் ${a} வரிசைகள், ஒவ்வொரு வரிசையிலும் ${b} நாற்காலிகள். மொத்தம் எத்தனை நாற்காலிகள்?`,`A hall has ${a} rows with ${b} chairs in each row. How many chairs in all?`,`${a} × ${b} = ${a*b}`],
+    (a,b)=>[`ஒரு குறிப்பேட்டின் விலை ₹${a}. ${b} குறிப்பேடுகளின் விலை என்ன?`,`One notebook costs ₹${a}. What do ${b} notebooks cost?`,`₹${a} × ${b} = ₹${a*b}`],
+    (a,b)=>[`${a*b} இனிப்புகளை ${a} குழந்தைகளுக்குச் சமமாகப் பகிர்ந்தால், ஒவ்வொருவருக்கும் எத்தனை?`,`${a*b} sweets are shared equally among ${a} children. How many does each child get?`,`${a*b} ÷ ${a} = ${b}`]];
+  const E={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(T).slice(0,3).map(f=>{const[t,e,a]=f(ri(3,12),ri(3,12));return wp(Q(t,e),a)})};
+  return[A,B,C,D,E]};
+
+G.ml=c=>{const{ri,pick,shuf,L,Q}=c;
+  const A={t:L('10, 100, 1000 ஆல் பெருக்குக.','Multiply by 10, 100 and 1000.'),cols:3,items:shuf([10,100,1000,10,100,1000]).map((k,i)=>{const n=i%3===2?ri(2,9)*10:ri(12,999);return ln(`${n} × ${inr(k)} = ${BS}`,inr(n*k))})};
+  const B={t:L('பெருக்குக.','Multiply.'),cols:4,items:[[ri(12,99),ri(3,9)],[ri(23,99),ri(4,9)],[ri(112,999),ri(3,9)],[ri(1,9)*100+ri(1,9),ri(4,9)]].map(([a,b])=>col('×',[a,b],String(a*b)))};
+  const C={t:L('இரண்டு இலக்க எண்ணால் பெருக்குக.','Multiply by a 2-digit number.'),cols:3,items:[[2,2],[2,2],[2,2],[3,2],[3,2],[3,2]].map(([x,y])=>{let a,b;do{a=ri(10**(x-1)+1,10**x-1);b=ri(12,99)}while(a%10===0||b%10===0);return col('×',[a,b],String(a*b),2)})};
+  const T=[(a,b)=>[`ஒரு பேருந்து ஒரு முறைக்கு ${a} பயணிகளை ஏற்றிச் செல்கிறது. ${b} முறைகளில் எத்தனை பயணிகள்?`,`A bus carries ${a} passengers on each trip. How many passengers in ${b} trips?`,'',[40,65]],
+    (a,b)=>[`ஒரு சேலையின் விலை ₹${inr(a)}. ${b} சேலைகளின் விலை என்ன?`,`One saree costs ₹${inr(a)}. What do ${b} sarees cost?`,'₹',[350,1500]],
+    (a,b)=>[`ஒரு புத்தகத்தில் ${a} பக்கங்கள். ${b} புத்தகங்களில் மொத்தம் எத்தனை பக்கங்கள்?`,`A book has ${a} pages. How many pages in ${b} books?`,'',[96,320]],
+    (a,b)=>[`ஒரு பள்ளி ₹${a} வீதம் ${b} நாற்காலிகள் வாங்கியது. மொத்தச் செலவு என்ன?`,`A school bought ${b} chairs at ₹${a} each. What was the total cost?`,'₹',[250,900]]];
+  const E={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(T).slice(0,3).map(f=>{const rg=f(0,0)[3];const a=ri(rg[0],rg[1]),b=ri(12,48);const[t,e,u]=f(a,b);
+    return wp(Q(t,e),`${u}${inr(a)} × ${b} = ${u}${inr(a*b)}`)})};
+  return[A,B,C,E]};
+
+G.dv=c=>{const{ri,pick,shuf,L,Q,many}=c;
+  const A={t:L('வகுக்க.','Divide.'),cols:4,items:many(8,()=>[ri(2,12),ri(2,12)]).map(([a,b])=>ln(`${a*b} ÷ ${a} = ${BS}`,String(b)))};
+  const B={t:L('10, 100, 1000 ஆல் வகுக்க.','Divide by 10, 100 and 1000.'),cols:4,items:shuf([10,100,1000,100]).map(k=>{const n=ri(2,99);return ln(`${inr(n*k)} ÷ ${inr(k)} = ${BS}`,String(n))})};
+  const QR=(q,r)=>L(`ஈவு ${q}, மீதி ${r}`,`Q = ${q}, R = ${r}`);
+  const cl=[()=>{const d=ri(3,9),q=ri(100,999),r=0;return[d,q,r]},()=>{const d=ri(3,9),q=ri(1,9)*100+ri(1,9),r=ri(0,d-1);return[d,q,r]},()=>{const d=ri(2,9),q=ri(100,999),r=ri(1,d-1);return[d,q,r]},()=>{const d=ri(4,9),q=ri(1000,2499),r=ri(0,d-1);return[d,q,r]}];
+  const C={t:L('நீள் வகுத்தல் செய்து ஈவு, மீதி காண்க.','Do long division. Find the quotient and remainder.'),cols:2,items:shuf(cl).map(f=>{const[d,q,r]=f();return{k:'div',dd:d*q+r,dv:d,a:QR(q,r)}})};
+  const D={t:L('இரண்டு இலக்க வகுத்தியால் வகுக்க.','Divide by a 2-digit divisor.'),cols:2,items:[0,1].map(()=>{const d=ri(11,25),q=ri(12,99),r=ri(0,d-1);return{k:'div',dd:d*q+r,dv:d,a:QR(q,r)}})};
+  const W=[()=>{const b=ri(6,12),q=ri(15,60),r=ri(1,b-1),n=b*q+r;return wp(Q(`${n} மாம்பழங்களைப் பெட்டிக்கு ${b} வீதம் அடுக்கினால், எத்தனை பெட்டிகள் நிறையும்? எத்தனை பழங்கள் மீதி?`,`${n} mangoes are packed ${b} to a box. How many boxes are filled? How many mangoes are left?`),L(`${q} பெட்டிகள், மீதி ${r} பழங்கள்`,`${q} boxes, ${r} mangoes left`))},
+    ()=>{const b=ri(3,9),q=ri(110,950),n=b*q;return wp(Q(`₹${inr(n)} ஐ ${b} பேருக்குச் சமமாகப் பகிர்ந்தால் ஒவ்வொருவருக்கும் எவ்வளவு?`,`₹${inr(n)} is shared equally among ${b} people. How much does each get?`),`₹${inr(n)} ÷ ${b} = ₹${q}`)},
+    ()=>{const b=ri(3,8),q=ri(12,40),n=b*q;return wp(Q(`${n} மீ நீளமுள்ள கயிற்றை ${b} மீ நீளத் துண்டுகளாக வெட்டினால் எத்தனை துண்டுகள் கிடைக்கும்?`,`A rope ${n} m long is cut into pieces ${b} m long. How many pieces are there?`),`${n} ÷ ${b} = ${q}`)},
+    ()=>{const b=ri(35,50),q=ri(2,6),r=ri(3,b-3),n=b*q+r;return wp(Q(`${n} மாணவர்கள் சுற்றுலா செல்கின்றனர். ஒரு பேருந்தில் ${b} பேர் செல்லலாம். குறைந்தது எத்தனை பேருந்துகள் தேவை?`,`${n} students go on a trip. A bus can take ${b} students. How many buses are needed at least?`),L(`${n} ÷ ${b} = ${q}, மீதி ${r}; எனவே ${q+1} பேருந்துகள்`,`${n} ÷ ${b} = ${q} R ${r}, so ${q+1} buses`))}];
+  const E={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(W).slice(0,3).map(f=>f())};
+  return[A,B,C,D,E]};
+
+G.pr=c=>{const{ri,pick,shuf,L,Q,many,lang}=c;
+  const facs=n=>{const o=[];for(let i=1;i<=n;i++)if(n%i===0)o.push(i);return o};
+  const A={t:L('எல்லாக் காரணிகளையும் எழுதுக.','Write all the factors.'),cols:2,items:shuf([12,18,20,24,28,30,32,36,40,42,45,48,50,54,56,60,63,64,72,75,80,84,90,96,100]).slice(0,4).map(n=>ln(`${n} : ${BW}`,facs(n).join(', ')))};
+  const B={t:L('முதல் ஐந்து மடங்குகளை எழுதுக.','Write the first five multiples.'),cols:1,items:many(3,()=>ri(3,15)).map(n=>ln(`${n} : ${BW}`,[1,2,3,4,5].map(k=>n*k).join(', ')))};
+  const primes=[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+  const odd=[21,27,33,39,49,51,57,63,69,77,81,87,91,93];
+  const ns=shuf([...shuf(primes).slice(0,6),...shuf(odd).slice(0,4),ri(10,49)*2,ri(5,19)*5]);
+  const PC=lang==='both'?'பகா (Prime) &nbsp;/&nbsp; பகு (Composite)':L('பகா &nbsp;/&nbsp; பகு','Prime &nbsp;/&nbsp; Composite');
+  const C={t:L('பகா எண்ணா, பகு எண்ணா? சரியானதை வட்டமிடுக.','Prime or composite? Circle the right one.'),cols:lang==='both'?2:3,
+    items:ns.map(n=>ln(`<b>${n}</b> : ${PC}`,isPrime(n)?L('பகா','Prime'):L('பகு','Composite')))};
+  const T=[2,3,4,5,6,9,10];
+  const dn=many(4,()=>{const base=pick([ri(100,999),ri(10,99)*30,ri(10,111)*9,ri(20,249)*4,ri(100,999)*5]);return base});
+  const D={t:L('வகுபடுமா? ✓ அல்லது ✗ இடுக.','Divisible? Put ✓ or ✗.'),head:[L('எண்','Number'),...T.map(String)],
+    items:dn.map(n=>{const ok=T.filter(t=>n%t===0);return{k:'row',cells:[String(n),...T.map(()=>'')],a:ok.length?`✓ ${ok.join(', ')}`:L('ஏதுமில்லை','none')}})};
+  const fz=many(4,()=>{let ps,n;do{const k=ri(3,4);ps=Array.from({length:k},()=>pick([2,2,2,3,3,5,7,11,13]));n=ps.reduce((x,y)=>x*y,1)}while(n<30||n>400);return n});
+  const pf=n=>{const o=[];let d=2;while(n>1){while(n%d===0){o.push(d);n/=d}d++}return o};
+  const E={t:L('பகாக் காரணிகளின் பெருக்கற்பலனாக எழுதுக.','Write as a product of prime factors.'),cols:2,items:fz.map(n=>ln(`${n} = ${BL}`,pf(n).join(' × ')))};
+  const hp=()=>{let h,x,y;do{h=pick([2,3,4,5,6,8,9,10,12]);x=ri(2,9);y=ri(2,9)}while(x===y||gcd(x,y)!==1||h*x>150||h*y>150);return[h*x,h*y]};
+  const F={t:L('மீ.பொ.கா, மீ.பொ.ம காண்க.','Find the HCF and LCM.'),cols:2,items:many(4,hp).map(([a,b])=>ln(`${a}, ${b} → ${L('மீ.பொ.கா','HCF')} ${BS} ${L('மீ.பொ.ம','LCM')} ${BS}`,`${gcd(a,b)} ; ${lcm(a,b)}`))};
+  const[a,b]=hp();let x,y;do{x=ri(4,20);y=ri(4,20)}while(x===y||lcm(x,y)>120||lcm(x,y)===Math.max(x,y));
+  const H={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:[
+    wp(Q(`${a} செ.மீ, ${b} செ.மீ நீளமுள்ள இரண்டு ரிப்பன்களை, மீதமின்றி, முடிந்தவரை நீளமான சம நீளத் துண்டுகளாக வெட்ட வேண்டும். ஒவ்வொரு துண்டின் நீளம் என்ன?`,`Two ribbons ${a} cm and ${b} cm long are to be cut into equal pieces, as long as possible, with nothing left over. How long is each piece?`),`${L('மீ.பொ.கா','HCF')} (${a}, ${b}) = ${gcd(a,b)} ${L('செ.மீ','cm')}`),
+    wp(Q(`இரண்டு மணிகள் முறையே ${x} நிமிடம், ${y} நிமிடத்திற்கு ஒருமுறை ஒலிக்கின்றன. இப்போது இரண்டும் ஒன்றாக ஒலித்தன. மீண்டும் எத்தனை நிமிடத்தில் ஒன்றாக ஒலிக்கும்?`,`Two bells ring every ${x} minutes and every ${y} minutes. They have just rung together. After how many minutes will they ring together again?`),`${L('மீ.பொ.ம','LCM')} (${x}, ${y}) = ${lcm(x,y)} ${L('நிமிடங்கள்','minutes')}`)]};
+  return[A,B,C,D,E,F,H]};
+
+function strip(d,sh){const w=200/d;let s=`<svg class="strip" viewBox="0 0 204 30" width="204" height="30" aria-hidden="true">`;for(let i=0;i<d;i++)s+=`<rect x="${2+i*w}" y="2" width="${w}" height="26" fill="${sh.includes(i)?'#9aa3ad':'#fff'}" stroke="#222" stroke-width="1.5"/>`;return s+'</svg>'}
+const ansFr=(n,d)=>{if(n===0)return'0';const o=[fr(n,d)];const g=gcd(n,d);let N=n/g,D=d/g;if(g>1)o.push(D===1?String(N):fr(N,D));if(N>D&&D>1)o.push(mx(Math.floor(N/D),N%D,D));return o.join(' = ')};
+G.fr=c=>{const{ri,pick,shuf,L,Q,many,nm}=c;
+  const A={t:L('வண்ணமிட்ட பகுதியைப் பின்னமாக எழுதுக.','Write the shaded part as a fraction.'),cols:2,items:many(4,()=>{const d=ri(3,10);return[d,ri(1,d-1)]}).map(([d,k])=>({k:'fig',svg:strip(d,shuf([...Array(d).keys()]).slice(0,k)),q:BS,a:fr(k,d)}))};
+  const B={t:L('மதிப்பு காண்க.','Find the value.'),cols:3,items:many(6,()=>{const d=ri(2,10);let n;do n=ri(1,d-1);while(gcd(n,d)!==1);return[n,d,d*ri(2,9)]}).map(([n,d,m])=>ln(`${c.lang==='ta'?`${m} இன் ${fr(n,d)}`:c.lang==='en'?`${fr(n,d)} of ${m}`:`${m} இன் ${fr(n,d)} / ${fr(n,d)} of ${m}`} = ${BS}`,String(n*m/d)))};
+  const cop=()=>{let a,b;do{b=ri(2,9);a=ri(1,b-1)}while(gcd(a,b)!==1);return[a,b]};
+  const box='<span class="bx"></span>';
+  const C={t:L('விடுபட்ட எண்ணை எழுதுக.','Write the missing number.'),cols:3,items:[0,1,2].map(i=>{const[a,b]=cop(),k=ri(2,6);return i%2?ln(`${fr(a,b)} = ${fr(box,b*k)}`,String(a*k)):ln(`${fr(a,b)} = ${fr(a*k,box)}`,String(b*k))})};
+  const D={t:L('எளிய வடிவில் எழுதுக.','Write in simplest form.'),cols:3,items:many(3,()=>{const[a,b]=cop();return[a,b,ri(2,9)]}).map(([a,b,k])=>ln(`${fr(a*k,b*k)} = ${BS}`,fr(a,b)))};
+  const cmp=[()=>{const d=ri(5,12);let a,b;do{a=ri(1,d-1);b=ri(1,d-1)}while(a===b);return[a,d,b,d]},()=>{const n=ri(1,5);let a,b;do{a=ri(n+1,12);b=ri(n+1,12)}while(a===b);return[n,a,n,b]},
+    ()=>{let a,b,x,y;do{b=ri(3,9);y=ri(3,9);a=ri(1,b-1);x=ri(1,y-1)}while(b===y||a*y===x*b);return[a,b,x,y]}];
+  const E={t:L('&lt; அல்லது &gt; இடுக.','Fill in &lt; or &gt;.'),cols:3,items:[0,0,1,1,2,2].map(i=>{const[a,b,x,y]=cmp[i]();return ln(`${fr(a,b)} ${BX} ${fr(x,y)}`,a*y<x*b?'&lt;':'&gt;')})};
+  const F={t:L('மாற்றுக.','Change as asked.'),cols:3,items:[0,1,2,3,4,5].map(i=>{const d=ri(2,9),w=ri(1,5);let r;do r=ri(1,d-1);while(gcd(r,d)!==1);
+    return i<3?ln(`${fr(w*d+r,d)} → ${L('கலப்பு','mixed')} ${BS}`,mx(w,r,d)):ln(`${mx(w,r,d)} → ${L('தகா','improper')} ${BS}`,fr(w*d+r,d))})};
+  const H={t:L('கூட்டுக அல்லது கழிக்க. விடையை எளிய வடிவில் எழுதுக.','Add or subtract. Write the answer in simplest form.'),cols:3,items:[0,1,2,3,4,5].map(i=>{const d=ri(3,12);let a,b;
+    if(i<3){a=ri(1,d-1);b=ri(1,d-1);return ln(`${fr(a,d)} + ${fr(b,d)} = ${BS}`,ansFr(a+b,d))}
+    do{a=ri(2,d-1);b=ri(1,d-1)}while(b>=a);return ln(`${fr(a,d)} ${MI} ${fr(b,d)} = ${BS}`,ansFr(a-b,d))})};
+  const W=[()=>{const d=pick([3,4,5,6]);let n;do n=ri(1,d-1);while(gcd(n,d)!==1);const m=d*ri(3,6);return wp(Q(`அம்மா ${m} சப்பாத்திகள் செய்தார். அவற்றில் ${fr(n,d)} பங்கு மதிய உணவில் சாப்பிடப்பட்டன. எத்தனை சப்பாத்திகள் சாப்பிடப்பட்டன?`,`Amma made ${m} chapatis. ${fr(n,d)} of them were eaten at lunch. How many chapatis were eaten?`),`${m} ÷ ${d} × ${n} = ${m/d*n}`)},
+    ()=>{const d=pick([6,8,10,12]);let a,b;do{a=ri(1,d-2);b=ri(1,d-2)}while(a+b>=d);const[t1,e1]=nm();let t2,e2;do[t2,e2]=nm();while(e2===e1);
+      return wp(Q(`${t1} ஒரு கேக்கில் ${fr(a,d)} பங்கும், ${t2} ${fr(b,d)} பங்கும் சாப்பிட்டனர். இருவரும் சேர்ந்து எவ்வளவு பங்கு சாப்பிட்டனர்?`,`${e1} ate ${fr(a,d)} of a cake and ${e2} ate ${fr(b,d)}. What part of the cake did they eat together?`),ansFr(a+b,d))},
+    ()=>{const a=ri(5,9),b=ri(1,a-1);return wp(Q(`${fr(a,10)} மீ நீளமுள்ள ரிப்பனில் இருந்து ${fr(b,10)} மீ வெட்டப்பட்டது. மீதி நீளம் என்ன?`,`A ribbon is ${fr(a,10)} m long. ${fr(b,10)} m is cut off. How long is the rest?`),ansFr(a-b,10)+' '+L('மீ','m'))}];
+  const I={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:W.map(f=>f())};
+  return[A,B,C,D,E,F,H,I]};
+
+G.dc=c=>{const{ri,pick,shuf,L,Q,U,many,nm}=c;
+  const d2=v=>dfmt(v,2);   /* v in hundredths */
+  const AA=[()=>{const n=ri(1,9);return[fr(n,10),d2(n*10)]},()=>{const n=ri(1,9);return[fr(n,100),d2(n)]},()=>{let n;do n=ri(11,99);while(n%10===0);return[fr(n,100),d2(n)]},
+    ()=>{const w=ri(2,15),n=ri(1,9);return[`${w} + ${fr(n,10)}`,d2(w*100+n*10)]},()=>{let n;do n=ri(101,999);while(n%10===0);return[fr(n,100),d2(n)]},
+    ()=>{const a=ri(2,9),b=ri(2,9);return[L(`${a} பத்தில் ஒன்றுகள், ${b} நூறில் ஒன்றுகள்`,`${a} tenths and ${b} hundredths`),d2(a*10+b)]}];
+  const A={t:L('தசம எண்ணாக எழுதுக.','Write as a decimal.'),cols:2,items:shuf(AA).map(f=>{const[q,a]=f();return ln(`${q} = ${BS}`,a)})};
+  const pos=shuf([['t',L('பத்துகள்','tens')],['o',L('ஒன்றுகள்','ones')],['d',L('பத்தில் ஒன்றுகள்','tenths')],['h',L('நூறில் ஒன்றுகள்','hundredths')]]);
+  const B={t:L('அடிக்கோடிட்ட இலக்கத்தின் இடமதிப்பை எழுதுக.','Write the place value of the underlined digit.'),cols:2,items:pos.map(([p])=>{const T=ri(1,9),O=ri(1,9),D=ri(1,9),H=ri(1,9);
+    const u=(x,k)=>p===k?`<u>${x}</u>`:x;const q=`${u(T,'t')}${u(O,'o')}.${u(D,'d')}${u(H,'h')}`;
+    const a={t:String(T*10),o:String(O),d:'0.'+D,h:'0.0'+H}[p];return ln(`${q} → ${BS}`,a)})};
+  const CP=[()=>{const x=ri(0,9),a=ri(2,9),b=ri(1,a-1),cc=ri(1,9);return[x*100+a*10,1,x*100+b*10+cc,2]},()=>{const x=ri(0,9),a=ri(1,9);return[x*100+a*10,1,x*100+a*10,2]},
+    ()=>{const a=ri(1,9),b=ri(1,9);return[a,2,b*10,1]},()=>{const x=ri(1,9),a=ri(1,9);return[x*100+a,2,x*100+a*10,1]},
+    ()=>{let p,q;do{p=ri(100,999);q=ri(100,999)}while(p===q);return[p,2,q,2]},()=>{const x=ri(1,9);let a,b;do{a=ri(1,9);b=ri(1,9)}while(a===b);return[x*100+a*10+b,2,x*100+b*10+a,2]}];
+  const shw=(v,p)=>p===2?dfmt(v,2,true):dfmt(v/10,1,true);
+  const C={t:L('&lt;, &gt; அல்லது = இடுக.','Fill in &lt;, &gt; or =.'),cols:3,items:shuf(CP).map(f=>{const[a,pa,b,pb]=f();return ln(`${shw(a,pa)} ${BX} ${shw(b,pb)}`,a<b?'&lt;':a>b?'&gt;':'=')})};
+  const D={t:L('ஏறு வரிசையில் எழுதுக.','Write in ascending order.'),cols:1,items:[0,1].map(()=>{const x=ri(0,5);const l=many(4,()=>pick([x*100+ri(1,9)*10,x*100+ri(11,99),x*100+ri(1,9)]));
+    const show=v=>dfmt(v,2);return ln(`${l.map(show).join(', ')}<br>${BW}`,l.slice().sort((p,q)=>p-q).map(show).join(', '))})};
+  const dv=()=>{const p=ri(1,2);let v;do v=p===1?ri(11,999)*10:ri(101,9999);while(p===1?v%100===0:v%10===0);return[v,p]};
+  const colS=([v,p])=>{const s=dfmt(v,2,true);return p===1?s.slice(0,-1)+' ':s};
+  const E={t:L('தசமப் புள்ளிகளை நேராக வைத்துக் கூட்டுக / கழிக்க.','Line up the decimal points. Add or subtract.'),cols:3,items:[0,1,2,3,4,5].map(i=>{let x=dv(),y=dv();
+    if(i<3)return col('+',[colS(x),colS(y)],d2(x[0]+y[0]));if(x[0]<y[0])[x,y]=[y,x];if(x[0]-y[0]<100)x=[x[0]+1100,x[1]];return col(MI,[colS(x),colS(y)],d2(x[0]-y[0]))})};
+  const F={t:L('10, 100, 1000 ஆல் பெருக்குக / வகுக்க.','Multiply or divide by 10, 100 and 1000.'),cols:3,items:shuf([['×',10],['×',100],['×',1000],['÷',10],['÷',100],['÷',10]]).map(([o,k])=>{
+    const p=ri(1,2),v=p===1?ri(11,999):ri(101,9999);/* value = v/10^p */const e={10:1,100:2,1000:3}[k];const s=dfmt(v,p);
+    const ans=o==='×'?dfmt(v*10**Math.max(0,e-p),Math.max(0,p-e)):dfmt(v,p+e);return ln(`${s} ${o} ${inr(k)} = ${BS}`,ans)})};
+  const cm=ri(101,999),pa=ri(1,9)*5+ri(0,1)*50,rs=ri(2,99),g=ri(1001,9999),m=ri(1001,9999);
+  const G1={t:L('அலகு மாற்றுக.','Change the units.'),cols:2,items:[ln(`${cm} ${U('செ.மீ','cm')} = ${BS} ${U('மீ','m')}`,dfmt(cm,2)),ln(`₹${rs} ${U('மற்றும்','and')} ${pa%100} ${U('பைசா','paise')} = ₹${BS}`,'₹'+dfmt(rs*100+pa%100,2,true)),
+    ln(`${inr(g)} ${U('கி','g')} = ${BS} ${U('கி.கி','kg')}`,dfmt(g,3)),ln(`${inr(m)} ${U('மீ','m')} = ${BS} ${U('கி.மீ','km')}`,dfmt(m,3))]};
+  const p1=ri(5,40)*100+pick([25,50,75]),p2=ri(10,60)*100+pick([0,50,25]),big=pick([10000,20000,50000]),cost=ri(10,big/100-5)*100-pick([0,25,50,75]);
+  let h1,h2;do{h1=ri(120,165);h2=ri(120,165)}while(h1===h2);const[n1t,n1e]=nm();let n2t,n2e;do[n2t,n2e]=nm();while(n2e===n1e);
+  const H={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:[
+    wp(Q(`ஒரு பேனாவின் விலை ₹${dfmt(p1,2,true)}, ஒரு குறிப்பேட்டின் விலை ₹${dfmt(p2,2,true)}. இரண்டின் மொத்த விலை என்ன?`,`A pen costs ₹${dfmt(p1,2,true)} and a notebook costs ₹${dfmt(p2,2,true)}. What is the total cost?`),`₹${dfmt(p1+p2,2,true)}`),
+    wp(Q(`₹${big/100} கொடுத்து ₹${dfmt(cost,2,true)} க்குப் பொருள் வாங்கினால் மீதித் தொகை எவ்வளவு?`,`You pay ₹${big/100} for things costing ₹${dfmt(cost,2,true)}. How much change do you get?`),`₹${dfmt(big-cost,2,true)}`),
+    wp(Q(`${n1t} இன் உயரம் ${dfmt(h1,2,true)} மீ, ${n2t} இன் உயரம் ${dfmt(h2,2,true)} மீ. யார் உயரம் அதிகம்? எவ்வளவு அதிகம்?`,`${n1e} is ${dfmt(h1,2,true)} m tall and ${n2e} is ${dfmt(h2,2,true)} m tall. Who is taller, and by how much?`),`${h1>h2?L(n1t,n1e):L(n2t,n2e)}, ${dfmt(Math.abs(h1-h2),2,true)} ${L('மீ','m')}`)]};
+  return[A,B,C,D,E,F,G1,H]};
+
+const TY=[[0,'பூஜ்ஜியக் கோணம்','zero angle'],[1,'குறுங்கோணம்','acute angle'],[2,'செங்கோணம்','right angle'],[3,'விரிகோணம்','obtuse angle'],[4,'நேர்கோணம்','straight angle'],[5,'பின்வளை கோணம்','reflex angle'],[6,'முழுக்கோணம்','complete angle']];
+const tyOf=a=>a===0?0:a<90?1:a===90?2:a<180?3:a===180?4:a<360?5:6;
+function angSvg(t){const big=t>180,H=big?170:100,vx=85,vy=big?85:88,R=70,rad=t*Math.PI/180,ex=vx+R*Math.cos(rad),ey=vy-R*Math.sin(rad);
+  let s=`<svg class="ang" viewBox="0 0 170 ${H}" width="150" height="${Math.round(H*150/170)}" aria-hidden="true"><g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round">`;
+  s+=`<line x1="${vx}" y1="${vy}" x2="${vx+R}" y2="${vy}"/><line x1="${vx}" y1="${vy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/>`;
+  if(t===90)s+=`<path d="M${vx+14} ${vy}V${vy-14}H${vx}" stroke-width="1.5"/>`;
+  else{const r=t>180?16:20,x2=vx+r*Math.cos(rad),y2=vy-r*Math.sin(rad);s+=`<path d="M${vx+r} ${vy}A${r} ${r} 0 ${t>180?1:0} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="1.5"/>`}
+  return s+`</g><circle cx="${vx}" cy="${vy}" r="3" fill="#222"/></svg>`}
+function figSvg(kind,P,Q2){const y=22;let s=`<svg class="geo" viewBox="0 0 190 44" width="190" height="44" aria-hidden="true"><g stroke="#222" stroke-width="2" fill="#222" font-size="14" font-family="sans-serif">`;
+  const dot=(x,l)=>`<circle cx="${x}" cy="${y}" r="3.5"/><text x="${x-5}" y="${y-8}" stroke="none">${l}</text>`;
+  const arr=(x,d)=>`<path d="M${x} ${y}l${-10*d} -6v12z" stroke="none"/>`;
+  if(kind===0)s+=dot(95,P);
+  if(kind===1)s+=`<line x1="40" y1="${y}" x2="150" y2="${y}"/>`+dot(40,P)+dot(150,Q2);
+  if(kind===2)s+=`<line x1="30" y1="${y}" x2="176" y2="${y}"/>`+arr(182,1)+dot(30,P)+dot(110,Q2);
+  if(kind===3)s+=`<line x1="12" y1="${y}" x2="178" y2="${y}"/>`+arr(184,1)+arr(6,-1)+dot(60,P)+dot(130,Q2);
+  return s+'</g></svg>'}
+G.la=c=>{const{ri,pick,shuf,L,Q,many}=c;
+  const lt='ABCDEFGHJKLMNPQRSTXYZ'.split('');
+  const nmF=[['புள்ளி','Point'],['கோட்டுத்துண்டு','Line segment'],['கதிர்','Ray'],['கோடு','Line']];
+  const A={t:L('ஒவ்வொரு படத்தையும் பெயரிடுக (புள்ளி, கோட்டுத்துண்டு, கதிர், கோடு).','Name each figure (point, line segment, ray, line).'),cols:2,items:shuf([0,1,2,3]).map(k=>{const[p,q]=shuf(lt);
+    return{k:'fig',svg:figSvg(k,p,q),q:BL,a:`${L(nmF[k][0],nmF[k][1])} ${k===0?p:p+q}`}})};
+  const tN=a=>L(TY[tyOf(a)][1],TY[tyOf(a)][2]);
+  const ms=shuf([ri(10,85),ri(10,85),90,ri(95,175),ri(95,175),pick([180,360,0]),ri(190,350),ri(190,350)]);
+  const B={t:L('கோணத்தின் வகையை எழுதுக.','Write the type of each angle.'),cols:4,items:ms.map(a=>ln(`${a}° → ${BS}`,tN(a)))};
+  const dr=shuf([ri(5,14)*5,90,ri(22,32)*5,ri(41,64)*5]);
+  const C={t:L('வரையப்பட்ட கோணத்தின் வகையை எழுதுக.','Write the type of the angle drawn.'),cols:4,items:dr.map(t=>({k:'fig',svg:angSvg(t),q:BS,a:tN(t)}))};
+  const D={t:L('நிரப்புக் கோணம், மிகைநிரப்புக் கோணம் காண்க.','Find the complement and the supplement.'),cols:3,items:[...many(3,()=>ri(2,17)*5-ri(0,3)).map(a=>ln(`${L('நிரப்புக் கோணம்','Complement')} (${a}°) = ${BS}`,`${90-a}°`)),...many(3,()=>ri(4,34)*5-ri(0,4)).map(a=>ln(`${L('மிகைநிரப்புக் கோணம்','Supplement')} (${a}°) = ${BS}`,`${180-a}°`))]};
+  const s1=ri(25,155),s2=ri(25,155),p1=ri(60,150),p2=ri(60,150),rf=ri(25,160);
+  const E={t:L('x இன் மதிப்பு காண்க.','Find x.'),cols:1,items:[
+    ln(Q(`ஒரு நேர்கோட்டில் அமையும் இரு கோணங்கள் ${s1}°, x.`,`Two angles on a straight line are ${s1}° and x.`)+` x = ${BS}`,`180° ${MI} ${s1}° = ${180-s1}°`),
+    ln(Q(`ஒரு நேர்கோட்டில் அமையும் மூன்று கோணங்கள் ${Math.round(s2/2)}°, ${s2-Math.round(s2/2)}°, x.`,`Three angles on a straight line are ${Math.round(s2/2)}°, ${s2-Math.round(s2/2)}° and x.`)+` x = ${BS}`,`${180-s2}°`),
+    ln(Q(`ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்கள் ${p1}°, ${p2}°, x.`,`The angles around a point are ${p1}°, ${p2}° and x.`)+` x = ${BS}`,`360° ${MI} ${p1+p2}° = ${360-p1-p2}°`),
+    ln(Q(`${rf}° கோணத்தின் பின்வளை கோணம் x.`,`x is the reflex angle of a ${rf}° angle.`)+` x = ${BS}`,`360° ${MI} ${rf}° = ${360-rf}°`)]};
+  const F={t:L('கடிகார முட்களுக்கு இடையே உள்ள கோணத்தைக் காண்க.','Find the angle between the clock hands.'),cols:3,items:many(3,()=>ri(1,11)).map(h=>{const a=Math.min(30*h,360-30*h);
+    return ln(`${L(`${h} மணிக்கு`,`At ${h} o'clock`)} : ${BS}`,`${a}° (${tN(a)})`)})};
+  const G1={t:L('பாகைமானி கொண்டு வரைக.','Draw with a protractor.'),cols:2,items:[ri(4,17)*5,ri(20,34)*5].map(a=>{const[p,q,r]=shuf(lt);return{k:'draw',q:`∠${p}${q}${r} = ${a}°`,a:L('பாகைமானியால் சரிபார்க்க','Check with a protractor')}})};
+  return[A,B,C,D,E,F,G1]};
+
+G.ms=c=>{const{ri,pick,shuf,L,Q,U,many}=c;
+  const u={km:U('கி.மீ','km'),m:U('மீ','m'),cm:U('செ.மீ','cm'),mm:U('மி.மீ','mm'),kg:U('கி.கி','kg'),g:U('கி','g'),l:U('லி','L'),ml:U('மி.லி','mL'),h:U('மணி','h'),min:U('நிமி','min')};
+  const CV=[['km','m',1000],['m','cm',100],['kg','g',1000],['l','ml',1000],['cm','mm',10]];
+  const A={t:L('அலகு மாற்றுக.','Change the units.'),cols:4,items:shuf([...CV.map(x=>[...x,0]),...CV.map(x=>[...x,1])]).slice(0,8).map(([b,s,f,rev])=>{const n=ri(2,15);
+    return rev?ln(`${inr(n*f)} ${u[s]} = ${BS} ${u[b]}`,String(n)):ln(`${n} ${u[b]} = ${BS} ${u[s]}`,inr(n*f))})};
+  const a1=ri(2,9),b1=ri(5,95),g=ri(1001,9999),k1=ri(2,9),m1=ri(1,9)*100+ri(0,1)*50,ml=ri(1001,9999);
+  const B={t:L('கேட்டபடி எழுதுக.','Write as asked.'),cols:2,items:[ln(`${a1} ${u.m} ${b1} ${u.cm} = ${BS} ${u.cm}`,`${a1*100+b1} ${u.cm}`),ln(`${inr(g)} ${u.g} = ${BS} ${u.kg} ${BS} ${u.g}`,`${Math.floor(g/1000)} ${u.kg} ${g%1000} ${u.g}`),
+    ln(`${k1} ${u.km} ${m1} ${u.m} = ${BS} ${u.m}`,`${inr(k1*1000+m1)} ${u.m}`),ln(`${inr(ml)} ${u.ml} = ${BS} ${u.l} ${BS} ${u.ml}`,`${Math.floor(ml/1000)} ${u.l} ${ml%1000} ${u.ml}`)]};
+  const CU=[['m','cm',100],['kg','g',1000],['l','ml',1000],['h','min',60]];
+  const cf=(v,B,S,f)=>v%f?(v<f?`${v} ${u[S]}`:`${Math.floor(v/f)} ${u[B]} ${v%f} ${u[S]}`):`${v/f} ${u[B]}`;
+  const C={t:L('கூட்டுக அல்லது கழிக்க.','Add or subtract.'),cols:2,items:shuf(CU).map(([B,S,f],i)=>{const st=f===60?5:f===100?5:50;let x,y;
+    if(i<2){do{x=ri(1,8)*f+ri(1,f/st-1)*st;y=ri(1,8)*f+ri(1,f/st-1)*st}while(x%f+y%f<f);return ln(`${cf(x,B,S,f)} + ${cf(y,B,S,f)} = ${BL}`,cf(x+y,B,S,f))}
+    do{x=ri(4,9)*f+ri(1,f/st-1)*st;y=ri(1,3)*f+ri(1,f/st-1)*st}while(x%f>=y%f);return ln(`${cf(x,B,S,f)} ${MI} ${cf(y,B,S,f)} = ${BL}`,cf(x-y,B,S,f))})};
+  const mm=m=>String(m).padStart(2,'0');
+  const t12=(h,m,lg)=>{lg=lg||c.lang;const pm=h>=12,hh=h%12||12;return lg==='ta'?`${pm?'பிற்பகல்':'முற்பகல்'} ${hh}:${mm(m)}`:lg==='en'?`${hh}:${mm(m)} ${pm?'p.m.':'a.m.'}`:`${pm?'பிற்பகல்':'முற்பகல்'} ${hh}:${mm(m)} (${hh}:${mm(m)} ${pm?'p.m.':'a.m.'})`};
+  const t24=(h,m)=>`${mm(h)}:${mm(m)}`;
+  const tms=[[ri(13,23),ri(0,11)*5],[pick([ri(13,23),ri(1,11)]),ri(0,11)*5],[ri(13,23),ri(0,11)*5],[ri(5,11),ri(0,11)*5]];
+  const D={t:L('12 மணி நேர முறைக்கும் 24 மணி நேர முறைக்கும் இடையே மாற்றுக.','Change between 12-hour and 24-hour time.'),cols:2,items:tms.map(([h,m],i)=>i<2?ln(`${t12(h,m)} → ${BS}`,t24(h,m)):ln(`${t24(h,m)} → ${BL}`,t12(h,m)))};
+  const dur=()=>{const s=ri(7,10)*60+ri(0,11)*5;let e;do e=ri(11,17)*60+ri(0,11)*5;while(e<=s);return[s,e]};
+  const dd=(s,e)=>`${Math.floor((e-s)/60)} ${u.h}`+((e-s)%60?` ${(e-s)%60} ${u.min}`:'');
+  const E={t:L('எவ்வளவு நேரம்?','How long is it?'),cols:1,items:[0,1].map(()=>{const[s,e]=dur();return ln(`${t12(Math.floor(s/60),s%60)} → ${t12(Math.floor(e/60),e%60)} : ${BL}`,dd(s,e))})};
+  const sq=L('சதுர','sq')+' '+u.cm;
+  const F={t:L('சுற்றளவு, பரப்பளவு காண்க.','Find the perimeter and the area.'),cols:2,items:[0,1,2,3].map(i=>{
+    if(i<3){let l,b;do{l=ri(5,25);b=ri(3,15)}while(b>=l);return ln(Q(`செவ்வகம்: நீளம் ${l} செ.மீ, அகலம் ${b} செ.மீ`,`Rectangle: length ${l} cm, breadth ${b} cm`)+`<br>${L('சுற்றளவு','Perimeter')} ${BS} ${L('பரப்பளவு','Area')} ${BS}`,`${2*(l+b)} ${u.cm} ; ${l*b} ${sq}`)}
+    const s=ri(4,20);return ln(Q(`சதுரம்: பக்கம் ${s} செ.மீ`,`Square: side ${s} cm`)+`<br>${L('சுற்றளவு','Perimeter')} ${BS} ${L('பரப்பளவு','Area')} ${BS}`,`${4*s} ${u.cm} ; ${s*s} ${sq}`)})};
+  const W=[()=>{const a=ri(4,12),b=ri(1,a-2),cc=ri(1,19)*5;return wp(Q(`ஒரு துணி ${a} மீ நீளம். அதில் ${b} மீ ${cc} செ.மீ பயன்படுத்தப்பட்டது. மீதி எவ்வளவு?`,`A cloth is ${a} m long. ${b} m ${cc} cm of it is used. How much is left?`),cf(a*100-b*100-cc,'m','cm',100))},
+    ()=>{const a=ri(5,25),b=ri(1,a-2),g2=ri(1,19)*50;return wp(Q(`ஒரு மூட்டையில் ${a} கி.கி அரிசி இருந்தது. ${b} கி.கி ${g2} கி பயன்படுத்தப்பட்டது. மீதி எவ்வளவு?`,`A bag had ${a} kg of rice. ${b} kg ${g2} g was used. How much is left?`),cf(a*1000-b*1000-g2,'kg','g',1000))},
+    ()=>{const[s,e]=dur();const T=(x,lg)=>t12(Math.floor(x/60),x%60,lg);
+      return wp(Q(`ஒரு பேருந்து ${T(s,'ta')} க்குப் புறப்பட்டு ${T(e,'ta')} க்குச் சேர்ந்தது. பயண நேரம் எவ்வளவு?`,`A bus left at ${T(s,'en')} and reached at ${T(e,'en')}. How long was the journey?`),dd(s,e))},
+    ()=>{const l=ri(8,40),b=ri(5,l-1);return wp(Q(`${l} மீ நீளம், ${b} மீ அகலம் உள்ள செவ்வகத் தோட்டத்தைச் சுற்றி வேலி அமைக்க எத்தனை மீட்டர் கம்பி தேவை?`,`How much wire is needed to fence a rectangular garden ${l} m long and ${b} m wide?`),`2 × (${l} + ${b}) = ${2*(l+b)} ${u.m}`)}];
+  const H={t:L('சொற்கணக்குகள்: தீர்வு காண்க.','Word problems: solve.'),cols:1,items:shuf(W).slice(0,3).map(f=>f())};
+  return[A,B,C,D,E,F,H]};
+
+/* ---------- render ---------- */
+const LET='ABCDEFGHIJ';
+function colHTML(it){const w=Math.max(...it.nums.map(x=>String(x).length))+2;
+  const rows=it.nums.map((x,i)=>((i===it.nums.length-1?it.op+' ':'  ')+String(x).padStart(w-2,' ')).padStart(w,' '));
+  let s=`<div class="col"><pre>${rows.join('\n')}</pre><div class="cl"></div>`;
+  for(let i=0;i<it.ex;i++)s+='<div class="cw"></div>';if(it.ex)s+='<div class="cl"></div>';
+  return s+'<div class="cw"></div></div>'}
+function item(it,n,lang){const N=`<b class="n">${n}.</b>`;
+  if(it.k==='col')return`<div class="it">${N}${colHTML(it)}</div>`;
+  if(it.k==='div')return`<div class="it">${N}<div class="q"><div class="ld"><span>${it.dv}</span><span class="dd">${it.dd}</span></div><div class="space"></div></div></div>`;
+  if(it.k==='wp')return`<div class="it wp">${N}<div class="q">${it.q}<div class="wk"></div><div class="an">${lang==='ta'?'விடை':lang==='en'?'Answer':'விடை / Answer'}: <span class="bl w"></span></div></div></div>`;
+  if(it.k==='fig')return`<div class="it fig">${N}<div class="q">${it.svg}<div>${it.q}</div></div></div>`;
+  if(it.k==='draw')return`<div class="it">${N}<div class="q">${it.q}<div class="drw"></div></div></div>`;
+  if(it.k==='tt')return`<div class="it">${N}<div class="tt">${Array.from({length:10},(_,i)=>`<span>${it.n} × ${i+1} = <span class="bl s"></span></span>`).join('')}</div></div>`;
+  return`<div class="it">${N}<div class="q">${it.q}</div></div>`}
+function render(ti,set,lang,withKey){
+  const t=TOPICS[ti],c=ctx(set*7919+ti*104729+17,lang),secs=G[t.id](c);
+  const L=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' / '+en;
+  let n=0,total=0,body='',key='';
+  secs.forEach((s,si)=>{const start=n+1;let h='';
+    if(s.head){h=`<table class="tbl"><thead><tr><th></th>${s.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${s.items.map(it=>{n++;total+=it.m||1;return`<tr><td><b>${n}.</b></td>${it.cells.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table>`}
+    else h=`<div class="g c${s.cols||1}">${s.items.map(it=>{n++;total+=it.m||1;return item(it,n,lang)}).join('')}</div>`;
+    body+=`<section class="sec"><h3><b>${LET[si]}.</b> ${s.t}</h3>${h}</section>`;
+    key+=`<div class="ks"><b>${LET[si]}.</b><ol start="${start}">${s.items.map(it=>`<li>${it.a}</li>`).join('')}</ol></div>`});
+  const title=lang==='ta'?t.ta:lang==='en'?t.en:`${t.ta} · ${t.en}`;
+  const ws=L('பணித்தாள்','Worksheet'),setL=L('தொகுப்பு','Set');
+  const f=(ta,en,w)=>`<span class="fd">${L(ta,en)}: <span class="bl" style="width:${w}"></span></span>`;
+  const sheet=`<div class="pg"><div class="sh-top"><span>${L('பள்ளி','School')}: <span class="bl" style="width:16em"></span></span><span class="setno">${setL} ${set}</span></div>
+<h2 class="sh-t">${title}<small>${ws} · ${L('அடிப்படைக் கணிதம்','Basic maths corner')}</small></h2>
+<div class="fields">${f('பெயர்','Name','13em')}${f('வகுப்பு','Class','3em')}${f('பிரிவு','Section','3em')}${f('தேதி','Date','6em')}<span class="fd">${L('மதிப்பெண்','Score')}: <span class="bl" style="width:3em"></span> / ${total}</span></div>
+${body}</div>`;
+  const keyH=`<div class="pg key"><div class="sh-top"><span>${title}</span><span class="setno">${setL} ${set}</span></div><h2 class="sh-t">${L('விடைகள்','Answer key')}<small>${L('ஆசிரியருக்கு','For the teacher')} · ${L('மொத்தம்','Total')} ${total}</small></h2>${key}</div>`;
+  return{sheet,key:keyH,total,title}}
+return{TOPICS,render,G,ctx,inr,dfmt,gcd,lcm,isPrime}})();
+/* ===== page UI ===== */
+{
+const g=id=>document.getElementById(id);
+const T=WS.TOPICS;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('bm-lang')||'both',ti=0,set=+store.get('bm-ws-set')||(1+Math.floor(Math.random()*999)),showKey=store.get('bm-ws-key')==='1',dl=null;
+const tx=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' / '+en;
+
+function fill(){for(const el of document.querySelectorAll('[data-t]')){const[ta,en]=el.dataset.t.split('|');el.innerHTML=`<span class="ta">${ta}</span><span class="en">${en}</span>`}}
+fill();
+g('chips').innerHTML=T.map((t,i)=>`<button data-i="${i}" aria-pressed="false"><b>${i+1}</b><span><span class="ta">${t.ta}</span><span class="en">${t.en}</span></span></button>`).join('');
+
+function fromHash(){const h=location.hash.slice(1);const i=T.findIndex(t=>t.h===h||t.id===h);return i}
+function draw(){
+  set=Math.max(1,Math.min(9999,Math.round(set)||1));g('setn').value=set;store.set('bm-ws-set',set);
+  for(const b of g('chips').children)b.setAttribute('aria-pressed',String(+b.dataset.i===ti));
+  g('keyb').setAttribute('aria-pressed',String(showKey));
+  const o=WS.render(ti,set,lang,showKey);
+  g('out').innerHTML=o.sheet+(showKey?o.key:'');
+  document.title=`${T[ti].en} worksheet · Basic maths corner`;
+  g('say').textContent='';
+}
+function setLang(l){lang=l;store.set('bm-lang',l);
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  draw()}
+function pick(i){ti=i;if(location.hash.slice(1)!==T[i].h)location.hash=T[i].h;draw()}
+
+g('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&i!==ti){ti=i;draw()}});
+g('prev').addEventListener('click',()=>{set--;draw()});
+g('next').addEventListener('click',()=>{set++;draw()});
+g('setn').addEventListener('change',()=>{set=+g('setn').value;draw()});
+g('fresh').addEventListener('click',()=>{let n;do n=1+Math.floor(Math.random()*9999);while(n===set);set=n;draw()});
+g('keyb').addEventListener('click',()=>{showKey=!showKey;store.set('bm-ws-key',showKey?'1':'0');draw()});
+g('pr').addEventListener('click',()=>{try{window.print()}catch(e){}
+  g('say').textContent=tx('அச்சுச் சாளரம் திறக்கவில்லை எனில், கோப்பைப் பதிவிறக்கி அதைத் திறந்து அச்சிடுக.','If no print window opened, download the file, open it and print from there.')});
+
+function fileHTML(){
+  const o=WS.render(ti,set,lang,showKey);
+  const css=g('shcss').textContent;
+  const btn=tx('அச்சிடு','Print'),tip=tx('அச்சுச் சாளரத்தில் PDF ஆகவும் சேமிக்கலாம்.','You can also save it as a PDF from the print window.');
+  return`<!DOCTYPE html><html lang="${lang==='en'?'en':'ta'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${T[ti].en} worksheet, set ${set}</title>
+<link href="${g('fontlink').href}" rel="stylesheet"><style>body{margin:0;background:#e9e6dc}.noprint{max-width:820px;margin:16px auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:15px system-ui,sans-serif;padding:0 12px}
+.noprint button{font:700 16px system-ui,sans-serif;padding:10px 22px;border-radius:999px;border:0;background:#f2a20c;color:#2a1a00;cursor:pointer}.pg{box-shadow:0 6px 24px #0002;margin-bottom:24px}${css}</style></head>
+<body><div class="noprint"><button onclick="window.print()">${btn}</button><span>${tip}</span></div>${o.sheet}${showKey?o.key:''}</body></html>`}
+g('dl').addEventListener('click',()=>{if(!dl)return;g('say').textContent='';
+  dl.save({filename:`worksheet-${T[ti].h}-set-${set}${showKey?'-with-answers':''}.html`,data:fileHTML()})
+   .then(()=>{g('say').textContent=tx('பதிவிறக்கப்பட்டது. கோப்பைத் திறந்து அச்சிடுக.','Downloaded. Open the file and print it.')})
+   .catch(err=>{const c=err&&err.code;if(c==='declined')return;
+     g('say').textContent=c==='rate_limited'?tx('சற்று நேரம் கழித்து மீண்டும் முயல்க.','Please wait a moment and try again.'):tx('இங்கே பதிவிறக்க முடியவில்லை. இப்பக்கத்தைக் கணினி உலாவியில் திறந்து முயல்க.','The download did not work here. Try this page in a computer browser.');
+     if(c==='unavailable'||c==='host_unavailable'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed')g('dl').hidden=true})});
+
+const i0=fromHash();ti=i0>=0?i0:0;
+setLang(lang);
+if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{dl=d;g('dl').hidden=!d}).catch(()=>{})}else{dl={save:o=>{const b=new Blob([o.data],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return Promise.resolve()}};g('dl').hidden=false}
+}
+</script>
+</body></html>

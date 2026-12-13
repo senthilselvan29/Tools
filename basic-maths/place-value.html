@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Place value lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on number sense and place value for upper primary students in classes 6 to 8. A student moves through eight short steps: the Indian place value chart from ones to crores, place and face value, expanded form, commas and reading, number names, Indian and international systems, comparing and ordering, and rounding, each with a worked example and practice questions that give instant feedback and hints, then a ten-question check. It looks like a classroom blackboard with a chalk place value chart above ruled notebook pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard with a chalk place value chart, above ruled notebook pages
+   PICTURE a chalk Indian place value chart (crores to ones) that fills digit by digit, new number on tap
+   COLOUR blackboard green, chalk white, marigold accent, red notebook margin; periods tinted
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, chart, reading); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">எண் அறிவும் இடமதிப்பும்</span><small>Number sense &amp; place value · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div class="chart" id="bchart" aria-live="polite"></div>
+    <div class="read" id="bread"></div>
+    <div class="bar"><button class="btn" id="bnew" data-t="இன்னொரு எண்|Another number"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer data-t="ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை.|One step at a time. Get 5 practice questions right to finish a step. No login needed."></footer>
+</main>
+
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+
+/* numbers */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const intl=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const pairs=n=>String(n).replace(/\B(?=(\d{2})+(?!\d))/g,',');
+const left3=n=>String(n).replace(/(\d{3})(?=\d)/g,'$1,');
+const rnum=(len,zero)=>{const d=[ri(1,9)];for(let i=1;i<len;i++)d.push(ri(0,9));
+  if(zero){const p=ri(1,len-1);d[p]=0;if(d.filter(x=>x).length<2)d[len-1]=ri(1,9)}return Number(d.join(''))};
+const dig=(n,i)=>Math.floor(n/10**i)%10;
+const cnt=(n,d)=>[...String(n)].filter(c=>+c===d).length;
+const O1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TY=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const two=n=>n<20?O1[n]:TY[Math.floor(n/10)]+(n%10?'-'+O1[n%10]:'');
+const three=n=>{const h=Math.floor(n/100),r=n%100;return [h?O1[h]+' hundred':'',r?two(r):''].filter(Boolean).join(' ')};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const enName=n=>{if(!n)return'Zero';const c=Math.floor(n/1e7),l=Math.floor(n/1e5)%100,t=Math.floor(n/1e3)%100,r=n%1000;
+  return cap([c?two(c)+' crore':'',l?two(l)+' lakh':'',t?two(t)+' thousand':'',r?three(r):''].filter(Boolean).join(' '))};
+const intlName=n=>{const m=Math.floor(n/1e6),t=Math.floor(n/1e3)%1000,r=n%1000;
+  return cap([m?three(m)+' million':'',t?three(t)+' thousand':'',r?three(r):''].filter(Boolean).join(' '))};
+const taName=n=>{const c=Math.floor(n/1e7),l=Math.floor(n/1e5)%100,t=Math.floor(n/1e3)%100,r=n%1000;
+  return [c?c+' கோடி':'',l?l+' இலட்சம்':'',t?t+' ஆயிரம்':'',r?String(r):''].filter(Boolean).join(' ')||'0'};
+const taIntl=n=>{const m=Math.floor(n/1e6),t=Math.floor(n/1e3)%1000,r=n%1000;
+  return [m?m+' மில்லியன்':'',t?t+' ஆயிரம்':'',r?String(r):''].filter(Boolean).join(' ')};
+const PL=[
+{ab:'O',ta:'ஒன்றுகள்',t1:'ஒன்று',en:'ones',e1:'one'},
+{ab:'T',ta:'பத்துகள்',t1:'பத்து',en:'tens',e1:'ten'},
+{ab:'H',ta:'நூறுகள்',t1:'நூறு',en:'hundreds',e1:'hundred'},
+{ab:'Th',ta:'ஆயிரங்கள்',t1:'ஆயிரம்',en:'thousands',e1:'thousand'},
+{ab:'TTh',ta:'பத்தாயிரங்கள்',t1:'பத்தாயிரம்',en:'ten thousands',e1:'ten thousand'},
+{ab:'L',ta:'இலட்சங்கள்',t1:'இலட்சம்',en:'lakhs',e1:'lakh'},
+{ab:'TL',ta:'பத்து இலட்சங்கள்',t1:'பத்து இலட்சம்',en:'ten lakhs',e1:'ten lakh'},
+{ab:'C',ta:'கோடிகள்',t1:'கோடி',en:'crores',e1:'crore'},
+{ab:'TC',ta:'பத்து கோடிகள்',t1:'பத்து கோடி',en:'ten crores',e1:'ten crore'}];
+const term=(d,i)=>[`${d} ${d===1?PL[i].t1:PL[i].ta}`,`${d} ${d===1?PL[i].e1:PL[i].en}`];
+const expd=n=>{const s=[];for(let i=String(n).length-1;i>=0;i--){const d=dig(n,i);if(d)s.push(inr(d*10**i))}return s.join(' + ')};
+
+/* chart */
+function chart(el,n,hi,anim){
+  const s=n===''||n==null?'':String(n);
+  let h=`<div class="per c4" style="grid-column:span 2">${bi('கோடிகள்','Crores')}</div><div class="per c3" style="grid-column:span 2">${bi('இலட்சங்கள்','Lakhs')}</div><div class="per c2" style="grid-column:span 2">${bi('ஆயிரங்கள்','Thousands')}</div><div class="per c1" style="grid-column:span 3">${bi('ஒன்றுகள்','Ones')}</div>`;
+  const cl=i=>i>=7?'c4':i>=5?'c3':i>=3?'c2':'c1';
+  for(let i=8;i>=0;i--)h+=`<div class="ab ${cl(i)}">${PL[i].ab}</div>`;
+  for(let i=8;i>=0;i--){const d=i<s.length?s[s.length-1-i]:'';
+    h+=`<div class="dg ${cl(i)}${hi===i&&d!==''?' hi':''}">${d===''?'':`<span style="animation-delay:${anim?(s.length-1-i)*.12:0}s">${d}</span>`}</div>`}
+  el.innerHTML=h;
+  el.setAttribute('aria-label',s?`Place value chart of ${inr(n)}`:'Empty place value chart');
+}
+function reading(el,n){el.innerHTML=`<div class="big">${inr(n)}</div><div>${bi(taName(n),enName(n))}</div>`}
+
+/* ---------- question makers: each returns {k,q,o,ans,h,w,big} ---------- */
+function pickDigit(lo,hi){let n,i,d;do{const len=ri(lo,hi);n=rnum(len);i=ri(0,len-1);d=dig(n,i)}while(d===0||cnt(n,d)!==1);return{n,i,d}}
+function wrongNums(n,k){
+  const s=String(n),out=new Set(),tries=[];
+  const nz=s.replace(/0/g,'');if(nz.length>1)tries.push(+nz);
+  if(s.indexOf('0')>0)tries.push(+(s.slice(0,s.indexOf('0'))+s.slice(s.indexOf('0')+1)));
+  const p=ri(1,s.length-1);tries.push(+(s.slice(0,p)+'0'+s.slice(p)));
+  for(let j=1;j<s.length;j++)if(s[j]==='0'||s[j-1]==='0'){if(j-1===0&&s[j]==='0')continue;const a=[...s];[a[j-1],a[j]]=[a[j],a[j-1]];tries.push(+a.join(''))}
+  tries.push(n*10);
+  for(const t of shuf(tries))if(t!==n&&t>0&&String(t).length<=9)out.add(t);
+  while(out.size<k){const t=n+ri(1,9)*10**ri(0,s.length-2);if(t!==n)out.add(t)}
+  return [...out].slice(0,k)}
+const mc=(right,wrongs)=>{const o=shuf([right,...wrongs]);return{o,ans:o.indexOf(right)}};
+
+const GEN=[
+/* 1 which place */
+()=>{const{n,i,d}=pickDigit(5,7);const L=String(n).length;
+  const pool=[];for(let j=0;j<L;j++)if(j!==i)pool.push(j);pool.sort((a,b)=>Math.abs(a-i)-Math.abs(b-i)||Math.random()-.5);
+  const ps=shuf([i,...pool.slice(0,3)]);
+  return{k:'mc',q:[`${inr(n)} என்ற எண்ணில் ${d} எந்த இடத்தில் உள்ளது?`,`In ${inr(n)}, which place is the digit ${d} in?`],
+  o:ps.map(j=>bi(PL[j].ta,cap(PL[j].en))),ans:ps.indexOf(i),
+  h:['வலப்புறமிருந்து எண்ணு: ஒன்றுகள், பத்துகள், நூறுகள், ஆயிரங்கள், பத்தாயிரங்கள், இலட்சங்கள், பத்து இலட்சங்கள்.','Count from the right: ones, tens, hundreds, thousands, ten thousands, lakhs, ten lakhs.'],
+  w:[`${d} வலப்புறமிருந்து ${i+1} ஆவது இலக்கம், எனவே அது ${PL[i].ta} இடத்தில் உள்ளது.`,`${d} is digit number ${i+1} from the right, so it is in the ${PL[i].en} place.`]}},
+/* 2 place value / face value */
+()=>{const{n,i,d}=pickDigit(4,7);
+  if(Math.random()<.2)return{k:'num',q:[`${inr(n)} இல் ${d} இன் முகமதிப்பு என்ன?`,`What is the face value of ${d} in ${inr(n)}?`],ans:d,
+    h:['முகமதிப்பு என்பது இலக்கமே. அது எந்த இடத்தில் இருந்தாலும் மாறாது.','Face value is just the digit. It does not change with the place.'],
+    w:[`${d} இன் முகமதிப்பு ${d}.`,`The face value of ${d} is ${d}.`]};
+  const a=d*10**i;
+  return{k:'num',q:[`${inr(n)} இல் ${d} இன் இடமதிப்பு என்ன?`,`What is the place value of ${d} in ${inr(n)}?`],ans:a,
+  h:[`${d} எந்த இடத்தில் உள்ளது எனப் பார். ${d} ஐ எழுதி, அதன் வலப்புறம் உள்ள ஒவ்வொரு இலக்கத்துக்கும் ஒரு 0 சேர்.`,`Find the place of ${d}. Write ${d}, then add one 0 for each digit on its right.`],
+  w:[`${d} ${PL[i].ta} இடத்தில் உள்ளது: ${d} × ${inr(10**i)} = ${inr(a)}.`,`${d} is in the ${PL[i].en} place: ${d} × ${inr(10**i)} = ${inr(a)}.`]}},
+/* 3 expanded form */
+()=>{const n=rnum(ri(4,6),true);
+  if(Math.random()<.55){const{o,ans}=mc(n,wrongNums(n,3));
+    return{k:'mc',one:true,q:[`${inr(n)} இன் விரிவாக்க வடிவம் எது?`,`Which is the expanded form of ${inr(n)}?`],o:o.map(expd),ans,
+    h:['ஒவ்வொரு இலக்கத்தின் இடமதிப்பையும் எழுதிக் கூட்டு. 0 உள்ள இடத்தை விட்டுவிடு.','Write the place value of each digit and add them. Leave out places that have 0.'],
+    w:[`${inr(n)} = ${expd(n)}`,`${inr(n)} = ${expd(n)}`]}}
+  const ts=[];for(let i=String(n).length-1;i>=0;i--){const d=dig(n,i);if(d)ts.push(term(d,i))}
+  if(Math.random()<.3)shuf(ts);
+  return{k:'num',q:['இந்த எண்ணை எழுது.','Write this number.'],big:bi(ts.map(t=>t[0]).join(' + '),ts.map(t=>t[1]).join(' + ')),ans:n,
+  h:['ஒவ்வொரு இலக்கத்தையும் அதன் இடத்தில் வை. எதுவும் இல்லாத இடத்தில் 0 எழுது.','Put each digit in its place. Write 0 in any place that is missing.'],
+  w:[`விடை ${inr(n)} = ${expd(n)}`,`It is ${inr(n)} = ${expd(n)}`]}},
+/* 4 commas and periods */
+()=>{if(Math.random()<.5){const n=rnum(ri(7,8));const{o,ans}=mc(inr(n),[intl(n),pairs(n),left3(n)]);
+    return{k:'mc',q:['இந்திய முறையில் சரியாகக் காற்புள்ளி இட்டது எது?','Which shows this number with Indian commas?'],big:String(n),o,ans,num:true,
+    h:['வலப்புறமிருந்து: முதலில் 3 இலக்கங்கள், பிறகு 2, பிறகு 2.','From the right: first 3 digits, then 2, then 2.'],
+    w:[`${inr(n)} = ${taName(n)}`,`${inr(n)}: ${enName(n)}`]}}
+  let n,p;do{n=rnum(ri(7,9));const ps=[[5,100,'இலட்சங்கள்','lakhs'],[3,100,'ஆயிரங்கள்','thousands']];if(n>=1e7)ps.push([7,100,'கோடிகள்','crores']);p=ps[ri(0,ps.length-1)]}while(Math.floor(n/10**p[0])%p[1]===0);
+  const a=Math.floor(n/10**p[0])%p[1];
+  return{k:'num',q:[`${inr(n)} இல் ${p[2]} பகுதியில் உள்ள எண் எது?`,`In ${inr(n)}, what number is in the ${p[3]} period?`],ans:a,
+  h:['காற்புள்ளிகள் பகுதிகளைப் பிரிக்கின்றன. வலப்புறமிருந்து: ஒன்றுகள், ஆயிரங்கள், இலட்சங்கள், கோடிகள்.','Commas split the periods. From the right: ones, thousands, lakhs, crores.'],
+  w:[`${inr(n)} = ${taName(n)}`,`${inr(n)} = ${enName(n)}`]}},
+/* 5 number names */
+()=>{const n=rnum(ri(5,8),true);
+  if(Math.random()<.55)return{k:'num',q:['எண்ணுருவில் எழுது.','Write the numeral.'],big:bi(taName(n),enName(n)),ans:n,
+    h:['பகுதிப் பெட்டிகள்: கோடிகள், இலட்சங்கள், ஆயிரங்களுக்கு 2 இலக்கங்கள்; ஒன்றுகளுக்கு 3 இலக்கங்கள். காலியான இடத்தில் 0 எழுது.','Period boxes: crores, lakhs and thousands get 2 digits each, ones get 3 digits. Write 0 in empty places.'],
+    w:[`${taName(n)} = ${inr(n)}`,`${enName(n)} = ${inr(n)}`]};
+  const{o,ans}=mc(n,wrongNums(n,3));
+  return{k:'mc',one:true,q:[`${inr(n)} ஐ எப்படிப் படிப்பது?`,`How do you read ${inr(n)}?`],o:o.map(m=>bi(taName(m),enName(m))),ans,
+  h:['காற்புள்ளிகளால் பகுதிகளைப் பிரித்து, ஒவ்வொரு பகுதியையும் அதன் பெயருடன் படி.','Use the commas to split the periods, then read each period with its name.'],
+  w:[`${inr(n)} = ${taName(n)}`,`${inr(n)} = ${enName(n)}`]}},
+/* 6 Indian and international */
+()=>{if(Math.random()<.45){const n=rnum(ri(7,8));const{o,ans}=mc(intl(n),[inr(n),pairs(n),left3(n)]);
+    return{k:'mc',q:[`${inr(n)} ஐப் பன்னாட்டு முறையில் எழுது.`,`Write ${inr(n)} with international commas.`],o,ans,num:true,
+    h:['பன்னாட்டு முறை: வலப்புறமிருந்து ஒவ்வொரு 3 இலக்கங்களுக்கும் ஒரு காற்புள்ளி.','International system: a comma after every 3 digits from the right.'],
+    w:[`${intl(n)} = ${taIntl(n)}`,`${intl(n)} = ${intlName(n)}`]}}
+  const x=ri(1,9),K=[
+   [[`${x} இலட்சம் = ? ஆயிரம்`,`${x} lakh = ? thousand`],100*x,['1 இலட்சம் = 1,00,000 = 100 ஆயிரம்.','1 lakh = 1,00,000 = 100 thousand.']],
+   [[`${10*x} இலட்சம் = ? மில்லியன்`,`${10*x} lakh = ? million`],x,['10 இலட்சம் = 1 மில்லியன்.','10 lakh = 1 million.']],
+   [[`${x} கோடி = ? மில்லியன்`,`${x} crore = ? million`],10*x,['1 கோடி = 10 மில்லியன்.','1 crore = 10 million.']],
+   [[`${x} மில்லியன் = ? இலட்சம்`,`${x} million = ? lakh`],10*x,['1 மில்லியன் = 10 இலட்சம்.','1 million = 10 lakh.']]][ri(0,3)];
+  return{k:'num',q:['காலியிடத்தை நிரப்பு.','Fill in the blank.'],big:B(K[0]),ans:K[1],h:K[2],
+  w:[`${K[2][0]} எனவே ${K[0][0].replace('?',K[1])}.`,`${K[2][1]} So ${K[0][1].replace('?',K[1])}.`]}},
+/* 7 compare and order */
+()=>{if(Math.random()<.6){let a,b;const r=Math.random();
+    if(r<.1){a=b=rnum(ri(5,6))}
+    else if(r<.35){const L=ri(4,6);a=rnum(L);const ld=Math.floor(a/10**(L-1));b=Number(String(ri(1,Math.max(1,ld-1)))+String(rnum(L+1)).slice(1));
+      if(Math.random()<.5)[a,b]=[b,a]}
+    else{const L=ri(4,7);a=rnum(L);const s=[...String(a)];const p=ri(Math.random()<.3?0:1,L-1);let d;do{d=ri(p?0:1,9)}while(d===+s[p]);s[p]=d;b=Number(s.join(''))}
+    const ans=a<b?0:a>b?1:2,sg=['<','>','='][ans],sa=String(a),sb=String(b);
+    let w;
+    if(ans===2)w=['காற்புள்ளி எண்ணின் மதிப்பை மாற்றாது. இரண்டும் ஒரே எண்.','Commas do not change the value. Both are the same number.'];
+    else if(sa.length!==sb.length)w=[`${inr(a)} இல் ${sa.length} இலக்கங்கள், ${inr(b)} இல் ${sb.length} இலக்கங்கள். எனவே ${inr(a)} ${sg} ${inr(b)}.`,`${inr(a)} has ${sa.length} digits and ${inr(b)} has ${sb.length} digits. So ${inr(a)} ${sg} ${inr(b)}.`];
+    else{let k=0;while(sa[k]===sb[k])k++;w=[`இரண்டிலும் ${sa.length} இலக்கங்கள். இடப்புறமிருந்து முதல் வேறுபட்ட இலக்கங்கள் ${sa[k]}, ${sb[k]}. எனவே ${inr(a)} ${sg} ${inr(b)}.`,`Both have ${sa.length} digits. The first different digits from the left are ${sa[k]} and ${sb[k]}. So ${inr(a)} ${sg} ${inr(b)}.`]}
+    return{k:'cmp',q:['சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign.'],big:`${inr(a)} &nbsp;?&nbsp; ${ans===2?sb:inr(b)}`,o:['&lt;','&gt;','='],ans,
+    h:['முதலில் இலக்கங்களை எண்ணு. எண்ணிக்கை சமம் என்றால், இடப்புறமிருந்து ஒவ்வொரு இலக்கமாக ஒப்பிடு.','Count the digits first. If the counts are equal, compare digit by digit from the left.'],w}}
+  const L=ri(4,6),pre=String(ri(1,9))+(Math.random()<.5?String(ri(0,9)):''),set=new Set();
+  while(set.size<4)set.add(Number(pre+String(rnum(L+1)).slice(1,1+L-pre.length)));
+  const ns=[...set];
+  const up=Math.random()<.6,s=[...ns].sort((x,y)=>up?x-y:y-x);
+  return{k:'order',items:shuf([...ns]),ans:s,q:up?['ஏறு வரிசையில் அடுக்கு: சிறியதிலிருந்து பெரியது வரை தொடு.','Ascending order: tap from smallest to largest.']:['இறங்கு வரிசையில் அடுக்கு: பெரியதிலிருந்து சிறியது வரை தொடு.','Descending order: tap from largest to smallest.'],
+  h:['எல்லா எண்களிலும் ஒரே அளவு இலக்கங்கள். இடப்புறமிருந்து ஒப்பிடு.','All the numbers have the same number of digits. Compare from the left.'],
+  w:[s.map(inr).join(up?' < ':' > '),s.map(inr).join(up?' < ':' > ')]}},
+/* 8 rounding */
+()=>{const b=[10,100,1000][ri(0,2)],L=b===10?ri(3,4):b===100?ri(3,5):ri(4,5),n=rnum(L),a=Math.round(n/b)*b,rd=dig(n,Math.log10(b)-1);
+  const nm={10:['பத்துக்கு','ten','பத்துகள்','tens'],100:['நூறுக்கு','hundred','நூறுகள்','hundreds'],1000:['ஆயிரத்துக்கு','thousand','ஆயிரங்கள்','thousands']}[b];
+  return{k:'num',q:[`${inr(n)} ஐ அருகிலுள்ள ${nm[0]} முழுமையாக்குக.`,`Round ${inr(n)} to the nearest ${nm[1]}.`],ans:a,
+  h:[`${nm[2]} இடத்தின் வலப்புற இலக்கத்தைப் பார். அது 5 அல்லது அதற்கு மேல் என்றால் மேலே ஏற்று; இல்லையென்றால் அப்படியே வை.`,`Look at the digit just right of the ${nm[3]} place. If it is 5 or more, round up; if not, keep it.`],
+  w:[`${nm[2]} இடத்தின் வலப்புற இலக்கம் ${rd}. ${rd>=5?'அது 5 அல்லது அதற்கு மேல், எனவே மேலே ஏற்று':'அது 5 ஐ விடக் குறைவு, எனவே அப்படியே வை'}: ${inr(a)}.`,`The digit right of the ${nm[3]} place is ${rd}. ${rd>=5?'It is 5 or more, so round up':'It is less than 5, so keep it'}: ${inr(a)}.`]}}
+];
+
+/* ---------- steps content ---------- */
+const STEPS=[
+{t:['இடங்களும் பகுதிகளும்','Places and periods'],chip:['இடங்கள்','Places'],
+ idea:['ஒவ்வொரு இடமும் அதன் வலப்புற இடத்தைவிட 10 மடங்கு பெரியது. இந்திய முறையில் இடங்கள் நான்கு பகுதிகள்: ஒன்றுகள், ஆயிரங்கள், இலட்சங்கள், கோடிகள்.','Each place is 10 times the place on its right. In the Indian system the places form four periods: ones, thousands, lakhs and crores.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3><div class="chart" id="c1"></div>
+ <p>${bi('3,58,207 இல்: 3 இலட்சங்கள், 5 பத்தாயிரங்கள், 8 ஆயிரங்கள், 2 நூறுகள், 0 பத்துகள், 7 ஒன்றுகள்.','In 3,58,207: 3 lakhs, 5 ten thousands, 8 thousands, 2 hundreds, 0 tens, 7 ones.')}</p>
+ <table class="tbl"><tbody>${PL.map((p,i)=>`<tr><td><b>${p.ab}</b></td><td>${bi(p.ta,cap(p.en))}</td><td class="n">${inr(10**i)}</td></tr>`).join('')}</tbody></table>
+ <h3>${bi('உன் எண்ணை அட்டவணையில் பார்','See your own number in the chart')}</h3>
+ <div class="myn"><input class="num" id="myn" inputmode="numeric" maxlength="11" value="47231605" aria-label="Your number"></div>
+ <div class="chart" id="c1b"></div><div class="read" id="r1b"></div>`},
+{t:['இடமதிப்பும் முகமதிப்பும்','Place value and face value'],chip:['இடமதிப்பு','Place value'],
+ idea:['முகமதிப்பு என்பது இலக்கமே. இடமதிப்பு = இலக்கம் × அது இருக்கும் இடத்தின் மதிப்பு.','Face value is the digit itself. Place value = the digit × the value of its place.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3><p class="eq">5,<span class="mk">3</span>82</p>
+ <p>${bi('3 நூறுகள் இடத்தில் உள்ளது. முகமதிப்பு 3. இடமதிப்பு 3 × 100 = 300.','3 is in the hundreds place. Face value 3. Place value 3 × 100 = 300.')}</p>
+ <table class="tbl"><thead><tr><th>${bi('இலக்கம்','Digit')}</th><th>${bi('இடம்','Place')}</th><th>${bi('இடமதிப்பு','Place value')}</th></tr></thead><tbody>
+ <tr><td><b>5</b></td><td>${bi('ஆயிரங்கள்','Thousands')}</td><td class="n">5,000</td></tr><tr><td><b>3</b></td><td>${bi('நூறுகள்','Hundreds')}</td><td class="n">300</td></tr>
+ <tr><td><b>8</b></td><td>${bi('பத்துகள்','Tens')}</td><td class="n">80</td></tr><tr><td><b>2</b></td><td>${bi('ஒன்றுகள்','Ones')}</td><td class="n">2</td></tr></tbody></table>
+ <p>${bi('0 இன் இடமதிப்பு எப்போதும் 0.','The place value of 0 is always 0.')}</p>`},
+{t:['விரிவாக்க வடிவம்','Expanded form'],chip:['விரிவாக்கம்','Expanded form'],
+ idea:['ஒவ்வொரு இலக்கத்தின் இடமதிப்பையும் கூட்டலாக எழுதுவது விரிவாக்க வடிவம்.','Expanded form writes a number as the sum of the place values of its digits.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">52,304 = 50,000 + 2,000 + 300 + 4</p>
+ <p>${bi('பத்துகள் இலக்கம் 0, அதனால் அதை எழுதவில்லை.','The tens digit is 0, so we leave it out.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">${bi('6 ஆயிரங்கள் + 4 நூறுகள் + 7 ஒன்றுகள் = 6,407','6 thousands + 4 hundreds + 7 ones = 6,407')}</p>
+ <p>${bi('பத்துகள் இல்லை, அதனால் அந்த இடத்தில் 0 எழுதுகிறோம். 647 என்று எழுதுவது தவறு.','There are no tens, so we write 0 in that place. Writing 647 is wrong.')}</p>`},
+{t:['காற்புள்ளி இட்டுப் படித்தல்','Commas and reading'],chip:['காற்புள்ளி','Commas'],
+ idea:['வலப்புறமிருந்து முதல் 3 இலக்கங்களுக்குப் பிறகு காற்புள்ளி, பிறகு ஒவ்வொரு 2 இலக்கங்களுக்கும் காற்புள்ளி. ஒவ்வொரு பகுதியையும் அதன் பெயருடன் படி.','From the right, put a comma after the first 3 digits, then after every 2 digits. Read each period with its name.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3><p class="eq">47231605 → 4,72,31,605</p>
+ <table class="tbl"><thead><tr><th>${bi('கோடிகள்','Crores')}</th><th>${bi('இலட்சங்கள்','Lakhs')}</th><th>${bi('ஆயிரங்கள்','Thousands')}</th><th>${bi('ஒன்றுகள்','Ones')}</th></tr></thead>
+ <tbody><tr><td class="n">4</td><td class="n">72</td><td class="n">31</td><td class="n">605</td></tr></tbody></table>
+ <p class="eq">${bi('4 கோடி 72 இலட்சம் 31 ஆயிரம் 605','Four crore seventy-two lakh thirty-one thousand six hundred five')}</p>`},
+{t:['எண் பெயர்கள்','Number names'],chip:['எண் பெயர்','Number names'],
+ idea:['பெயரிலிருந்து எண் எழுத, ஒவ்வொரு பகுதியையும் அதன் பெட்டியில் எழுது. காலியான இடங்களில் 0 எழுது.','To write a numeral from its name, fill each period in its box. Write 0 in every empty place.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3><p class="eq">${bi('2 இலட்சம் 5 ஆயிரம் 60','Two lakh five thousand sixty')}</p>
+ <table class="tbl"><thead><tr><th>${bi('இலட்சங்கள்','Lakhs')}</th><th>${bi('ஆயிரங்கள் (2)','Thousands (2)')}</th><th>${bi('ஒன்றுகள் (3)','Ones (3)')}</th></tr></thead>
+ <tbody><tr><td class="n">2</td><td class="n"><span class="mk">0</span>5</td><td class="n"><span class="mk">0</span>60</td></tr></tbody></table>
+ <p class="eq">= 2,05,060</p>
+ <p>${bi('ஆயிரங்கள் பகுதிக்கு 2 இலக்கங்களும் ஒன்றுகள் பகுதிக்கு 3 இலக்கங்களும் தேவை. அதனால்தான் சிவப்பு 0 கள்.','The thousands period needs 2 digits and the ones period needs 3 digits. That is why the red 0s are there.')}</p>`},
+{t:['இந்திய முறையும் பன்னாட்டு முறையும்','Indian and international systems'],chip:['பன்னாட்டு','International'],
+ idea:['பன்னாட்டு முறையில் வலப்புறமிருந்து ஒவ்வொரு 3 இலக்கங்களுக்கும் காற்புள்ளி. பகுதிகள்: ஒன்றுகள், ஆயிரங்கள், மில்லியன்கள்.','In the international system a comma goes after every 3 digits from the right. Periods: ones, thousands, millions.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3>
+ <p class="eq">${bi('இந்திய முறை','Indian')}: 4,72,31,605</p><p class="eq">${bi('பன்னாட்டு முறை','International')}: 47,231,605</p>
+ <p>${bi('47 மில்லியன் 231 ஆயிரம் 605','Forty-seven million two hundred thirty-one thousand six hundred five')}</p>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('1 இலட்சம்','1 lakh')}</td><td class="n">1,00,000</td><td>${bi('100 ஆயிரம்','100 thousand')}</td></tr>
+ <tr><td>${bi('10 இலட்சம்','10 lakh')}</td><td class="n">10,00,000</td><td>${bi('1 மில்லியன்','1 million')}</td></tr>
+ <tr><td>${bi('1 கோடி','1 crore')}</td><td class="n">1,00,00,000</td><td>${bi('10 மில்லியன்','10 million')}</td></tr>
+ <tr><td>${bi('10 கோடி','10 crore')}</td><td class="n">10,00,00,000</td><td>${bi('100 மில்லியன்','100 million')}</td></tr></tbody></table>`},
+{t:['ஒப்பிடுதலும் வரிசைப்படுத்துதலும்','Comparing and ordering'],chip:['ஒப்பிடுதல்','Compare'],
+ idea:['அதிக இலக்கங்கள் உள்ள எண் பெரியது. இலக்கங்கள் சமம் என்றால், இடப்புறமிருந்து ஒப்பிடு; முதல் வேறுபட்ட இலக்கம் முடிவு செய்யும்.','The number with more digits is bigger. If the digits are equal in number, compare from the left; the first different digit decides.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு','Example')}</h3><p class="eq">4,8<span class="mk">9</span>0 &gt; 4,8<span class="mk">0</span>9</p>
+ <p>${bi('இரண்டிலும் 4 இலக்கங்கள். 4 = 4, 8 = 8, பிறகு 9 > 0. எனவே 4,890 பெரியது.','Both have 4 digits. 4 = 4, 8 = 8, then 9 > 0. So 4,890 is bigger.')}</p>
+ <p class="eq">${bi('ஏறு வரிசை','Ascending order')}: 4,089 &lt; 4,098 &lt; 4,809 &lt; 4,890</p>
+ <p>${bi('இறங்கு வரிசை என்றால் பெரியதிலிருந்து சிறியது வரை.','Descending order goes from largest to smallest.')}</p>`},
+{t:['முழுமையாக்குதல்','Rounding'],chip:['முழுமையாக்கல்','Rounding'],
+ idea:['முழுமையாக்கும் இடத்தின் வலப்புற இலக்கத்தைப் பார். 5 அல்லது அதற்கு மேல் என்றால் மேலே ஏற்று; 4 அல்லது அதற்குக் கீழ் என்றால் அப்படியே வை. பிறகு வலப்புற இலக்கங்களை 0 ஆக்கு.','Look at the digit to the right of the place you round to. 5 or more: round up. 4 or less: keep it. Then make the digits on the right 0.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1','Example 1')}</h3><p class="eq">${bi('2,768 → அருகிலுள்ள நூறு','2,768 → nearest hundred')}</p>
+ <p>${bi('நூறுகள் இலக்கம் 7. அதன் வலப்புறம் 6. 6 ≥ 5, எனவே 7 → 8. விடை 2,800.','The hundreds digit is 7. To its right is 6. 6 ≥ 5, so 7 becomes 8. Answer 2,800.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2','Example 2')}</h3><p class="eq">${bi('43,219 → அருகிலுள்ள ஆயிரம்','43,219 → nearest thousand')}</p>
+ <p>${bi('ஆயிரங்கள் இலக்கம் 3. அதன் வலப்புறம் 2. 2 < 5, எனவே 3 மாறாது. விடை 43,000.','The thousands digit is 3. To its right is 2. 2 < 5, so 3 stays. Answer 43,000.')}</p>`}
+];
+const NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-pv-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-pv-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false,seq:[]}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / 8`,`Step ${i+1} of 8`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<7?'அடுத்த படி →':'இறுதிச் சோதனை →',i<7?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-9" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="7">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="8">${bi('சோதனை','Check',1)}</button>`;
+
+/* ---------- answer area shared by practice and final check ---------- */
+function area(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc'||q.k==='cmp')h+=`<div class="opts${q.k==='cmp'?' sg':q.one?' one':''}">${q.o.map((o,j)=>`<button class="op${q.num?' num':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  if(q.k==='order')h+=`<div class="opts two">${q.items.map((v,j)=>`<button class="op num" data-j="${j}">${inr(v)}</button>`).join('')}</div><div class="seq" aria-live="polite"></div><div class="ansrow"><button class="btn" data-clr>${bi('அழி','Clear',1)}</button></div>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb');
+  if(q.k==='mc'||q.k==='cmp')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/[\s,]/g,'');
+      if(!/^\d{1,10}$/.test(v)){fb.className='fb no';fb.innerHTML=bi('எண்களை மட்டும் எழுது.','Type digits only.');return}onAns(Number(v),inp)}}
+  if(q.k==='order'){let seq=[];const sq=box.querySelector('.seq');
+    const show=()=>{sq.textContent=seq.map(j=>inr(q.items[j])).join(q.ans[0]<q.ans[1]?'  <  ':'  >  ')};
+    box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(seq.includes(j))return;seq.push(j);b.classList.add('used');show();
+      if(seq.length===q.items.length)onAns(seq.map(k=>q.items[k]),null)});
+    box.querySelector('[data-clr]').onclick=()=>{seq=[];box.querySelectorAll('.op').forEach(b=>b.classList.remove('used'));show()};
+    box._q=q;box._reset=()=>{const c=box.querySelector('[data-clr]');if(box._q===q&&c&&!c.disabled)c.click()}}
+  return fb}
+const right=(q,v)=>q.k==='order'?v.every((x,j)=>x===q.ans[j]):v===q.ans;
+const ansLine=q=>q.k==='num'||q.k==='order'?`${bi('விடை','Answer',1)}: ${q.k==='num'?inr(q.ans):ansText(q)}`:bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.');
+const ansText=q=>q.k==='num'?inr(q.ans):q.k==='order'?q.ans.map(inr).join(q.ans[0]<q.ans[1]?' < ':' > '):q.o[q.ans];
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button,[data-clr]').forEach(b=>b.disabled=true);
+  if(q.k==='mc'||q.k==='cmp')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function dots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=area(p.q,box,(v,el)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;dots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை. குறிப்பைப் படித்து மீண்டும் முயல்க.','Not yet. Read the hint and try again.')}`;showHint(i);if(box._reset)setTimeout(box._reset,700)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  dots(i)}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i);if(done.includes(i))P[i].n=NEED;newQ(i)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,4,5,6,7,1,6].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! இடமதிப்பு உனக்கு நன்றாகத் தெரிகிறது.','Excellent! You know place value well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=area(it.q,qa,(v,el)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no')}
+    lockOpts(qa,it.q);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(8,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board chart and step 1 charts ---------- */
+const SAMPLE=[47231605,358207,90504,120305060,6407,2050600];
+let bn=47231605;
+function board(anim){chart(g('bchart'),bn,null,anim);reading(g('bread'),bn)}
+g('bnew').onclick=()=>{let n;do{n=Math.random()<.4?SAMPLE[ri(0,SAMPLE.length-1)]:rnum(ri(5,9),Math.random()<.6)}while(n===bn);bn=n;board(true)};
+chart(g('c1'),358207,null,false);
+function mine(){const v=g('myn').value.replace(/[\s,]/g,'');
+  if(/^[1-9]\d{0,8}$/.test(v)){chart(g('c1b'),+v,null,false);reading(g('r1b'),+v)}
+  else{chart(g('c1b'),'',null,false);g('r1b').innerHTML=bi('1 முதல் 9 இலக்கங்கள் வரை எழுது (0 இல் தொடங்காமல்).','Type up to 9 digits, not starting with 0.')}}
+g('myn').addEventListener('input',mine);mine();
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(true);go(fromHash(),false);
+}
+</script>
+</body>
+</html>

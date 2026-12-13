@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decimals lesson</title>
+<meta name="claude:search" content="A bilingual Tamil and English self-learning lesson on decimals for upper primary students in classes 6 to 8 who are behind. Eight short steps: tenths and hundredths with strips and 100-square grids, money and measures, place value and reading decimals, decimals on the number line, comparing and ordering, fractions and decimals, adding and subtracting with the points lined up, multiplying and dividing by 10, 100 and 1000 with unit changes, and word problems with rupees, metres and kilograms. Each step has a worked example, practice with hints and feedback on common mistakes, and a 10-question final check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: kind and plain for a child who is behind, one idea at a time
+   IDEA the classroom blackboard where a fraction is built in chalk, above ruled notebook pages
+   PICTURE a chalk strip and roti cut into equal parts, pieces shaded in marigold, then the fraction and its number line
+   COLOUR blackboard green, chalk white, marigold accent for shaded parts, red notebook margin
+   TYPE Baloo Thambi 2 for titles and digits + Noto Sans Tamil for text
+   LAYOUT board band (title row, fraction pictures, spoken step); step chips; one notebook page per step. Phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#10142a);--paper:light-dark(#ffffff,#181d36);--ink:light-dark(#18254f,#e8ebf7);--mut:light-dark(#56608a,#a3abc9);
+--rule:light-dark(#dce5f5,#252d52);--mar:light-dark(#e0574a,#ef7b6f);--acc:light-dark(#f2a20c,#f6b93b);--line:light-dark(#c9d3ea,#343d66);
+--board:light-dark(#23443a,#132a23);--chalk:#f3f1e7;--chalk2:#b9c9bf;--ok:light-dark(#1d7a50,#5fd39a);--bad:light-dark(#c2352b,#ff8a80);--sel:light-dark(#fff1cf,#3b3319);
+--p1:light-dark(#e6f0ff,#1f2a4d);--p2:light-dark(#e8f6ec,#1b3328);--p3:light-dark(#fff1dc,#3a2e17);--p4:light-dark(#fbe6ef,#3a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Tamil","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.board{background:var(--board);color:var(--chalk);padding:18px 0 18px;border-bottom:10px solid #8a5a2b}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.home{display:inline-block;color:var(--chalk2);font-size:15px;margin-bottom:8px;text-decoration:none;min-height:32px}
+.home:hover{color:var(--chalk)}
+h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+h1 small{display:block;font-size:clamp(17px,3vw,21px);color:var(--chalk2);font-weight:600;margin-top:6px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.btn,.lang button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.board .lang button,.board .btn{background:transparent;color:var(--chalk);border-color:#5f7d71}
+.board .lang button[aria-pressed=true]{background:var(--chalk);color:#1d3a31;border-color:var(--chalk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a1a00;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{display:block;color:var(--mut);font-size:.88em}
+.board .en{color:var(--chalk2)}
+.only-ta .en,.only-en .ta{display:none}
+.only-en .en{color:inherit;font-size:inherit}
+.in{display:inline}.in.en::before{content:" · "}.only-en .in.en::before{content:none}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:16px;text-align:center}
+.chart .per{font-size:13px;font-weight:700;padding:4px 2px;border-radius:6px 6px 0 0;line-height:1.25;overflow-wrap:anywhere}
+.chart .ab{font-size:13px;font-weight:700;padding:3px 0}
+.chart .dg{font:800 clamp(24px,6vw,44px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;padding:4px 0;border-radius:0 0 6px 6px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.board .chart .per,.board .chart .ab,.board .chart .dg{background:rgba(255,255,255,.07);color:var(--chalk)}
+.board .chart .c4{background:rgba(242,162,12,.16)}.board .chart .c2{background:rgba(242,162,12,.16)}
+.board .chart .dg:not(:empty){color:#fff}
+.paper .chart .c1{background:var(--p1)}.paper .chart .c2{background:var(--p2)}.paper .chart .c3{background:var(--p3)}.paper .chart .c4{background:var(--p4)}
+.chart .dg.hi{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.chart .dg span{display:inline-block;animation:drop .35s ease-out both}
+.read{margin-top:12px;display:grid;gap:2px}
+.read .big{font:800 clamp(28px,6vw,40px)/1.1 "Baloo Thambi 2",system-ui,sans-serif;letter-spacing:.02em}
+.board .read .ta{color:var(--chalk)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x proximity}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip[aria-current=true].done::after{color:inherit}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 46px;margin-top:12px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--mar);opacity:.8}
+.step h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:6px}
+.step h2 .en{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600;font-size:16px;margin-top:4px}
+.sno{display:inline-block;background:var(--acc);color:#2a1a00;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.idea{font-size:18px;font-weight:600;margin:10px 0}
+.idea .en{font-weight:400}
+.ex{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.ex h3{font-size:19px;margin-bottom:8px;color:var(--mar)}
+.ex h3 .en{display:inline;font-size:15px}.ex h3 .en::before{content:" · "}.only-en .ex h3 .en::before{content:none}
+.ex p{margin:6px 0}
+.eq{font:700 clamp(19px,3.8vw,24px)/1.5 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk{color:var(--mar)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl b{font-family:"Baloo Thambi 2",system-ui,sans-serif}
+.myn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input.num{font:inherit;font-size:20px;font-weight:700;min-height:48px;width:min(100%,15ch);padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+/* practice */
+.prac{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:18px 0 6px;background:var(--paper)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok)}.dots i.on{background:var(--ok)}
+.pq{font-size:18px;font-weight:600;margin-bottom:10px}
+.pq .en{font-weight:400}
+.big2{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .op{text-align:center}
+.op{font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.opts.sg .op{text-align:center;font-size:28px;font-weight:800}
+.op.num{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;text-align:center}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.op.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.op:disabled{cursor:default}
+.op.used{opacity:.35}
+.seq{min-height:44px;font:700 20px/1.4 "Baloo Thambi 2",system-ui,sans-serif;margin:8px 0;font-variant-numeric:tabular-nums}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.hint{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--sel);border-radius:0 8px 8px 0}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.done-note{color:var(--ok);font-weight:700;margin:8px 0 0}
+.score{font:800 clamp(40px,9vw,64px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--ok)}
+footer{margin:36px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.paper{padding:18px 12px 18px 32px}.paper::before{left:18px}.opts{grid-template-columns:minmax(0,1fr)}.opts.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .per{font-size:11px}.chart .ab{font-size:11px}.prac{padding:12px}}
+@media(prefers-reduced-motion:reduce){.chart .dg span{animation:none}}
+/* column sums */
+.cw{display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.3rem));justify-content:start;gap:3px 5px;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.cw>*{display:flex;align-items:center;justify-content:center}
+.cw .lb{font-size:13px;font-weight:700;border-radius:6px;padding:2px 0;min-height:24px}
+.cw .cy{font:800 clamp(15px,3.4vw,20px)/1 "Baloo Thambi 2",system-ui,sans-serif;color:var(--acc);min-height:24px}
+.cw .d,.cw .sg{font:800 clamp(26px,6.6vw,42px)/1.2 "Baloo Thambi 2",system-ui,sans-serif;min-height:1.25em}
+.cw .sg{color:var(--mar)}
+.cw .rl{border-top:3px solid currentColor;padding-top:2px}
+.cw .a{color:var(--ok)}
+.cw .cur{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
+.cw .a span,.cw .cy span{display:inline-block;animation:drop .35s ease-out both}
+.paper .cw .c1{background:var(--p1)}.paper .cw .c2{background:var(--p2)}.paper .cw .c3{background:var(--p3)}.paper .cw .c4{background:var(--p4)}
+.board .cw .lb{background:rgba(255,255,255,.08);color:var(--chalk)}
+.board .cw .lb.c2,.board .cw .lb.c4{background:rgba(242,162,12,.16)}
+.board .cw .d{color:#fff}.board .cw .sg{color:#ffb3a8}.board .cw .a{color:#9ff0c4}.board .cw .rl{border-color:var(--chalk)}
+.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.8rem))}
+.say{min-height:3.2em;font-weight:600;margin:4px 0 0}
+.board .say .ta{color:var(--chalk)}
+.cw input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:100%;min-height:50px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cw input.cb{min-height:34px;font-size:16px;color:var(--acc);border-style:dashed;width:78%}
+.cw input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cw input:disabled{opacity:1;color:var(--ink)}
+.cw .ibx{border-top:3px solid var(--ink);padding-top:5px}
+.note{font-size:15px;color:var(--mut);margin:4px 0 0}
+.two-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two-in b{font:800 24px "Baloo Thambi 2",system-ui,sans-serif}
+.trick{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.trick b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:18px}
+.wp{background:var(--sel);border-radius:10px;padding:10px 12px;margin:8px 0}
+ol.stp{margin:6px 0;padding-left:22px}ol.stp li{margin:4px 0}
+@media(max-width:600px){.cw{gap:3px}.board .cw{grid-template-columns:repeat(var(--n),minmax(0,3.2rem))}}
+@media(prefers-reduced-motion:reduce){.cw .a span,.cw .cy span{animation:none}}
+.pl{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pl .plate{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-width:4.5rem;text-align:center;font-size:20px;letter-spacing:2px;color:var(--acc);line-height:1.2}
+.pl .box{border-radius:10px}
+.pl .left{border-style:dashed;border-color:var(--mar);color:var(--mar)}
+.pl small{display:block;font-size:13px;color:var(--mut);letter-spacing:0;margin-top:4px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-variant-numeric:tabular-nums;font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-weight:800}
+.fr>span{padding:0 .14em;min-width:.9em;text-align:center}
+.fr>span:first-child{border-bottom:.09em solid currentColor}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800}
+.pq .fr,.idea .fr,p .fr,td .fr,.wp .fr,.say .fr,.hint .fr,.fb .fr{font-size:.92em}
+.eq .fr{font-size:.85em}
+svg.fig{display:block;height:auto;color:var(--ink)}
+.board svg.fig{color:var(--chalk)}
+.fig .pt{fill:var(--paper);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.board .fig .pt{fill:rgba(255,255,255,.04)}
+.fig .sh{fill:var(--acc)}
+.fig .ln{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fig .seg{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.fig .hop{stroke:var(--acc);stroke-width:2;fill:none}
+.fig .dot{fill:var(--mar);stroke:currentColor;stroke-width:2}
+.board .fig .dot{fill:#ffb3a8}
+.fig text{fill:currentColor;font:800 16px "Baloo Thambi 2",system-ui,sans-serif}
+.fig text.sm{font-size:12px;font-weight:600}
+.figrow{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.figrow .cap{text-align:center;font-weight:600}
+.figrow .cap .fr{font-size:1.25em}
+.big2 svg.fig{margin:4px 0}
+.opts .op.fo{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:24px;text-align:center}
+.opts .op svg{margin:0 auto;width:min(100%,220px)}
+.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.pic .op{display:flex;align-items:center;justify-content:center;padding:10px}
+.fbig{font:800 clamp(30px,7vw,44px)/1.2 "Baloo Thambi 2",system-ui,sans-serif}
+.fin{display:inline-flex;align-items:center;gap:10px}
+.fin input{font:800 22px/1 "Baloo Thambi 2",system-ui,sans-serif;width:4.4rem;min-height:46px;text-align:center;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.fin input.wh{width:3.6rem;min-height:56px;font-size:26px}
+.fin .stk{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px}
+.fin .stk i{display:block;height:3px;background:var(--ink);border-radius:2px}
+.fin input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.fin input:disabled{opacity:1;color:var(--ink)}
+.bw{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin-top:14px;min-height:120px}
+.bw .bfr{display:flex;gap:14px;align-items:center}
+.bw .bfr .fr{font-size:clamp(44px,10vw,64px)}
+.bw .flab{display:grid;gap:10px;font-size:15px;line-height:1.3}
+.bw .flab b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:20px;color:#ffd27a}
+.paper .bw .flab b{color:var(--mar)}
+.bw .xtra{font:800 clamp(24px,5vw,32px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.bw .xtra .fr{font-size:.95em}
+.bw>*{animation:drop .35s ease-out both}
+.tryfr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tryfr .stk{display:inline-flex;flex-direction:column;gap:5px}
+.tryfr .stk i{display:block;height:3px;background:var(--ink)}
+.tryfr input.num{width:5.5rem;text-align:center}
+.pl .plate.tk{background:color-mix(in srgb,var(--acc) 22%,var(--paper));border-color:var(--acc)}
+.ok-x{color:var(--ok);font-weight:800}.no-x{color:var(--bad);font-weight:800}
+@media(max-width:600px){.opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.opts .op.fo{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bw>*{animation:none}}
+.fig .pt.th{stroke-width:.7}
+.gs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.pvw{flex:1 1 260px;min-width:0;max-width:520px}
+.pvw .chart{margin-top:8px}
+.dcw{display:inline-grid;grid-template-columns:repeat(var(--n),1.45rem);font:800 clamp(22px,5vw,30px)/1.35 "Baloo Thambi 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0}
+.dcw span{min-height:1.35em}
+.dcw .dp{color:var(--mar)}
+.dcw .z{color:var(--acc)}
+.dcw .rl{border-top:3px solid currentColor}
+.dcw .a{color:var(--ok)}
+.dcw.bad .dp{color:var(--bad)}
+.dcw.bad .a{color:var(--bad)}
+.dnum{font:800 clamp(26px,6vw,38px)/1.3 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dnum .in{font-size:.8em}
+.u{font:800 22px "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif}
+.ok-x{color:var(--ok);font-weight:800}
+.no-x{color:var(--bad);font-weight:800}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="home" href="index.html" target="_self" data-t="← அடிப்படைக் கணிதம் முகப்பு|← Basic maths corner home" data-i="1"></a>
+        <h1><span class="ta">தசம எண்கள்</span><small>Decimals · பாடம் · Lesson</small></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="both">தமிழ் + English</button><button data-l="ta">தமிழ்</button><button data-l="en">English</button>
+      </div>
+    </div>
+    <div id="bwork"></div>
+    <p class="say" id="bsay" aria-live="polite"></p>
+    <div class="bar"><button class="btn pri" id="bnext" data-t="அடுத்த படி|Next step"></button><button class="btn" id="bagain" data-t="மீண்டும் தொடங்கு|Start again"></button><button class="btn" id="bnew" data-t="இன்னொரு தசம எண்|Another decimal"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+  <div id="steps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(ta,en,inl)=>`<span class="ta${inl?' in':''}">${ta}</span><span class="en${inl?' in':''}">${en}</span>`;
+const B=a=>bi(a[0],a[1]);
+let lang='both';try{lang=localStorage.getItem('bm-lang')||'both'}catch(e){}
+const T=(ta,en)=>lang==='ta'?ta:lang==='en'?en:ta+' · '+en;
+const HOME='index.html',FRL='fractions.html',PVL='place-value.html',ADL='addition.html',SBL='subtraction.html';
+const link=(u,ta,en)=>`<a href="${u}" target="_self">${bi(ta,en,1)}</a>`;
+
+/* ---------- numbers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const red=(n,d)=>{const k=gcd(n,d)||1;return[n/k,d/k]};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+const nice=(n,d)=>{const [a,b]=red(n,d);if(a%b===0)return String(a/b);if(a>b)return mx(Math.floor(a/b),a%b,b);return fr(a,b)};
+const NM=[['கவின்','Kavin'],['மீனா','Meena'],['அருண்','Arun'],['பிரியா','Priya'],['செல்வி','Selvi'],['ரவி','Ravi'],['யாழினி','Yazhini'],['முகிலன்','Mugilan']];
+const P10=k=>Math.pow(10,k);
+
+/* decimals are kept as whole numbers of thousandths, so 2.35 is 2350 */
+const fmt=(n,dp)=>{const s=String(Math.abs(n)).padStart(dp+1,'0');return(n<0?'−':'')+(dp?s.slice(0,-dp)+'.'+s.slice(-dp):s)};
+const canon=s=>{s=String(s);let [a,b='']=s.split('.');a=a.replace(/^0+(?=\d)/,'');if(a==='')a='0';b=b.replace(/0+$/,'');return b?a+'.'+b:a};
+const fm=n=>canon(fmt(n,3));
+const dpOf=n=>n%1000===0?0:n%100===0?1:n%10===0?2:3;
+const fd=(n,dp)=>fmt(Math.round(n/P10(3-dp)),dp);       /* n thousandths written with dp places (n must fit) */
+const rs=n=>fd(n,2);                                   /* money: always 2 places */
+const same=(v,s)=>canon(v)===canon(s);
+/* a typed decimal as millionths, or null if it has more than 6 places */
+const mil=s=>{const [a,b='']=canon(s).split('.');if(b.length>6)return null;return Number(a+b.padEnd(6,'0'))};
+/* how many places the point is off: v = right × 10^k */
+function shiftS(v,a){const V=mil(v),A=mil(a);if(V==null||V===0||A==null)return null;
+  for(let k=-6;k<=6;k++){if(k>=0?V===A*P10(k):V*P10(-k)===A)return k}return null}
+const DW=[['பூஜ்ஜியம்','zero'],['ஒன்று','one'],['இரண்டு','two'],['மூன்று','three'],['நான்கு','four'],['ஐந்து','five'],['ஆறு','six'],['ஏழு','seven'],['எட்டு','eight'],['ஒன்பது','nine']];
+const WW=[...DW,['பத்து','ten'],['பதினொன்று','eleven'],['பன்னிரண்டு','twelve'],['பதின்மூன்று','thirteen'],['பதினான்கு','fourteen'],['பதினைந்து','fifteen'],['பதினாறு','sixteen'],['பதினேழு','seventeen'],['பதினெட்டு','eighteen'],['பத்தொன்பது','nineteen'],['இருபது','twenty']];
+/* how a decimal is read aloud (whole part up to 20) */
+const words=n=>{const [a,b='']=fm(n).split('.'),w=WW[+a];return[w[0]+(b?' புள்ளி '+[...b].map(c=>DW[c][0]).join(' '):''),w[1]+(b?' point '+[...b].map(c=>DW[c][1]).join(' '):'')]};
+const PN={3:['ஆயிரங்கள்','Thousands'],2:['நூறுகள்','Hundreds'],1:['பத்துகள்','Tens'],0:['ஒன்றுகள்','Ones'],'-1':['பத்தில் ஒன்றுகள்','Tenths'],'-2':['நூறில் ஒன்றுகள்','Hundredths'],'-3':['ஆயிரத்தில் ஒன்றுகள்','Thousandths']};
+const pl=p=>PN[p][1].toLowerCase();
+const digitAt=(n,p)=>Math.floor(n/P10(p+3))%10;
+
+/* ---------- pictures ---------- */
+const svgw=(w,h,body,label)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" style="width:min(100%,${w}px)" role="img" aria-label="${esc(label||'')}">${body}</svg>`;
+const asSet=(sh,tot)=>typeof sh==='number'?new Set(Array.from({length:Math.min(sh,tot)},(_,i)=>i)):sh;
+const randSet=(tot,k,spread)=>{const ix=Array.from({length:tot},(_,i)=>i);return new Set(spread?shuf(ix).slice(0,k):ix.slice(0,k))};
+function strip(d,sh,o={}){const W=o.w||300,H=o.h||40,S=asSet(sh,d);let s='',x=3;
+  for(let i=0;i<d;i++){const pw=(W-6)/d;s+=`<rect x="${x.toFixed(1)}" y="3" width="${pw.toFixed(1)}" height="${H}" class="pt${S.has(i)?' sh':''}"/>`;x+=pw}
+  return svgw(W,H+6,s,o.lab||`strip of ${d} equal parts, ${S.size} shaded`)}
+/* a square of 100 small squares, shaded column by column */
+function g100(k,o={}){const c=o.c||17,W=10*c+6;let s='';
+  for(let j=0;j<10;j++)for(let i=0;i<10;i++)s+=`<rect x="${3+j*c}" y="${3+i*c}" width="${c}" height="${c}" class="pt th${j*10+i<k?' sh':''}"/>`;
+  for(let j=1;j<10;j++)s+=`<line x1="${3+j*c}" y1="3" x2="${3+j*c}" y2="${3+10*c}" class="ln" style="stroke-width:1.4"/>`;
+  s+=`<rect x="3" y="3" width="${10*c}" height="${10*c}" class="ln" style="stroke-width:2.6"/>`;
+  return svgw(W,W,s,o.lab||`square of 100 small squares, ${k} shaded`)}
+/* number line: starts at a, n equal gaps of size st (thousandths); dot at gap pt */
+function dline(a,st,n,pt,o={}){const W=o.w||340,x0=24,x1=W-24,y=o.hops?44:34,X=i=>(x0+(x1-x0)*i/n).toFixed(1);let s='';
+  if(o.hops&&pt){s+=`<line x1="${x0}" y1="${y}" x2="${X(pt)}" y2="${y}" class="seg"/>`;for(let i=0;i<pt;i++){const p=+X(i),q=+X(i+1);s+=`<path d="M${p} ${y-5}Q${((p+q)/2).toFixed(1)} ${y-22} ${q} ${y-5}" class="hop"/>`}}
+  s+=`<line x1="${x0-10}" y1="${y}" x2="${x1+10}" y2="${y}" class="ln"/>`;
+  for(let i=0;i<=n;i++){const big=i===0||i===n||(o.mid&&i===n/2),x=X(i);s+=`<line x1="${x}" y1="${y-(big?12:7)}" x2="${x}" y2="${y+(big?12:7)}" class="ln"/>`;
+    if(big||o.all)s+=`<text x="${x}" y="${y+30}" text-anchor="middle"${big?'':' class="sm"'}>${fm(a+st*i)}</text>`}
+  if(pt!=null)s+=`<circle cx="${X(pt)}" cy="${y}" r="7.5" class="dot"/>`;
+  return svgw(W,y+38,s,o.alab||`number line from ${fm(a)} to ${fm(a+st*n)} in ${n} equal gaps`)}
+/* place value chart for n thousandths */
+function pvc(n,o={}){const W=Math.floor(n/1000),hi=o.hi!=null?o.hi:Math.max(0,String(W).length-1),lo=o.lo!=null?o.lo:-Math.max(1,dpOf(n));
+  const cols=[];for(let p=hi;p>=lo;p--){cols.push(p);if(p===0&&lo<0)cols.push('pt')}
+  const cc=p=>p==='pt'?'':p>=0?'c1':p===-1?'c2':p===-2?'c3':'c4';
+  let h=`<div class="chart pv" style="grid-template-columns:${cols.map(p=>p==='pt'?'minmax(0,.5fr)':'minmax(0,1fr)').join(' ')}">`;
+  for(const p of cols)h+=`<div class="per ${cc(p)}">${p==='pt'?'':B(PN[p])}</div>`;
+  for(const p of cols)h+=`<div class="dg ${cc(p)}${o.hl===p?' hi':''}">${p==='pt'?'<span>.</span>':(p>0&&W<P10(p)?'':`<span>${digitAt(n,p)}</span>`)}</div>`;
+  return h+'</div>'}
+/* column working: lines are strings of equal length; z = a 0 we added, , = a point we added */
+function cols(lines,op,bad){const L=Math.max(...lines.map(s=>s.length));let h=`<div class="dcw${bad?' bad':''}" style="--n:${L+1}" role="img" aria-label="${esc(lines.map(s=>s.replace(/z/g,'0').replace(/,/g,'.').trim()).join(' '+op+' '))}">`;
+  lines.forEach((s,r)=>{const last=r===lines.length-1;s=s.padStart(L,' ');
+    h+=`<span class="${last?'a rl':''}">${r===lines.length-2?op:''}</span>`;
+    for(const c of s){const cl=[last?'a rl':'',c==='.'||c===','?'dp':'',c==='z'||c===','?'z':''].filter(Boolean).join(' ');h+=`<span class="${cl}">${c==='z'?'0':c===','?'.':c===' '?'':c}</span>`}});
+  return h+'</div>'}
+/* the right way: points in one line */
+function aligned(nums,op,res){const all=[...nums,res],dp=Math.max(1,...all.map(dpOf)),iw=Math.max(...all.map(n=>String(Math.floor(n/1000)).length));
+  const S=(n,mark)=>{const d=dpOf(n);let [a,b='']=fd(n,d).split('.');a=a.padStart(iw,' ');return a+(d?'.':(mark?',':'.'))+b.padEnd(dp,mark?'z':'0')};
+  return cols([...nums.map(n=>S(n,1)),S(res,0)],op)}
+/* the wrong way: digits lined up on the right */
+const misAdd=(a,b)=>{const d=Math.max(dpOf(a),dpOf(b),1);return Math.round((a/P10(3-dpOf(a))+b/P10(3-dpOf(b))))*P10(3-d)};
+const misSub=(a,b)=>{const d=Math.max(dpOf(a),dpOf(b),1),r=a/P10(3-dpOf(a))-b/P10(3-dpOf(b));return r>0?Math.round(r)*P10(3-d):null};
+/* subtracting the smaller digit from the bigger in every column (no borrowing) */
+function noBorrow(a,b){const dp=Math.max(dpOf(a),dpOf(b),1),A=String(Math.round(a/P10(3-dp))),Bs=String(Math.round(b/P10(3-dp))).padStart(A.length,'0');
+  if(Bs.length>A.length)return null;let r='';for(let i=0;i<A.length;i++)r+=Math.abs(+A[i]-+Bs[i]);return Number(r)*P10(3-dp)}
+
+/* ---------- the board: a decimal built one move at a time ---------- */
+function worker(box,say,v){const w=Math.floor(v/100),t=Math.floor(v/10)%10,h=v%10,G=Math.max(1,w+(v%100?1:0)),n=v*10;
+  const num=h?fmt(v,2):fmt(v/10,1),M=7;let st=0;
+  const parts=[];if(w)parts.push([String(w),String(w)]);if(t)parts.push([fmt(t*100,3).replace(/0+$/,''),fr(t,10)]);if(h)parts.push([fmt(h*10,3).replace(/0+$/,''),fr(h,100)]);
+  const exp=parts.map(p=>p[0]).join(' + '),expf=parts.map(p=>p[1]).join(' + ');
+  const pics=()=>{const a=[];for(let k=0;k<G;k++){let sh=0;if(k<w)sh=st>=1?100:0;else sh=(st>=2?t*10:0)+(st>=3?h:0);a.push(g100(sh,{c:13}))}return`<div class="gs">${a.join('')}</div>`};
+  const rd=words(n);
+  const SAY=[
+   G===1?['இது ஒரு முழுமை: 100 சிறிய சதுரங்களாக வெட்டப்பட்ட ஒரு சதுரம். 10 நெடுவரிசைகள், ஒவ்வொன்றிலும் 10 சதுரங்கள்.','This is one whole: a square cut into 100 small squares. It has 10 columns of 10 squares.']:
+     ['ஒவ்வொரு பெரிய சதுரமும் ஒரு முழுமை: 100 சிறிய சதுரங்கள், 10 நெடுவரிசைகள்.','Each big square is one whole: 100 small squares in 10 columns.'],
+   w?[`${w} பெரிய சதுரங்களை முழுதாக வண்ணமிடு: ${w} ஒன்றுகள்.`.replace('1 பெரிய சதுரங்களை','1 பெரிய சதுரத்தை'),`Shade ${w} whole square${w>1?'s':''}: ${w} one${w>1?'s':''}.`]:['எந்தப் பெரிய சதுரமும் முழுதாக வண்ணமிடப்படவில்லை: 0 ஒன்றுகள்.','No big square is fully shaded: 0 ones.'],
+   t?[`ஒரு நெடுவரிசை = ${fr(1,10)} = 0.1. ${t} நெடுவரிசை${t>1?'களை':'யை'} வண்ணமிடு: ${t} பத்தில் ஒன்றுகள்.`,`One column = ${fr(1,10)} = 0.1. Shade ${t} column${t>1?'s':''}: ${t} tenth${t>1?'s':''}.`]:['முழு நெடுவரிசை எதுவும் இல்லை: 0 பத்தில் ஒன்றுகள்.','No full column: 0 tenths.'],
+   h?[`ஒரு சிறிய சதுரம் = ${fr(1,100)} = 0.01. இன்னும் ${h} சிறிய சதுர${h>1?'ங்களை':'த்தை'} வண்ணமிடு: ${h} நூறில் ஒன்றுகள்.`,`One small square = ${fr(1,100)} = 0.01. Shade ${h} more small square${h>1?'s':''}: ${h} hundredth${h>1?'s':''}.`]:['தனிச் சிறிய சதுரம் எதுவும் இல்லை: 0 நூறில் ஒன்றுகள்.','No single small squares: 0 hundredths.'],
+   [`ஒன்றுகளை எழுது, பிறகு தசமப் புள்ளி, பிறகு பத்தில் ஒன்றுகள்${h?', நூறில் ஒன்றுகள்':''}: ${num}.`,`Write the ones, then the decimal point, then the tenths${h?' and hundredths':''}: ${num}.`],
+   [`விரிவாக்க வடிவம்: ${num} = ${exp} = ${expf}.`,`Expanded form: ${num} = ${exp} = ${expf}.`],
+   [`"${rd[0]}" என்று படி. பின்னமாக ${fr(v,100)}. பணத்தில் ₹${fmt(v,2)} = ${w} ரூபாய் ${v%100} பைசா.`,`Read it as "${rd[1]}". As a fraction it is ${fr(v,100)}. In money, ₹${fmt(v,2)} is ${w} rupee${w===1?'':'s'} and ${v%100} paise.`]];
+  function draw(){let x=`<div class="bw"><div>${pics()}</div>`;
+    if(st>=4)x+=`<div class="pvw">${pvc(n,{hi:0,lo:h?-2:-1})}<div class="xtra">${num}</div></div>`;
+    x+='</div>';
+    if(st>=5)x+=`<div class="bw"><div class="xtra">${num} = ${exp}</div>${st>=6?`<div class="xtra">${num} = ${fr(v,100)}</div>`:''}</div>`;
+    box.innerHTML=x;say.innerHTML=B(SAY[st])}
+  draw();
+  return{next(){if(st<M-1){st++;draw()}return st>=M-1},reset(){st=0;draw()},all(){st=M-1;draw()}}}
+
+/* ---------- answers ---------- */
+const val=v=>v.n==null?[v.w,1]:[v.w*v.d+v.n,v.d];
+function frOK(q,v){if(!v||typeof v!=='object')return false;if(v.n!=null&&!v.d)return false;
+  const [x,y]=val(v),[A,D]=q.A;return x*D===A*y}
+function mcq(base,items,r,keep){const hs=items.map(x=>x.h);if(new Set(hs).size!==hs.length)return null;
+  const R=items[r],arr=keep?items.slice():shuf(items.slice());
+  return Object.assign({k:'mc',o:arr.map(x=>x.h),ov:arr.map(x=>x.v),om:arr.map(x=>x===R?null:(x.m||null)),ans:arr.indexOf(R)},base)}
+const retry=f=>{let q=null;while(!q)q=f();return q};
+
+/* ---------- messages ---------- */
+const M_UNS=['இது வண்ணமிடாத பங்கு. கேள்வி வண்ணமிட்ட பங்கைக் கேட்கிறது.','That is the part that is not shaded. The question asks about the shaded part.'];
+const M_T2H=k=>[`ஒவ்வொரு பாகமும் பத்தில் ஒன்று, நூறில் ஒன்று அல்ல. ${k} பத்தில் ஒன்றுகள் = 0.${k}: புள்ளிக்குப் பின் முதல் இடம்.`,`Each part is a tenth, not a hundredth. ${k} tenths = 0.${k}: the first place after the point.`];
+const M_CNT=k=>[`${k} என்பது பாகங்களின் எண்ணிக்கை மட்டும். முழுப் பட்டையும் 1. ${k} பாகங்கள் 1 ஐ விடக் குறைவு: 0.${k}.`,`${k} is just the number of parts. The whole strip is 1, and ${k} parts are less than 1: 0.${k}.`];
+const M_H2T=k=>[`${k} நூறில் ஒன்றுகள் = 0.0${k}. 0.${k} என்பது ${k} பத்தில் ஒன்றுகள் (${k*10} சிறிய சதுரங்கள்). நூறில் ஒன்றுகள் புள்ளிக்குப் பின் இரண்டாம் இடம், எனவே முதல் இடத்தில் 0 எழுது.`,`${k} hundredths is 0.0${k}. 0.${k} is ${k} tenths (${k*10} small squares). Hundredths are the second place after the point, so write 0 in the first place.`];
+const M_NOPT=['புள்ளியை மறந்துவிட்டாய். முழுமையை விடக் குறைவான பகுதி புள்ளிக்குப் பின் வரும்.','You left out the point. The part that is less than a whole goes after the point.'];
+const M_LONG=['புள்ளிக்குப் பின் அதிக இலக்கங்கள் இருப்பதால் எண் பெரியது ஆகாது. முதலில் பத்தில் ஒன்றுகளை ஒப்பிடு.','More digits after the point does not make a number bigger. Compare the tenths first.'];
+const M_SHORT=['குறைவான இலக்கங்கள் இருப்பதால் எண் பெரியது ஆகாது. இடம் இடமாக ஒப்பிடு.','Fewer digits after the point does not make a number bigger either. Compare place by place.'];
+const M_MIS=['புள்ளிகள் ஒன்றன் கீழ் ஒன்றாக இல்லை: இலக்கங்களை வலப்புறமாக வரிசைப்படுத்தியுள்ளாய். புள்ளிகளை ஒரே நேர்கோட்டில் வை, காலி இடங்களில் 0 எழுது.','The points are not one below the other: you lined up the digits on the right. Put the points in one line and write 0 in the empty places.'];
+const M_NOB=['சில நெடுவரிசைகளில் பெரிய இலக்கத்திலிருந்து சிறியதைக் கழித்துள்ளாய், மேல் இலக்கம் சிறியதாக இருந்தும். அப்போது அடுத்த இடத்திலிருந்து கடன் வாங்க வேண்டும்.','In some columns you took the smaller digit from the bigger one, even though the top digit was smaller. Then you must borrow from the next place.'];
+const M_PT=k=>[`தசமப் புள்ளி தவறான இடத்தில் உள்ளது: உன் விடை சரியான விடையை விட ${P10(Math.abs(k))} மடங்கு ${k>0?'பெரியது':'சிறியது'}.`,`The decimal point is in the wrong place: your answer is ${P10(Math.abs(k))} times too ${k>0?'big':'small'}.`];
+const M_FLIP=['பின்னத்தைத் தலைகீழாக எழுதியுள்ளாய். புள்ளிக்குப் பின் உள்ள இலக்கங்கள் மேலே; 10 அல்லது 100 கீழே.','You wrote it upside down. The digits after the point go on top; 10 or 100 goes below.'];
+const unit=(ta,en)=>({ta,en});
+const U={m:unit('மீ','m'),cm:unit('செ.மீ','cm'),mm:unit('மி.மீ','mm'),kg:unit('கி.கி','kg'),g:unit('கி','g'),km:unit('கி.மீ','km'),L:unit('லி','L'),mL:unit('மி.லி','mL'),p:unit('பைசா','paise'),R:unit('₹','₹')};
+/* a quantity in a unit, both languages */
+const qty=(x,u)=>u===U.R?[`₹${x}`,`₹${x}`]:[`${x} ${u.ta}`,`${x} ${u.en}`];
+
+/* ---------- question makers ---------- */
+const GEN=[
+/* 1 tenths and hundredths */
+()=>{const r=Math.random();
+  if(r<.22)return retry(()=>{const k=ri(1,9);
+    return mcq({q:['பட்டையின் எந்தப் பங்கு வண்ணமிடப்பட்டுள்ளது? தசம எண்ணைத் தேர்ந்தெடு.','What part of the strip is shaded? Choose the decimal.'],big:strip(10,randSet(10,k,Math.random()<.4),{w:300,h:36}),fo:1,
+      h:['பட்டை 10 சம பாகங்கள். ஒவ்வொரு பாகமும் 0.1. வண்ணமிட்ட பாகங்களை எண்ணு.','The strip has 10 equal parts. Each part is 0.1. Count the shaded parts.'],
+      w:[`10 பாகங்களில் ${k}: ${fr(k,10)} = 0.${k}.`,`${k} of the 10 parts: ${fr(k,10)} = 0.${k}.`],chk:{t:'val',v:k*100}},
+      [{h:`0.${k}`,v:`0.${k}`},{h:`0.0${k}`,v:`0.0${k}`,m:M_T2H(k)},{h:`${k}`,v:`${k}`,m:M_CNT(k)},{h:`0.${10-k}`,v:`0.${10-k}`,m:M_UNS}],0)});
+  if(r<.45){let k;do{k=Math.random()<.3?ri(1,9):ri(11,99)}while(k%10===0);const ans=fmt(k,2);
+    return{k:'dec',ans,q:['சதுரத்தின் எந்தப் பங்கு வண்ணமிடப்பட்டுள்ளது? தசம எண்ணாக எழுது.','What part of the square is shaded? Write it as a decimal.'],big:g100(k),
+      h:['சதுரத்தில் 100 சிறிய சதுரங்கள், ஒவ்வொன்றும் 0.01. ஒரு முழு நெடுவரிசை 10 சதுரங்கள் = 0.1. வண்ணச் சதுரங்களை எண்ணு.','The square has 100 small squares, each 0.01. A full column is 10 squares = 0.1. Count the shaded squares.'],
+      w:[`100 இல் ${k}: ${fr(k,100)} = ${ans}.`,`${k} out of 100: ${fr(k,100)} = ${ans}.`],
+      diag:v=>k<10&&same(v,'0.'+k)?M_H2T(k):same(v,String(k))?[`அது ${k} சிறிய சதுரங்கள், ஆனால் முழுச் சதுரம் 100 சிறிய சதுரங்கள். எனவே ${fr(k,100)} = ${ans}.`,`That is ${k} small squares, but the whole square is 100 of them. So it is ${fr(k,100)} = ${ans}.`]:
+        k>=10&&same(v,fmt(k,1))?[`${k} நூறில் ஒன்றுகளுக்குப் புள்ளிக்குப் பின் இரண்டு இலக்கங்கள் வேண்டும்: ${ans}. ${fmt(k,1)} என்பது 1 ஐ விடப் பெரியது, ஆனால் வண்ணப் பகுதி ஒரு சதுரத்தை விடக் குறைவு.`,`${k} hundredths needs two digits after the point: ${ans}. ${fmt(k,1)} is more than 1, but the shaded part is less than one square.`]:
+        same(v,fmt(100-k,2))?M_UNS:null,chk:{t:'val',v:k*10}}}
+  if(r<.72){if(Math.random()<.35){const w=ri(1,9),t=Math.random()<.55,d=ri(1,9),ans=t?`${w}.${d}`:`${w}.0${d}`;
+      return{k:'dec',ans,q:['தசம எண்ணாக எழுது.','Write it as a decimal.'],big:`<div class="wp">${bi(`${w} ஒன்றுகளும் ${d} ${t?'பத்தில்':'நூறில்'} ஒன்றுகளும்`,`${w} ones and ${d} ${t?'tenth':'hundredth'}${d>1?'s':''}`)}</div>`,
+        h:t?['ஒன்றுகள் புள்ளிக்கு முன். பத்தில் ஒன்றுகள் புள்ளிக்குப் பின் முதல் இடம்.','Ones go before the point. Tenths are the first place after the point.']:['ஒன்றுகள் புள்ளிக்கு முன். நூறில் ஒன்றுகள் புள்ளிக்குப் பின் இரண்டாம் இடம்; முதல் இடத்தில் 0 வரும்.','Ones go before the point. Hundredths are the second place after the point, so the first place is 0.'],
+        w:[`${w} + ${t?fr(d,10):fr(d,100)} = ${ans}.`,`${w} + ${t?fr(d,10):fr(d,100)} = ${ans}.`],
+        diag:v=>same(v,`${w}${d}`)?M_NOPT:t&&same(v,`${w}.0${d}`)?[`பத்தில் ஒன்றுகள் புள்ளிக்குப் பின் உடனே வரும்: ${ans}. ${w}.0${d} இல் ${d} நூறில் ஒன்றுகள் இடத்தில் உள்ளது.`,`Tenths come right after the point: ${ans}. In ${w}.0${d} the ${d} is in the hundredths place.`]:!t&&same(v,`${w}.${d}`)?[`${w}.${d} இல் ${d} பத்தில் ஒன்றுகள் இடத்தில் உள்ளது. நூறில் ஒன்றுகளுக்கு முதலில் 0 எழுது: ${ans}.`,`In ${w}.${d} the ${d} is in the tenths place. For hundredths, write 0 first: ${ans}.`]:null,chk:{t:'val',v:w*1000+(t?d*100:d*10)}}}
+    const ten=Math.random()<.45;let n;do{n=ten?(Math.random()<.6?ri(1,9):ri(11,49)):pick([ri(1,9),ri(11,99),ri(101,399)])}while(n%10===0);
+    const d=ten?10:100,vv=ten?n*100:n*10,ans=fm(vv);
+    return{k:'dec',ans,q:['தசம எண்ணாக எழுது.','Write it as a decimal.'],big:fr(n,d),
+      h:ten?['கீழ் எண் 10 என்றால் புள்ளிக்குப் பின் ஓர் இலக்கம்.','A bottom number of 10 means one digit after the point.']:['கீழ் எண் 100 என்றால் புள்ளிக்குப் பின் இரண்டு இலக்கங்கள். தேவைப்பட்டால் முதலில் 0 எழுது.','A bottom number of 100 means two digits after the point. Write a 0 first if needed.'],
+      w:[`${fr(n,d)} = ${ans}${n>d?` (${Math.floor(n/d)} முழுமைகளும் ${fr(n%d,d)} உம்)`:''}.`,`${fr(n,d)} = ${ans}${n>d?` (${Math.floor(n/d)} whole${Math.floor(n/d)>1?'s':''} and ${fr(n%d,d)})`:''}.`],
+      diag:v=>!ten&&n<10&&same(v,'0.'+n)?M_H2T(n):same(v,String(n))?M_NOPT:ten&&same(v,fmt(n,2))?[`கீழ் எண் 10 என்றால் புள்ளிக்குப் பின் ஓர் இலக்கம் மட்டும்: ${ans}.`,`A bottom number of 10 means only one digit after the point: ${ans}.`]:
+        !ten&&n>=10&&same(v,fmt(n,1))?[`கீழ் எண் 100 என்றால் புள்ளிக்குப் பின் இரண்டு இலக்கங்கள்: ${ans}.`,`A bottom number of 100 means two digits after the point: ${ans}.`]:null,chk:{t:'frac',n,d}}}
+  const u=pick(['mm','paise','cm']);
+  if(u==='mm'){const c=ri(1,15),m=ri(1,9),ans=`${c}.${m}`;
+    return{k:'dec',ans,suf:U.cm,q:['செ.மீ இல் எழுது.','Write it in centimetres.'],big:`<div class="wp">${bi(`${c} செ.மீ ${m} மி.மீ`,`${c} cm ${m} mm`)}</div>`,
+      h:['10 மி.மீ = 1 செ.மீ, எனவே 1 மி.மீ = 0.1 செ.மீ (பத்தில் ஒன்று).','10 mm = 1 cm, so 1 mm = 0.1 cm (one tenth).'],w:[`${m} மி.மீ = 0.${m} செ.மீ. எனவே ${c} + 0.${m} = ${ans} செ.மீ.`,`${m} mm = 0.${m} cm. So ${c} + 0.${m} = ${ans} cm.`],
+      diag:v=>same(v,`${c}.0${m}`)?['1 செ.மீ இல் 10 மி.மீ, 100 அல்ல. எனவே மி.மீ பத்தில் ஒன்றுகள் இடத்தில் வரும்.','There are 10 mm in 1 cm, not 100. So millimetres go in the tenths place.']:same(v,`${c}${m}`)?M_NOPT:null,chk:{t:'val',v:c*1000+m*100}}}
+  if(u==='paise'){const R=ri(1,99),p=Math.random()<.4?ri(1,9):ri(11,99),ans=fmt(R*100+p,2);
+    return{k:'dec',ans,pre:U.R,q:['ரூபாயில் எழுது.','Write it in rupees.'],big:`<div class="wp">${bi(`${R} ரூபாய் ${p} பைசா`,`${R} rupees ${p} paise`)}</div>`,
+      h:['100 பைசா = ₹1, எனவே 1 பைசா = ₹0.01. பைசா புள்ளிக்குப் பின் இரண்டு இடங்களில் வரும்.','100 paise = ₹1, so 1 paise = ₹0.01. Paise take the two places after the point.'],
+      w:[`${p} பைசா = ₹${fmt(p,2)}. எனவே ₹${ans}.`,`${p} paise = ₹${fmt(p,2)}. So it is ₹${ans}.`],
+      diag:v=>p<10&&same(v,`${R}.${p}`)?[`${p} பைசா = ₹0.0${p}, ₹0.${p} அல்ல (₹0.${p} = ${p*10} பைசா). எனவே ₹${ans}.`,`${p} paise is ₹0.0${p}, not ₹0.${p} (₹0.${p} is ${p*10} paise). So it is ₹${ans}.`]:same(v,`${R}${p}`)?M_NOPT:null,chk:{t:'val',v:R*1000+p*10}}}
+  const M=ri(1,9),c=Math.random()<.35?ri(1,9):ri(11,99),ans=fmt(M*100+c,2);
+  return{k:'dec',ans,suf:U.m,q:['மீட்டரில் எழுது.','Write it in metres.'],big:`<div class="wp">${bi(`${M} மீ ${c} செ.மீ`,`${M} m ${c} cm`)}</div>`,
+    h:['100 செ.மீ = 1 மீ, எனவே 1 செ.மீ = 0.01 மீ (நூறில் ஒன்று).','100 cm = 1 m, so 1 cm = 0.01 m (one hundredth).'],
+    w:[`${c} செ.மீ = ${fmt(c,2)} மீ. எனவே ${ans} மீ.`,`${c} cm = ${fmt(c,2)} m. So it is ${ans} m.`],
+    diag:v=>c<10&&same(v,`${M}.${c}`)?[`${c} செ.மீ = 0.0${c} மீ, 0.${c} மீ அல்ல (0.${c} மீ = ${c*10} செ.மீ).`,`${c} cm is 0.0${c} m, not 0.${c} m (0.${c} m is ${c*10} cm).`]:same(v,`${M}${c}`)?M_NOPT:null,chk:{t:'val',v:M*1000+c*10}}},
+
+/* 2 place value, expanded form, reading */
+()=>{const r=Math.random();
+  const mkN=(three)=>{const ds=shuf([0,1,2,3,4,5,6,7,8,9]);let [a,b,c,d,e]=ds;if(!a)[a,b]=[b,a];if(three&&!e)[e,c]=[c,e];if(!three&&!d)[d,c]=[c,d];
+    return three?a*10000+b*1000+c*100+d*10+e:a*10000+b*1000+c*100+d*10};
+  if(r<.25){const three=Math.random()<.45,n=mkN(three),ps=three?[1,0,-1,-2,-3]:[1,0,-1,-2],p=pick(ps.filter(x=>x<0||Math.random()<.3)),d=digitAt(n,p),num=fm(n);
+    return{k:'num',ans:d,q:[`${num} இல் ${PN[p][0]} இடத்தில் உள்ள இலக்கம் எது?`,`In ${num}, which digit is in the ${pl(p)} place?`],big:`<div class="dnum">${num}</div>`,
+      h:['புள்ளிக்குப் பின் முதல் இடம் பத்தில் ஒன்றுகள், இரண்டாம் இடம் நூறில் ஒன்றுகள், மூன்றாம் இடம் ஆயிரத்தில் ஒன்றுகள்.','After the point: the first place is tenths, the second is hundredths, the third is thousandths.'],
+      w:[`${PN[p][0]} இடத்தில் ${d}.${pvc(n,{hl:p})}`,`The ${pl(p)} digit is ${d}.${pvc(n,{hl:p})}`],
+      diag:v=>{const q=ps.find(x=>digitAt(n,x)===v);return q!=null&&q!==p?[`${v} ${PN[q][0]} இடத்தில் உள்ளது. ${PN[p][0]} வேறு இடம்.`,`${v} is in the ${pl(q)} place. The ${pl(p)} place is a different one.`]:null},chk:{t:'digit',n,p}}}
+  if(r<.45)return retry(()=>{const three=Math.random()<.4,n=mkN(three),p=pick(three?[-1,-2,-3]:[-1,-2]),d=digitAt(n,p),num=fm(n);
+    const pv=q=>fm(d*P10(q+3));
+    const items=[{h:pv(p),v:pv(p)}];
+    for(const q of [p+1,p-1,p+2,p-2,p+3]){if(q>1||q<-3||items.length>=4)continue;
+      items.push({h:pv(q),v:pv(q),m:q===0?[`${d} என்பது இலக்கம் மட்டும். அதன் இட மதிப்பு அது இருக்கும் இடத்தைப் பொறுத்தது: ${pv(p)}.`,`${d} is just the digit. Its place value depends on its place: ${pv(p)}.`]:[`அது ${d} ${PN[q][0]} இடத்தில் இருந்தால் வரும் மதிப்பு. இங்கே ${d} ${PN[p][0]} இடத்தில் உள்ளது: ${pv(p)}.`,`That would be its value in the ${pl(q)} place. Here ${d} is in the ${pl(p)} place: ${pv(p)}.`]})}
+    return mcq({q:[`${num} இல் ${d} இன் இட மதிப்பு என்ன?`,`What is the place value of ${d} in ${num}?`],big:`<div class="dnum">${num}</div>`,fo:1,
+      h:['முதலில் இலக்கம் எந்த இடத்தில் உள்ளது என்று பார். பத்தில் ஒன்றுகள் இடம் என்றால் 0.?, நூறில் ஒன்றுகள் என்றால் 0.0?','First see which place the digit is in. Tenths place: 0.?, hundredths place: 0.0?, thousandths place: 0.00?'],
+      w:[`${d} ${PN[p][0]} இடத்தில் உள்ளது: ${pv(p)}.${pvc(n,{hl:p})}`,`${d} is in the ${pl(p)} place, so its value is ${pv(p)}.${pvc(n,{hl:p})}`],chk:{t:'pv',n,p}},items,0)});
+  if(r<.72){const W=Math.random()<.5?ri(1,9):ri(11,99),dp=Math.random()<.3?3:2;let n;
+    do{n=W*1000+ri(1,P10(dp)-1)*P10(3-dp)}while(dpOf(n)!==dp||(Math.random()<.6&&!String(fd(n,dp).split('.')[1]).includes('0')));
+    const num=fd(n,dp),fd2=num.split('.')[1],terms=[];const tw=Math.floor(W/10)*10;
+    const form=pick(['dec','frac','words']);
+    if(form==='words'){const t=[];if(W>=10)t.push([`${Math.floor(W/10)} பத்துகள்`,`${Math.floor(W/10)} tens`]);if(W%10||W<10)t.push([`${W%10} ஒன்றுகள்`,`${W%10} ones`]);
+      [...fd2].forEach((c,i)=>{if(c!=='0')t.push([`${c} ${PN[-1-i][0]}`,`${c} ${pl(-1-i)}`])});
+      terms.push(...t);}
+    const big=form==='words'?`<div class="wp">${bi(terms.map(x=>x[0]).join(', '),terms.map(x=>x[1]).join(', '))}</div>`:
+      `<div class="dnum">${[...(W>=10?[String(tw)]:[]),...(W%10||W<10?[String(W%10)]:[]),...[...fd2].map((c,i)=>c==='0'?null:form==='dec'?fm(+c*P10(2-i)):fr(c,P10(i+1)))].filter(Boolean).join(' + ')}</div>`;
+    const squeeze=`${W}.${fd2.replace(/0/g,'')}`;
+    return{k:'dec',ans:num,q:['ஒரே தசம எண்ணாக எழுது.','Write it as one decimal number.'],big,
+      h:['ஒவ்வொரு இலக்கத்தையும் அதன் இடத்தில் எழுது: பத்தில் ஒன்றுகள், நூறில் ஒன்றுகள், ஆயிரத்தில் ஒன்றுகள். காலியான இடத்தில் 0 எழுது.','Write each digit in its own place: tenths, hundredths, thousandths. Write 0 in a place that is empty.'],
+      w:[`${num}${pvc(n)}`,`${num}${pvc(n)}`],
+      diag:v=>squeeze!==num&&same(v,squeeze)?['காலியான இடத்தில் 0 எழுத வேண்டும். இல்லையென்றால் இலக்கங்கள் தவறான இடத்துக்கு நகர்ந்துவிடும்.','A place that is empty needs a 0. Without it the digits slide into the wrong places.']:null,chk:{t:'val',v:n}}}
+  return retry(()=>{const W=ri(0,20),dp=Math.random()<.25?3:2;let n;do{n=W*1000+ri(1,P10(dp)-1)*P10(3-dp)}while(dpOf(n)!==dp);
+    const num=fm(n),[a,b]=num.split('.'),its=[{h:num,v:num}];
+    const add=(s,m)=>{if(s&&!its.some(x=>same(x.v,s))&&its.length<4)its.push({h:s,v:s,m})};
+    const Z=['பூஜ்ஜியம் ஓர் இடத்தைப் பிடித்து வைக்கிறது. சொற்களில் சொன்ன இலக்கங்களை, 0 உட்பட, புள்ளிக்குப் பின் வரிசையாக எழுது.','The zero holds a place. After the point, write the digits that are said, zero included, in order.'];
+    const X=['இங்கே கூடுதல் பூஜ்ஜியம் உள்ளது. சொற்களில் சொன்ன இலக்கங்களை மட்டும் எழுது.','There is an extra zero here. Write only the digits that are said.'];
+    const S=['புள்ளி தவறான இடத்தில் உள்ளது. "புள்ளி" என்ற சொல்லுக்கு முன் வருவது முழு எண் பகுதி.','The point is in the wrong place. The whole number part is what comes before the word "point".'];
+    const O=['இலக்கங்களின் வரிசை மாறியுள்ளது. புள்ளிக்குப் பின் சொன்ன வரிசையிலேயே எழுது.','The digits are in the wrong order. After the point, write them in the order they are said.'];
+    if(b.includes('0'))add(`${a}.${b.replace(/0/g,'')}`,Z);
+    add(`${a}.0${b}`,X);
+    if(b.length>1)add(canon(`${a}${b[0]}.${b.slice(1)}`),S);
+    if(b.length>1&&b[0]!==b[b.length-1])add(`${a}.${[...b].reverse().join('')}`,O);
+    add(`${+a+1}.${b}`,['முழு எண் பகுதி தவறு. "புள்ளி" க்கு முன் சொன்ன எண்ணையே எழுது.','The whole number part is wrong. Write the number that is said before "point".']);
+    if(its.length<4)return null;
+    return mcq({q:['இந்த எண் எது?','Which number is this?'],big:`<div class="wp">"${bi(words(n)[0],words(n)[1],1)}"</div>`,fo:1,
+      h:['"புள்ளி" க்கு முன் உள்ளது முழு எண். அதற்குப் பின் ஒவ்வொரு இலக்கமும் ஒவ்வொன்றாகப் படிக்கப்படுகிறது.','Before "point" is the whole number. After it, each digit is read one at a time.'],
+      w:[`"${words(n)[0]}" = ${num}.`,`"${words(n)[1]}" = ${num}.`],chk:{t:'val',v:n}},its,0)})},
+
+/* 3 number line */
+()=>{const r=Math.random();
+  if(r<.3)return retry(()=>{const k=ri(1,9);
+    return mcq({q:['புள்ளி எந்த எண்ணைக் காட்டுகிறது?','What number does the dot show?'],big:dline(0,100,10,k),fo:1,
+      h:['0 முதல் 1 வரை 10 சம இடைவெளிகள், ஒவ்வொன்றும் 0.1. 0 இலிருந்து தாவல்களை எண்ணு.','0 to 1 is cut into 10 equal gaps, each 0.1. Count the jumps from 0.'],
+      w:[`ஒவ்வொரு தாவலும் 0.1. 0 இலிருந்து ${k} தாவல்கள்: 0.${k}.`,`Each jump is 0.1. The dot is ${k} jumps from 0: 0.${k}.`],chk:{t:'val',v:k*100}},
+      [{h:`0.${k}`,v:`0.${k}`},{h:`0.0${k}`,v:`0.0${k}`,m:M_T2H(k)},{h:fm((k+1)*100),v:fm((k+1)*100),m:['0 இல் உள்ள குறியையும் எண்ணியுள்ளாய். 0 இலிருந்து தொடங்கி, தாவல்களை எண்ணு.','You counted the mark at 0 as well. Start at 0 and count the jumps.']},
+       {h:`${k}`,v:`${k}`,m:[`${k} தாவல்கள், ஆனால் ஒவ்வொரு தாவலும் 0.1 மட்டும். புள்ளி 0 க்கும் 1 க்கும் இடையே உள்ளது: 0.${k}.`,`${k} jumps, but each jump is only 0.1. The dot is between 0 and 1: 0.${k}.`]}],0)});
+  if(r<.58)return retry(()=>{const W=ri(1,9),k=ri(1,9),A=W*1000,ans=fm(A+k*100);
+    return mcq({q:['புள்ளி எந்த எண்ணைக் காட்டுகிறது?','What number does the dot show?'],big:dline(A,100,10,k),fo:1,
+      h:[`கோடு ${W} இல் தொடங்குகிறது. ஒவ்வொரு தாவலும் 0.1. ${W} இலிருந்து தாவல்களை எண்ணு.`,`The line starts at ${W}. Each jump is 0.1. Count the jumps from ${W}.`],
+      w:[`${W} இலிருந்து ${k} தாவல்கள், ஒவ்வொன்றும் 0.1: ${ans}.`,`${k} jumps of 0.1 from ${W}: ${ans}.`],chk:{t:'val',v:A+k*100}},
+      [{h:ans,v:ans},{h:`0.${k}`,v:`0.${k}`,m:[`இந்தக் கோடு 0 இல் அல்ல, ${W} இல் தொடங்குகிறது. ${W} உடன் தாவல்களைச் சேர்: ${ans}.`,`This line starts at ${W}, not at 0. Add the jumps to ${W}: ${ans}.`]},
+       {h:`${W}.0${k}`,v:`${W}.0${k}`,m:M_T2H(k)},{h:fm(A+(k+1)*100),v:fm(A+(k+1)*100),m:[`${W} இல் உள்ள குறியையும் எண்ணியுள்ளாய். ${W} இலிருந்து தொடங்கி, தாவல்களை எண்ணு.`,`You counted the mark at ${W} as well. Start at ${W} and count the jumps.`]}],0)});
+  if(r<.82){const a=ri(0,5),b=ri(0,9),A=a*1000+b*100,k=ri(1,9),n=A+k*10,ans=fm(n);
+    return{k:'dec',ans,q:['புள்ளி எந்த எண்ணைக் காட்டுகிறது?','What number does the dot show?'],big:dline(A,10,10,k),
+      h:[`${fm(A)} முதல் ${fm(A+100)} வரை 10 சம இடைவெளிகள். எனவே ஒவ்வொரு தாவலும் 0.01.`,`From ${fm(A)} to ${fm(A+100)} there are 10 equal gaps, so each jump is 0.01.`],
+      w:[`${fm(A)} = ${fd(A,2)}. ஒவ்வொரு தாவலும் 0.01. ${k} தாவல்கள்: ${ans}.`,`${fm(A)} = ${fd(A,2)}. Each jump is 0.01, and there are ${k} jumps: ${ans}.`],
+      diag:v=>same(v,fm(A+k*100))?[`இங்கே ஒவ்வொரு தாவலும் 0.01, 0.1 அல்ல: ${fm(A)} க்கும் ${fm(A+100)} க்கும் இடையே 0.1 மட்டுமே உள்ளது.`,`Here each jump is 0.01, not 0.1: there is only 0.1 between ${fm(A)} and ${fm(A+100)}.`]:
+        same(v,fm(A+(k+1)*10))?['தொடக்கக் குறியையும் எண்ணியுள்ளாய். தாவல்களை மட்டும் எண்ணு.','You counted the starting mark as well. Count only the jumps.']:A&&same(v,fm(k*10))?[`கோடு ${fm(A)} இல் தொடங்குகிறது. அதனுடன் தாவல்களைச் சேர்.`,`The line starts at ${fm(A)}. Add the jumps to it.`]:null,chk:{t:'val',v:n}}}
+  return retry(()=>{const a=ri(0,4),b=ri(0,8),A=a*1000+b*100,k=ri(1,9),n=A+k*10,lo=fm(A),hi=fm(A+100);
+    const M=x=>[`${fm(x)} இரண்டுக்கும் இடையே இல்லை. ${lo} = ${fd(A,2)}, ${hi} = ${fd(A+100,2)}. இடையே உள்ளவை ${fd(A+10,2)}, ${fd(A+20,2)}, ..., ${fd(A+90,2)}.`,`${fm(x)} is not between them. ${lo} = ${fd(A,2)} and ${hi} = ${fd(A+100,2)}. The numbers between are ${fd(A+10,2)}, ${fd(A+20,2)}, ..., ${fd(A+90,2)}.`];
+    const pool=shuf([A+100+ri(1,9)*10,A>=100?A-100+ri(1,9)*10:A+200+ri(1,9)*10,A*10+k*100,A+1000+k*10].filter(x=>x>0));
+    const its=[{h:fm(n),v:fm(n)},...pool.slice(0,3).map(x=>({h:fm(x),v:fm(x),m:M(x)}))];
+    return mcq({q:[`${lo} க்கும் ${hi} க்கும் இடையே உள்ள எண் எது?`,`Which number is between ${lo} and ${hi}?`],fo:1,big:dline(A,10,10,null),
+      h:[`இரண்டையும் இரண்டு இலக்கங்களுடன் எழுது: ${fd(A,2)}, ${fd(A+100,2)}. இடையே 0.01 தாவல்கள்.`,`Write both with two digits after the point: ${fd(A,2)} and ${fd(A+100,2)}. The gaps between are jumps of 0.01.`],
+      w:[`${fd(A,2)} < ${fd(n,2)} < ${fd(A+100,2)}.`,`${fd(A,2)} < ${fd(n,2)} < ${fd(A+100,2)}.`],chk:{t:'between',A,v:n}},its,0)})},
+
+/* 4 comparing and ordering */
+()=>{const r=Math.random();
+  if(r<.5){const kind=pick(['long','long','short','zero','eq','whole','th']),W=ri(0,9);let x,y;
+    if(kind==='long'){const c=ri(2,9),a=ri(1,c-1);x=W*1000+a*100+ri(1,9)*10;y=W*1000+c*100}
+    else if(kind==='short'){const a=ri(1,9);x=W*1000+a*100;y=x+ri(1,9)*10}
+    else if(kind==='zero'){const a=ri(1,9);x=W*1000+a*10;y=W*1000+a*100}
+    else if(kind==='eq'){const a=ri(1,9);x=W*1000+a*100;y=x}
+    else if(kind==='whole'){const V=ri(1,9);x=V*1000+ri(1,4)*100;y=(V-1)*1000+ri(5,9)*100+ri(1,9)*10}
+    else{const a=ri(1,8),b=ri(1,9);x=W*1000+a*100+b*10+ri(1,9);y=W*1000+a*100+(b<9?b+1:b)*10;if(b===9){y=W*1000+(a+1)*100}}
+    if(Math.random()<.5)[x,y]=[y,x];
+    const sgn=(p,q)=>p<q?'<':p>q?'>':'=',truth=sgn(x,y);
+    const sx=fm(x),sy=fm(y),eq=kind==='eq';const showX=eq?fd(x,dpOf(x)):sx,showY=eq?(Math.random()<.5?fd(y,2):fd(y,3)):sy;
+    const fx=(showX.split('.')[1]||''),fy=(showY.split('.')[1]||''),wx=Math.floor(x/1000),wy=Math.floor(y/1000);
+    const b1=wx!==wy?truth:sgn(+fx||0,+fy||0),b2=wx!==wy||fx.length===fy.length?truth:(fx.length<fy.length?'>':'<');
+    const dp=Math.max(fx.length,fy.length,1),X=fd(x,dp),Y=fd(y,dp);
+    const ex=[`இரண்டிலும் புள்ளிக்குப் பின் ${dp} இலக்கங்கள் வரும்படி எழுது: ${X}, ${Y}. இப்போது முழு எண்களைப் போல ஒப்பிடு: ${showX} ${truth} ${showY}.`,`Write both with ${dp} digit${dp>1?'s':''} after the point: ${X} and ${Y}. Now compare them like whole numbers: ${showX} ${truth} ${showY}.`];
+    const msg=s=>{const head=eq?['இறுதியில் உள்ள பூஜ்ஜியம் மதிப்பை மாற்றாது.','A zero at the end does not change the value.']:s==='='?['இவை சமம் அல்ல.','These are not equal.']:s===b1?M_LONG:s===b2?M_SHORT:null;return head?[head[0]+' '+ex[0],head[1]+' '+ex[1]]:ex};
+    return{k:'mc',sg:1,o:['&lt;','&gt;','='],ov:['<','>','='],ans:['<','>','='].indexOf(truth),om:['<','>','='].map(s=>s===truth?null:msg(s)),
+      q:['சரியான குறியைத் தேர்ந்தெடு.','Choose the right sign.'],big:`<div class="dnum">${showX} ☐ ${showY}</div>`,
+      h:['முதலில் முழு எண் பகுதியை ஒப்பிடு. சமம் என்றால், புள்ளிக்குப் பின் இலக்கங்களின் எண்ணிக்கை சமமாகும்படி இறுதியில் 0 சேர்த்து ஒப்பிடு.','Compare the whole number parts first. If they are equal, add zeros at the end so both have the same number of digits after the point, then compare.'],
+      w:ex,chk:{t:'cmp',x,y,eq}}}
+  if(r<.78)return retry(()=>{const W=ri(0,5),vals=new Set();const dps=shuf([1,2,2,3]);
+    for(const d of dps){let v;do{v=W*1000+ri(1,P10(d)-1)*P10(3-d)}while(dpOf(v)!==d);vals.add(v)}
+    if(vals.size<4)return null;const L=[...vals],big=Math.random()<.6,R=big?Math.max(...L):Math.min(...L);
+    const len=v=>dpOf(v),longest=L.reduce((a,b)=>len(b)>len(a)?b:a),shortest=L.reduce((a,b)=>len(b)<len(a)?b:a);
+    if(L.filter(v=>len(v)===len(longest)).length>1&&len(longest)===3)return null;
+    const pad=L.map(v=>fd(v,3)).join(', ');
+    const ex=[`எல்லாவற்றையும் 3 இலக்கங்களுடன் எழுது: ${pad}.`,`Write them all with 3 digits after the point: ${pad}.`];
+    return mcq({q:big?['இவற்றில் மிகப் பெரிய எண் எது?','Which is the biggest?']:['இவற்றில் மிகச் சிறிய எண் எது?','Which is the smallest?'],fo:1,
+      h:['முழு எண் பகுதிகள் சமம். எல்லாவற்றுக்கும் இறுதியில் 0 சேர்த்து ஒரே எண்ணிக்கை இலக்கங்கள் ஆக்கு, பிறகு ஒப்பிடு.','The whole number parts are the same. Add zeros at the end so they all have the same number of digits, then compare.'],
+      w:[`${ex[0]} ${big?'மிகப் பெரியது':'மிகச் சிறியது'} ${fm(R)}.`,`${ex[1]} The ${big?'biggest':'smallest'} is ${fm(R)}.`],chk:{t:'ext',L,big}},
+      L.map(v=>({h:fm(v),v:fm(v),m:v===R?null:(big&&v===longest)||(!big&&v===shortest)?[M_LONG[0]+' '+ex[0],M_LONG[1]+' '+ex[1]]:(big&&v===shortest)||(!big&&v===longest)?[M_SHORT[0]+' '+ex[0],M_SHORT[1]+' '+ex[1]]:ex})),L.indexOf(R),1)});
+  return retry(()=>{const W=ri(0,3),a=ri(1,8),L=shuf([W*1000+a*100,W*1000+a*100+ri(1,9)*10,W*1000+(a+1)*100,W*1000+ri(1,9)*10]);
+    if(new Set(L).size<4)return null;const asc=Math.random()<.65;
+    const seq=arr=>arr.map(fm).join(asc?' < ':' > ');
+    const right=[...L].sort((p,q)=>asc?p-q:q-p);
+    const frac=v=>+(fm(v).split('.')[1]||0);
+    const bel=[...L].sort((p,q)=>asc?frac(p)-frac(q):frac(q)-frac(p)),lenS=[...L].sort((p,q)=>asc?dpOf(q)-dpOf(p)||p-q:dpOf(p)-dpOf(q)||q-p),rev=[...right].reverse();
+    const pad=right.map(v=>fd(v,2)).join(asc?' < ':' > ');
+    const ex=[`இரண்டு இலக்கங்களுடன் எழுது: ${pad}.`,`Write them with two digits after the point: ${pad}.`];
+    const its=[{h:seq(right),v:'r'},{h:seq(bel),v:'b',m:[M_LONG[0]+' '+ex[0],M_LONG[1]+' '+ex[1]]},{h:seq(lenS),v:'l',m:[M_SHORT[0]+' '+ex[0],M_SHORT[1]+' '+ex[1]]},{h:seq(rev),v:'v',m:asc?['இது இறங்கு வரிசை (பெரியதிலிருந்து சிறியது). கேள்வி ஏறு வரிசையைக் கேட்கிறது.','That is descending order (biggest first). The question asks for ascending order.']:['இது ஏறு வரிசை (சிறியதிலிருந்து பெரியது). கேள்வி இறங்கு வரிசையைக் கேட்கிறது.','That is ascending order (smallest first). The question asks for descending order.']}];
+    return mcq({q:asc?['ஏறு வரிசையில் (சிறியதிலிருந்து பெரியது) சரியாக உள்ளது எது?','Which is in ascending order (smallest to biggest)?']:['இறங்கு வரிசையில் (பெரியதிலிருந்து சிறியது) சரியாக உள்ளது எது?','Which is in descending order (biggest to smallest)?'],
+      big:`<div class="dnum">${shuf([...L]).map(fm).join(', ')}</div>`,one:1,fo:1,
+      h:['எல்லா எண்களையும் இரண்டு இலக்கங்களுடன் எழுது (0.3 = 0.30), பிறகு வரிசைப்படுத்து.','Write all the numbers with two digits after the point (0.3 = 0.30), then put them in order.'],
+      w:ex,chk:{t:'ord',L,asc}},its,0)})},
+
+/* 5 fractions and decimals */
+()=>{const r=Math.random();
+  if(r<.55){const POOL=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,20],[3,20],[7,20],[9,20],[1,25],[3,25],[6,25],[7,50],[9,50],[1,8],[3,8],[5,8],[7,10],[3,100],[47,100]];
+    const [n,d]=pick(POOL),W=Math.random()<.25?ri(1,5):0,D=d<=10&&10%d===0?10:100%d===0?100:1000,k=D/d,vv=W*1000+n*k*(1000/D),ans=fm(vv);
+    const bad=[`0.${d}`,`0.${n}${d}`,`${n}.${d}`,`0.${n}`,`${W}.${d}`,`${W}.${n}${d}`,`${W}.${n}`].filter(s=>!same(s,ans));
+    return{k:'dec',ans,q:['தசம எண்ணாக எழுது.','Write it as a decimal.'],big:W?mx(W,n,d):fr(n,d),
+      h:d===D?[`கீழ் எண் ${D}: நேரடியாக எழுது.`,`The bottom number is ${D}: write it straight away.`]:[`கீழ் எண் ${d} ஐ ${D} ஆக்கு: மேலும் கீழும் × ${k}.`,`Make the bottom number ${d} into ${D}: multiply the top and the bottom by ${k}.`],
+      w:[`${W?W+' + ':''}${fr(n,d)}${d!==D?` = ${W?W+' + ':''}${fr(n*k,D)}`:''} = ${ans}.`,`${W?W+' + ':''}${fr(n,d)}${d!==D?` = ${W?W+' + ':''}${fr(n*k,D)}`:''} = ${ans}.`],
+      diag:v=>bad.some(s=>same(v,s))?[`பின்னத்தின் இலக்கங்களை அப்படியே தசமமாக எழுத முடியாது. முதலில் கீழ் எண்ணை 10, 100 அல்லது 1000 ஆக்கு: ${fr(n,d)} = ${fr(n*k,D)} = ${fm(n*k*(1000/D))}.`,`You cannot just copy the digits of the fraction. First make the bottom number 10, 100 or 1000: ${fr(n,d)} = ${fr(n*k,D)} = ${fm(n*k*(1000/D))}.`]:null,chk:{t:'frac',n:W*d+n,d}}}
+  if(r<.85){let n;const t=Math.random();n=t<.3?ri(1,9)*100:t<.7?(Math.random()<.4?pick([5,25,75,50,20,40,60,80,15,35,45,65])*10:ri(1,99)*10):ri(1,4)*1000+pick([5,25,50,75])*10;
+    if(n%1000===0)n+=500;const dp=dpOf(n),D=P10(dp),top=n/P10(3-dp),s=fm(n),[a,b]=red(top,D),W=Math.floor(n/1000);
+    const digs=+s.split('.')[1];
+    return{k:'fr',A:[top,D],wh:W>0,show:`${fr(top,D)}${a!==top?` = ${nice(top,D)}`:''}`,q:['பின்னமாக எழுது.','Write it as a fraction.'],big:`<div class="dnum">${s}</div>`,
+      h:dp===1?['புள்ளிக்குப் பின் ஓர் இலக்கம்: கீழ் எண் 10. புள்ளி இல்லாமல் எண்ணை மேலே எழுது.','One digit after the point: the bottom number is 10. Write the number without the point on top.']:['புள்ளிக்குப் பின் இரண்டு இலக்கங்கள்: கீழ் எண் 100. புள்ளி இல்லாமல் எண்ணை மேலே எழுது.','Two digits after the point: the bottom number is 100. Write the number without the point on top.'],
+      w:[`${s} = ${fr(top,D)}${a!==top?` = ${nice(top,D)} (எளிய வடிவம்)`:''}.`,`${s} = ${fr(top,D)}${a!==top?` = ${nice(top,D)} (simplest form)`:''}.`],
+      diag:v=>v.n!=null&&!v.w&&v.d===D*10&&v.n===top?[`புள்ளிக்குப் பின் ${dp} இலக்கம்${dp>1?'கள்':''}, எனவே கீழ் எண் ${D}.`,`There ${dp>1?'are':'is'} ${dp} digit${dp>1?'s':''} after the point, so the bottom number is ${D}.`]:
+        v.n!=null&&dp===2&&v.d===10&&(v.w*10+v.n===top||v.n===digs)?['புள்ளிக்குப் பின் இரண்டு இலக்கங்கள், எனவே கீழ் எண் 100, 10 அல்ல.','There are two digits after the point, so the bottom number is 100, not 10.']:
+        v.n!=null&&!v.w&&v.d===top&&v.n===D?M_FLIP:null,chk:{t:'tofrac',v:n}}}
+  return retry(()=>{const [n,d,v]=pick([[1,2,500],[1,4,250],[3,4,750],[1,5,200],[2,5,400],[3,5,600],[4,5,800],[1,10,100],[1,20,50],[1,25,40]]);
+    const wr=[[`0.${n}${d}`,['பின்னத்தின் இலக்கங்களை அப்படியே எழுத முடியாது.','You cannot just copy the digits of the fraction.']],[`0.${d}`,['இது கீழ் எண்ணை மட்டும் எழுதியது.','That just copies the bottom number.']],[`0.${n}`,['இது மேல் எண்ணை மட்டும் எழுதியது.','That just copies the top number.']],[fm(v/10),['புள்ளிக்குப் பின் இலக்கங்கள் தவறான இடத்தில் உள்ளன.','The digits after the point are in the wrong places.']]].filter(x=>!same(x[0],fm(v)));
+    const its=[{h:fm(v),v:fm(v)},...wr.slice(0,3).map(x=>({h:canon(x[0]),v:canon(x[0]),m:x[1]}))];
+    return mcq({q:[`${fr(n,d)} க்குச் சமமான தசம எண் எது?`,`Which decimal is equal to ${fr(n,d)}?`],fo:1,
+      h:[`கீழ் எண் ${d} ஐ 10 அல்லது 100 ஆக மாற்று.`,`Change the bottom number ${d} into 10 or 100.`],
+      w:[`${fr(n,d)} = ${fr(v/10,100)} = ${fm(v)}.`,`${fr(n,d)} = ${fr(v/10,100)} = ${fm(v)}.`],chk:{t:'val',v}},its,0)})},
+
+/* 6 adding and subtracting */
+()=>{const r=Math.random();
+  const mk=(dp,maxW)=>{let x;do{x=ri(0,maxW)*1000+(dp===1?ri(1,9)*100:ri(1,99)*10)}while(dpOf(x)!==dp||(x<1000&&Math.random()<.6));return x};
+  const H=['புள்ளிகளை ஒன்றன் கீழ் ஒன்றாக வை. காலி இடங்களில் 0 எழுது. பிறகு வலமிருந்து இடமாகக் கூட்டு அல்லது கழி. விடையில் புள்ளியும் அதே நேர்கோட்டில் வரும்.','Put the points one below the other. Write 0 in the empty places. Then add or subtract from right to left. The point in the answer goes in the same line.'];
+  const W_=(nums,op,res)=>[`புள்ளிகள் ஒரே நேர்கோட்டில் (சேர்த்த பூஜ்ஜியங்கள் வேறு நிறத்தில்):${aligned(nums,op,res)}`,`Points in one line (the zeros we added are in another colour):${aligned(nums,op,res)}`];
+  if(r<.4){const money=Math.random()<.3;let a,b;
+    do{if(money){a=ri(5,99)*1000+ri(1,99)*10;b=ri(2,60)*1000+ri(1,99)*10}else{const d1=pick([1,2]),d2=Math.random()<.75?3-d1:d1;a=mk(d1,pick([9,9,99]));b=mk(d2,pick([9,99]))}}while(a===b);
+    const s=a+b,mis=misAdd(a,b),ans=money?rs(s):fm(s);
+    return{k:'dec',ans,pre:money?U.R:null,q:['கூட்டு.','Add.'],big:`<div class="dnum">${money?`₹${rs(a)} + ₹${rs(b)}`:`${fm(a)} + ${fm(b)}`}</div>`,h:H,w:W_([a,b],'+',s),
+      diag:v=>mis!==s&&same(v,fm(mis))?M_MIS:null,chk:{t:'add',a,b}}}
+  if(r<.75){let a,b;do{const d1=pick([1,2]),d2=Math.random()<.7?3-d1:d1;a=mk(d1,pick([9,99]));b=mk(d2,9)}while(b>=a);
+    const s=a-b,mis=misSub(a,b),nb=noBorrow(a,b);
+    return{k:'dec',ans:fm(s),q:['கழி.','Subtract.'],big:`<div class="dnum">${fm(a)} − ${fm(b)}</div>`,h:H,w:W_([a,b],'−',s),
+      diag:v=>mis!=null&&mis!==s&&same(v,fm(mis))?M_MIS:nb!=null&&nb!==s&&same(v,fm(nb))?M_NOB:same(v,fm(a+b))?['இது கூட்டல். கேள்வி கழித்தலைக் கேட்கிறது.','That is the sum. The question asks you to subtract.']:null,chk:{t:'sub',a,b}}}
+  const W=ri(2,20);let b;do{b=mk(pick([1,2]),W-1)}while(b>=W*1000||b<100);
+  const a=W*1000,s=a-b,bd=(W-Math.floor(b/1000))*1000+b%1000,nb=noBorrow(a,b);
+  return{k:'dec',ans:fm(s),q:['கழி.','Subtract.'],big:`<div class="dnum">${W} − ${fm(b)}</div>`,h:H,w:W_([a,b],'−',s),
+    diag:v=>bd!==s&&same(v,fm(bd))?[`${W} ஐ ${fd(a,dpOf(b))} என்று எழுது. புள்ளிக்குப் பின் உள்ள பகுதியையும் கழிக்க வேண்டும், அப்படியே கீழே இறக்கக் கூடாது.`,`Write ${W} as ${fd(a,dpOf(b))}. The part after the point must be taken away too, not just copied down.`]:nb!=null&&nb!==s&&same(v,fm(nb))?M_NOB:null,chk:{t:'sub',a,b}}},
+
+/* 7 multiplying and dividing by 10, 100, 1000 */
+()=>{const M_ZERO0=['தசம எண்ணின் இறுதியில் 0 எழுதினால் மதிப்பு மாறாது: 3.45 = 3.450. பெருக்கும்போது புள்ளியை வலப்புறம் நகர்த்து.','Writing a 0 at the end of a decimal does not change it: 3.45 = 3.450. When you multiply, move the point to the right.'];
+  const M_SAME=['எண் மாறவே இல்லை. வகுக்கும்போது புள்ளியை இடப்புறம் நகர்த்து.','The number has not changed. When you divide, move the point to the left.'];
+  const M_DIR=['புள்ளியைத் தவறான பக்கம் நகர்த்தியுள்ளாய். பெருக்கினால் எண் பெரிதாகும்: புள்ளி வலப்புறம். வகுத்தால் எண் சிறிதாகும்: புள்ளி இடப்புறம்.','You moved the point the wrong way. Multiplying makes the number bigger: the point moves right. Dividing makes it smaller: the point moves left.'];
+  const M_PL=(p,f)=>[`${f} இல் ${p} பூஜ்ஜியம்${p>1?'கள்':''}, எனவே புள்ளியை ${p} இட${p>1?'ங்கள்':'ம்'} நகர்த்து.`,`${f} has ${p} zero${p>1?'s':''}, so move the point ${p} place${p>1?'s':''}.`];
+  if(Math.random()<.55){const p=ri(1,3),f=P10(p),mul=Math.random()<.55;let x,res;
+    if(mul){const d=ri(1,3);do{x=ri(0,99)*1000+ri(1,P10(d)-1)*P10(3-d)}while(dpOf(x)!==d);res=x*f}
+    else{do{const d=ri(0,1);x=(d?ri(11,999):ri(2,9999))*P10(3-d)}while(x%f||dpOf(x)>1);res=x/f}
+    const ans=fm(res),op=mul?'×':'÷';
+    return{k:'dec',ans,q:[mul?'பெருக்கு.':'வகு.',mul?'Multiply.':'Divide.'],big:`<div class="dnum">${fm(x)} ${op} ${inr(f)}</div>`,
+      h:[`${f} இல் ${p} பூஜ்ஜியம்${p>1?'கள்':''}. புள்ளியை ${p} இட${p>1?'ங்கள்':'ம்'} ${mul?'வலப்புறம்':'இடப்புறம்'} நகர்த்து. இலக்கம் இல்லாத இடத்தில் 0 எழுது.`,`${f} has ${p} zero${p>1?'s':''}. Move the point ${p} place${p>1?'s':''} to the ${mul?'right':'left'}. Write 0 where there is no digit.`],
+      w:[`புள்ளி ${p} இட${p>1?'ங்கள்':'ம்'} ${mul?'வலப்புறம்':'இடப்புறம்'}: ${fm(x)} ${op} ${f} = ${ans}.`,`The point moves ${p} place${p>1?'s':''} ${mul?'right':'left'}: ${fm(x)} ${op} ${f} = ${ans}.`],
+      diag:v=>{const k=shiftS(v,ans);if(k==null||k===0)return null;if(mul)return k===-p?M_ZERO0:k===-2*p?M_DIR:M_PL(p,f);return k===p?M_SAME:k===2*p?M_DIR:M_PL(p,f)},chk:{t:mul?'mul':'div',x,f}}}
+  const [u1,u2,f]=pick([[U.m,U.cm,100],[U.kg,U.g,1000],[U.R,U.p,100],[U.km,U.m,1000],[U.cm,U.mm,10],[U.L,U.mL,1000],[U.m,U.cm,100],[U.kg,U.g,1000]]),p=Math.log10(f)|0,down=Math.random()<.55;
+  let x,res,xs,ans;
+  if(down){const d=ri(1,p);do{x=ri(0,20)*1000+ri(1,P10(d)-1)*P10(3-d)}while(dpOf(x)!==d);res=x*f;xs=u1===U.R?rs(x):fm(x);ans=fm(res)}
+  else{let y;do{y=ri(f>10?f/10:2,30*f)}while(y%f===0);x=y*1000;res=x/f;xs=String(y);ans=u2===U.R||u1===U.R?rs(res):fm(res)}
+  const from=down?u1:u2,to=down?u2:u1,op=down?'×':'÷';
+  const one=qty(1,u1),many=qty(f,u2),inU=to===U.R?['ரூபாயில்','rupees']:to===U.p?['பைசாவில்','paise']:[FULL[to.en]+' அளவில்',FULL2[to.en]];
+  const cv=[`${one[0]} = ${many[0]}. ${down?'பெரிய அலகிலிருந்து சிறிய அலகுக்கு: பெருக்கு':'சிறிய அலகிலிருந்து பெரிய அலகுக்கு: வகு'}: ${xs} ${op} ${f} = ${ans}.`,`${one[1]} = ${many[1]}. ${down?'From a bigger unit to a smaller unit, multiply':'From a smaller unit to a bigger unit, divide'}: ${xs} ${op} ${f} = ${ans}.`];
+  return{k:'dec',ans,pre:to===U.R?U.R:null,suf:to===U.R?null:to,q:[`${inU[0]} எழுது.`,`Write it in ${inU[1]}.`],big:`<div class="dnum">${bi(qty(xs,from)[0],qty(xs,from)[1],1)} = ? ${to===U.R?'₹':bi(to.ta,to.en,1)}</div>`,
+    h:[`${one[0]} = ${many[0]}. ${down?'சிறிய அலகில் எண் பெரிதாகும்: பெருக்கு.':'பெரிய அலகில் எண் சிறிதாகும்: வகு.'}`,`${one[1]} = ${many[1]}. ${down?'In the smaller unit the number gets bigger: multiply.':'In the bigger unit the number gets smaller: divide.'}`],
+    w:cv,diag:v=>{const k=shiftS(v,ans);if(k==null||k===0)return null;
+      if(k===-2*p&&down||k===2*p&&!down)return[`சிறிய அலகில் எண் பெரியதாக இருக்கும்; பெரிய அலகில் எண் சிறியதாக இருக்கும். ${cv[0]}`,`In a smaller unit the number is bigger; in a bigger unit it is smaller. ${cv[1]}`];
+      if(k===-p&&down||k===p&&!down)return[`அலகு மாறும்போது எண்ணும் மாற வேண்டும். ${cv[0]}`,`When the unit changes, the number must change too. ${cv[1]}`];return cv},chk:{t:down?'mul':'div',x,f}}},
+
+/* 8 word problems */
+()=>{const p=pick(WP)();
+  return Object.assign({q:p.k==='mc'?['கணக்கைப் படித்து விடையைத் தேர்ந்தெடு.','Read the problem and choose the answer.']:['கணக்கைப் படித்து விடையை எழுது.','Read the problem and type the answer.'],
+    h:['கேள்வியைக் கவனமாகப் படி. அலகுகள் ஒன்றாக இருக்கட்டும். சேர்த்து என்றால் கூட்டு; மீதம், வித்தியாசம் என்றால் கழி. புள்ளிகளை வரிசையாக வை.','Read the question carefully. Keep the units the same. Together means add; left over or difference means subtract. Keep the points in a line.'],
+    big:`<div class="wp">${bi(p.ta,p.en)}</div>`},p)}
+];
+
+const FULL={m:'மீட்டர்',cm:'சென்டிமீட்டர்',mm:'மில்லிமீட்டர்',kg:'கிலோகிராம்',g:'கிராம்',km:'கிலோமீட்டர்',L:'லிட்டர்',mL:'மில்லிலிட்டர்'},FULL2={m:'metres',cm:'centimetres',mm:'millimetres',kg:'kilograms',g:'grams',km:'kilometres',L:'litres',mL:'millilitres'};
+/* word problems: each returns a question; chk lets the test check the answer */
+const inr=n=>{const s=String(n);if(s.length<=3)return s;return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3)};
+const NOPE=[`விடை தேவைப்படும் அலகைப் பார்.`,`Look at the unit the answer is wanted in.`];
+const WP=[
+()=>{const nm=pick(NM),a=ri(10,60)*1000+ri(1,99)*10,b=ri(5,25)*1000+ri(1,9)*100,s=a+b;
+  return{k:'dec',ans:rs(s),pre:U.R,ta:`${nm[0]} ₹${rs(a)} க்கு ஒரு நோட்டுப் புத்தகமும் ₹${rs(b)} க்கு ஒரு பேனாவும் வாங்கினார். மொத்தச் செலவு எவ்வளவு?`,en:`${nm[1]} bought a notebook for ₹${rs(a)} and a pen for ₹${rs(b)}. How much was spent in all?`,
+    w:[`சேர்த்து: கூட்டு.${aligned([a,b],'+',s)}₹${rs(s)}.`,`In all: add.${aligned([a,b],'+',s)}₹${rs(s)}.`],diag:v=>same(v,fm(a-b))?['மொத்தச் செலவு கேட்கப்படுகிறது: கூட்டு.','The question asks for the total spent: add.']:null,chk:{t:'add',a,b}}},
+()=>{const nm=pick(NM),P=pick([50,100,100,200,500]);let b;do{b=ri(Math.max(1,P/5),P-1)*1000+ri(1,99)*10}while(b>=P*1000);
+  const a=P*1000,s=a-b,bd=(P-Math.floor(b/1000))*1000+b%1000,nb=noBorrow(a,b);
+  return{k:'dec',ans:rs(s),pre:U.R,ta:`${nm[0]} ₹${rs(b)} க்குப் பொருட்களை வாங்கி, கடைக்காரரிடம் ₹${P} கொடுத்தார். மீதிப் பணம் எவ்வளவு திரும்பக் கிடைக்கும்?`,en:`${nm[1]} bought things for ₹${rs(b)} and gave the shopkeeper ₹${P}. How much change comes back?`,
+    w:[`₹${P} = ₹${P}.00. கழி:${aligned([a,b],'−',s)}₹${rs(s)}.`,`₹${P} = ₹${P}.00. Subtract:${aligned([a,b],'−',s)}₹${rs(s)}.`],
+    diag:v=>bd!==s&&same(v,fm(bd))?[`${P} ஐ ${P}.00 என்று எழுது. பைசாவையும் கழிக்க வேண்டும், அப்படியே கீழே இறக்கக் கூடாது.`,`Write ${P} as ${P}.00. The paise must be taken away too, not just copied down.`]:nb!=null&&nb!==s&&same(v,fm(nb))?M_NOB:same(v,fm(a+b))?['மீதிப் பணம் கேட்கப்படுகிறது: கொடுத்த பணத்திலிருந்து விலையைக் கழி.','The question asks for change: take the price away from the money given.']:null,chk:{t:'sub',a,b}}},
+()=>{const nm=pick(NM),L=ri(2,5),c=ri(15,95),a=L*1000,b=c*10,s=a-b;
+  return{k:'dec',ans:fm(s),suf:U.m,ta:`${nm[0]} இடம் ${L} மீ நீள ரிப்பன் இருந்தது. அதிலிருந்து ${c} செ.மீ வெட்டிப் பயன்படுத்தினார். மீதி எத்தனை மீட்டர்?`,en:`${nm[1]} had ${L} m of ribbon and cut off ${c} cm. How many metres are left?`,
+    w:[`${c} செ.மீ = ${fmt(c,2)} மீ.${aligned([a,b],'−',s)}${fm(s)} மீ.`,`${c} cm = ${fmt(c,2)} m.${aligned([a,b],'−',s)}${fm(s)} m.`],
+    diag:v=>same(v,String(L*100-c))?[`${L*100-c} செ.மீ சரி, ஆனால் விடை மீட்டரில் வேண்டும்: ${fm(s)} மீ.`,`${L*100-c} cm is right, but the answer is wanted in metres: ${fm(s)} m.`]:(a>b*10&&same(v,fm(a-b*10)))||same(v,fm(a-b/10))?[`முதலில் செ.மீ ஐ மீட்டர் ஆக்கு: ${c} செ.மீ = ${fmt(c,2)} மீ (100 செ.மீ = 1 மீ).`,`First change cm into m: ${c} cm = ${fmt(c,2)} m (100 cm = 1 m).`]:null,chk:{t:'sub',a,b}}},
+()=>{const a=ri(1,5)*1000+pick([0,250,500,750,500]),g=ri(2,19)*50,s=a+g;
+  return{k:'dec',ans:fm(s),suf:U.kg,ta:`அம்மா ${fm(a)} கி.கி அரிசியும் ${g} கி பருப்பும் வாங்கினார். மொத்த எடை எத்தனை கிலோகிராம்?`,en:`Amma bought ${fm(a)} kg of rice and ${g} g of dal. What is the total weight in kilograms?`,
+    w:[`${g} கி = ${fm(g)} கி.கி (1000 கி = 1 கி.கி).${aligned([a,g],'+',s)}${fm(s)} கி.கி.`,`${g} g = ${fm(g)} kg (1000 g = 1 kg).${aligned([a,g],'+',s)}${fm(s)} kg.`],
+    diag:v=>same(v,fm(a+g*1000))||same(v,fm(a+g*10))||same(v,fm(a+g*100))?[`முதலில் கிராமைக் கிலோகிராம் ஆக்கு: ${g} கி = ${fm(g)} கி.கி (1000 கி = 1 கி.கி).`,`First change grams into kilograms: ${g} g = ${fm(g)} kg (1000 g = 1 kg).`]:same(v,String(s))?[`${s} கி சரி, ஆனால் விடை கிலோகிராமில் வேண்டும்: ${fm(s)} கி.கி.`,`${s} g is right, but the answer is wanted in kilograms: ${fm(s)} kg.`]:null,chk:{t:'add',a,b:g}}},
+()=>{const x=ri(2,40)*1000+ri(1,99)*10,n=pick([10,10,100]),s=x*n,it=pick([['பேனா','pen','பேனாக்களின்','pens'],['நோட்டுப் புத்தகம்','notebook','நோட்டுப் புத்தகங்களின்','notebooks'],['பென்சில் பெட்டி','pencil box','பென்சில் பெட்டிகளின்','pencil boxes']]);
+  return{k:'dec',ans:rs(s),pre:U.R,ta:`ஒரு ${it[0]} விலை ₹${rs(x)}. ${n} ${it[2]} விலை என்ன?`,en:`One ${it[1]} costs ₹${rs(x)}. What do ${n} ${it[3]} cost?`,
+    w:[`× ${n}: புள்ளி ${n===10?'ஓர் இடம்':'இரண்டு இடங்கள்'} வலப்புறம். ₹${rs(x)} × ${n} = ₹${rs(s)}.`,`× ${n}: the point moves ${n===10?'1 place':'2 places'} right. ₹${rs(x)} × ${n} = ₹${rs(s)}.`],
+    diag:v=>{const k=shiftS(v,rs(s));return k&&k<0?[`${n} பொருட்களின் விலை ஒன்றின் விலையை விட அதிகம். ${n} ஆல் பெருக்கு: புள்ளியை ${n===10?'ஓர் இடம்':'இரண்டு இடங்கள்'} வலப்புறம் நகர்த்து.`,`${n} things cost more than one. Multiply by ${n}: move the point ${n===10?'1 place':'2 places'} right.`]:null},chk:{t:'mul',x,f:n}}},
+()=>{const T=ri(10,99)*1000+ri(1,9)*100,s=T/10;
+  return{k:'dec',ans:rs(s),pre:U.R,ta:`₹${rs(T)} ஐ 10 மாணவர்கள் சமமாகப் பகிர்ந்துகொண்டனர். ஒவ்வொருவருக்கும் எவ்வளவு கிடைக்கும்?`,en:`₹${rs(T)} is shared equally among 10 students. How much does each student get?`,
+    w:[`÷ 10: புள்ளி ஓர் இடம் இடப்புறம். ₹${rs(T)} ÷ 10 = ₹${rs(s)}.`,`÷ 10: the point moves 1 place left. ₹${rs(T)} ÷ 10 = ₹${rs(s)}.`],
+    diag:v=>{const k=shiftS(v,rs(s));return k&&k>0?['ஒவ்வொருவருக்கும் கிடைப்பது மொத்தத்தை விடக் குறைவு. 10 ஆல் வகு: புள்ளியை ஓர் இடம் இடப்புறம் நகர்த்து.','Each one gets less than the total. Divide by 10: move the point 1 place left.']:null},chk:{t:'div',x:T,f:10}}},
+()=>{const nm=shuf(NM.slice()),W=ri(1,5),c=ri(2,9),x=W*1000+c*100,y=W*1000+ri(1,c-1)*100+ri(1,9)*10,sw=Math.random()<.5,A=sw?y:x,Bv=sw?x:y,big=A>Bv?0:1;
+  const ex=[`${fd(A,2)}, ${fd(Bv,2)} என்று எழுதி ஒப்பிடு.`,`Write them as ${fd(A,2)} and ${fd(Bv,2)} and compare.`];
+  const wrong=i=>i===2?[`இவை சமம் அல்ல. ${ex[0]}`,`They are not equal. ${ex[1]}`]:[M_LONG[0]+' '+ex[0],M_LONG[1]+' '+ex[1]];
+  return{k:'mc',o:[bi(nm[0][0],nm[0][1]),bi(nm[1][0],nm[1][1]),bi('இருவரும் சமம்','Both the same')],ov:['A','B','='],ans:big,om:[0,1,2].map(i=>i===big?null:wrong(i)),
+    ta:`${nm[0][0]} ${fm(A)} கி.மீ ஓடினார். ${nm[1][0]} ${fm(Bv)} கி.மீ ஓடினார். யார் அதிக தூரம் ஓடினார்?`,en:`${nm[0][1]} ran ${fm(A)} km. ${nm[1][1]} ran ${fm(Bv)} km. Who ran farther?`,
+    w:[`${fd(A,2)} ${A>Bv?'>':'<'} ${fd(Bv,2)}. ${nm[big][0]} அதிக தூரம் ஓடினார்.`,`${fd(A,2)} ${A>Bv?'>':'<'} ${fd(Bv,2)}, so ${nm[big][1]} ran farther.`],chk:{t:'cmp2',A,B:Bv}}},
+()=>{const nm=shuf(NM.slice()),t=1000+ri(3,8)*100,sh=1000+ri(10,(t-1000)/10-1)*10,s=t-sh,mis=misSub(t,sh),nb=noBorrow(t,sh);
+  if(dpOf(sh)!==2)return WP[0]();
+  return{k:'dec',ans:fm(s),suf:U.m,ta:`${nm[0][0]} இன் உயரம் ${fm(t)} மீ. ${nm[1][0]} இன் உயரம் ${fm(sh)} மீ. ${nm[0][0]} எவ்வளவு உயரம் அதிகம்?`,en:`${nm[0][1]} is ${fm(t)} m tall. ${nm[1][1]} is ${fm(sh)} m tall. How much taller is ${nm[0][1]}?`,
+    w:[`வித்தியாசம்: கழி.${aligned([t,sh],'−',s)}${fm(s)} மீ.`,`How much taller: subtract.${aligned([t,sh],'−',s)}${fm(s)} m.`],
+    diag:v=>mis!=null&&mis!==s&&same(v,fm(mis))?M_MIS:nb!=null&&nb!==s&&same(v,fm(nb))?M_NOB:null,chk:{t:'sub',a:t,b:sh}}},
+()=>{const a=ri(1,3)*1000+pick([500,250,750]),b=pick([250,500,750,200,300]),s=a+b,mis=misAdd(a,b);
+  return{k:'dec',ans:fm(s),suf:U.L,ta:`காலையில் ${fm(a)} லி பாலும் மாலையில் ${fm(b)} லி பாலும் வாங்கப்பட்டது. மொத்தம் எத்தனை லிட்டர்?`,en:`${fm(a)} L of milk was bought in the morning and ${fm(b)} L in the evening. How many litres in all?`,
+    w:[`சேர்த்து: கூட்டு.${aligned([a,b],'+',s)}${fm(s)} லி.`,`In all: add.${aligned([a,b],'+',s)}${fm(s)} L.`],diag:v=>mis!==s&&same(v,fm(mis))?M_MIS:null,chk:{t:'add',a,b}}},
+()=>{const nm=pick(NM),a=ri(1,4)*1000+ri(1,9)*100;let m;do{m=ri(1,9)*100+ri(0,9)*10}while(m%100===0&&Math.random()<.5);const s=a+m;
+  return{k:'dec',ans:fm(s),suf:U.km,ta:`${nm[0]} காலையில் ${fm(a)} கி.மீ, மாலையில் ${m} மீ நடந்தார். மொத்தம் எத்தனை கிலோமீட்டர்?`,en:`${nm[1]} walked ${fm(a)} km in the morning and ${m} m in the evening. How many kilometres in all?`,
+    w:[`${m} மீ = ${fm(m)} கி.மீ (1000 மீ = 1 கி.மீ).${aligned([a,m],'+',s)}${fm(s)} கி.மீ.`,`${m} m = ${fm(m)} km (1000 m = 1 km).${aligned([a,m],'+',s)}${fm(s)} km.`],
+    diag:v=>same(v,fm(a+m*1000))||same(v,fm(a+m*100))||same(v,fm(a+m*10))?[`முதலில் மீட்டரைக் கிலோமீட்டர் ஆக்கு: ${m} மீ = ${fm(m)} கி.மீ.`,`First change metres into kilometres: ${m} m = ${fm(m)} km.`]:same(v,String(s))?[`${s} மீ சரி, ஆனால் விடை கிலோமீட்டரில் வேண்டும்: ${fm(s)} கி.மீ.`,`${s} m is right, but the answer is wanted in kilometres: ${fm(s)} km.`]:null,chk:{t:'add',a,b:m}}}
+];
+
+/* ---------- steps content ---------- */
+const exw=(id,btn)=>`<div id="${id}"></div><p class="say" id="${id}s" aria-live="polite"></p>${btn?`<div class="pb"><button class="btn pri" id="${id}n">${bi('அடுத்த படி','Next step',1)}</button><button class="btn" id="${id}r">${bi('மீண்டும்','Again',1)}</button></div>`:''}`;
+const cap=(pic,txt)=>`<div class="cap">${pic}<div>${txt}</div></div>`;
+const OK='<span class="ok-x">✓</span>',NO='<span class="no-x">✗</span>';
+const STEPS=[
+{t:['பத்தில் ஒன்று, நூறில் ஒன்று','Tenths and hundredths'],chip:['பத்தில் ஒன்று','Tenths'],
+ idea:['ஒரு முழுமையை 10 சம பாகங்களாக வெட்டினால், ஒவ்வொரு பாகமும் பத்தில் ஒன்று: '+fr(1,10)+' = 0.1. 100 சம பாகங்களாக வெட்டினால், ஒவ்வொன்றும் நூறில் ஒன்று: '+fr(1,100)+' = 0.01. தசமப் புள்ளி, முழு எண்ணையும் ஒரு முழுமையை விடச் சிறிய பகுதியையும் பிரிக்கிறது.','Cut a whole into 10 equal parts and each part is one tenth: '+fr(1,10)+' = 0.1. Cut it into 100 equal parts and each part is one hundredth: '+fr(1,100)+' = 0.01. The decimal point separates the whole number from the part that is smaller than one whole.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: பத்தில் ஒன்றுகள்','Example 1: tenths')}</h3>
+ <div class="figrow">${strip(10,3,{w:300,h:36})}<div><p class="eq">${fr(3,10)} = 0.3</p><p>${bi('10 சம பாகங்களில் 3 வண்ணமிடப்பட்டுள்ளன. "பூஜ்ஜியம் புள்ளி மூன்று" என்று படி.','3 of the 10 equal parts are shaded. Read it as "zero point three".')}</p></div></div>
+ <h3>${bi('எடுத்துக்காட்டு 2: நூறில் ஒன்றுகள்','Example 2: hundredths')}</h3>
+ <div class="figrow">${g100(35,{c:14})}<div><p class="eq">${fr(35,100)} = 0.35</p><p>${bi('100 சிறிய சதுரங்களில் 35 வண்ணமிடப்பட்டுள்ளன: 3 முழு நெடுவரிசைகள் (0.3) மற்றும் 5 சிறிய சதுரங்கள் (0.05).','35 of the 100 small squares are shaded: 3 full columns (0.3) and 5 small squares (0.05).')}</p></div></div>
+ <div class="figrow">${cap(g100(7,{c:11}),`0.07 = ${fr(7,100)}`)}${cap(g100(70,{c:11}),`0.7 = ${fr(7,10)} = ${fr(70,100)}`)}</div>
+ <p>${bi('<span class="mk">கவனம்:</span> 0.07 என்பது 7 சிறிய சதுரங்கள் மட்டும். 0.7 என்பது 7 முழு நெடுவரிசைகள். புள்ளிக்குப் பின் முதல் இடம் பத்தில் ஒன்றுகள், இரண்டாம் இடம் நூறில் ஒன்றுகள்.','<span class="mk">Careful:</span> 0.07 is only 7 small squares. 0.7 is 7 full columns. The first place after the point is tenths, the second place is hundredths.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: அன்றாட வாழ்வில் தசமம்','Example 3: decimals in daily life')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('100 பைசா = ₹1, எனவே 50 பைசா = ₹0.50','100 paise = ₹1, so 50 paise = ₹0.50')}</td><td class="n">${bi('12 ரூபாய் 50 பைசா','12 rupees 50 paise',1)} = ₹12.50</td></tr>
+ <tr><td>${bi('10 மி.மீ = 1 செ.மீ, எனவே 4 மி.மீ = 0.4 செ.மீ','10 mm = 1 cm, so 4 mm = 0.4 cm')}</td><td class="n">${bi('6 செ.மீ 4 மி.மீ','6 cm 4 mm',1)} = ${bi('6.4 செ.மீ','6.4 cm',1)}</td></tr>
+ <tr><td>${bi('100 செ.மீ = 1 மீ, எனவே 35 செ.மீ = 0.35 மீ','100 cm = 1 m, so 35 cm = 0.35 m')}</td><td class="n">${bi('1 மீ 35 செ.மீ','1 m 35 cm',1)} = ${bi('1.35 மீ','1.35 m',1)}</td></tr></tbody></table>
+ <h3>${bi('உன் சொந்தத் தசம எண்ணைச் செய்து பார்','Make your own decimal')}</h3>
+ <p>${bi('0.01 முதல் 3.99 வரை ஒரு தசம எண்ணை எழுது, பிறகு "அடுத்த படி" அழுத்து.','Type a decimal from 0.01 to 3.99, then press "Next step".')}</p>
+ <div class="tryfr"><input class="num" id="od" inputmode="decimal" maxlength="4" value="1.35" aria-label="Your decimal"></div>
+ ${exw('e1',true)}`},
+{t:['இட மதிப்பும் தசமத்தைப் படித்தலும்','Place value and reading decimals'],chip:['இட மதிப்பு','Place value'],
+ idea:['புள்ளிக்கு இடப்புறம் ஒன்றுகள், பத்துகள், நூறுகள். புள்ளிக்கு வலப்புறம் பத்தில் ஒன்றுகள், நூறில் ஒன்றுகள், ஆயிரத்தில் ஒன்றுகள். ஒவ்வோர் இடமும் அதன் இடப்புற இடத்தை விடப் பத்து மடங்கு சிறியது.','Left of the point are the ones, tens and hundreds. Right of the point are the tenths, hundredths and thousandths. Each place is ten times smaller than the place on its left.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 34.567 இட மதிப்பு அட்டவணையில்','Example 1: 34.567 in the place value chart')}</h3>
+ <div class="pvw">${pvc(34567,{hi:1,lo:-3})}</div>
+ <table class="tbl"><tbody>
+ <tr><td class="n">3</td><td>${bi('பத்துகள்','tens')}</td><td class="n">30</td></tr>
+ <tr><td class="n">4</td><td>${bi('ஒன்றுகள்','ones')}</td><td class="n">4</td></tr>
+ <tr><td class="n">5</td><td>${bi('பத்தில் ஒன்றுகள்','tenths')}</td><td class="n">0.5 = ${fr(5,10)}</td></tr>
+ <tr><td class="n">6</td><td>${bi('நூறில் ஒன்றுகள்','hundredths')}</td><td class="n">0.06 = ${fr(6,100)}</td></tr>
+ <tr><td class="n">7</td><td>${bi('ஆயிரத்தில் ஒன்றுகள்','thousandths')}</td><td class="n">0.007 = ${fr(7,1000)}</td></tr></tbody></table>
+ <p class="eq">34.567 = 30 + 4 + 0.5 + 0.06 + 0.007</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: எப்படிப் படிப்பது','Example 2: how to read it')}</h3>
+ <p>${bi('புள்ளி வரை முழு எண்ணாகப் படி. புள்ளிக்குப் பின் உள்ள இலக்கங்களை ஒவ்வொன்றாகப் படி.','Read the part before the point as a whole number. Read the digits after the point one by one.')}</p>
+ <div class="wp">${bi('34.567: "முப்பத்து நான்கு புள்ளி ஐந்து ஆறு ஏழு"','34.567: "thirty-four point five six seven"')}</div>
+ <p>${bi('<span class="mk">கவனம்:</span> "புள்ளி ஐந்நூற்று அறுபத்தேழு" என்று படிக்கக் கூடாது.','<span class="mk">Careful:</span> do not read it as "point five hundred and sixty-seven".')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: பூஜ்ஜியம் இடத்தைக் காக்கும்','Example 3: a zero holds a place')}</h3>
+ <div class="figrow">${cap(pvc(5080,{hi:0,lo:-2}),'5.08')}${cap(pvc(5800,{hi:0,lo:-2}),'5.8')}</div>
+ <p>${bi('5.08 இல் 8 நூறில் ஒன்றுகள், பத்தில் ஒன்றுகள் 0. 5.8 இல் 8 பத்தில் ஒன்றுகள். பூஜ்ஜியத்தை விட்டால் எண் மாறிவிடும்.','In 5.08 the 8 is hundredths and there are 0 tenths. In 5.8 the 8 is tenths. Leave out the zero and the number changes.')}</p>
+ <p class="note">${bi('முழு எண்களின் இட மதிப்பை மீண்டும் பார்க்க','To go over place value for whole numbers, see the')} ${link(PVL,'இட மதிப்பு பாடம்.','place value lesson.')}</p>`},
+{t:['எண்கோட்டில் தசம எண்கள்','Decimals on the number line'],chip:['எண்கோடு','Number line'],
+ idea:['0 முதல் 1 வரை உள்ள இடத்தை 10 சம இடைவெளிகளாக வெட்டினால், ஒவ்வொரு இடைவெளியும் 0.1. ஓர் இடைவெளியை மீண்டும் 10 ஆக வெட்டினால், ஒவ்வொன்றும் 0.01. வலப்புறம் செல்லச் செல்ல எண் பெரிதாகும்.','Cut the space from 0 to 1 into 10 equal gaps and each gap is 0.1. Cut one gap into 10 again and each small gap is 0.01. Numbers get bigger as you go right.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 0 முதல் 1 வரை','Example 1: from 0 to 1')}</h3>${dline(0,100,10,7,{all:1,hops:1})}
+ <p>${bi('10 சம இடைவெளிகள். புள்ளி 0 இலிருந்து 7 தாவல்கள்: 0.7.','10 equal gaps. The dot is 7 jumps from 0: 0.7.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 2 முதல் 3 வரை','Example 2: from 2 to 3')}</h3>${dline(2000,100,10,4,{all:1})}
+ <p>${bi('2 இலிருந்து 4 இடைவெளிகள்: 2.4. இது 2 க்கும் 3 க்கும் நடுவே, 2 க்கு அருகில்.','4 gaps after 2: 2.4. It is between 2 and 3, nearer to 2.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: 0.3 முதல் 0.4 வரை பெரிதாக்கிப் பார்','Example 3: zoom in from 0.3 to 0.4')}</h3>${dline(300,10,10,6,{all:1})}
+ <p>${bi('0.3 க்கும் 0.4 க்கும் இடையே 10 சிறிய இடைவெளிகள், ஒவ்வொன்றும் 0.01. புள்ளி 0.36 இல் உள்ளது.','Between 0.3 and 0.4 there are 10 small gaps, each 0.01. The dot is at 0.36.')}</p>
+ <p>${bi('0.3 = 0.30, 0.4 = 0.40. எனவே இரண்டுக்கும் இடையே 0.31, 0.32, … 0.39 உள்ளன.','0.3 = 0.30 and 0.4 = 0.40, so 0.31, 0.32, … 0.39 lie between them.')}</p>`},
+{t:['தசம எண்களை ஒப்பிடுதலும் வரிசைப்படுத்துதலும்','Comparing and ordering decimals'],chip:['ஒப்பிடுதல்','Comparing'],
+ idea:['முதலில் முழு எண் பகுதியை ஒப்பிடு. சமமாக இருந்தால், புள்ளிக்குப் பின் இடம் இடமாக ஒப்பிடு: முதலில் பத்தில் ஒன்றுகள், பிறகு நூறில் ஒன்றுகள். இலக்கங்களின் எண்ணிக்கை சமமாக இருக்க, இறுதியில் 0 சேர்க்கலாம்.','Compare the whole number part first. If it is the same, compare place by place after the point: tenths first, then hundredths. You can add zeros at the end so both have the same number of digits.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 0.3, 0.25 இவற்றில் எது பெரியது?','Example 1: which is bigger, 0.3 or 0.25?')}</h3>
+ <div class="figrow">${cap(g100(30,{c:11}),'0.3 = 0.30')}${cap(g100(25,{c:11}),'0.25')}</div>
+ <p class="eq">0.30 &gt; 0.25</p>
+ <p>${bi('<span class="mk">கவனம்:</span> 25 என்பது 3 ஐ விடப் பெரிது, ஆனால் 0.25 என்பது 0.3 ஐ விடச் சிறியது. பத்தில் ஒன்றுகளை ஒப்பிடு: 3 &gt; 2. படத்திலும் 0.3 அதிகப் பங்கை வண்ணமிடுகிறது.','<span class="mk">Careful:</span> 25 is bigger than 3, but 0.25 is smaller than 0.3. Compare the tenths: 3 &gt; 2. The picture shows 0.3 covers more too.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: இடம் இடமாக','Example 2: place by place')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">2.1 ? 1.95</td><td>${bi('முழு எண்கள்: 2 &gt; 1','whole numbers: 2 &gt; 1')}</td><td class="n">2.1 &gt; 1.95</td></tr>
+ <tr><td class="n">0.4 ? 0.45</td><td>${bi('0.40, 0.45: பத்தில் ஒன்றுகள் சமம், நூறில் ஒன்றுகள் 0 &lt; 5','0.40 and 0.45: tenths the same, hundredths 0 &lt; 5')}</td><td class="n">0.4 &lt; 0.45</td></tr>
+ <tr><td class="n">0.5 ? 0.50</td><td>${bi('இறுதியில் உள்ள 0 மதிப்பை மாற்றாது','a 0 at the end does not change the value')}</td><td class="n">0.5 = 0.50</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 3: சிறியதிலிருந்து பெரியது வரை','Example 3: smallest to biggest')}</h3>
+ <p class="eq">0.5, 0.45, 0.405, 0.054</p>
+ <p>${bi('எல்லாவற்றையும் 3 இலக்கங்களாக்கு: 0.500, 0.450, 0.405, 0.054. இப்போது 500, 450, 405, 54 போல ஒப்பிடு.','Make them all 3 digits: 0.500, 0.450, 0.405, 0.054. Now compare them like 500, 450, 405, 54.')}</p>
+ <p class="eq">0.054 &lt; 0.405 &lt; 0.45 &lt; 0.5</p>`},
+{t:['பின்னங்களும் தசம எண்களும்','Fractions and decimals'],chip:['பின்னம் ↔ தசமம்','Fractions ↔ decimals'],
+ idea:['கீழ் எண் 10, 100 அல்லது 1000 ஆக இருந்தால், மேல் எண்ணைப் புள்ளிக்குப் பின் எழுது: 10 க்கு ஓர் இடம், 100 க்கு இரண்டு, 1000 க்கு மூன்று. வேறு கீழ் எண் என்றால், முதலில் சமான பின்னமாக மாற்றி 10 அல்லது 100 ஆக்கு.','When the bottom number is 10, 100 or 1000, write the top number after the point: one place for 10, two for 100, three for 1000. For any other bottom number, first change it to an equal fraction with 10 or 100 at the bottom.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 10, 100, 1000','Example 1: 10, 100, 1000')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">${fr(7,10)}</td><td>${bi('ஓர் இடம்','one place')}</td><td class="n">0.7</td></tr>
+ <tr><td class="n">${fr(23,100)}</td><td>${bi('இரண்டு இடங்கள்','two places')}</td><td class="n">0.23</td></tr>
+ <tr><td class="n">${fr(9,100)}</td><td>${bi('இரண்டு இடங்கள்: முதலில் 0','two places: put 0 first')}</td><td class="n">0.09</td></tr>
+ <tr><td class="n">${fr(125,1000)}</td><td>${bi('மூன்று இடங்கள்','three places')}</td><td class="n">0.125</td></tr>
+ <tr><td class="n">${mx(3,4,10)}</td><td>${bi('முழு எண் புள்ளிக்கு முன்','the whole number goes before the point')}</td><td class="n">3.4</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 2: கீழ் எண்ணை 10 அல்லது 100 ஆக்கு','Example 2: make the bottom number 10 or 100')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">${fr(1,2)} = ${fr(5,10)}</td><td class="n">0.5</td></tr>
+ <tr><td class="n">${fr(1,4)} = ${fr(25,100)}</td><td class="n">0.25</td></tr>
+ <tr><td class="n">${fr(3,4)} = ${fr(75,100)}</td><td class="n">0.75</td></tr>
+ <tr><td class="n">${fr(2,5)} = ${fr(4,10)}</td><td class="n">0.4</td></tr>
+ <tr><td class="n">${fr(1,20)} = ${fr(5,100)}</td><td class="n">0.05</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 3: தசமத்திலிருந்து பின்னம்','Example 3: from a decimal to a fraction')}</h3>
+ <p class="eq">0.6 = ${fr(6,10)} = ${fr(3,5)}</p><p class="eq">0.25 = ${fr(25,100)} = ${fr(1,4)}</p><p class="eq">2.5 = ${mx(2,5,10)} = ${mx(2,1,2)}</p>
+ <p>${bi('புள்ளிக்குப் பின் எத்தனை இலக்கங்களோ, கீழ் எண்ணில் அத்தனை பூஜ்ஜியங்கள். பிறகு முடிந்தால் எளிய வடிவமாக்கு.','As many digits after the point, so many zeros in the bottom number. Then simplify if you can.')}</p>
+ <p class="note">${bi('சமான பின்னங்களை மீண்டும் பார்க்க','To go over equivalent fractions, see the')} ${link(FRL,'பின்னங்கள் பாடம்.','fractions lesson.')}</p>`},
+{t:['தசம எண்களைக் கூட்டுதலும் கழித்தலும்','Adding and subtracting decimals'],chip:['கூட்டல், கழித்தல்','Add and subtract'],
+ idea:['தசமப் புள்ளிகளை ஒன்றன் கீழ் ஒன்றாக வை. அப்போது ஒன்றுகளின் கீழ் ஒன்றுகள், பத்தில் ஒன்றுகளின் கீழ் பத்தில் ஒன்றுகள் வரும். காலி இடங்களில் 0 எழுது. பிறகு முழு எண்களைப் போலவே கூட்டு அல்லது கழி. விடையிலும் புள்ளி அதே நேர்கோட்டில்.','Put the decimal points one below the other. Then ones sit under ones and tenths under tenths. Write 0 in the empty places. Then add or subtract just like whole numbers. The point in the answer stays in the same line.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: 3.5 + 1.25','Example 1: 3.5 + 1.25')}</h3>
+ <div class="figrow">${cap(aligned([3500,1250],'+',4750),`${OK} ${bi('புள்ளிகள் ஒரே நேர்கோட்டில்','points in one line',1)}`)}${cap(cols(['3.5','1.25','1.60'],'+',true),`${NO} ${bi('இலக்கங்கள் வலப்புறம் வரிசையாக','digits lined up on the right',1)}`)}</div>
+ <p>${bi('3.5 ஐ 3.50 என்று எழுதினால் இரண்டு எண்களிலும் இரண்டு இலக்கங்கள். 5 பத்தில் ஒன்றுகள் 2 பத்தில் ஒன்றுகளின் கீழ் வருகின்றன. வலப்புறப் படத்தில் 5 பத்தில் ஒன்றுகள் 5 நூறில் ஒன்றுகளுடன் கூட்டப்பட்டுள்ளன: தவறு.','Write 3.5 as 3.50 and both numbers have two digits after the point. The 5 tenths sit under the 2 tenths. In the picture on the right, 5 tenths were added to 5 hundredths: wrong.')}</p>
+ <p>${bi('விடை சரியா என்று மதிப்பிட்டுப் பார்: 3 ஐ விடச் சற்று அதிகம் + 1 ஐ விடச் சற்று அதிகம் = 4 ஐ விடச் சற்று அதிகம். 4.75 பொருந்துகிறது, 1.60 பொருந்தவில்லை.','Check by estimating: a bit more than 3 plus a bit more than 1 is a bit more than 4. 4.75 fits; 1.60 does not.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: 7.4 − 2.65','Example 2: 7.4 − 2.65')}</h3>
+ <div class="figrow">${aligned([7400,2650],'−',4750)}<p>${bi('7.4 = 7.40. நூறில் ஒன்றுகளில் 0 − 5 முடியாது: பத்தில் ஒன்றுகளிலிருந்து கடன் வாங்கு.','7.4 = 7.40. In the hundredths, 0 − 5 cannot be done: borrow from the tenths.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 3: முழு எண்ணிலிருந்து கழித்தல்','Example 3: taking away from a whole number')}</h3>
+ <div class="figrow">${aligned([10000,3750],'−',6250)}<p>${bi('10 = 10.00. பணத்தில் இது ₹10 − ₹3.75 = ₹6.25.','10 = 10.00. In money this is ₹10 − ₹3.75 = ₹6.25.')}</p></div>
+ <p class="note">${bi('நெடுவரிசைக் கூட்டல், கழித்தலை மீண்டும் பார்க்க:','To go over column adding and subtracting:')} ${link(ADL,'கூட்டல் பாடம்','addition lesson')} · ${link(SBL,'கழித்தல் பாடம்','subtraction lesson')}</p>`},
+{t:['10, 100, 1000 ஆல் பெருக்குதலும் வகுத்தலும்','Multiplying and dividing by 10, 100, 1000'],chip:['× ÷ 10, 100','× ÷ 10, 100'],
+ idea:['10 ஆல் பெருக்கினால் தசமப் புள்ளி ஓர் இடம் வலப்புறம் நகரும்; 100 ஆல் இரண்டு இடங்கள்; 1000 ஆல் மூன்று இடங்கள். வகுத்தால் அதே எண்ணிக்கை இடங்கள் இடப்புறம் நகரும். இலக்கம் இல்லாத இடத்தில் 0 எழுது.','Multiply by 10 and the decimal point moves one place to the right; by 100, two places; by 1000, three places. Divide and it moves the same number of places to the left. Write 0 where there is no digit.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: பெருக்குதல்','Example 1: multiplying')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">2.375 × 10</td><td>${bi('ஓர் இடம் வலப்புறம்','1 place right')}</td><td class="n">23.75</td></tr>
+ <tr><td class="n">2.375 × 100</td><td>${bi('இரண்டு இடங்கள் வலப்புறம்','2 places right')}</td><td class="n">237.5</td></tr>
+ <tr><td class="n">2.375 × 1000</td><td>${bi('மூன்று இடங்கள் வலப்புறம்','3 places right')}</td><td class="n">2375</td></tr>
+ <tr><td class="n">0.4 × 100</td><td>${bi('0.40 → 40.: 0 சேர்','0.40 → 40.: add a 0')}</td><td class="n">40</td></tr></tbody></table>
+ <h3>${bi('எடுத்துக்காட்டு 2: வகுத்தல்','Example 2: dividing')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td class="n">45.6 ÷ 10</td><td>${bi('ஓர் இடம் இடப்புறம்','1 place left')}</td><td class="n">4.56</td></tr>
+ <tr><td class="n">45.6 ÷ 100</td><td>${bi('இரண்டு இடங்கள் இடப்புறம்','2 places left')}</td><td class="n">0.456</td></tr>
+ <tr><td class="n">7 ÷ 100</td><td>${bi('7. → 0.07: முன்னால் 0 எழுது','7. → 0.07: write a 0 in front')}</td><td class="n">0.07</td></tr></tbody></table>
+ <p>${bi('<span class="mk">கவனம்:</span> 3.45 × 10 என்பது 3.450 அல்ல. இறுதியில் 0 எழுதினால் எண் மாறாது. புள்ளியை நகர்த்து: 34.5.','<span class="mk">Careful:</span> 3.45 × 10 is not 3.450. Writing a 0 at the end does not change a decimal. Move the point: 34.5.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 3: அலகு மாற்றம்','Example 3: changing units')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('1 மீ = 100 செ.மீ','1 m = 100 cm')}</td><td class="n">${bi('2.5 மீ = 250 செ.மீ','2.5 m = 250 cm',1)}</td><td class="n">${bi('375 செ.மீ = 3.75 மீ','375 cm = 3.75 m',1)}</td></tr>
+ <tr><td>${bi('1 கி.கி = 1000 கி','1 kg = 1000 g')}</td><td class="n">${bi('1.25 கி.கி = 1250 கி','1.25 kg = 1250 g',1)}</td><td class="n">${bi('750 கி = 0.75 கி.கி','750 g = 0.75 kg',1)}</td></tr>
+ <tr><td>${bi('₹1 = 100 பைசா','₹1 = 100 paise')}</td><td class="n">${bi('₹4.50 = 450 பைசா','₹4.50 = 450 paise',1)}</td><td class="n">${bi('85 பைசா = ₹0.85','85 paise = ₹0.85',1)}</td></tr>
+ <tr><td>${bi('1 கி.மீ = 1000 மீ, 1 லி = 1000 மி.லி','1 km = 1000 m, 1 L = 1000 mL')}</td><td class="n">${bi('2.4 கி.மீ = 2400 மீ','2.4 km = 2400 m',1)}</td><td class="n">${bi('500 மி.லி = 0.5 லி','500 mL = 0.5 L',1)}</td></tr></tbody></table>
+ <p>${bi('பெரிய அலகிலிருந்து சிறிய அலகுக்குப் பெருக்கு. சிறிய அலகிலிருந்து பெரிய அலகுக்கு வகு.','From a bigger unit to a smaller unit, multiply. From a smaller unit to a bigger unit, divide.')}</p>`},
+{t:['தசமக் கதைக் கணக்குகள்','Decimal word problems'],chip:['கதைக் கணக்குகள்','Word problems'],
+ idea:['கணக்கைப் படி. எல்லா அளவுகளையும் ஒரே அலகுக்கு மாற்று. கூட்ட வேண்டுமா, கழிக்க வேண்டுமா என்று முடிவு செய். புள்ளிகளை வரிசையாக வைத்துச் செய். இறுதியில் விடை பொருந்துகிறதா என்று மதிப்பிட்டுப் பார்.','Read the problem. Change every amount to the same unit. Decide whether to add or subtract. Work with the points in a line. At the end, estimate to see if the answer makes sense.'],
+ ex:()=>`<h3>${bi('எடுத்துக்காட்டு 1: கடையில்','Example 1: at the shop')}</h3>
+ <div class="wp">${bi('மீனா ₹35.50 க்கு ஒரு நோட்டுப் புத்தகமும் ₹12.75 க்கு ஒரு பேனாவும் வாங்கி, ₹100 கொடுத்தாள். மொத்தச் செலவு எவ்வளவு? மீதி எவ்வளவு?','Meena bought a notebook for ₹35.50 and a pen for ₹12.75 and paid with ₹100. How much did she spend? How much change did she get?')}</div>
+ <div class="figrow">${aligned([35500,12750],'+',48250)}${aligned([100000,48250],'−',51750)}</div>
+ <p>${bi('செலவு ₹48.25. மீதி ₹51.75. சரிபார்: 48.25 + 51.75 = 100.','She spent ₹48.25 and got ₹51.75 back. Check: 48.25 + 51.75 = 100.')}</p>
+ <h3>${bi('எடுத்துக்காட்டு 2: வேறு அலகுகள்','Example 2: different units')}</h3>
+ <div class="wp">${bi('அருணிடம் 3 மீ ரிப்பன் இருந்தது. அதிலிருந்து 85 செ.மீ வெட்டினான். மீதி எத்தனை மீட்டர்?','Arun had 3 m of ribbon and cut off 85 cm. How many metres are left?')}</div>
+ <div class="figrow">${aligned([3000,850],'−',2150)}<p>${bi('85 செ.மீ = 0.85 மீ. 3 − 0.85 = 2.15 மீ. 3 − 85 என்று கழிக்கக் கூடாது: அலகுகள் வேறு.','85 cm = 0.85 m. 3 − 0.85 = 2.15 m. Do not work out 3 − 85: the units are different.')}</p></div>
+ <h3>${bi('எடுத்துக்காட்டு 3: முக்கியச் சொற்கள்','Example 3: key words')}</h3>
+ <table class="tbl"><tbody>
+ <tr><td>${bi('மொத்தம், சேர்த்து, அனைத்தும்','in all, together, total')}</td><td class="n">+</td></tr>
+ <tr><td>${bi('மீதம், மீதிப் பணம், வித்தியாசம், எவ்வளவு அதிகம்','left, change, difference, how much more')}</td><td class="n">−</td></tr>
+ <tr><td>${bi('10 பொருட்களின் விலை, 100 மடங்கு','the cost of 10 things, 100 times')}</td><td class="n">×</td></tr>
+ <tr><td>${bi('சமமாகப் பகிர்','share equally')}</td><td class="n">÷</td></tr></tbody></table>`}
+];
+const N=STEPS.length,NEED=5;
+let done=[];try{done=JSON.parse(localStorage.getItem('bm-dec-done')||'[]')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-dec-done',JSON.stringify(done))}catch(e){}};
+const P=STEPS.map(()=>({n:0,q:null,tries:0,lock:false}));
+
+/* ---------- build page ---------- */
+g('steps').innerHTML=STEPS.map((s,i)=>`<section class="paper step" id="step-${i+1}" hidden>
+ <span class="sno">${bi(`படி ${i+1} / ${N}`,`Step ${i+1} of ${N}`,1)}</span>
+ <h2>${B(s.t)}</h2><p class="idea">${B(s.idea)}</p><div class="ex">${s.ex()}</div>
+ <div class="prac" id="pr${i}"><div class="ph"><b>${bi('பயிற்சி','Practice',1)}</b><span class="dots" id="dt${i}"></span></div>
+ <div id="qa${i}"></div><div class="pb"><button class="btn" id="hb${i}">${bi('குறிப்பு','Hint',1)}</button><button class="btn pri" id="nq${i}" hidden>${bi('அடுத்த கணக்கு','Next question',1)}</button></div>
+ <p class="done-note" id="dn${i}" hidden>${bi('இந்தப் படி முடிந்தது! அடுத்த படிக்குச் செல்.','This step is done! Go to the next step.')}</p></div>
+ <div class="nav"><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>${bi('← முந்தைய படி','← Previous step',1)}</button><button class="btn pri" data-go="${i+1}">${bi(i<N-1?'அடுத்த படி →':'இறுதிச் சோதனை →',i<N-1?'Next step →':'Final check →',1)}</button></div>
+</section>`).join('')+`<section class="paper step" id="step-${N+1}" hidden>
+ <span class="sno">${bi('இறுதிச் சோதனை','Final check',1)}</span>
+ <h2>${bi('விரைவுச் சோதனை: 10 கணக்குகள்','Quick check: 10 questions')}</h2>
+ <p class="idea">${bi('ஒவ்வொரு கணக்குக்கும் ஒரே வாய்ப்பு. குறிப்பு இல்லை. முடிவில் மதிப்பெண் வரும்.','One try for each question, no hints. Your score comes at the end.')}</p>
+ <div id="fc"></div>
+ <div class="nav"><button class="btn" data-go="${N-1}">${bi('← முந்தைய படி','← Previous step',1)}</button></div></section>`;
+g('chips').innerHTML=STEPS.map((s,i)=>`<button class="chip" data-go="${i}">${i+1}. ${bi(s.chip[0],s.chip[1],1)}</button>`).join('')+`<button class="chip" data-go="${N}">${bi('சோதனை','Check',1)}</button>`;
+g('foot').innerHTML=bi('ஒரு நேரத்தில் ஒரு படி. ஒவ்வொரு படியிலும் 5 கணக்குகளைச் சரியாகச் செய்தால் அந்தப் படி முடியும். உள்நுழைவு தேவையில்லை. தசம எண்கள் பின்னங்களிலிருந்தும் இட மதிப்பிலிருந்தும் வருகின்றன:','One step at a time. Get 5 practice questions right to finish a step. No login needed. Decimals grow out of fractions and place value:')+' '+link(FRL,'பின்னங்கள் பாடம்','fractions lesson')+' · '+link(PVL,'இட மதிப்பு பாடம்','place value lesson');
+
+/* ---------- checking an answer ---------- */
+function frGen(q,v){const [A,D]=q.A;
+  if(v.n!=null&&v.d===0)return{m:['கீழ் எண் (பகுதி) ஒருபோதும் 0 ஆக இருக்க முடியாது.','The bottom number can never be 0.']};
+  if(!v.w&&v.n!=null&&A!==D&&v.n*A===v.d*D)return{m:M_FLIP};
+  return null}
+function diag(q,v){
+  if(q.k==='mc'){const m=q.om&&q.om[v];return m?{m}:null}
+  if(q.diag){const m=q.diag(v);if(m)return{m}}
+  if(q.k==='fr')return frGen(q,v);
+  if(q.k==='dec'){const k=shiftS(v,q.ans);if(k)return{m:M_PT(k)}}
+  return null}
+
+/* ---------- answer area shared by practice and final check ---------- */
+function answerArea(q,box,onAns){
+  let h=`<div class="pq">${B(q.q)}</div>`;if(q.big)h+=`<div class="big2">${q.big}</div>`;
+  if(q.k==='mc')h+=`<div class="opts${q.sg?' sg':q.one?' one':q.pic?' pic':''}">${q.o.map((o,j)=>`<button class="op${q.fo?' fo':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.k==='num')h+=`<form class="ansrow"><input class="num" inputmode="numeric" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}"><button class="btn pri">${bi('சரிபார்','Check',1)}</button></form>`;
+  if(q.k==='fr')h+=`<form><div class="ansrow"><span class="fin">${q.wh?`<input class="wh" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Whole number">`:''}<span class="stk"><input class="nu" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Top number"><i></i><input class="de" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Bottom number"></span></span><button class="btn pri">${bi('சரிபார்','Check',1)}</button></div>${q.wh?`<p class="note">${bi('முழு எண் இல்லையென்றால் இடப்புறப் பெட்டியைக் காலியாக விடு.','Leave the left box empty if there is no whole number.')}</p>`:''}</form>`;
+  if(q.k==='dec')h+=`<form class="ansrow">${q.pre?'<span class="u">₹</span>':''}<input class="num" inputmode="decimal" autocomplete="off" aria-label="Answer" placeholder="${esc(T('விடை','Answer'))}">${q.suf?`<span class="u">${bi(q.suf.ta,q.suf.en,1)}</span>`:''}<button class="btn pri">${bi('சரிபார்','Check',1)}</button></form><p class="note">${bi('தசமப் புள்ளிக்கு . (புள்ளி) பயன்படுத்து.','Use . (a dot) for the decimal point.')}</p>`;
+  h+=`<p class="fb" aria-live="polite"></p>`;box.innerHTML=h;
+  const fb=box.querySelector('.fb'),say=(m)=>{fb.className='fb no';fb.innerHTML=B(m)};
+  const clean=s=>s.replace(/[\s,]/g,'');
+  if(q.k==='mc')box.querySelectorAll('.op').forEach(b=>b.onclick=()=>onAns(+b.dataset.j,b));
+  if(q.k==='num'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=clean(inp.value);
+      if(!/^\d{1,9}$/.test(v)){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}onAns(Number(v),inp)}}
+  if(q.k==='dec'){const f=box.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/[\s,₹]/g,'');
+      if(!v){say(['உன் விடையை எழுது.','Write your answer.']);inp.focus();return}
+      if(!/^(\d{1,9}(\.\d{0,6})?|\.\d{1,6})$/.test(v)){say(['இலக்கங்களையும் ஒரு தசமப் புள்ளியையும் மட்டும் எழுது.','Type digits and one decimal point only.']);return}onAns(canon(v),inp)}}
+  if(q.k==='fr'){const f=box.querySelector('form'),I=[...f.querySelectorAll('input')],wi=f.querySelector('.wh'),ni=f.querySelector('.nu'),di=f.querySelector('.de');
+    I.forEach(b=>b.addEventListener('input',()=>b.classList.remove('no')));
+    f.onsubmit=e=>{e.preventDefault();const w=wi?clean(wi.value):'',n=clean(ni.value),d=clean(di.value);
+      if([w,n,d].some(x=>x&&!/^\d{1,6}$/.test(x))){say(['எண்களை மட்டும் எழுது.','Type digits only.']);return}
+      if(!w&&!n&&!d){say(['உன் விடையை எழுது.','Write your answer.']);ni.focus();return}
+      if(!n!==!d){say(['மேல் எண், கீழ் எண் இரண்டையும் எழுது.','Fill in both the top number and the bottom number.']);(n?di:ni).focus();return}
+      onAns({w:w?Number(w):0,n:n?Number(n):null,d:d?Number(d):null},null,()=>I.forEach(b=>b.classList.add('no')))}}
+  return fb}
+const right=(q,v)=>q.k==='fr'?frOK(q,v):q.k==='dec'?same(v,q.ans):v===q.ans;
+const ansLine=q=>q.k==='mc'?bi('சரியான விடை பச்சையில் உள்ளது.','The right answer is shown in green.'):`${bi('விடை','Answer',1)}: ${q.k==='fr'?q.show:q.k==='dec'?`${q.pre?'₹':''}${q.ans}${q.suf?' '+bi(q.suf.ta,q.suf.en,1):''}`:inr(q.ans)}`;
+function lockOpts(box,q){box.querySelectorAll('.op,input,form button').forEach(b=>b.disabled=true);
+  if(q.k==='mc')box.querySelectorAll('.op')[q.ans].classList.add('ok')}
+
+/* ---------- practice ---------- */
+function pdots(i){g('dt'+i).innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<P[i].n?'on':''}"></i>`).join('');g('dt'+i).setAttribute('aria-label',`${P[i].n} of ${NEED} correct`)}
+function newQ(i,focus){const p=P[i];p.q=GEN[i]();p.tries=0;p.lock=false;g('nq'+i).hidden=true;g('hb'+i).hidden=false;
+  const box=g('qa'+i);const fb=answerArea(p.q,box,(v,el,mark)=>{if(p.lock)return;
+    if(right(p.q,v)){p.lock=true;p.n++;lockOpts(box,p.q);fb.className='fb ok';fb.innerHTML=`${bi('சரி!','Correct!',1)}<span class="why">${B(p.q.w)}</span>`;
+      if(p.n>=NEED&&!done.includes(i)){done.push(i);saveDone();chipState()}
+      g('dn'+i).hidden=p.n<NEED;pdots(i);g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}
+    else{p.tries++;if(el&&el.classList)el.classList.add('no');if(mark)mark();const d=diag(p.q,v);
+      if(p.tries<2){fb.className='fb no';fb.innerHTML=`${bi('இன்னும் இல்லை.','Not yet.',1)}<span class="why">${d?B(d.m):bi('குறிப்பைப் படித்து மீண்டும் முயல்க.','Read the hint and try again.')}</span>`;showHint(i)}
+      else{p.lock=true;lockOpts(box,p.q);fb.className='fb no';fb.innerHTML=`${d?`<span class="why" style="margin:0 0 6px">${B(d.m)}</span>`:''}${ansLine(p.q)}<span class="why">${B(p.q.w)}</span>`;
+        g('nq'+i).hidden=false;g('hb'+i).hidden=true;g('nq'+i).focus()}}});
+  pdots(i);if(focus){const el=box.querySelector('input');if(el)el.focus()}}
+function showHint(i){const box=g('qa'+i);if(box.querySelector('.hint'))return;box.insertAdjacentHTML('beforeend',`<div class="hint">${B(P[i].q.h)}</div>`)}
+STEPS.forEach((_,i)=>{g('hb'+i).onclick=()=>showHint(i);g('nq'+i).onclick=()=>newQ(i,true);if(done.includes(i))P[i].n=NEED;newQ(i,false)});
+
+/* ---------- final check ---------- */
+let F={list:[],k:0,score:0,miss:[]};
+function startF(){F={list:[0,1,2,3,3,4,5,6,7,7].map(s=>({s,q:GEN[s]()})),k:0,score:0,miss:[]};showF()}
+function showF(){const box=g('fc');
+  if(F.k>=F.list.length){const ms=[...new Set(F.miss)].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="prac"><div class="score">${F.score} / 10</div>
+    <p class="idea">${F.score>=9?bi('சிறப்பு! தசம எண்கள் உனக்கு நன்றாகத் தெரிகின்றன.','Excellent! You know decimals well.'):F.score>=6?bi('நன்று! கீழே உள்ள படிகளை இன்னொரு முறை பார்.','Good! Look at the steps below once more.'):bi('பரவாயில்லை. கீழே உள்ள படிகளை மீண்டும் படித்துப் பயிற்சி செய்.','That is all right. Read and practise the steps below again.')}</p>
+    ${ms.length?`<p>${bi('மீண்டும் பார்க்க வேண்டிய படிகள்:','Steps to go over again:')}</p><div class="pb">${ms.map(s=>`<button class="btn" data-go="${s}">${s+1}. ${bi(STEPS[s].chip[0],STEPS[s].chip[1],1)}</button>`).join('')}</div>`:''}
+    <div class="pb"><button class="btn pri" id="fagain">${bi('மீண்டும் சோதனை எழுது','Take the check again',1)}</button>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${HOME}" target="_self">${bi('முகப்புக்குச் செல்','Back to home',1)}</a></div></div>`;
+    g('fagain').onclick=startF;return}
+  const it=F.list[F.k];
+  box.innerHTML=`<div class="prac"><div class="ph"><b>${bi(`கணக்கு ${F.k+1} / 10`,`Question ${F.k+1} of 10`,1)}</b><span>${bi(`மதிப்பெண் ${F.score}`,`Score ${F.score}`,1)}</span></div><div id="fqa"></div><div class="pb"><button class="btn pri" id="fnext" hidden>${bi('அடுத்து','Next',1)}</button></div></div>`;
+  const qa=g('fqa');let used=false;
+  const fb=answerArea(it.q,qa,(v,el,mark)=>{if(used)return;used=true;const ok=right(it.q,v);if(ok)F.score++;else{F.miss.push(it.s);if(el&&el.classList)el.classList.add('no');if(mark)mark()}
+    lockOpts(qa,it.q);const d=ok?null:diag(it.q,v);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`${ok?bi('சரி!','Correct!',1):`${bi('தவறு.','Not right.',1)} ${ansLine(it.q)}`}${d?`<span class="why">${B(d.m)}</span>`:''}<span class="why">${B(it.q.w)}</span>`;
+    const n=g('fnext');n.hidden=false;n.focus();n.onclick=()=>{F.k++;showF()}});
+}
+startF();
+
+/* ---------- navigation ---------- */
+let cur=0;
+function chipState(){document.querySelectorAll('.chip').forEach((c,i)=>{c.setAttribute('aria-current',String(i===cur));c.classList.toggle('done',done.includes(i))})}
+function go(i,scroll){cur=Math.max(0,Math.min(N,i));document.querySelectorAll('.step').forEach((s,j)=>s.hidden=j!==cur);chipState();
+  const c=document.querySelectorAll('.chip')[cur],cb=g('chips');cb.scrollLeft=c.offsetLeft-cb.offsetLeft-(cb.clientWidth-c.offsetWidth)/2;
+  if(location.hash!=='#step-'+(cur+1))history.replaceState(null,'','#step-'+(cur+1));
+  if(scroll)g('chips').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go,true)});
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* ---------- board and worked example ---------- */
+const SAMPLE=[235,70,108,45,360,9,150,204];
+let bw=null,bi0=0;
+function board(v){bw=worker(g('bwork'),g('bsay'),v);g('bnext').disabled=false}
+g('bnext').onclick=()=>{if(bw.next())g('bnext').disabled=true};
+g('bagain').onclick=()=>{bw.reset();g('bnext').disabled=false};
+g('bnew').onclick=()=>{let v;if(Math.random()<.5){bi0=(bi0+1)%SAMPLE.length;v=SAMPLE[bi0]}else{do{v=ri(0,3)*100+ri(1,99)}while(v%100===0)}board(v)};
+let ow=null;
+function own(){const s=g('od').value.replace(/\s/g,'');let v=-1;
+  if(/^\d?(\.\d{1,2})?$/.test(s)&&s!==''&&s!=='.')v=Math.round(parseFloat((s[0]==='.'?'0':'')+s)*100);
+  if(v>=1&&v<=399&&v%100){ow=worker(g('e1'),g('e1s'),v);g('e1n').disabled=false}
+  else{g('e1').innerHTML='';g('e1s').innerHTML=bi('0.01 முதல் 3.99 வரை ஒரு தசம எண்ணை எழுது, புள்ளிக்குப் பின் ஒன்று அல்லது இரண்டு இலக்கங்களுடன். எடுத்துக்காட்டு: 2.07','Type a decimal from 0.01 to 3.99, with one or two digits after the point. For example: 2.07');ow=null;g('e1n').disabled=true}}
+g('od').addEventListener('input',own);
+g('e1n').onclick=()=>{if(ow&&ow.next())g('e1n').disabled=true};g('e1r').onclick=()=>{if(ow){ow.reset();g('e1n').disabled=false}};
+
+/* ---------- language ---------- */
+for(const el of document.querySelectorAll('[data-t]')){const [ta,en]=el.dataset.t.split('|');el.innerHTML=bi(esc(ta),esc(en),el.dataset.i)}
+function setLang(l){lang=l;try{localStorage.setItem('bm-lang',l)}catch(e){}
+  document.body.classList.toggle('only-ta',l==='ta');document.body.classList.toggle('only-en',l==='en');
+  document.documentElement.lang=l==='en'?'en':'ta';
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  for(const i of document.querySelectorAll('input[aria-label=Answer]'))i.placeholder=T('விடை','Answer')}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(lang);board(SAMPLE[0]);own();go(fromHash(),false);
+window.__dec={GEN,WP,frOK,diag,right,worker,STEPS,P,same,canon,shiftS,fm,mil};
+}
+</script>
+</body>
+</html>
