@@ -180,7 +180,7 @@ la:'<path d="M6 36H40M6 36L32 8"/><path d="M18 36A12 12 0 0 0 14.2 27.2"/><circl
 ms:'<rect x="3" y="15" width="38" height="14" rx="2" class="f"/><path d="M9 15v6M15 15v4M21 15v6M27 15v4M33 15v6"/>'
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const okUrl=u=>/^https:\/\//.test(u||'');
+const okUrl=u=>/^(https:\/\/|[a-z0-9-]+\.html(#[a-z0-9-]*)?$)/i.test(u||'');
 const g=id=>document.getElementById(id);
 
 g('grid').innerHTML=TOPICS.map((t,i)=>`<article class="paper card" id="t-${t.id}">
